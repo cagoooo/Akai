@@ -6,7 +6,7 @@ import {
   initializeFirestore,
   memoryLocalCache,
   persistentLocalCache,
-  persistentMultipleTabManager,
+  persistentSingleTabManager,
   Firestore,
 } from 'firebase/firestore';
 import {
@@ -64,15 +64,21 @@ if (hasValidConfig) {
       console.warn('Firebase App Check 尚未設定 site key，不會傳送受保護的統計。');
     }
 
-    // 瀏覽器擋掉本機儲存（Safari「阻擋所有 Cookie」等）時，多分頁離線快取一啟動就丟 SecurityError，
+    // 瀏覽器擋掉本機儲存（Safari「阻擋所有 Cookie」等）時，離線快取一啟動就丟 SecurityError，
     // 整個 Firestore 掛掉；改用只放記憶體的快取，讀寫照常，只是不能離線（JAVASCRIPT-REACT-31）
     const storageAvailable = isBrowserStorageAvailable();
     if (!storageAvailable) console.info('瀏覽器不允許本機儲存，Firestore 改用記憶體快取、登入只記這一次');
 
-    // 使用新的 API 初始化 Firestore，包含持久化快取
+    // 使用單分頁離線快取（forceOwnership: false），不啟用多分頁同步：
+    // Firebase Web SDK（firebase/firebase-js-sdk#10558，12.8.0 至最新 main 皆未修）在多分頁模式下，
+    // 若次分頁查詢被後端拒絕（如匿名登入跨分頁同步延遲），主分頁 removeAndCleanupTarget 讀不到
+    // queriesByTarget.get(targetId) 會丟 TypeError，接著整個 AsyncQueue 鎖死 b815 直到重新整理
+    // （2026-11-30 JAVASCRIPT-REACT-3M～3P，iPhone Safari）。
+    // 改用單分頁模式後：第 1 個分頁維持 IndexedDB 離線快取，同時開啟的第 2 個分頁由 SDK 自動
+    // 降級為記憶體快取並獨立連線，不再跨分頁代送或互拖死，也一併消除租約交接與身分同步延遲。
     db = initializeFirestore(app, {
       localCache: storageAvailable
-        ? persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+        ? persistentLocalCache({ tabManager: persistentSingleTabManager({ forceOwnership: false }) })
         : memoryLocalCache(),
     });
 

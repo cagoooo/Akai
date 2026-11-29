@@ -2,6 +2,12 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.288] - 2026-11-30 — 避開 Firebase 多分頁快取套件缺陷，不再發生 Firestore 鎖死（b815）
+
+- 修正同時開啟多個分頁時，主分頁偶發 `TypeError (removeAndCleanupTarget)` 與連鎖 `FIRESTORE INTERNAL ASSERTION FAILED (ID: b815)` 造成該分頁所有雲端讀寫失效的問題（對應 Firebase 官方套件未修復缺陷 `firebase-js-sdk#10558`，Sentry 告警 JAVASCRIPT-REACT-3M～3P）。
+- Firestore 離線快取改為單分頁模式（`persistentSingleTabManager({ forceOwnership: false })`）：第一個分頁照常保有離線快取，同時開啟的其他分頁由套件自動改用記憶體快取並獨立連線，不再跨分頁代送或互相拖死。
+- Sentry 略過第 2 個分頁自動改用記憶體快取時的預期提醒（僅限 `code=failed-precondition` 獨佔鎖訊息）；空間不足或其他錯誤仍照常告警。
+
 ## [3.6.287] - 2026-11-29 — 影片上傳日期補上台灣時區
 
 - Google Search Console 回報「影片結構化資料」兩項非重大問題：「uploadDate」的日期時間值無效、缺少時區。

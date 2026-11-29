@@ -9,6 +9,12 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-11-30 避開 Firebase 多分頁快取缺陷，防止 Firestore 鎖死（b815） v3.6.288
+
+- Sentry 告警 JAVASCRIPT-REACT-3M～3P（iPhone Safari 首頁，1 位訪客 5 則連動告警）：反查正式資產 `vendor-firebase-0zAEvlW9.js:2239:9150`（`lr` = `removeAndCleanupTarget`）確認命中 Firebase 官方 SDK 至今未修的多分頁缺陷 `firebase/firebase-js-sdk#10558`（`queriesByTarget.get(targetId)` 為 `undefined` 丟 `TypeError`，接著 `AsyncQueue` 鎖死 `b815` 直到重整）。
+- `client/src/lib/firebase.ts` 改用 `persistentSingleTabManager({ forceOwnership: false })`：單分頁保有 IndexedDB 離線快取，同時開啟的第 2 個分頁由 SDK 自動降級為記憶體快取並獨立連線，根除跨分頁代送崩潰、租約交接與匿名登入同步延遲。
+- `client/src/lib/sentry.ts` 在 `RECOVERABLE_CLIENT_NOISE` 精準略過次分頁 `code=failed-precondition` 獨佔鎖降級提醒；補齊 `firebase.test.ts` 與 `sentryNoise.test.ts` 測試。
+
 ### 2026-11-29 影片上傳日期補上台灣時區 v3.6.287
 
 - Search Console 來信：影片結構化資料「uploadDate 的 datetime 值無效」「缺少時區」。

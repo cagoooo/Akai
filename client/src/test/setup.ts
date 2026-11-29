@@ -47,7 +47,9 @@ vi.mock('firebase/app-check', () => ({
 
 vi.mock('firebase/firestore', () => ({
   initializeFirestore: vi.fn(),
+  memoryLocalCache: vi.fn(),
   persistentLocalCache: vi.fn(),
+  persistentSingleTabManager: vi.fn(),
   persistentMultipleTabManager: vi.fn(),
   getFirestore: vi.fn(),
   collection: vi.fn(),

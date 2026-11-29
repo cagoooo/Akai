@@ -42,6 +42,11 @@ describe('可自行復原的前端雜訊不送進 Sentry', () => {
       exceptionEvent('FirebaseError', 'Failed to get document because the client is offline.'),
       // 2026-10-06 告警：電腦睡眠 38 分鐘後喚醒，App Check 換發 token 時網路尚未恢復
       { ...consoleEvent('[2026-10-06T05:24:17.552Z]  @firebase/auth: Auth (12.8.0): Error while retrieving App Check token: FirebaseError: AppCheck: Fetch failed to connect to a network. Check Internet connection. Original error: Failed to fetch (content-firebaseappcheck.googleapis.com). (appCheck/fetch-network-error).'), level: 'warning' as const },
+      // 2026-11-30 JAVASCRIPT-REACT-3M～3P 改單分頁離線快取後，第 2 個分頁預期降級為記憶體快取的正常提醒
+      {
+        ...consoleEvent('[2026-11-30T06:00:00.000Z]  @firebase/firestore: Firestore (12.8.0): Error using user provided cache. Falling back to memory cache: FirebaseError: [code=failed-precondition]: Failed to obtain exclusive access to the persistence layer. To allow shared access, multi-tab synchronization has to be enabled in all tabs. If you are using `experimentalForceOwningTab:true`, make sure that only one tab has persistence enabled at any given time.'),
+        level: 'warning' as const,
+      },
     ];
     for (const input of inputs) expect(isRecoverableClientNoise(input)).toBe(true);
   });
@@ -53,6 +58,9 @@ describe('可自行復原的前端雜訊不送進 Sentry', () => {
       exceptionEvent('TypeError', "Cannot read properties of undefined (reading 'map')"),
       consoleEvent('[2026-10-05T14:21:54.478Z]  @firebase/firestore: Firestore (12.8.0): The query requires an index.'),
       consoleEvent('[2026-10-05T14:21:54.478Z]  @firebase/firestore: Firestore (12.8.0): INTERNAL ASSERTION FAILED: Unexpected state'),
+      exceptionEvent('Error', 'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"undefined is not an object"}'),
+      consoleEvent('[2026-11-30T06:00:00.000Z]  @firebase/firestore: Firestore (12.8.0): Error using user provided cache. Falling back to memory cache: FirebaseError: [code=internal]: QuotaExceededError: The quota has been exceeded.'),
+      consoleEvent('[2026-11-30T06:00:00.000Z]  @firebase/firestore: Firestore (12.8.0): Error using user provided cache. Falling back to memory cache: FirebaseError: [code=failed-precondition]: The client has already been terminated.'),
       consoleEvent('Could not reach Cloud Firestore backend.'),
       exceptionEvent('FirebaseError', 'Failed to get document from server. (However, this document does exist in the local cache.)'),
       consoleEvent('@firebase/auth: Auth (12.8.0): Error while retrieving App Check token: FirebaseError: AppCheck: Requests throttled due to 403 error. Attempts allowed again after 01d:00m:00s (appCheck/throttled).'),

@@ -133,6 +133,10 @@ const RECOVERABLE_CLIENT_NOISE: readonly RegExp[] = [
   // MetaMask 錢包擴充功能自己的頁內腳本印的 console.warn（站方沒有任何區塊鏈程式），
   // captureConsole 包住整頁的 console 所以被抓到（2026-11-26 JAVASCRIPT-REACT-3J：Mac Firefox）
   /^ObjectMultiplex - orphaned data for stream "metamask-/,
+  // 單分頁離線快取模式（forceOwnership: false，v3.6.288 為避開 firebase-js-sdk#10558 多分頁 b815 崩潰）：
+  // 同時開第 2 個分頁時拿不到 IndexedDB 獨佔鎖，SDK 自動降級為記憶體快取並印出這句提醒，屬於預期正常行為；
+  // 其他降級原因（如 QuotaExceededError、code=internal）仍照常回報。
+  /@firebase\/firestore:\s+Firestore \(\d+\.\d+\.\d+\): Error using user provided cache\. Falling back to memory cache: FirebaseError: \[code=failed-precondition\]: Failed to obtain exclusive access to the persistence layer\./,
 ];
 
 function eventTexts(event: SentryEvent): string[] {
