@@ -1,3 +1,5 @@
+import { AKAI_THREADS_URL } from '@/components/bulletin/BulletinThreadsFollow';
+
 // 使用 Vite 的 import.meta.env.BASE_URL 獲取正確的資源路徑
 const getAssetPath = (path: string) => {
   const baseUrl = import.meta.env.BASE_URL || '/';
@@ -33,7 +35,7 @@ export function Footer() {
           </a>
           . All rights reserved.
         </p>
-        <p className="text-center flex items-center gap-3">
+        <p className="text-center flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <a
             href="https://www.facebook.com/tycsmes"
             target="_blank"
@@ -41,7 +43,7 @@ export function Footer() {
             aria-label="石門國小 Facebook 粉絲專頁（另開新視窗）"
             className="text-muted-foreground hover:text-primary hover:underline transition-colors duration-300"
           >
-            📘 FB 粉專
+            📘 石門 FB 粉專
           </a>
           <a
             href="https://www.youtube.com/@tycsmes"
@@ -50,7 +52,16 @@ export function Footer() {
             aria-label="石門國小 YouTube 官方頻道（另開新視窗）"
             className="text-muted-foreground hover:text-primary hover:underline transition-colors duration-300"
           >
-            ▶️ YouTube
+            ▶️ 石門 YouTube
+          </a>
+          <a
+            href={AKAI_THREADS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="前往阿凱老師的 Threads 個人帳號（另開新視窗）"
+            className="text-muted-foreground hover:text-primary hover:underline transition-colors duration-300"
+          >
+            🧵 阿凱老師 Threads
           </a>
           <a
             href="https://github.com/cagoooo/Akai"

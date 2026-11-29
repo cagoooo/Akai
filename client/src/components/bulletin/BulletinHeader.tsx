@@ -1,9 +1,10 @@
 import { tokens } from '@/design/tokens';
 import { Tape } from '@/components/primitives/Tape';
 import { SchoolLogo } from './SchoolLogo';
+import { ThreadsHeaderButton } from './BulletinThreadsFollow';
 
 /**
- * 公佈欄頁首：校徽 + 站名 + 副標
+ * 公佈欄頁首：校徽 + 站名 + 副標；右側是「追蹤阿凱老師的 Threads」按鈕 + E2 公佈欄膠帶
  * 訪客計數交給既有 VisitorCounter 元件（在 Home.tsx 層級渲染）
  */
 /**
@@ -65,6 +66,7 @@ export function BulletinHeader({ titleAs = 'h1' }: { titleAs?: 'h1' | 'div' }) {
 
         <div>
           <Title
+            className="bulletin-header-title"
             style={{
               fontFamily: tokens.font.tc,
               fontSize: 28,
@@ -93,9 +95,14 @@ export function BulletinHeader({ titleAs = 'h1' }: { titleAs?: 'h1' | 'div' }) {
         </div>
       </div>
 
-      <Tape color={tokens.note.yellow} angle={3} width={180}>
-        <span style={{ fontSize: 13 }}>📌 E2 公佈欄</span>
-      </Tape>
+      <div className="bulletin-header-side">
+        <ThreadsHeaderButton />
+        <div className="bulletin-header-e2">
+          <Tape color={tokens.note.yellow} angle={3} width={180}>
+            <span style={{ fontSize: 13 }}>📌 E2 公佈欄</span>
+          </Tape>
+        </div>
+      </div>
     </header>
   );
 }

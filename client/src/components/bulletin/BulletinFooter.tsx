@@ -5,13 +5,16 @@ import { useVersionCheck } from '@/hooks/useVersionCheck';
 import { SchoolLogo } from './SchoolLogo';
 import { BulletinInternalLinks } from './BulletinInternalLinks';
 import { FooterSupportNote } from './BulletinSupport';
+import { AKAI_THREADS_URL, ThreadsFollowCard } from './BulletinThreadsFollow';
 
 const SCHOOL_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const SCHOOL_MAPS_URL = 'https://maps.app.goo.gl/D9hqL2eakDLC8ko46';
-/** 石門國小官方社群（網址以學校官網首頁的連結為準）＋本站原始碼 */
+/** 石門國小官方社群（網址以學校官網首頁的連結為準）＋阿凱老師個人 Threads＋本站原始碼
+ *  標籤要分清楚：FB／YouTube 是學校官方，Threads 是阿凱老師個人帳號 */
 const SCHOOL_SOCIAL_LINKS = [
-  { href: 'https://www.facebook.com/tycsmes', icon: '📘', label: 'FB 粉專', aria: '石門國小 Facebook 粉絲專頁（另開新視窗）' },
-  { href: 'https://www.youtube.com/@tycsmes', icon: '▶️', label: 'YouTube', aria: '石門國小 YouTube 官方頻道（另開新視窗）' },
+  { href: 'https://www.facebook.com/tycsmes', icon: '📘', label: '石門 FB 粉專', aria: '石門國小 Facebook 粉絲專頁（另開新視窗）' },
+  { href: 'https://www.youtube.com/@tycsmes', icon: '▶️', label: '石門 YouTube', aria: '石門國小 YouTube 官方頻道（另開新視窗）' },
+  { href: AKAI_THREADS_URL, icon: '🧵', label: '阿凱老師 Threads', aria: '前往阿凱老師的 Threads 個人帳號（另開新視窗）' },
   { href: 'https://github.com/cagoooo/Akai', icon: '💻', label: 'GitHub', aria: '教育科技創新專區 GitHub 原始碼（另開新視窗）' },
 ] as const;
 
@@ -28,6 +31,7 @@ function avatarFallback(img: HTMLImageElement) {
 /**
  * 公佈欄頁尾（整合版）：
  * - 中央：Made with love 膠帶
+ * - 追蹤阿凱老師 Threads 便利貼
  * - 四張便利貼：製作者署名 / 學校連結 / 版本資訊 / 請喝珍奶（贊助說明）
  * - 底部細字：All rights reserved
  * - 完全採 cork 風格，不再需要另一個白色條 footer
@@ -59,6 +63,9 @@ export function BulletinFooter() {
           <span style={{ fontSize: 13 }}>Made with ❤️ by 阿凱老師</span>
         </Tape>
       </div>
+
+      {/* 追蹤阿凱老師的 Threads（個人帳號，和下方學校官方社群分開標示） */}
+      <ThreadsFollowCard />
 
       {/* 四張便利貼 */}
       <div

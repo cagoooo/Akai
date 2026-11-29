@@ -1527,8 +1527,14 @@ body {
     flex-wrap: wrap !important;
     gap: 12px !important;
   }
-  .bulletin-header h1 {
+  .bulletin-header h1,
+  .bulletin-header-title {
     font-size: 22px !important;
+  }
+  /* 右側 Threads 按鈕 + E2 膠帶：手機版置中排在標題下方 */
+  .bulletin-header-side {
+    width: 100%;
+    justify-content: center !important;
   }
 
   /* 工具網格：維持 2 欄（拍立得卡小一點也 OK） */
@@ -1628,11 +1634,12 @@ body {
     width: 170px !important;
   }
 
-  /* Header：隱藏 E2 公佈欄膠帶（空間不足） */
-  .bulletin-header > :last-child {
+  /* Header：隱藏 E2 公佈欄膠帶（空間不足）；Threads 按鈕保留 */
+  .bulletin-header-e2 {
     display: none !important;
   }
-  .bulletin-header h1 {
+  .bulletin-header h1,
+  .bulletin-header-title {
     font-size: 20px !important;
   }
   /* 校徽縮小 */
@@ -1857,6 +1864,179 @@ body {
   .bulletin-support-fab,
   .bulletin-support-cta {
     transition: none !important;
+  }
+}
+
+/* ── 追蹤阿凱老師的 Threads（頁首按鈕 + 頁尾便利貼，2026-11-29）── */
+.bulletin-header-side {
+  display: flex;
+  align-items: center;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+}
+.akai-threads-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fde047;
+  font-family: var(--font-en);
+  font-weight: 900;
+  line-height: 1;
+}
+.akai-threads-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 18px 6px 6px;
+  background: linear-gradient(135deg, #fff4b8, #fde047);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 rgba(26, 15, 5, .55);
+  transform: rotate(-1deg);
+  text-decoration: none;
+  text-align: left;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.akai-threads-btn:hover,
+.akai-threads-btn:focus-visible {
+  transform: translate(-2px, -2px) rotate(0deg);
+  box-shadow: 5px 5px 0 rgba(26, 15, 5, .6);
+}
+.akai-threads-btn:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+.akai-threads-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(26, 15, 5, .6);
+}
+.akai-threads-btn__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.akai-threads-btn__main {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.akai-threads-btn__sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted2);
+  line-height: 1.3;
+}
+
+.akai-threads-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px 20px;
+  max-width: 760px;
+  margin: 0 auto 32px;
+  padding: 20px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(26, 15, 5, .45);
+  transform: rotate(-0.6deg);
+  color: var(--ink);
+}
+.akai-threads-card__body {
+  flex: 1;
+  min-width: 0;
+}
+.akai-threads-card__title {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+.akai-threads-card__desc {
+  margin: 4px 0 6px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3a2c14;
+}
+.akai-threads-card__meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3a20;
+  line-height: 1.7;
+}
+.akai-threads-card__gh {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--navy);
+  white-space: nowrap;
+}
+.akai-threads-card__gh:hover,
+.akai-threads-card__gh:focus-visible {
+  color: var(--navy);
+}
+.akai-threads-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 10px 18px;
+  background: var(--ink);
+  color: #fde047;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 rgba(26, 15, 5, .35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.akai-threads-card__cta:hover,
+.akai-threads-card__cta:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(26, 15, 5, .45);
+}
+.akai-threads-card__cta:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .akai-threads-card {
+    flex-direction: column;
+    text-align: center;
+    max-width: 360px;
+    padding: 22px 16px 18px;
+    transform: none;
+  }
+  .akai-threads-card__cta {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .akai-threads-btn {
+    transform: none;
+  }
+  .akai-threads-btn__main {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .akai-threads-btn,
+  .akai-threads-card__cta {
+    transition: none;
+  }
+  .akai-threads-btn:hover,
+  .akai-threads-btn:focus-visible,
+  .akai-threads-btn:active,
+  .akai-threads-card__cta:hover,
+  .akai-threads-card__cta:focus-visible {
+    transform: none;
   }
 }
 

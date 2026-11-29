@@ -9,6 +9,11 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-11-29 首頁加入追蹤 Threads 入口 v3.6.284
+
+- 新增 `BulletinThreadsFollow.tsx`（網址常數＋頁首按鈕＋頁尾便利貼卡）；頁首右側改成 `.bulletin-header-side`（Threads 按鈕＋E2 膠帶），480px 以下只隱藏 `.bulletin-header-e2`，Threads 按鈕保留；首頁站名是 div，另加 `.bulletin-header-title` 讓手機版縮字規則也套得到。
+- 兩個頁尾社群列加「阿凱老師 Threads」，FB／YouTube 標籤加「石門」區分學校官方與個人帳號；`cagoooo/Akai` 原始碼連結不動，GitHub 個人頁只放在 Threads 卡片裡。
+
 ### 2026-11-28 珍奶按鈕一進頁面就顯示 v3.6.283
 
 - 原本捲動超過 500px 才淡入；改成常駐，回頂按鈕還沒出現時坐在右下角（手機 bottom 14px），出現後移到上方（`data-stacked` 控制位置）。
