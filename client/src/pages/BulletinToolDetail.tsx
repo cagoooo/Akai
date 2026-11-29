@@ -13,7 +13,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageHead } from '@/components/PageHead';
 import { BulletinRelatedTools } from '@/components/bulletin/BulletinRelatedTools';
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { DeferUntilVisible } from '@/components/DeferUntilVisible';
+import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
 
 import { type EducationalTool } from '@/lib/data';
 import { getToolStats, trackToolUsage, type ToolStats } from '@/lib/firestoreService';
@@ -1037,37 +1037,43 @@ export function BulletinToolDetail() {
           <span style={{ color: tokens.ink, fontWeight: 800 }}>{tool.title}</span>
         </section>
 
-        {/* 評論區（包在白底卡片裡） */}
-        <section
-          className="bulletin-detail-reviews"
-          style={{
-            background: 'rgba(255,255,255,.92)',
-            border: '2.5px solid #1a1a1a',
-            borderRadius: 16,
-            padding: '24px 28px',
-            margin: '10px 60px 40px',
-            boxShadow: '4px 4px 0 rgba(0,0,0,.25)',
-            position: 'relative',
-          }}
-        >
-          <Pin color={tokens.pin[4]} size={18} style={{ top: -9, left: 30 }} />
-          <Pin color={tokens.pin[1]} size={18} style={{ top: -9, right: 30 }} />
-          <div style={{ marginBottom: 16 }}>
-            <Tape color={tokens.note.pink} angle={-1.5} width={180}>
-              <span style={{ fontSize: 13 }}>💬 使用者評論 · REVIEWS</span>
-            </Tape>
-          </div>
-          <DeferUntilVisible minHeight={320}>
-            <Suspense fallback={<p role="status">正在載入評論…</p>}>
-              <ReviewList toolId={tool.id} toolTitle={tool.title} />
-            </Suspense>
-          </DeferUntilVisible>
-        </section>
-
-        {/* 相關推薦 — cork 風格 + fuse.js 模糊比對找最相似的 3 個工具 */}
+        {/* 相關推薦 — cork 風格 + fuse.js 模糊比對找最相似的 3 個工具（v3.6.286 移到評論區上方，先被看到） */}
         <div style={{ padding: '0 60px' }}>
           <BulletinRelatedTools current={tool} allTools={allTools || []} limit={3} />
         </div>
+
+        {/* 評論區：預設收合成小膠囊，點開才掛載完整評論（v3.6.286） */}
+        <ReviewsDisclosure
+          key={tool.id}
+          toolId={tool.id}
+          className="bulletin-detail-reviews"
+          buttonClassName="bulletin-reviews-toggle"
+        >
+          <section
+            className="bulletin-detail-reviews-card"
+            aria-label="使用者評論"
+            style={{
+              background: 'rgba(255,255,255,.92)',
+              border: '2.5px solid #1a1a1a',
+              borderRadius: 16,
+              padding: '24px 28px',
+              marginTop: 18,
+              boxShadow: '4px 4px 0 rgba(0,0,0,.25)',
+              position: 'relative',
+            }}
+          >
+            <Pin color={tokens.pin[4]} size={18} style={{ top: -9, left: 30 }} />
+            <Pin color={tokens.pin[1]} size={18} style={{ top: -9, right: 30 }} />
+            <div style={{ marginBottom: 16 }}>
+              <Tape color={tokens.note.pink} angle={-1.5} width={180}>
+                <span style={{ fontSize: 13 }}>💬 使用者評論 · REVIEWS</span>
+              </Tape>
+            </div>
+            <Suspense fallback={<p role="status">正在載入評論…</p>}>
+              <ReviewList toolId={tool.id} toolTitle={tool.title} />
+            </Suspense>
+          </section>
+        </ReviewsDisclosure>
         </main>
 
         <BulletinFooter />

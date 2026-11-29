@@ -60,7 +60,21 @@ export function BulletinRelatedTools({ current, allTools, limit = 3 }: Props) {
       score: (r.score ?? 1) - (r.item.category === current.category ? 0.15 : 0),
     }));
     scored.sort((a, b) => a.score - b.score);
-    return scored.slice(0, limit).map((s) => s.tool);
+    const picked = scored.slice(0, limit).map((s) => s.tool);
+
+    // 模糊比對常常一筆都配不到（2026-11-29 實測 143 個工具有 118 個是 0 筆，整區不顯示），
+    // 不足時依「同分類 → 其他分類」補滿（各自新上架的優先，避開早期已停用的舊版），推薦區才不會在多數工具頁消失
+    const pickedIds = new Set(picked.map((t) => t.id));
+    const newestFirst = (list: EducationalTool[]) =>
+      [...list].sort((a, b) => (Date.parse(b.addedAt ?? '') || 0) - (Date.parse(a.addedAt ?? '') || 0));
+    for (const t of [...newestFirst(sameCategory), ...newestFirst(otherCategory)]) {
+      if (picked.length >= limit) break;
+      if (!pickedIds.has(t.id)) {
+        picked.push(t);
+        pickedIds.add(t.id);
+      }
+    }
+    return picked;
   }, [current, allTools, limit]);
 
   if (related.length === 0) return null;

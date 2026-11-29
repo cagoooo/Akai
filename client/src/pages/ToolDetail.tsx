@@ -48,6 +48,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { ReviewList } from '@/components/ReviewList';
+import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
 
 // 分類專屬配色 - 大膽漸層
 const categoryGradients: Record<ToolCategory, { bg: string; text: string; border: string; glow: string }> = {
@@ -804,13 +805,20 @@ export function ToolDetail() {
                         </motion.section>
                     )}
 
-                    {/* 評論區塊 */}
-                    <motion.section variants={itemVariants}>
-                        <ReviewList toolId={tool.id} toolTitle={tool.title} />
-                    </motion.section>
-
-                    {/* 相關推薦 */}
+                    {/* 相關推薦（v3.6.286 移到評論區上方，先被看到） */}
                     <RelatedTools currentTool={tool} tools={allTools || []} />
+
+                    {/* 評論區塊：預設收合成小膠囊，點開才掛載完整評論（v3.6.286） */}
+                    <motion.section variants={itemVariants}>
+                        <ReviewsDisclosure
+                            key={tool.id}
+                            toolId={tool.id}
+                            buttonClassName="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 min-h-[44px] rounded-full border-2 border-gray-900 bg-amber-50 px-4 py-2 text-left text-sm font-bold text-gray-900 shadow-[2px_2px_0_rgba(26,15,5,.45)] transition hover:bg-amber-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-blue-900 motion-reduce:transition-none [&_[data-part=stars]]:text-amber-800 [&_[data-part=count]]:-ml-1 [&_[data-part=count]]:text-gray-600 [&[aria-expanded=true]_[data-part=chevron]]:rotate-180"
+                            panelClassName="mt-4"
+                        >
+                            <ReviewList toolId={tool.id} toolTitle={tool.title} />
+                        </ReviewsDisclosure>
+                    </motion.section>
 
                     {/* 麵包屑導航 */}
                     <motion.nav

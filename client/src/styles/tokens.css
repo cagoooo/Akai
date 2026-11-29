@@ -1677,6 +1677,80 @@ body {
 }
 
 /* ── ToolDetail cork 頁面 RWD ── */
+/* 工具頁評論收合膠囊（v3.6.286）：預設只佔一顆小按鈕，點開才顯示完整評論區 */
+.bulletin-detail-reviews {
+  padding: 24px 60px 12px;
+}
+.bulletin-reviews-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px 8px 16px;
+  background: #fff9d4;
+  color: #1a1a1a;
+  border: 2px solid #1a1a1a;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 rgba(26, 15, 5, .45);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(-0.6deg);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.bulletin-reviews-toggle [data-part="stars"] {
+  color: #92400e;
+}
+.bulletin-reviews-toggle [data-part="count"] {
+  color: #4a3a20;
+  font-weight: 700;
+  margin-left: -4px;
+}
+.bulletin-reviews-toggle [data-part="chevron"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fde047;
+  font-size: 12px;
+  transition: transform .15s ease;
+}
+.bulletin-reviews-toggle[aria-expanded="true"] [data-part="chevron"] {
+  transform: rotate(180deg);
+}
+.bulletin-reviews-toggle:hover,
+.bulletin-reviews-toggle:focus-visible {
+  background: #fff3a8;
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(26, 15, 5, .55);
+}
+.bulletin-reviews-toggle:focus-visible {
+  outline: 3px solid #1e3a8a;
+  outline-offset: 3px;
+}
+.bulletin-reviews-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(26, 15, 5, .55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulletin-reviews-toggle,
+  .bulletin-reviews-toggle:hover,
+  .bulletin-reviews-toggle:focus-visible,
+  .bulletin-reviews-toggle:active,
+  .bulletin-reviews-toggle [data-part="chevron"] {
+    transition: none;
+    transform: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .bulletin-detail-hero {
     grid-template-columns: 1fr !important;
@@ -1689,8 +1763,8 @@ body {
     padding-right: 40px !important;
   }
   .bulletin-detail-reviews {
-    margin-left: 40px !important;
-    margin-right: 40px !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
   }
   .bulletin-detail-stats {
     padding-left: 40px !important;
@@ -1732,9 +1806,14 @@ body {
     padding-right: 20px !important;
   }
   .bulletin-detail-reviews {
-    margin-left: 20px !important;
-    margin-right: 20px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .bulletin-detail-reviews-card {
     padding: 18px 20px !important;
+  }
+  .bulletin-reviews-toggle {
+    min-height: 48px;
   }
   .bulletin-detail-stats {
     padding: 10px 20px 20px !important;

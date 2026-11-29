@@ -9,6 +9,13 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-11-29 工具頁評論區預設收合 v3.6.286
+
+- 新增 `ReviewsDisclosure.tsx`：`<button aria-expanded aria-controls>` 膠囊＋`hidden` 面板，收合時 children（`ReviewList`）完全不 render；膠囊用 `useQuery(['toolRating', toolId], getToolRating)`，與 `ReviewList` 同 queryKey，全站 `staleTime: Infinity` 所以展開不重抓。外層加 `key={tool.id}` 換工具時回到收合。
+- `BulletinToolDetail`：拿掉評論區的 `DeferUntilVisible`（改由使用者點開才掛載），`BulletinRelatedTools` 移到評論上方；`.bulletin-detail-reviews` 從 margin 改成 padding 容器，白底卡片改名 `.bulletin-detail-reviews-card`，膠囊樣式 `.bulletin-reviews-toggle` 在 tokens.css。
+- `BulletinRelatedTools`：fuse 模糊比對多數工具 0 筆（query 為 tags＋標題串成長字串），不足 limit 時依同分類→其他分類補滿。
+- 測試：`ReviewsDisclosure.test.tsx`（預設收合不呼叫 getReviews、點擊／Enter／Space 開關、展開看得到撰寫評論）、`BulletinRelatedTools.test.tsx`（補滿）。
+
 ### 2026-11-29 電腦版頁尾加大加寬 v3.6.285
 
 - 頁尾元件仍是行內樣式（手機版沿用）；新增 `bil-*`、`bulletin-footer-note*`、`bulletin-footer-social`、`bulletin-footer-copyright__*` class，電腦版全部寫在 tokens.css 檔尾的 `@media (min-width: 1024px)` 區塊用 `!important` 覆蓋，1200px 以上四張便利貼一列。
