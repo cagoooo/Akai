@@ -9,6 +9,12 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-11-29 影片上傳日期補上台灣時區 v3.6.287
+
+- Search Console 來信：影片結構化資料「uploadDate 的 datetime 值無效」「缺少時區」。
+- 全站只有 3 處 VideoObject：`scripts/generate-og-pages.mjs`（100 紀念片、對談特輯）與 `client/public/share/ep2.html`，`uploadDate` 一律改成 `YYYY-MM-DDT00:00:00+08:00`。
+- 之後新增影片頁的 `uploadDate` 要寫完整時間加 `+08:00`，不要只寫日期。
+
 ### 2026-11-29 工具頁評論區預設收合 v3.6.286
 
 - 新增 `ReviewsDisclosure.tsx`：`<button aria-expanded aria-controls>` 膠囊＋`hidden` 面板，收合時 children（`ReviewList`）完全不 render；膠囊用 `useQuery(['toolRating', toolId], getToolRating)`，與 `ReviewList` 同 queryKey，全站 `staleTime: Infinity` 所以展開不重抓。外層加 `key={tool.id}` 換工具時回到收合。
