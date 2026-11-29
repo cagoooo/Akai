@@ -257,7 +257,7 @@ export function FooterSupportNote({ noteStyle }: { noteStyle: React.CSSPropertie
       <button
         ref={noteRef}
         type="button"
-        className="sticker-card"
+        className="sticker-card bulletin-footer-note"
         onClick={() => {
           setOpen(true);
           trackEvent('support_open', { source: 'footer' });
@@ -274,13 +274,13 @@ export function FooterSupportNote({ noteStyle }: { noteStyle: React.CSSPropertie
         }}
       >
         <Pin color={tokens.pin[3]} size={14} style={{ top: -7, left: '50%', marginLeft: -7 }} />
-        <div style={{ fontSize: 12, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.1em' }}>
+        <div className="bulletin-footer-note__label" style={{ fontSize: 12, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.1em' }}>
           🧋 SUPPORT
         </div>
-        <div style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.3 }}>
+        <div className="bulletin-footer-note__title" style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.3 }}>
           請阿凱老師喝杯珍奶
         </div>
-        <div style={{ fontSize: 11, color: tokens.navy, marginTop: 4, textDecoration: 'underline' }}>
+        <div className="bulletin-footer-note__sub" style={{ fontSize: 11, color: tokens.navy, marginTop: 4, textDecoration: 'underline' }}>
           工具永久免費・自由贊助 →
         </div>
       </button>

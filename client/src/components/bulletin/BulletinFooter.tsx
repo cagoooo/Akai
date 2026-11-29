@@ -58,7 +58,7 @@ export function BulletinFooter() {
       <BulletinInternalLinks />
 
       {/* 中央標題膠帶 */}
-      <div style={{ textAlign: 'center', marginBottom: 24 }}>
+      <div className="bulletin-footer-tape" style={{ textAlign: 'center', marginBottom: 24 }}>
         <Tape color={tokens.note.yellow} angle={-1.5} width={220}>
           <span style={{ fontSize: 13 }}>Made with ❤️ by 阿凱老師</span>
         </Tape>
@@ -81,12 +81,13 @@ export function BulletinFooter() {
       >
         {/* 製作者署名（含阿凱 favicon 頭像） */}
         <FooterNote bg={tokens.note.pink} tilt={-1.5} pinIndex={0} href={SCHOOL_URL}>
-          <div style={{ fontSize: 12, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.1em' }}>
+          <div className="bulletin-footer-note__label" style={{ fontSize: 12, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.1em' }}>
             ✍️ MAKER
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {/* 阿凱 favicon 頭像 */}
             <div
+              className="bulletin-footer-note__avatar"
               style={{
                 width: 36,
                 height: 36,
@@ -112,10 +113,10 @@ export function BulletinFooter() {
               />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.3 }}>
+              <div className="bulletin-footer-note__title" style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.3 }}>
                 阿凱老師
               </div>
-              <div style={{ fontSize: 11, color: tokens.muted2, marginTop: 2 }}>
+              <div className="bulletin-footer-note__sub" style={{ fontSize: 11, color: tokens.muted2, marginTop: 2 }}>
                 教育科技創新
               </div>
             </div>
@@ -124,12 +125,13 @@ export function BulletinFooter() {
 
         {/* 學校連結（含石門國小校徽） */}
         <FooterNote bg={tokens.note.blue} tilt={1} pinIndex={1} href={SCHOOL_URL}>
-          <div style={{ fontSize: 12, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.1em' }}>
+          <div className="bulletin-footer-note__label" style={{ fontSize: 12, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.1em' }}>
             🏫 SCHOOL
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {/* 石門國小校徽 */}
             <div
+              className="bulletin-footer-note__avatar"
               style={{
                 width: 36,
                 height: 36,
@@ -151,10 +153,10 @@ export function BulletinFooter() {
               />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.3 }}>
+              <div className="bulletin-footer-note__title" style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.3 }}>
                 桃園市石門國小
               </div>
-              <div style={{ fontSize: 11, color: tokens.navy, marginTop: 2, textDecoration: 'underline' }}>
+              <div className="bulletin-footer-note__sub" style={{ fontSize: 11, color: tokens.navy, marginTop: 2, textDecoration: 'underline' }}>
                 前往官方網站 →
               </div>
             </div>
@@ -163,13 +165,13 @@ export function BulletinFooter() {
 
         {/* 版本資訊 */}
         <FooterNote bg={tokens.note.green} tilt={-0.8} pinIndex={2}>
-          <div style={{ fontSize: 12, color: tokens.muted2, marginBottom: 6, letterSpacing: '0.1em' }}>
+          <div className="bulletin-footer-note__label" style={{ fontSize: 12, color: tokens.muted2, marginBottom: 6, letterSpacing: '0.1em' }}>
             ✨ VERSION
           </div>
-          <div style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.4, fontFamily: tokens.font.en }}>
+          <div className="bulletin-footer-note__title" style={{ fontSize: 15, fontWeight: 800, color: tokens.ink, lineHeight: 1.4, fontFamily: tokens.font.en }}>
             {displayVersion}
           </div>
-          <div style={{ fontSize: 11, color: tokens.muted2, marginTop: 4 }}>
+          <div className="bulletin-footer-note__sub" style={{ fontSize: 11, color: tokens.muted2, marginTop: 4 }}>
             E2 公佈欄版
           </div>
         </FooterNote>
@@ -198,6 +200,7 @@ export function BulletinFooter() {
           href="/"
           aria-label="回到首頁"
           title="回到首頁"
+          className="bulletin-footer-copyright__avatar"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -234,6 +237,7 @@ export function BulletinFooter() {
 
         {/* 版權文字：每段包 nowrap 讓 flex-wrap 只在分隔點斷行，避免「All rights reserved.」被切斷 */}
         <div
+          className="bulletin-footer-copyright__text"
           style={{
             fontSize: 12.5,
             color: tokens.muted2,
@@ -270,6 +274,7 @@ export function BulletinFooter() {
           <span style={{ opacity: 0.6 }}>·</span>
           <a
             href={SCHOOL_MAPS_URL}
+            className="bulletin-footer-social"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="在 Google Maps 查看桃園市石門國小位置（另開新視窗）"
@@ -294,6 +299,7 @@ export function BulletinFooter() {
               <span style={{ opacity: 0.6 }}>·</span>
               <a
                 href={s.href}
+                className="bulletin-footer-social"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.aria}
@@ -371,7 +377,7 @@ function FooterNote({ bg, tilt, pinIndex, children, href }: FooterNoteProps) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="sticker-card"
+        className="sticker-card bulletin-footer-note"
         style={innerStyle}
         aria-label="前往石門國小官方網站（另開新視窗）"
       >
@@ -381,7 +387,7 @@ function FooterNote({ bg, tilt, pinIndex, children, href }: FooterNoteProps) {
   }
 
   return (
-    <div className="sticker-card" style={innerStyle}>
+    <div className="sticker-card bulletin-footer-note" style={innerStyle}>
       {content}
     </div>
   );

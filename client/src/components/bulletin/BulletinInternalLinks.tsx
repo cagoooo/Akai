@@ -42,6 +42,7 @@ export function BulletinInternalLinks() {
 
   return (
     <nav
+      className="bil-nav"
       aria-label="網站內部導航：經典工具、主要頁面、最新文章"
       style={{
         maxWidth: 900,
@@ -55,15 +56,16 @@ export function BulletinInternalLinks() {
       }}
     >
       {/* 9 大經典工具 chips */}
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
+      <div className="bil-section bil-section--chips" style={{ marginBottom: 14 }}>
+        <div className="bil-title" style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
           ⭐ 9 大經典工具
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <div className="bil-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {CLASSIC_TOOL_IDS.map((id) => (
             <a
               key={id}
               href={`${base}tool/${id}`}
+              className="bil-chip"
               style={{
                 display: 'inline-block',
                 padding: '5px 11px',
@@ -74,15 +76,7 @@ export function BulletinInternalLinks() {
                 textDecoration: 'none',
                 fontSize: 12,
                 fontWeight: 700,
-                transition: 'background .15s, transform .15s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = tokens.accent;
-                e.currentTarget.style.color = '#fff';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#fff';
-                e.currentTarget.style.color = tokens.ink;
+                transition: 'background .15s, color .15s, transform .15s',
               }}
             >
               #{id}
@@ -91,86 +85,92 @@ export function BulletinInternalLinks() {
         </div>
       </div>
 
-      {/* Hub 頁面 */}
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
-          🧭 主要頁面
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          {HUB_LINKS.map((h) => (
-            <a
-              key={h.url}
-              href={h.url === '/' ? base : `${base}${h.url}`}
-              style={{
-                fontSize: 13,
-                fontWeight: 700,
-                color: tokens.ink,
-                textDecoration: 'none',
-                borderBottom: `1.5px solid ${tokens.accent}66`,
-                paddingBottom: 1,
-              }}
-            >
-              {h.label}
-              <span style={{ fontSize: 10, fontWeight: 600, color: tokens.muted2, marginLeft: 4 }}>
-                ({h.desc})
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* 教師情境索引：同時服務自然語言尋找與真人快速跳轉 */}
-      <div style={{ marginBottom: 14 }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
-          🧭 教師情境索引
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {INTENT_LINKS.map((item) => (
-            <a
-              key={item.url}
-              href={`${base}${item.url}`}
-              title={`${item.label}：${item.tool}`}
-              style={{
-                fontSize: 12.5,
-                fontWeight: 700,
-                color: tokens.ink,
-                textDecoration: 'none',
-                borderBottom: `1.5px dashed ${tokens.accent}99`,
-                paddingBottom: 1,
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* 最新部落格 */}
-      <div>
-        <div style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
-          📰 最新教學長文
-        </div>
-        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
-          {LATEST_POSTS.map((p) => (
-            <li key={p.slug}>
+      {/* 電腦版三欄並排（主要頁面／教師情境索引／最新教學長文）；手機版維持上下堆疊 */}
+      <div className="bil-columns">
+        {/* Hub 頁面 */}
+        <div className="bil-section" style={{ marginBottom: 14 }}>
+          <div className="bil-title" style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
+            🧭 主要頁面
+          </div>
+          <div className="bil-list" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {HUB_LINKS.map((h) => (
               <a
-                href={`${base}blog/${p.slug}`}
+                key={h.url}
+                href={h.url === '/' ? base : `${base}${h.url}`}
+                className="bil-link"
                 style={{
-                  fontSize: 12.5,
+                  fontSize: 13,
+                  fontWeight: 700,
                   color: tokens.ink,
                   textDecoration: 'none',
-                  fontWeight: 600,
-                  display: 'inline-flex',
-                  alignItems: 'baseline',
-                  gap: 6,
+                  borderBottom: `1.5px solid ${tokens.accent}66`,
+                  paddingBottom: 1,
                 }}
               >
-                <span style={{ fontSize: 11, color: tokens.muted2 }}>{p.coverEmoji}</span>
-                <span style={{ borderBottom: '1px dashed transparent', transition: 'border-color .15s' }}>{p.title}</span>
+                {h.label}
+                <span className="bil-link__desc" style={{ fontSize: 10, fontWeight: 600, color: tokens.muted2, marginLeft: 4 }}>
+                  ({h.desc})
+                </span>
               </a>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
+
+        {/* 教師情境索引：同時服務自然語言尋找與真人快速跳轉 */}
+        <div className="bil-section" style={{ marginBottom: 14 }}>
+          <div className="bil-title" style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
+            🧭 教師情境索引
+          </div>
+          <div className="bil-list" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {INTENT_LINKS.map((item) => (
+              <a
+                key={item.url}
+                href={`${base}${item.url}`}
+                title={`${item.label}：${item.tool}`}
+                className="bil-link bil-link--dashed"
+                style={{
+                  fontSize: 12.5,
+                  fontWeight: 700,
+                  color: tokens.ink,
+                  textDecoration: 'none',
+                  borderBottom: `1.5px dashed ${tokens.accent}99`,
+                  paddingBottom: 1,
+                }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* 最新部落格 */}
+        <div className="bil-section">
+          <div className="bil-title" style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
+            📰 最新教學長文
+          </div>
+          <ul className="bil-posts" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {LATEST_POSTS.map((p) => (
+              <li key={p.slug}>
+                <a
+                  href={`${base}blog/${p.slug}`}
+                  className="bil-post"
+                  style={{
+                    fontSize: 12.5,
+                    color: tokens.ink,
+                    textDecoration: 'none',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'baseline',
+                    gap: 6,
+                  }}
+                >
+                  <span className="bil-post__emoji" style={{ fontSize: 11, color: tokens.muted2 }}>{p.coverEmoji}</span>
+                  <span className="bil-post__title" style={{ borderBottom: '1px dashed transparent', transition: 'border-color .15s' }}>{p.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </nav>
   );
