@@ -2,6 +2,11 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.289] - 2026-11-30 — 修正對談特輯分享頁影片封面圖路徑 404
+
+- 修正 `/share/100-dialog.html`（Kiki & Gordon 雙人對談特輯）`<video poster>` 誤指到不存在的 `/share/celebration100/cover.png`（404），對齊為實際檔案路徑 `/celebration100/cover.png`（與 `/share/100.html` 一致）。
+- 新增靜態媒體存在性回歸測試（`scripts/og-static-assets.test.mjs`），納入每次建置的公開頁檢查，避免分享頁再引用不存在的圖檔。
+
 ## [3.6.288] - 2026-11-30 — 避開 Firebase 多分頁快取套件缺陷，不再發生 Firestore 鎖死（b815）
 
 - 修正同時開啟多個分頁時，主分頁偶發 `TypeError (removeAndCleanupTarget)` 與連鎖 `FIRESTORE INTERNAL ASSERTION FAILED (ID: b815)` 造成該分頁所有雲端讀寫失效的問題（對應 Firebase 官方套件未修復缺陷 `firebase-js-sdk#10558`，Sentry 告警 JAVASCRIPT-REACT-3M～3P）。

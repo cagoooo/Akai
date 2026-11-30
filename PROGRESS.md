@@ -9,6 +9,11 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-11-30 修正對談特輯分享頁影片封面圖路徑 404 v3.6.289
+
+- 排查 Search Console 404 通知時順帶全站掃描發現：`scripts/generate-og-pages.mjs` 生成 `share/100-dialog.html` 時 `<video poster>` 多寫一層 `/share/`（`${SITE_URL}/share/celebration100/cover.png` → 404），修正為 `${SITE_URL}/celebration100/cover.png`（與 `share/100.html` 及 `client/public/celebration100/cover.png` 對齊）。
+- 新增 `scripts/og-static-assets.test.mjs` 並加入 `npm run test:public-config`，每次 CI 自動檢查 `generate-og-pages.mjs` 所有固定靜態媒體路徑在 `client/public` 確實存在。
+
 ### 2026-11-30 避開 Firebase 多分頁快取缺陷，防止 Firestore 鎖死（b815） v3.6.288
 
 - Sentry 告警 JAVASCRIPT-REACT-3M～3P（iPhone Safari 首頁，1 位訪客 5 則連動告警）：反查正式資產 `vendor-firebase-0zAEvlW9.js:2239:9150`（`lr` = `removeAndCleanupTarget`）確認命中 Firebase 官方 SDK 至今未修的多分頁缺陷 `firebase/firebase-js-sdk#10558`（`queriesByTarget.get(targetId)` 為 `undefined` 丟 `TypeError`，接著 `AsyncQueue` 鎖死 `b815` 直到重整）。

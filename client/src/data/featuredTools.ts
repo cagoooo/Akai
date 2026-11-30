@@ -28,4 +28,4 @@ export const FEATURED_TOOL_IDS: number[] = [
   138, // [fallback] Ollama 石門線上客服系統
 ];
 
-/** 自動產生：2026-11-29T22:43:17.314Z */
+/** 自動產生：2026-11-30T00:11:15.682Z */

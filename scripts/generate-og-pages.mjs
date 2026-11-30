@@ -882,7 +882,7 @@ function generateCelebration100DialogPageHtml() {
       <video
         controls
         preload="metadata"
-        poster="${SITE_URL}/share/celebration100/cover.png"
+        poster="${SITE_URL}/celebration100/cover.png"
         aria-label="Kiki & Gordon 雙人對談特輯 — 100 工具達成深度解析"
         style="width:100%;height:100%;"
       >
