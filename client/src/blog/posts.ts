@@ -16125,7 +16125,95 @@ const POST_143: BlogPost = {
 先選「簡單」難度、從第一幕出發，試著用「捕」抓一隻「護」當副機——看它幫你擋下第一顆「刃」的時候，你就懂這個遊戲在玩什麼了。`,
 };
 
-export const POSTS: BlogPost[] = [POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_144: BlogPost = {
+  slug: 'smes-contest-results-144-honor-board',
+  title: '#144 石門國小競賽榮譽榜：成績分好幾天出爐，也能一項一項放上網、名字還先遮好',
+  excerpt:
+    '把校內語文競賽的得獎名單做成牛皮紙書卷風的公告網站：國語文、本土語文、英語文分區排，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，部署前自動檢查有沒有漏遮。',
+  publishedAt: '2026-12-01',
+  readingMinutes: 5,
+  tags: ['競賽成績', '榮譽榜', '姓名去識別化', '親師溝通', '語文競賽'],
+  toolIds: [144, 95, 130],
+  coverEmoji: '🏆',
+  coverColor: 'orange',
+  body: `## 成績公告最常卡在哪裡？
+
+校內語文競賽一辦就是好幾天：硬筆字、朗讀、演說、說故事、作文、書法、字音字形，每個項目時間不一樣，成績也是一批一批出爐。
+
+以前的做法是印一張公告貼在走廊，或是把 Excel 轉成 PDF 傳到群組。問題是：
+
+- 走廊公告只有經過的人看得到，家長幾乎看不到。
+- 一份 PDF 有好幾百行，導師要自己從裡面找班上的孩子。
+- 名單上是學生全名，轉到家長群組後就收不回來了。
+- 成績分批出爐，每補一次就要再發一份新檔案，大家不知道哪份才是最新的。
+
+「石門國小競賽榮譽榜」就是為了這幾件事做的。
+
+## #144 怎麼解？
+
+**一場競賽一張公告卡**：首頁的「公告欄」每一場競賽是一張書卷風的公告卡，寫著公告日期、已公布幾個項目、得獎幾人次，按「展卷閱覽」進到名單。
+
+**分區排好，名次一眼看懂**：國語文、本土語文、英語文分開排，上方有按鈕可以只看其中一區；每個項目一張小卡，名次寫成第一名、第二名、第三名，或特優、優等。
+
+**依班級查看**：下拉選自己的班級，畫面只留下班上得獎的孩子。導師投影到教室大螢幕，全班一起拍拍手，比唸一長串名單有感覺多了。
+
+**成績整理中**：還沒比賽或成績還在確認的項目，會集中列在「成績整理中」，家長看到就知道之後還會補上，不會以為漏了。整場競賽全部公告完畢，公告會換上「圓滿落幕」印章與感謝語。
+
+**有新成績會提醒**：網站可以加到手機主畫面。已經開著網站的人，在名單更新後會在畫面下方看到「榮譽榜有新版本」，按一下就換成最新成績。
+
+## 名字先遮好，而且有第二道關卡
+
+這個網站最在意的是孩子的隱私：
+
+- 三個字以上的名字保留頭尾、中間字改成「○」；兩個字的名字末字改成「○」。
+- 遮名字是在「把 Excel 轉成網站資料」那一步就完成，含全名的原始 Excel 不放進網站的程式庫。
+- 每次部署前會再自動檢查一次：只要有一筆姓名沒遮好，或名次是空白，就停止部署，不會被公開出去。
+
+第二道關卡不是多餘的。這次整理語文競賽成績時，就發現有一個項目的名次欄是空的，補好名次才上線；之後把「名次空白」也加進部署前檢查，再遇到就會直接停下來。
+
+## 成績分批出爐也不怕
+
+截至 2026-12-01，115 學年度校內語文競賽已經公布 14 個項目、89 人次得獎，涵蓋二到六年級；四、五年級的作文、書法、字音字形會等比賽結束、成績確認後再補上。
+
+更新的流程很單純：教學組給新版的成績 Excel，轉檔、推上 GitHub，網站自動部署。班級、姓名、名次打錯了，另外寫在一份更正檔裡，不必回頭改原始 Excel，下次重新轉檔也不會被蓋掉。
+
+## 真實技術棧
+
+- 純 HTML、CSS、JavaScript，沒有框架，也不呼叫任何 AI 模型。
+- 成績資料是 JSON，由 Python 腳本從 Excel 轉出，轉檔時去識別化。
+- GitHub Pages 加 GitHub Actions 自動部署，部署前跑隱私檢查。
+- PWA 與 Service Worker：可以加到主畫面，有新成績時跳出更新提示。
+
+## 想像這樣的一週（情境示例）
+
+以下是依網站功能寫的情境示例，不是已發生的紀錄：
+
+- **星期一**：二、三年級朗讀與硬筆字成績先出爐，網站先放這幾項，其他項目列在「成績整理中」。
+- **星期三**：導師在早自習把榮譽榜投影到大螢幕，選自己的班級，請得獎的孩子站起來接受掌聲。
+- **星期五**：最後一批成績補上，家長群組裡轉的還是同一個網址，點進去就是最新名單。
+
+## 配對工具推薦
+
+- [#95 桃園市 115 年語文競賽龍潭區複賽資訊站](https://cagoooo.github.io/Language-Competitions/)：校內比完，代表學校去區賽的孩子可以接著看複賽資訊。
+- [#130 石門國小 115 學年度運動會資訊站](https://cagoooo.github.io/sportsday-115/)：同樣是給全校家長看的活動網站，賽程與成績都放在一起。
+- [#144 石門國小競賽榮譽榜](https://cagoooo.github.io/smes-contest-results/)：本篇主角。
+
+## 適用對象
+
+- 想把班上得獎好消息分享給孩子和家長的導師
+- 指導語文競賽、想一次看到所有名次的老師
+- 要公告競賽成績、又擔心學生全名外流的教學組與資訊組
+- 想知道自己有沒有上榜的孩子
+
+## 想試試？
+
+→ [打開石門國小競賽榮譽榜](https://cagoooo.github.io/smes-contest-results/)
+
+選自己的班級看看，班上這次有誰上榜？其他學校想做類似的公告網站，網站的程式碼和轉檔流程公開在 GitHub，可以參考，記得換成自己學校的資料與名稱。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

@@ -30,7 +30,7 @@ const DEFAULT_KEYWORDS = [
 ];
 const SITE_URL = 'https://cagoooo.github.io/Akai';
 const DEFAULT_CANONICAL_URL = `${SITE_URL}/`;
-const DEFAULT_IMAGE = `${SITE_URL}/og-preview-2897833d5bb3ae18.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-preview-89ba250d2932d09f.png`;
 
 /**
  * SEO Head 元件

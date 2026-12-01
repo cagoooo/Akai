@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 143+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 144+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Fri, 27 Nov 2026 10:23:06 GMT</pubDate>
-    <lastBuildDate>Mon, 30 Nov 2026 00:11:19 GMT</lastBuildDate>
+    <pubDate>Tue, 01 Dec 2026 11:59:15 GMT</pubDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:01:56 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：石門國小競賽榮譽榜｜得獎名單線上公告</title>
+      <link>https://cagoooo.github.io/Akai/tool/144/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/144</guid>
+      <pubDate>Tue, 01 Dec 2026 11:59:15 GMT</pubDate>
+      <description>把校內競賽的得獎名單做成牛皮紙書卷風的公告網站：依國語文、本土語文、英語文分區，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，手機、平板、教室大螢幕都好閱讀。</description>
+      <category>競賽成績</category>
+      <category>得獎名單</category>
+      <category>語文競賽</category>
+      <category>榮譽榜</category>
+      <category>成績公告</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#144 石門國小競賽榮譽榜：成績分好幾天出爐，也能一項一項放上網、名字還先遮好</title>
+      <link>https://cagoooo.github.io/Akai/blog/smes-contest-results-144-honor-board/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/smes-contest-results-144-honor-board</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>把校內語文競賽的得獎名單做成牛皮紙書卷風的公告網站：國語文、本土語文、英語文分區排，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，部署前自動檢查有沒有漏遮。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：字戰星河｜全漢字橫向捲軸射擊遊戲</title>
       <link>https://cagoooo.github.io/Akai/tool/143/</link>
@@ -311,27 +332,6 @@
       <category>運動會網站</category>
       <category>運動會賽程</category>
       <category>競賽資訊</category>
-    </item>
-    <item>
-      <title>🆕 新工具：115石小教師會議報告集合站 (上學期)</title>
-      <link>https://cagoooo.github.io/Akai/tool/129/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/129</guid>
-      <pubDate>Fri, 09 Oct 2026 00:20:00 GMT</pubDate>
-      <description>石門國小 115 學年度上學期的教師會議紀錄入口：預備週到第 6 週與期初校務會議各一頁，處室報告、重要時程、導師待辦與關鍵字搜尋一站查，不必再翻群組訊息和舊附件。</description>
-      <category>會議記錄</category>
-      <category>教師晨會</category>
-      <category>校務會議</category>
-      <category>行政報告</category>
-      <category>導師待辦</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#129 開完會還在問「哪天截止？」：石小會議集合站把每週晨會留成一個網址</title>
-      <link>https://cagoooo.github.io/Akai/blog/shimen-meeting-hub-129-teacher-meeting-records/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/shimen-meeting-hub-129-teacher-meeting-records</guid>
-      <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
-      <description>晨會聽過的截止日，回到教室就糊了？石門國小把 115 學年度上學期的教師會議，做成一週一頁、依處室分區、能搜尋能打勾的互動紀錄入口。</description>
-      <category>blog</category>
-      <category>教學情境</category>
     </item>
   </channel>
 </rss>

@@ -140,5 +140,6 @@ export const TOOL_URL_MAP: Record<string, number> = {
   "https://claude.ai/artifact/4tmMZXgcqRa91Phfxqj18S": 140,
   "https://cagoooo.github.io/ipad-battery-monitor/": 141,
   "https://cagoooo.github.io/pagamo-ntpc-1202/": 142,
-  "https://cagoooo.github.io/zizhan-xinghe/": 143
+  "https://cagoooo.github.io/zizhan-xinghe/": 143,
+  "https://cagoooo.github.io/smes-contest-results/": 144
 };

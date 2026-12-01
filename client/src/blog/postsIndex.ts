@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "smes-contest-results-144-honor-board",
+    "title": "#144 石門國小競賽榮譽榜：成績分好幾天出爐，也能一項一項放上網、名字還先遮好",
+    "excerpt": "把校內語文競賽的得獎名單做成牛皮紙書卷風的公告網站：國語文、本土語文、英語文分區排，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，部署前自動檢查有沒有漏遮。",
+    "publishedAt": "2026-12-01",
+    "readingMinutes": 5,
+    "tags": [
+      "競賽成績",
+      "榮譽榜",
+      "姓名去識別化",
+      "親師溝通",
+      "語文競賽"
+    ],
+    "toolIds": [
+      144,
+      95,
+      130
+    ],
+    "coverEmoji": "🏆",
+    "coverColor": "orange"
+  },
+  {
     "slug": "zizhan-xinghe-143-hanzi-shooting-game",
     "title": "#143 字戰星河：當「梟」會拍翅膀、「哀」會低頭，射擊遊戲也能讓孩子多看一眼漢字",
     "excerpt": "一款敵機、子彈、爆炸全都是漢字的橫向捲軸射擊遊戲：三架文字戰機、八大星域、「狙」追蹤雷射與「捕」收編副機，圖鑑收錄 78 種敵機字，每個字還會照字義做小動作。免安裝、免帳號，電腦平板手機都能玩。",

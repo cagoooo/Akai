@@ -1,8 +1,8 @@
 {
-  "toolCount": 143,
+  "toolCount": 144,
   "displayCount": "140+",
   "categoryCounts": {
-    "communication": 8,
+    "communication": 9,
     "utilities": 46,
     "interactive": 16,
     "reading": 4,
@@ -13,11 +13,11 @@
   "milestones": {
     "tool100": "2026-05-24T06:08:04.057Z"
   },
-  "ogImage": "/og-preview-2897833d5bb3ae18.png",
-  "ogImageAbsolute": "https://cagoooo.github.io/Akai/og-preview-2897833d5bb3ae18.png",
-  "generatedAt": "2026-11-30T00:11:18.419Z",
-  "ogImageHeatmap": "/og-preview-heatmap-5b169dfbadc7fbac.png",
-  "ogImageHeatmapAbsolute": "https://cagoooo.github.io/Akai/og-preview-heatmap-5b169dfbadc7fbac.png",
+  "ogImage": "/og-preview-89ba250d2932d09f.png",
+  "ogImageAbsolute": "https://cagoooo.github.io/Akai/og-preview-89ba250d2932d09f.png",
+  "generatedAt": "2026-12-01T12:01:54.850Z",
+  "ogImageHeatmap": "/og-preview-heatmap-4d15e04b970490c4.png",
+  "ogImageHeatmapAbsolute": "https://cagoooo.github.io/Akai/og-preview-heatmap-4d15e04b970490c4.png",
   "ogImageCelebration": "/og-preview-celebration-100-31af5b0a4b3a6232.png",
   "ogImageCelebrationAbsolute": "https://cagoooo.github.io/Akai/og-preview-celebration-100-31af5b0a4b3a6232.png"
 }
