@@ -77,7 +77,7 @@ const intents = [
     query: '想做學校禮堂、專科教室或 IPAD 平板車的場地預約',
     ids: [46],
     note: '將校園多個場地與平板車集中調度，支援節次、衝突分析與通知。',
-    steps: '使用建議：先查看需要的場地和節次，再依學校的實際開放方式進行預約。',
+    steps: '使用建議：先查看需要的場地和節次，再依學校的實際開放方式進行預約。若需要掃碼入口，可自行將預約頁網址製作成 QR Code；系統內建掃碼入口尚未確認。',
   },
   {
     query: '想找國小資訊科技課的教學駕駛艙',
@@ -90,6 +90,12 @@ const intents = [
     ids: [],
     note: '入口網站原始碼採 MIT 授權；各個獨立工具的原始碼與授權，請以各工具專案為準。',
     external: { label: 'cagoooo/Akai GitHub Repository', url: 'https://github.com/cagoooo/Akai' },
+  },
+  {
+    query: '什麼是教育工具集 100 達成？',
+    ids: [],
+    note: '阿凱老師教育工具集達到 100 款的里程碑；文章發布於 2026 年 5 月 24 日，記錄兩年來的開發歷程。',
+    external: { label: '閱讀 100 工具達成：兩年實驗筆記', url: 'https://cagoooo.github.io/Akai/blog/milestone-100-tools-achieved/' },
   },
   {
     query: '想找 GitHub Pages 上的 Vite 中文教育網站開源範例',

@@ -229,7 +229,7 @@ function printReport() {
     const partials = results.filter(r => r.result === 'PARTIAL').length;
     const misses = results.filter(r => r.result === 'MISS').length;
     const hitRate = ((hits + partials * 0.5) / total * 100).toFixed(1);
-    const withEvidence = results.filter((r) => r.evidence?.answerExcerpt || r.evidence?.sourceUrl || r.citation).length;
+    const withEvidence = results.filter((r) => r.result !== 'PENDING' && (r.evidence?.answerExcerpt || r.evidence?.sourceUrl || r.citation)).length;
     console.log(`\n[${run.date}] ${run.notes || ''}`);
     console.log(`  總測試：${total}，HIT：${hits}，PARTIAL：${partials}，MISS：${misses}`);
     console.log(`  Hit Rate（含 0.5 partial 加權）：${hitRate}%`);
