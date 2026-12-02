@@ -1037,7 +1037,6 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
     description: post.excerpt,
     image: imageUrl,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
     url: pageUrl,
     author: {
       '@type': 'Person',

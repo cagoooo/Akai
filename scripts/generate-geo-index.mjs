@@ -140,7 +140,6 @@ const schema = {
   name: '阿凱老師教育工具情境索引',
   description: `用自然語言尋找阿凱老師的 ${tools.length} 款（${displayCount}）國小教育工具，使用條件依各工具說明為準。`,
   url: `${SITE}/geo/`,
-  dateModified: updatedAt,
   inLanguage: 'zh-TW',
   isPartOf: { '@id': `${SITE}/#website` },
   about: { '@id': `${SITE}/#organization` },
@@ -246,4 +245,4 @@ console.log(`✅ 已生成 ${outputPath}`);
 console.log(
   `   - ${tools.length} 款工具、${cards.length} 個教師情境、${itemList.length} 個結構化項目`,
 );
-console.log(`   - 最後更新：${updatedAt}`);
+console.log(`   - 資料產生時間：${updatedAt}`);

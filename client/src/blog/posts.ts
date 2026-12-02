@@ -160,9 +160,9 @@ const POST_81: BlogPost = {
 
 const POST_46: BlogPost = {
   slug: 'venue-46-no-more-paper-form',
-  title: '#46 場地預約系統：禮堂只是招牌 — 骨子裡是 10 場地 × 學校節次 × LINE 三階段通知 × AI 衝突解析的中央調度系統',
+  title: '#46 學校場地預約系統：禮堂、教室與平板車預約',
   excerpt:
-    '#46 不是只預約禮堂 — 是 10 個場地（禮堂、智慧教室、電腦教室、森林小屋、4 台 IPAD 平板車、校史室）統一調度。學校節次制（非半小時格）+ 沒有審核流程（任何人直接預約 + deviceId Rate Limit）+ LINE Flex Message 三階段通知 + Gemini AI 智慧衝突解析 + Gmail 風 30 秒 Undo + AI 學期報告。v2.50.6 累積 50+ 版的真實生產級系統。',
+    '學校老師如何預約禮堂、專科教室或平板車？#46 場地預約系統以學校節次查看與安排場地；遇到衝突時，依預約與場地設定提供其他日期、場地或節次的建議。需要掃碼入口時，可自行將預約頁網址製成 QR Code。',
   publishedAt: '2026-05-20',
   readingMinutes: 6,
   tags: ['校園行政', '場地調度', 'LINE Messaging', 'Gemini AI', '無審核設計'],
@@ -208,7 +208,7 @@ const POST_46: BlogPost = {
 <div class="callout callout--warn">
 <div class="callout__label">⚠ 為什麼無審核反而比有審核穩</div>
 
-學校最容易卡死的不是「沒人核可」，是「組長 A 不在那一週禮堂沒人能借」。**砍掉審核 = 砍掉單點故障**。Rate Limit + deviceId 自綁 + 30 秒 Undo + 管理員可隨時刪不當預約，這四層擋住所有惡意使用情境，比繁瑣審核流程實用得多。
+學校最容易卡死的不是「沒人核可」，是「組長 A 不在那一週禮堂沒人能借」。**砍掉審核 = 砍掉單點故障**。Rate Limit + deviceId 自綁 + 30 秒 Undo + 管理員可隨時刪不當預約，這些措施有助於管理預約與降低濫用，但不能保證擋住所有惡意行為。
 
 </div>
 
@@ -6218,108 +6218,34 @@ curl 抓 \`5w1h.smes.tyc.edu.tw\` 真實 HTML 後，發現它跟 [#92 Aura（cag
 
 const POST_14: BlogPost = {
   slug: 'poet-14-elder-greeting-image',
-  title: '#14 點亮詩意～早安長輩圖產生器（poet.smes Firebase Hosting）：Next.js 產出超實用長輩圖的 AI 工具',
-  excerpt:
-    '#14 真實名稱「點亮詩意～『早安長輩圖產生器』」是阿凱專為「**對家中長輩傳早安問候**」設計的 AI 工具。Next.js + Tailwind 架構，產出含詩句 + 風景圖 + 早安祝福的「**長輩圖**」一條龍，掛 poet.smes.tyc.edu.tw Firebase Hosting。',
+  title: '#14 早安長輩圖產生器：用照片與 AI 詩詞製作問候圖',
+  excerpt: '用照片或照片網址搭配 AI 繁體中文詩詞，製作早安問候圖，適合家庭分享與語文創作。',
   publishedAt: '2026-05-21',
-  readingMinutes: 4,
-  tags: ['長輩圖產生器', '親情關懷', 'AI 詩句', 'Firebase Hosting', '早安圖'],
-  toolIds: [14, 13, 4],
+  readingMinutes: 3,
+  tags: ['長輩圖產生器', '早安圖', '親情關懷', 'AI 詩詞', '照片'],
+  toolIds: [14, 91],
   coverEmoji: '🌅',
   coverColor: 'orange',
-  body: `## 「長輩圖」是台灣特有文化
+  body: `## 用照片製作早安問候圖
 
-在台灣社群媒體上，「**長輩圖**」是一個獨特的現象：
-- 阿公阿嬤每天早上會傳「**早安 ☀️ 祝你今天順利**」
-- 圖案通常有：日出 / 山景 / 花朵 / 鳥
-- 上面有勵志詩句 / 祝福語
-- 用 LINE 在家族群組大量轉發
+想傳給家人的早安圖，也可以從自己拍的照片出發。「點亮詩意」讓使用者選擇照片與詩體，透過 AI 取得繁體中文詩詞，再製作圖文作品。
 
-阿凱注意到這個文化現象，做了 **#14 點亮詩意～早安長輩圖產生器**。
+## 怎麼使用？
 
-## #14 真實怎麼做？
+1. 開啟 [點亮詩意早安長輩圖產生器](/tool/14)，使用 Google 帳號登入。
+2. 上傳照片或輸入照片網址，選擇「早安問候」等詩體。
+3. 產生詩詞後檢視內容，再選擇圖文版型下載。
+4. 檢查作品與照片使用權後，再分享給家人或朋友。
 
-**真實標題**：「**點亮詩意～『早安長輩圖產生器』**」
+## 可以用在哪裡？
 
-**meta description**：「**產出超實用長輩圖！**」（**「超實用」3 個字精準命中**）
+- **家庭問候**：用旅行、風景或生活照片製作有個人心意的圖文。
+- **語文課**：讓學生比較照片與 AI 詩句的意境，討論哪些文字適合修改。
+- **節慶活動**：以節氣、母親節或重陽節為主題，練習表達祝福。
 
-**核心流程（推測）**：
-- 老師 / 學生輸入主題（如「**新的一週開始**」）
-- AI 生成相關詩句 / 祝福語
-- 配上風景背景圖
-- 一鍵下載「**完整長輩圖**」
-- 傳到家族 LINE 群組
+AI 詩句可能需要修改或重新檢查；生成速度與使用限制請以工具當時顯示為準。
 
-## 真實技術棧
-
-- **Next.js**（_next/static bundle）
-- **Tailwind CSS**
-- **無框架 LLM signature 抓不到**（API call 在 client bundle 內）
-- 推測：Gemini API（圖文混合）
-- 部署：\`poet.smes.tyc.edu.tw\` Firebase Hosting + 學校自訂域名
-
-對應 cagoooo GitHub repo：\`cagoooo/PhotoPoet\`（repo 描述：「圖片美化詩句」）
-
-## 為什麼這個工具值得寫？
-
-**親情教育的數位形式**：
-
-傳統「**孝順**」很難教 — 講道理沒人聽。**用「孝順阿嬤」的方式教孝順反而有效**：
-
-- 小朋友：「**老師我要怎麼跟阿嬤聯絡？**」
-- 老師：「**用 #14 做張早安長輩圖傳給她**」
-- 學生回去做 → 阿嬤好開心 → **親情連結建立**
-
-這是**「AI 工具 + 家庭教育」最直接的應用**。
-
-## 教學情境
-
-**綜合活動「**孝親月**」單元**：
-- 4 月底 / 5 月初（母親節前後）
-- 學生用 #14 做圖傳給長輩
-- 「**長輩收到傳訊回應**」上台分享
-
-**重陽節活動**：
-- 學校重陽節給每位學生：「**回家做一張長輩圖傳給阿公阿嬤**」
-- 比寫卡片或畫畫**對學生來說更直接 + 對長輩更實用**（長輩自己會轉發）
-
-**親職教育日**：
-- 家長體驗 #14
-- 學會自己也能做長輩圖（不用一直轉發網路圖）
-
-**寫作課延伸**：
-- 詩句創作練習（不只是 AI 生成，老師可改寫）
-
-## 跟其他 Firebase Hosting 工具的關係
-
-| # | 工具 | 核心 |
-|---|---|---|
-| [#4 PIRLS](/blog/pirls-4-firebase-mirror/) | 閱讀理解 | AI 出題 |
-| [#13 5W1H](/blog/aura-13-firebase-mirror/) | 創意寫作 | AI 故事生成 |
-| **#14 詩意長輩圖**（本篇）| **親情關懷** | **AI 詩句 + 圖** |
-
-**#14 的獨特定位**：**Firebase Hosting 工具中最有「人味」的一個** — 不是教學工具，是**家庭教育工具**。
-
-## 配對工具推薦
-
-- [#13 5W1H Aura](/blog/aura-13-firebase-mirror/) — 寫作 AI 工具
-- [#7 點石成金（評語優化）](/tool/7) — 阿凱另一個「**人味 AI 工具**」
-- [#94 封面接故事](/blog/music-cover-storyboard-94/) — 影像 + AI
-
-## 適用對象
-
-- 國中小綜合活動 / 道德教育老師（孝親月用）
-- 帶親職教育日的學校
-- 自學家長（教孩子用 AI 表達對家人的關心）
-- 想跟阿公阿嬤聯絡但「**不知道講什麼**」的孫子孫女
-- 任何想做「**今天的早安圖**」傳給家人的人
-
-## 想試試？
-
-→ [前往 #14 點亮詩意～早安長輩圖產生器](/tool/14)
-
-第一次用 — **打開 → 輸入今天心情 → 下載圖 → 傳給阿嬤**。家族 LINE 群組會炸開來，**因為孫子孫女終於主動傳訊息了**。
-`,
+工具索引中的 [#91 點亮詩意 Pro](/tool/91) 目前也連到同一個 PhotoPoet 網站。`,
 };
 
 const POST_15: BlogPost = {
@@ -9170,135 +9096,34 @@ const POST_95: BlogPost = {
 
 const POST_91: BlogPost = {
   slug: 'photopoet-91-pro',
-  title: '#91 PhotoPoet Pro 點亮詩意：跟 #14 同源雙部署第 5 案例 + Cloudflare Turnstile + SSRF 防護 + Gemini 2.0 Flash 繁中詩生成',
-  excerpt:
-    '#91 PhotoPoet **Pro** 是 [#14 poet.smes Firebase Hosting 版](/blog/poet-14-elder-greeting-image) 的進階姊妹版！cagoooo/PhotoPoet repo + photopoet-ha364.web.app 線上版。Next.js 15 (static export) + Firebase Hosting + Cloud Functions gen2 + Genkit + **Cloudflare Turnstile** + **SSRF 防護**（私有 IP 黑名單 / redirect 重檢 / Content-Type 白名單 / 10MB / 8s 上限）+ Gemini 2.0 Flash 繁中詩生成。**阿凱同源雙部署策略第 5 案例**。',
+  title: '#91 點亮詩意：照片生成繁體中文詩詞與早安長輩圖',
+  excerpt: '上傳照片或輸入照片網址，選擇詩體生成繁體中文詩詞，製作早安問候圖與其他圖文作品。',
   publishedAt: '2026-05-21',
-  readingMinutes: 5,
-  tags: ['長輩圖 Pro', '同源雙部署', 'Cloudflare Turnstile', 'SSRF 防護', 'Gemini 2.0 Flash'],
-  toolIds: [91, 14, 86],
+  readingMinutes: 3,
+  tags: ['長輩圖產生器', 'AI 詩詞', '照片', '繁體中文詩', '早安問候'],
+  toolIds: [91, 14],
   coverEmoji: '🌅',
   coverColor: 'pink',
-  body: `## #91 跟 #14 是同源雙部署第 5 案例
+  body: `## 一張照片，發想一首詩
 
-阿凱「**同源雙部署策略**」累積 **5 個案例**：
+「點亮詩意」以照片為起點，協助使用者產生繁體中文詩詞。作品可用於早安問候、節氣祝福，也適合當作語文創作的靈感。
 
-| 工具家族 | Firebase Hosting 學校域名 | GitHub Pages / 個人作品集 |
-|---|---|---|
-| **PIRLS** | [#4 pirlss.smes](/blog/pirls-4-firebase-mirror/) | [#87 cagoooo/pirls-questioncraft](/blog/pirls-87-questioncraft-rewrite/) |
-| **Aura 5W1H** | [#13 5w1h.smes](/blog/aura-13-firebase-mirror/) | [#92 cagoooo/Aura](/blog/inspire-92-5w1h-pro-writing/) |
-| **領域共備 GO** | [#15 report.smes](/blog/report-15-domain-meeting-go/) | [#84 cagoooo/domain-meeting-go](/blog/meeting-84-domain-go-pro/) |
-| **詩意長輩圖** | [#14 poet.smes](/blog/poet-14-elder-greeting-image/) | **#91 PhotoPoet Pro**（本篇）|
-| **領域共備 GO** （上面 #15/84）| - | - |
+## 操作步驟
 
-完整 4 工具家族 = 8 個工具掛雙網域。
+1. 開啟 [點亮詩意](/tool/91)，使用 Google 帳號登入。
+2. 上傳照片或輸入照片網址，選擇適合的詩體，例如「早安問候」。
+3. 產生後閱讀詩詞，確認內容與照片是否符合想表達的意思。
+4. 依需要下載圖文作品，或使用詩牆展示。
 
-## #91 真實怎麼做？
+## 教學與生活應用
 
-**真實標題**：「**PhotoPoet Pro · 點亮詩意（早安長輩圖產生器）**」
+- **看圖寫詩**：先自己觀察照片、列出意象，再和 AI 詩句比較。
+- **家庭分享**：挑選有使用權的照片，製作給親友的早安或節氣問候。
+- **作品討論**：討論詩詞的用字、意境與是否需要修訂。
 
-**核心流程**：
-> 上傳照片 → **Gemini 2.0 Flash 生成繁體中文詩** → 一鍵下載長輩圖。
+分享前請檢查照片使用權與詩詞內容；生成速度和使用限制請以工具當時顯示為準。
 
-**線上版**：\`photopoet-ha364.web.app\`（**Firebase Hosting 預設域名**，不是 GitHub Pages 也不是 poet.smes — 第三個部署位置！）
-
-## 真實技術棧（極完整）
-
-- **前端**：**Next.js 15 (static export)**
-- **部署**：**Firebase Hosting**
-- **後端**：**Cloud Functions (gen2, asia-east1)**
-- **AI 編排**：**Genkit**
-- **人機驗證**：**Cloudflare Turnstile**
-
-## 🔒 安全設計（三層防護，工程紮實度爆表）
-
-### 1️⃣ Gemini API Key 嚴格限制
-- API key **受限只能呼叫 \`generativelanguage.googleapis.com\`**
-- 存於 **Firebase Secret Manager**
-- 即使洩漏也只能呼叫 Gemini，**無法挪用其他 Google API**
-
-### 2️⃣ SSRF 防護（神細節！）
-\`proxyImage\` Cloud Function 配完整 SSRF 防護：
-- 🚫 **私有 IP 黑名單**（防止打內網）
-- 🔁 **redirect 重檢**（防止 301 跳到內網）
-- ✅ **Content-Type 白名單**（只接圖片 MIME）
-- 📦 **10MB 上限**（防 DoS）
-- ⏱️ **8 秒 timeout**（防 hang）
-
-**SSRF（Server-Side Request Forgery）是後端打外部 URL 最大的資安風險** — 阿凱寫了完整的防護程式碼，**這是企業級工程紀律**。
-
-### 3️⃣ Cloudflare Turnstile 人機驗證
-- \`generatePoem\` Cloud Function 受 **Cloudflare Turnstile 保護**
-- **無 token 直接 403**
-- 擋掉 bot 大量呼叫消耗 quota
-
-## CI/CD 完整流程
-
-- **push 到 \`main\`** → GitHub Actions 自動 deploy 到 **Firebase**
-- 5 個 docs 文件支持：
-  - \`docs/USAGE.md\` 詳細使用說明
-  - \`docs/OPERATIONS.md\` 運維手冊
-  - \`docs/ROADMAP.md\` 未來開發路線圖
-  - \`docs/MIGRATION_AND_OPTIMIZATION.md\` 移植歷史記錄
-  - \`docs/blueprint.md\` 原始產品需求
-
-## 跟 #14 的差別（Pro 進化）
-
-| 維度 | [#14 poet.smes](/blog/poet-14-elder-greeting-image/) | **#91 PhotoPoet Pro**（本篇）|
-|---|---|---|
-| 部署 | poet.smes Firebase Hosting | photopoet-ha364.web.app + Firebase Hosting |
-| LLM | 推測 Gemini 圖文 | **Gemini 2.0 Flash** 明確 |
-| 後端 | 推測 | **Cloud Functions gen2 + Genkit** |
-| 人機驗證 | 無 | **Cloudflare Turnstile** |
-| SSRF 防護 | 無 | **完整防護**（私 IP / redirect / MIME / size / timeout）|
-| docs | 簡單 | **5 個 markdown 完整工程文件** |
-
-**#91 Pro 是「**企業級工程紀律的 #14**」** — 同款 use case 但安全防護升 5 個檔次。
-
-## 為什麼這值得寫獨立文章？
-
-**「**個人作品也要做企業級安全**」** —— 阿凱在 #91 展示的工程紀律：
-
-對工程師：
-- ✅ SSRF 防護完整程式碼可學
-- ✅ API Key 限制範圍最佳實踐
-- ✅ Cloudflare Turnstile 整合案例
-- ✅ Cloud Functions gen2 + Genkit 架構
-
-對教育圈：
-- ✅ 「**老師做的工具也可以這麼專業**」
-- ✅ **個資隱私意識** — 學生長輩照片不會被亂打 API
-- ✅ **永久維護** — Firebase 安全規則
-- ✅ **不會被當免費 API 消耗點** — Turnstile 擋 bot
-
-## 教學情境（同 #14 但補充工程紀律）
-
-[#14 已寫教學情境](/blog/poet-14-elder-greeting-image/) — #91 補充：
-
-**「**為什麼用 Pro 版而不是 #14**」**：
-- ✅ **大量學生上傳照片** → Cloudflare Turnstile 擋 bot 不會把 quota 耗光
-- ✅ **私照片不會洩漏** → SSRF 防護 + 限定範圍 API Key
-- ✅ **學校 IT 組長放心** → 「**這工具有完整安全防護可推給家長**」
-
-## 配對工具推薦
-
-- [#14 poet.smes 早期版](/blog/poet-14-elder-greeting-image/) — 同源雙部署
-- [#86 TieTu 3D Q版貼圖](/blog/tietu-86-chibi-sticker/) — 同款 AI 圖像 + LINE 整合
-- [#94 封面接故事](/blog/music-cover-storyboard-94/) — 同款 Gemini multimodal
-
-## 適用對象
-
-- 國中小綜合活動 / 道德教育老師（孝親月）
-- 想看「**SSRF 防護完整程式碼**」的後端工程師
-- 想看「**Cloudflare Turnstile + Cloud Functions gen2**」案例的開發者
-- 重視「**個人作品工程紀律**」的學習者
-
-## 想試試？
-
-→ [前往 #91 ✨點亮詩意 Pro✨ 早安長輩圖](/tool/91)
-
-下次傳長輩圖 — **#91 Pro 版** → 配 Cloudflare Turnstile + SSRF 防護 → **比 #14 安全 5 倍**。
-`,
+工具索引中的 [#14 早安長輩圖產生器](/tool/14) 目前也連到同一個 PhotoPoet 網站。`,
 };
 
 const POST_45: BlogPost = {
@@ -10917,138 +10742,29 @@ const POST_42: BlogPost = {
 
 const POST_61: BlogPost = {
   slug: 'typeEN-61-pro',
-  title: '#61 英打打字超互動遊戲 GitHub Pages 重構版：跟 #20 同源升級（虛擬手指肌肉記憶 + 隨機色彩 + Tailwind CDN）',
-  excerpt:
-    '#61「英文字母打字練習遊戲」是 [#20 英打練習](/blog/typing-20-english-letters-falling) 的 **GitHub Pages 重構版**！單檔 typeEN.html + 虛擬雙手亮起對應手指（左手小拇指對應 A、右手食指對應 J）+ Vanilla JS + Tailwind CDN + 26 字母隨機排序 / 顏色 / 位置 + RWD。',
+  title: '#61 英文打字練習遊戲：跟著落下字母與手指提示練鍵盤',
+  excerpt: '透過英文字母下落、虛擬雙手提示與分區練習，讓學生循序熟悉英文鍵盤。',
   publishedAt: '2026-05-21',
-  readingMinutes: 4,
-  tags: ['英打練習', '虛擬手指提示', 'GitHub Pages 重構', 'Vanilla JS', 'Tailwind CDN'],
+  readingMinutes: 3,
+  tags: ['英文打字練習遊戲', '英打練習', '手指提示', '鍵盤練習', '資訊課'],
   toolIds: [61, 20, 70],
   coverEmoji: '⌨️',
-  coverColor: 'orange',
-  body: `## #61 跟 #20 是同源（XOOPS VM vs GitHub Pages 雙部署）
+  coverColor: 'blue',
+  body: `## 從遊戲開始練英文打字
 
-阿凱的英打工具有兩個：
+英文打字剛入門時，孩子常需要先熟悉字母的位置。[英打打字超互動遊戲](/tool/61) 以落下字母搭配虛擬雙手提示，讓學生練習觀察畫面，按下對應的鍵盤按鍵。
 
-| 維度 | [#20 英打（XOOPS VM）](/blog/typing-20-english-letters-falling/) | **#61 英打 GitHub 版**（本篇）|
-|---|---|---|
-| 部署 | XOOPS 校網 VM \`smes_html/\` | **GitHub Pages \`cagoooo/typeEN\`** |
-| 程式碼 | 純單檔 HTML | **單檔 typeEN.html + Vanilla JS** |
-| 字母提示 | 手指圖 | **虛擬雙手亮起對應手指** |
-| 隨機性 | 字母排序 | **隨機排序 + 隨機顏色 + 隨機 X 軸** |
-| RWD | 基本 | **Tailwind 響應式類別** |
-| 部署方便度 | 上傳學校 VM | **git push 自動 deploy** |
+## 怎麼練習？
 
-**漸進式工具家族**再 +1 案例（前 7 個：PIRLS / Aura / 教師回覆 / 演說 / 瑪莉歐 / 課程計畫 / 點石成金）。
+1. 打開遊戲，選擇適合自己的練習模式。
+2. 觀察畫面中的英文字母與手指提示，用鍵盤按下對應字母。
+3. 可從初學者模式或鍵盤區段練習開始，逐步熟悉位置。
 
-## #61 真實技術細節
+## 課堂與自主練習建議
 
-**真實標題**：「**英文字母打字練習遊戲 (English Typing Practice Game)**」
+老師可以先示範坐姿及手指擺放，再讓學生依自己的步調練習。課後也可以短時間反覆練習，重視正確操作及休息，依實際表現調整難度。
 
-**5 大功能特色**：
-
-**功能 A：直覺視覺提示**（核心殺手鐧）
-- 當字母落下時，畫面下方的**虛擬雙手會亮起對應的手指**
-- 例如：看到 **'A' 落下** → **左手小拇指會發光提示**
-- 看到 **'J' 落下** → **右手食指會發光提示**
-- 幫助**正確建立肌肉記憶**（不是兩指神功）
-
-**功能 B：純靜態無依賴**
-- 單一 \`typeEN.html\` 檔案即可運行
-- **無需後端伺服器**
-- 直接點擊開啟即可遊玩
-
-**功能 C：隨機排序與色彩**
-- 26 個英文字母會以**隨機順序**、**隨機顏色**、**隨機 X 軸位置**落下
-- 增加挑戰與趣味性
-- 不會「**第二次玩跟第一次完全一樣**」
-
-**功能 D：Tailwind CSS 快速排版**
-- 透過 CDN 引入 Tailwind CSS
-- 畫面簡潔明瞭
-
-**功能 E：RWD 響應式基礎**
-- 使用相對單位與 Tailwind 類別
-- 在不同螢幕尺寸下維持基本可用性
-
-## 真實技術棧
-
-- **單檔 HTML**（**Vanilla JS** 原生 JavaScript）
-- **Tailwind CSS CDN**（無 build step）
-- **無框架、無後端、無 LLM**
-- 部署：\`cagoooo.github.io/typeEN/\`
-
-## 「虛擬雙手亮起手指提示」的教學價值
-
-標準英打鍵盤指法 11 個區域：
-
-| 鍵 | 對應手指 |
-|---|---|
-| Q A Z | **左手小指** |
-| W S X | **左手無名指** |
-| E D C | **左手中指** |
-| R F V T G B | **左手食指** |
-| Y H N U J M | **右手食指** |
-| I K , | **右手中指** |
-| O L . | **右手無名指** |
-| P ; / | **右手小指** |
-
-**#61 把整個指法視覺化**：
-- ✅ 學生看到字母 → **不會去找鍵盤**
-- ✅ 自然建立**肌肉記憶**
-- ✅ 三個月後**閉眼睛也能打**
-
-## 跟 #20 比較
-
-| 場景 | 用哪個？ |
-|---|---|
-| 學校已用 XOOPS 校網 | **#20**（已掛學校網域）|
-| 學校用 Google Workspace 為主 | **#61**（GitHub Pages 易分享）|
-| 老師個人推薦給其他學校 | **#61**（cagoooo.github.io 公開）|
-| 校內推廣 | **#20**（smes.tyc.edu.tw 信任度）|
-
-→ **同源雙部署服務不同受眾**（再次驗證阿凱部署策略）。
-
-## 教學情境
-
-**三年級英打單元第一週**：
-- 老師講「**手指對應字母**」抽象 → 學生記不住
-- 用 #61 → 學生看「**虛擬手指亮起來**」
-- 5 分鐘看完 → 立刻會用對的手指打
-
-**早自習補強**：
-- 學生每天玩 5 分鐘
-- 看誰用時最短
-- 累積一週手指肌肉記憶建立
-
-**家長親子練英打**：
-- 家長陪小孩玩 #61
-- 「**爸爸我打了 X 秒**」變家庭遊戲
-
-**寒暑假作業**：
-- 「**全班挑戰破紀錄**」
-- 分享自己的最佳成績
-
-## 配對工具推薦
-
-- [#20 英文字母打字練習（XOOPS VM 版）](/blog/typing-20-english-letters-falling/) — 同源學校網域版
-- [#21 中文注音打字遊戲](/blog/typing-21-zhuyin-keymap/) — 中打入門
-- [#70 中文注音打字 Pro](/blog/typing-70-zhuyin-pro/) — 進階版（4 級難度 + 全球榜）
-
-## 適用對象
-
-- 國小三年級資訊課老師（英打必教）
-- 中年級英文老師（鞏固字母）
-- 補習班美語老師
-- 家長親子練英打
-- 想看「**Vanilla JS + Tailwind CDN 純靜態遊戲**」案例的開發者
-
-## 想試試？
-
-→ [前往 #61 英打打字超互動遊戲](/tool/61)
-
-第一次玩 — **正坐 + 雙手放 ASDF JKL; 起始位置** → 開始 → 觀察**虛擬手指亮起來** → 用對的手指按 → **這比看打字教科書快 100 倍**。
-`,
+想練習中文輸入，也可以參考 [中文注音打字遊戲](/tool/70)。`,
 };
 
 const POST_59: BlogPost = {
@@ -13327,7 +13043,7 @@ const POST_107: BlogPost = {
   slug: 'edu-cloud-account-updater-107-openid-roster',
   title: '#107 每學年初最磨人的雜事：上千個教育雲帳號，這次三步驟自動對齊',
   excerpt:
-    '每到新學年，承辦老師都要面對同一場惡夢：把全校教育雲帳號總表跟教育局新名冊重新對齊——誰轉走、誰轉進、誰升年級換了班級座號，一格一格手動圈、手動貼。#107 是阿凱老師為石門國小做的純前端工具：上傳舊帳密總表與教育局新名冊，自動比對轉入轉出、揪出末四碼撞號、跨學年保留帳密只更新座號，一鍵產出總表、異動清冊與新生通知單。全程在瀏覽器運算，個資一個 byte 都不上傳。',
+    '每到新學年，承辦老師都要面對同一場惡夢：把全校教育雲帳號總表跟教育局新名冊重新對齊——誰轉走、誰轉進、誰升年級換了班級座號，一格一格手動圈、手動貼。#107 是阿凱老師為石門國小做的純前端工具：上傳舊帳密總表與教育局新名冊，自動比對轉入轉出、揪出末四碼撞號、跨學年保留帳密只更新座號，一鍵產出總表、異動清冊與新生通知單。名冊在瀏覽器讀取與比對；使用時仍須妥善保護裝置與匯出檔案。',
   publishedAt: '2026-06-12',
   readingMinutes: 6,
   tags: ['教育雲帳號', '校務行政', '末四碼撞號', '純前端處理', '個資不上傳'],
@@ -13387,9 +13103,9 @@ const POST_107: BlogPost = {
 
 - **前端**：純靜態 HTML/CSS/JS + GitHub Pages 零成本部署
 - **Excel 引擎**：ExcelJS 直接在瀏覽器裡讀寫 xlsx，不經過任何後端
-- **最關鍵的一點**：**所有資料只在你這台電腦的瀏覽器運算，全校學生的姓名、身分證末四碼、生日，一個 byte 都不會上傳到任何伺服器**
+- **最關鍵的一點**：名冊檔案由瀏覽器讀取，並在瀏覽器執行比對；使用時應留意裝置安全與檔案保管
 
-學生個資是校園資安最敏感的一塊。我刻意不做後端、不做帳號登入、不存任何資料——你關掉分頁，所有資料就跟著消失。零後端、零月費、零外洩風險，這才是處理孩子個資該有的樣子。
+學生個資需要謹慎保護。瀏覽器端處理有助於減少名冊處理過程中對後端的依賴，但仍應保護使用的裝置、檢查下載檔案的保存位置及分享對象。
 
 ## 跟其他工具的關係：把「行政苦工」一件件自動化
 

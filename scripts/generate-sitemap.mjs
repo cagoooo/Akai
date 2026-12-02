@@ -4,11 +4,8 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://cagoooo.github.io/Akai';
-const TODAY = new Date().toISOString().split('T')[0];
-// 2026-11-24 全站檢測：lastmod 一律用「真實日期」——工具＝上架日（addedAt）、文章＝發布日（publishedAt）。
-// 先前曾把 11-03 當作下限，造成 272 個網址 lastmod 全是同一天，與文章 JSON-LD 的 dateModified 矛盾；
-// 沒有可靠日期來源的網址就不輸出 <lastmod>（比輸出錯的日期好）。
-const toDay = (value) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : undefined);
+// lastmod 代表頁面內容最後實質修改日期；建置日、上架日和發布日都無法可靠代表它。
+// 在建立可信的逐頁修改日期來源前，省略 lastmod，避免提供誤導性的日期。
 
 // Read tools.json
 const toolsPath = resolve(__dirname, '../client/public/api/tools.json');
@@ -20,7 +17,6 @@ const urls = [];
 // Main page
 urls.push({
     loc: `${SITE_URL}/`,
-    lastmod: TODAY,
     changefreq: 'weekly',
     priority: '1.0',
 });
@@ -29,7 +25,6 @@ urls.push({
 // 由 generate-geo-index.mjs 產出靜態 HTML。
 urls.push({
     loc: `${SITE_URL}/geo/`,
-    lastmod: TODAY,
     changefreq: 'weekly',
     priority: '0.9',
 });
@@ -54,7 +49,6 @@ let toolDetailCount = 0;
 for (const tool of tools) {
     urls.push({
         loc: `${SITE_URL}/tool/${tool.id}/`,
-        lastmod: toDay(tool.addedAt),
         changefreq: tool.addedAt ? 'monthly' : 'yearly',
         priority: tool.isInternal ? '0.72' : '0.78',
     });
@@ -74,7 +68,6 @@ if (existsSync(postsPath)) {
     let m;
     while ((m = blockRegex.exec(postsSrc)) !== null) {
         const slug = m[1].match(/slug:\s*'([^']+)'/)?.[1];
-        const publishedAt = m[1].match(/publishedAt:\s*'([^']+)'/)?.[1];
         const toolIdsMatch = m[1].match(/toolIds:\s*\[([\d,\s]+)\]/);
         if (toolIdsMatch) {
             for (const part of toolIdsMatch[1].split(',')) {
@@ -82,20 +75,18 @@ if (existsSync(postsPath)) {
                 if (Number.isFinite(n)) SKIP_IDS.add(n);
             }
         }
-        if (slug) longformSlugs.push({ slug, publishedAt });
+        if (slug) longformSlugs.push({ slug });
     }
     // Blog 列表頁
     urls.push({
         loc: `${SITE_URL}/blog/`,
-        lastmod: longformSlugs.map((p) => toDay(p.publishedAt)).filter(Boolean).sort().pop(),
         changefreq: 'weekly',
         priority: '0.85',
     });
     // 手寫長文
-    for (const { slug, publishedAt } of longformSlugs) {
+    for (const { slug } of longformSlugs) {
         urls.push({
             loc: `${SITE_URL}/blog/${slug}/`,
-            lastmod: toDay(publishedAt),
             changefreq: 'monthly',
             priority: '0.8',
         });
@@ -113,7 +104,6 @@ for (const tool of tools) {
     if (tool.isInternal || SKIP_IDS.has(tool.id)) continue;
     urls.push({
         loc: `${SITE_URL}/blog/${makeMiniSlug(tool)}/`,
-        lastmod: toDay(tool.addedAt),
         changefreq: 'monthly',
         priority: '0.65',
     });
@@ -126,13 +116,11 @@ console.log(`📝 迷你 blog（每工具一篇）：${miniCount} 篇`);
 // 🆕 v3.6.67: 2026 AIFED 演講子站（簡報 + 學術稿件 + 即時頁）
 urls.push({
     loc: `${SITE_URL}/akai-talk-2026/`,
-    lastmod: TODAY,
     changefreq: 'monthly',
     priority: '0.8',
 });
 urls.push({
     loc: `${SITE_URL}/akai-talk-2026/AIFED2026_paper.pdf`,
-    lastmod: TODAY,
     changefreq: 'yearly',
     priority: '0.7',
 });

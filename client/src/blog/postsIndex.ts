@@ -835,7 +835,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "edu-cloud-account-updater-107-openid-roster",
     "title": "#107 每學年初最磨人的雜事：上千個教育雲帳號，這次三步驟自動對齊",
-    "excerpt": "每到新學年，承辦老師都要面對同一場惡夢：把全校教育雲帳號總表跟教育局新名冊重新對齊——誰轉走、誰轉進、誰升年級換了班級座號，一格一格手動圈、手動貼。#107 是阿凱老師為石門國小做的純前端工具：上傳舊帳密總表與教育局新名冊，自動比對轉入轉出、揪出末四碼撞號、跨學年保留帳密只更新座號，一鍵產出總表、異動清冊與新生通知單。全程在瀏覽器運算，個資一個 byte 都不上傳。",
+    "excerpt": "每到新學年，承辦老師都要面對同一場惡夢：把全校教育雲帳號總表跟教育局新名冊重新對齊——誰轉走、誰轉進、誰升年級換了班級座號，一格一格手動圈、手動貼。#107 是阿凱老師為石門國小做的純前端工具：上傳舊帳密總表與教育局新名冊，自動比對轉入轉出、揪出末四碼撞號、跨學年保留帳密只更新座號，一鍵產出總表、異動清冊與新生通知單。名冊在瀏覽器讀取與比對；使用時仍須妥善保護裝置與匯出檔案。",
     "publishedAt": "2026-06-12",
     "readingMinutes": 6,
     "tags": [
@@ -1028,8 +1028,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "venue-46-no-more-paper-form",
-    "title": "#46 場地預約系統：禮堂只是招牌 — 骨子裡是 10 場地 × 學校節次 × LINE 三階段通知 × AI 衝突解析的中央調度系統",
-    "excerpt": "#46 不是只預約禮堂 — 是 10 個場地（禮堂、智慧教室、電腦教室、森林小屋、4 台 IPAD 平板車、校史室）統一調度。學校節次制（非半小時格）+ 沒有審核流程（任何人直接預約 + deviceId Rate Limit）+ LINE Flex Message 三階段通知 + Gemini AI 智慧衝突解析 + Gmail 風 30 秒 Undo + AI 學期報告。v2.50.6 累積 50+ 版的真實生產級系統。",
+    "title": "#46 學校場地預約系統：禮堂、教室與平板車預約",
+    "excerpt": "學校老師如何預約禮堂、專科教室或平板車？#46 場地預約系統以學校節次查看與安排場地；遇到衝突時，依預約與場地設定提供其他日期、場地或節次的建議。需要掃碼入口時，可自行將預約頁網址製成 QR Code。",
     "publishedAt": "2026-05-20",
     "readingMinutes": 6,
     "tags": [
@@ -2123,21 +2123,20 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "poet-14-elder-greeting-image",
-    "title": "#14 點亮詩意～早安長輩圖產生器（poet.smes Firebase Hosting）：Next.js 產出超實用長輩圖的 AI 工具",
-    "excerpt": "#14 真實名稱「點亮詩意～『早安長輩圖產生器』」是阿凱專為「**對家中長輩傳早安問候**」設計的 AI 工具。Next.js + Tailwind 架構，產出含詩句 + 風景圖 + 早安祝福的「**長輩圖**」一條龍，掛 poet.smes.tyc.edu.tw Firebase Hosting。",
+    "title": "#14 早安長輩圖產生器：用照片與 AI 詩詞製作問候圖",
+    "excerpt": "用照片或照片網址搭配 AI 繁體中文詩詞，製作早安問候圖，適合家庭分享與語文創作。",
     "publishedAt": "2026-05-21",
-    "readingMinutes": 4,
+    "readingMinutes": 3,
     "tags": [
       "長輩圖產生器",
+      "早安圖",
       "親情關懷",
-      "AI 詩句",
-      "Firebase Hosting",
-      "早安圖"
+      "AI 詩詞",
+      "照片"
     ],
     "toolIds": [
       14,
-      13,
-      4
+      91
     ],
     "coverEmoji": "🌅",
     "coverColor": "orange"
@@ -2627,21 +2626,20 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "photopoet-91-pro",
-    "title": "#91 PhotoPoet Pro 點亮詩意：跟 #14 同源雙部署第 5 案例 + Cloudflare Turnstile + SSRF 防護 + Gemini 2.0 Flash 繁中詩生成",
-    "excerpt": "#91 PhotoPoet **Pro** 是 [#14 poet.smes Firebase Hosting 版](/blog/poet-14-elder-greeting-image) 的進階姊妹版！cagoooo/PhotoPoet repo + photopoet-ha364.web.app 線上版。Next.js 15 (static export) + Firebase Hosting + Cloud Functions gen2 + Genkit + **Cloudflare Turnstile** + **SSRF 防護**（私有 IP 黑名單 / redirect 重檢 / Content-Type 白名單 / 10MB / 8s 上限）+ Gemini 2.0 Flash 繁中詩生成。**阿凱同源雙部署策略第 5 案例**。",
+    "title": "#91 點亮詩意：照片生成繁體中文詩詞與早安長輩圖",
+    "excerpt": "上傳照片或輸入照片網址，選擇詩體生成繁體中文詩詞，製作早安問候圖與其他圖文作品。",
     "publishedAt": "2026-05-21",
-    "readingMinutes": 5,
+    "readingMinutes": 3,
     "tags": [
-      "長輩圖 Pro",
-      "同源雙部署",
-      "Cloudflare Turnstile",
-      "SSRF 防護",
-      "Gemini 2.0 Flash"
+      "長輩圖產生器",
+      "AI 詩詞",
+      "照片",
+      "繁體中文詩",
+      "早安問候"
     ],
     "toolIds": [
       91,
-      14,
-      86
+      14
     ],
     "coverEmoji": "🌅",
     "coverColor": "pink"
@@ -2900,16 +2898,16 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "typeEN-61-pro",
-    "title": "#61 英打打字超互動遊戲 GitHub Pages 重構版：跟 #20 同源升級（虛擬手指肌肉記憶 + 隨機色彩 + Tailwind CDN）",
-    "excerpt": "#61「英文字母打字練習遊戲」是 [#20 英打練習](/blog/typing-20-english-letters-falling) 的 **GitHub Pages 重構版**！單檔 typeEN.html + 虛擬雙手亮起對應手指（左手小拇指對應 A、右手食指對應 J）+ Vanilla JS + Tailwind CDN + 26 字母隨機排序 / 顏色 / 位置 + RWD。",
+    "title": "#61 英文打字練習遊戲：跟著落下字母與手指提示練鍵盤",
+    "excerpt": "透過英文字母下落、虛擬雙手提示與分區練習，讓學生循序熟悉英文鍵盤。",
     "publishedAt": "2026-05-21",
-    "readingMinutes": 4,
+    "readingMinutes": 3,
     "tags": [
+      "英文打字練習遊戲",
       "英打練習",
-      "虛擬手指提示",
-      "GitHub Pages 重構",
-      "Vanilla JS",
-      "Tailwind CDN"
+      "手指提示",
+      "鍵盤練習",
+      "資訊課"
     ],
     "toolIds": [
       61,
@@ -2917,7 +2915,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
       70
     ],
     "coverEmoji": "⌨️",
-    "coverColor": "orange"
+    "coverColor": "blue"
   },
   {
     "slug": "smes-59-ai-customer-service",
