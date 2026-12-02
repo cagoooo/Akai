@@ -14,6 +14,10 @@
 - Sentry 3S：`reCAPTCHA Timeout (b)` 來自 Google 腳本本身（訪客離線），`client/src/lib/sentry.ts` 新增 `isRecaptchaScriptTimeout`，`main.tsx` unhandledrejection 與 beforeSend 都略過；`functions/src/lib/errorAlertPolicy.ts` 同步加入雜訊規則並部署 onErrorLogCreated。
 - 後端測試要用 `npx vitest run --root functions errorAlertPolicy`（根目錄設定只涵蓋 client）。
 
+### 2026-12-02 #146 OG 圖署名列不掛學校名稱 v3.6.294
+
+- `scripts/generate-unified-og.mjs` 新增 `NO_SCHOOL_TOOL_IDS`（目前只有 146）：署名列不寫「桃園市石門國小」，其他工具不變。
+
 ### 2026-12-02 新增工具 #146 AI 作文批閱助教（試用版） v3.6.293
 
 - 新增 #146「AI 作文批閱助教（試用版）｜手寫直書作文拍照批改」（language、Feather），寫入 `server/data/tools.json`（腳本 `scripts/add-tool-146.mjs`），client 端由 sync 產生。

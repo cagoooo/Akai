@@ -94,6 +94,9 @@ const CATEGORY_EMOJI = {
 };
 
 // ── 小工具 ────────────────────────────────────
+// 個人製作的試用小工具，不是學校的正式做法：OG 圖署名列不寫學校名稱，避免讓人誤以為全校都這樣做
+const NO_SCHOOL_TOOL_IDS = new Set([146]);
+
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -449,7 +452,8 @@ async function generateOG(tool, faviconImg) {
   ctx.fillText('阿凱老師 · 教育科技創新專區', 102, avY - 4);
   ctx.fillStyle = 'rgba(255,255,255,.7)';
   ctx.font = '600 13px "NotoSansTC"';
-  ctx.fillText('桃園市石門國小 · cagoooo.github.io/Akai', 102, avY + 17);
+  // 個人製作、不代表學校做法的工具，署名列不掛學校名稱（使用者要求，見 NO_SCHOOL_TOOL_IDS）
+  ctx.fillText(NO_SCHOOL_TOOL_IDS.has(tool.id) ? 'cagoooo.github.io/Akai' : '桃園市石門國小 · cagoooo.github.io/Akai', 102, avY + 17);
 
   // 最近更新浮水印 — 讓 LINE/FB 分享看到站還活著
   const updateLabel = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit' });
