@@ -369,6 +369,24 @@ export function isEmptyRejectionReason(reason: unknown): boolean {
   return reason === undefined || reason === null;
 }
 
+/**
+ * Google reCAPTCHA 自己的腳本（App Check 用來證明「不是機器人」）連不上 Google 伺服器時，
+ * 它內部的計時器到點會丟出沒人接住的「reCAPTCHA Timeout (b)」，堆疊只有 gstatic.com/recaptcha 的檔案
+ * （2026-12-02 JAVASCRIPT-REACT-3S：Windows Chrome，首頁；10 秒前 Firestore 已回報「client is offline」）。
+ * 站方修不到，App Check 真的拿不到憑證時 SDK 會另外回報 appCheck/recaptcha-error，不受影響。
+ * 只要有一層是站方檔案（/assets/…，Sentry 轉手層除外）就不算，照常回報。
+ */
+export function isRecaptchaScriptTimeout(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  if (!/^reCAPTCHA Timeout(?: \([^()]*\))?$/.test(error.message)) return false;
+  const lines = (error.stack ?? '').split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith('Error'));
+  return lines.some((line) => RECAPTCHA_SCRIPT_FRAME.test(line))
+    && lines.every((line) => RECAPTCHA_SCRIPT_FRAME.test(line) || CHROME_SENTRY_WRAPPER_FRAME.test(line));
+}
+
+// Chrome 的堆疊行是「at r (…sentryClient-*.js:15:7047)」，行尾多一個右括號
+const CHROME_SENTRY_WRAPPER_FRAME = /\/assets\/sentryClient-[\w-]+\.js:\d+:\d+\)?$/;
+const RECAPTCHA_SCRIPT_FRAME = /https:\/\/(?:www\.gstatic\.com|www\.google\.com|www\.recaptcha\.net)\/recaptcha\//;
 const USER_SCRIPT_FRAME = /(?:^|@)user-script:\d+/;
 const SENTRY_WRAPPER_FRAME = /\/assets\/sentryClient-[\w-]+\.js:\d+:\d+$/;
 
@@ -568,6 +586,7 @@ export function initSentry() {
           if (isRecoverableClientNoise(event)) return null;
           if (isInAppBrowserInjectedError(event)) return null;
           if (isInjectedUserScriptError(hint.originalException)) return null;
+          if (isRecaptchaScriptTimeout(hint.originalException)) return null;
           if (isFrozenErrorSandbox(event)) return null;
           if (isAppCheckShortRetry(event)) return null;
           if (automated && isAppCheckRejection(event)) return null;

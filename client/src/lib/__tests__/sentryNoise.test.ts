@@ -13,6 +13,7 @@ import {
   isInAppBrowserInjectedError,
   isBrowserStorageLost,
   isEmptyRejectionReason,
+  isRecaptchaScriptTimeout,
   isInjectedUserScriptError,
   isRecoverableClientNoise,
   isUnhandledNetworkRejection,
@@ -416,6 +417,25 @@ describe('瀏覽器 IndexedDB 連線斷掉：同一頁只回報一次', () => {
       exceptionEvent('Error', 'UnknownError: An unknown error occurred within Indexed Database.'),
     ];
     for (const input of others) expect(classify(input)).toBe(input);
+  });
+});
+
+describe('Google reCAPTCHA 腳本連線逾時（JAVASCRIPT-REACT-3S）', () => {
+  const withStack = (message: string, stack: string) => Object.assign(new Error(message), { stack: `Error: ${message}\n${stack}` });
+  const RECAPTCHA = 'at https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__zh_tw.js:1499:176';
+  const WRAPPER = 'at r (https://cagoooo.github.io/Akai/assets/sentryClient-l-MXlPvf.js:15:7047)';
+
+  it('堆疊只有 reCAPTCHA 腳本（加上 Sentry 轉手層）時略過', () => {
+    expect(isRecaptchaScriptTimeout(withStack('reCAPTCHA Timeout (b)', `${RECAPTCHA}\n${WRAPPER}`))).toBe(true);
+    expect(isRecaptchaScriptTimeout(withStack('reCAPTCHA Timeout', RECAPTCHA))).toBe(true);
+  });
+
+  it('經過站方程式、訊息不同或不是 Error 物件時照常回報', () => {
+    expect(isRecaptchaScriptTimeout(withStack('reCAPTCHA Timeout (b)', `${RECAPTCHA}\nat load (https://cagoooo.github.io/Akai/assets/index-abc.js:2:100)`))).toBe(false);
+    expect(isRecaptchaScriptTimeout(withStack('reCAPTCHA Timeout (b)', WRAPPER))).toBe(false);
+    expect(isRecaptchaScriptTimeout(withStack('reCAPTCHA error', RECAPTCHA))).toBe(false);
+    expect(isRecaptchaScriptTimeout('reCAPTCHA Timeout (b)')).toBe(false);
+    expect(isRecaptchaScriptTimeout(null)).toBe(false);
   });
 });
 

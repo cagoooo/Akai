@@ -9,6 +9,11 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-12-02 reCAPTCHA 腳本逾時歸為斷線雜訊 v3.6.292
+
+- Sentry 3S：`reCAPTCHA Timeout (b)` 來自 Google 腳本本身（訪客離線），`client/src/lib/sentry.ts` 新增 `isRecaptchaScriptTimeout`，`main.tsx` unhandledrejection 與 beforeSend 都略過；`functions/src/lib/errorAlertPolicy.ts` 同步加入雜訊規則並部署 onErrorLogCreated。
+- 後端測試要用 `npx vitest run --root functions errorAlertPolicy`（根目錄設定只涵蓋 client）。
+
 ### 2026-12-02 新增工具 #145 海洋小偵探 v3.6.291
 
 - 新增工具卡、客群推薦、實景預覽圖、社群圖片及手寫文章。

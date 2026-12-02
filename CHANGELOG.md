@@ -2,6 +2,12 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.292] - 2026-12-02 — Google 驗證腳本斷線逾時不再寄錯誤告警
+
+- Sentry JAVASCRIPT-REACT-3S「reCAPTCHA Timeout (b)」：訪客網路斷線（10 秒前 Firestore 已回報離線），Google reCAPTCHA 腳本自己的計時器到點丟出沒人接住的錯誤，堆疊只有 gstatic.com/recaptcha，站方修不到。
+- 前端新增 `isRecaptchaScriptTimeout`：未處理的 Promise 錯誤與 Sentry beforeSend 都略過（只在堆疊全是 reCAPTCHA 腳本與 Sentry 轉手層時），不寫 errorLogs；App Check 真的拿不到憑證時 SDK 另外回報的 appCheck/recaptcha-error 照常追蹤。
+- 後端告警規則同步加上這句，不再推 Google Chat。
+
 ## [3.6.291] - 2026-12-02 — 新增工具 #145 海洋小偵探
 
 - 新增工具卡、客群推薦、實景預覽圖、社群圖片及手寫文章。
