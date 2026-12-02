@@ -16255,7 +16255,84 @@ const POST_145: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_146: BlogPost = {
+  slug: 'ai-essay-grader-146-copy-first-then-grade',
+  title: '#146 AI 作文批閱助教（試用版）：先叫 AI「照抄」再批改，學生的錯字才不會被偷偷改對',
+  excerpt:
+    '阿凱老師個人製作的試用版小工具：把手寫直書作文拍照上傳，AI 先逐格照抄、再只看文字批改，每一處修正都框出原稿位置，由老師決定採用或略過。老師用自己的免費 Gemini 金鑰，試試 AI 批改的品質。',
+  publishedAt: '2026-12-02',
+  readingMinutes: 6,
+  tags: ['作文批改', '手寫辨識', '錯別字', 'Gemini', '試用版'],
+  toolIds: [146, 92, 23],
+  coverEmoji: '✍️',
+  coverColor: 'purple',
+  body: `## 一疊作文簿，改到半夜
+
+國小老師改作文，最花時間的不是給分，而是一格一格找錯字、圈語病、寫眉批，最後再寫一段不像罐頭句子的評語。一個班二十幾本作文簿，常常要改好幾個晚上。
+
+這兩年很多老師試過把作文拍照丟給 AI，請它幫忙改。結果常遇到同一件事：AI 回來的修正清單看起來很合理，但對照原稿才發現，**學生明明寫錯的字，AI 抄成了對的字**，錯字反而不見了；又或是 AI 把字看錯，叫學生把寫對的字改掉。
+
+## 先說清楚：這是試用版小工具
+
+這是我個人做的小工具，目的是讓老師試用看看「AI 批改手寫作文」的品質到哪裡，不是任何學校的正式做法，也還在收集老師試用的回饋。AI 一定會看錯字，所以整個設計的重點，是讓老師能很快對照原稿、把關每一處修正。
+
+## 先做實驗，才開始寫網站
+
+在動手之前，我用 2 篇真實的手寫作文和 1 篇電腦做的模擬作文，把同一份批改提示詞送給好幾個 Gemini 模型，各跑好幾次，逐字對照原稿。發現幾件事：
+
+- **照片一定要轉正**：手機橫拍、畫面是橫的照片，模型幾乎全部亂抄。
+- **一頁拍一張最準**：兩頁擠在一張照片裡，抄錯的比例比較高。
+- **一邊抄一邊改，錯字會被藏起來**：學生把「這次」寫成「造次」，AI 抄的時候常直接寫成「這次」，後面就再也抓不到了。
+
+所以這個小工具把批改拆成兩步。在那篇真實作文的試驗裡，學生原本寫錯的字被偷偷改對的情況，從 12 次裡 7 次降到 1 次；模擬作文裡埋的 10 個錯誤，平均抓到 9 個。樣本還很少，這些數字只是開發時的參考，不是保證。
+
+## #146 怎麼做？
+
+**第一步：只照抄。** 只叫 AI 像影印機一樣把每一格抄下來，錯字、漏字、注音都照原樣，不准改；看不清楚的字另外列出來。
+
+**第二步：只看文字批改。** 不再給照片，AI 只根據抄好的文字，依會考寫作四向度給 1～6 級分，標出錯別字、語病和標點，挑佳句、寫眉批與總結評語。第一步列為「看不清楚」的字，常常正是學生寫錯的字，第二步會照樣列出，但標上「請老師看原稿確認」。
+
+**原稿對照：** 網站會自己偵測作文簿的格線，把每一處修正對回照片上的格子，用紅框標出來；修正清單的每一條旁邊，都附「原稿那一整行」的小圖。AI 看錯字時，老師一眼就看得出來，按「略過」就好。「燦→燦」這種改了跟沒改一樣的假修正，程式會先自動濾掉。
+
+**排隊批改：** 可以連續新增好幾位學生，作文會在背景一篇一篇批改，一篇大約 1～2 分鐘。一張照片拍到左右兩頁時，按「切成兩頁」會先顯示切割線，讓老師確認位置。
+
+**印給學生：** 批改單有紅筆全文、眉批、佳句、修正一覽，還有「錯字訂正（每個字寫三遍）」的格子，可以直接另存 PDF；全班成績能匯出成表格。
+
+## 用自己的免費金鑰，作文留在自己的電腦
+
+老師用個人 Gmail 到 Google AI Studio 申請一把 Gemini 金鑰，貼到網站的「設定」就能用，預設模型是 gemini-3.8-flash。金鑰、照片和批改紀錄只存在老師自己的瀏覽器，網頁直接連到 Google，不經過其他伺服器。
+
+要特別提醒的是：Google 免費額度的內容，可能被用來改進 Google 的產品。所以拍照前，請一定用便利貼遮住學生的姓名和座號。
+
+## 情境示例：一個晚上改完一個班
+
+以下是想像的使用情境，不是已發生的課堂紀錄：
+
+下課後把收回來的作文簿一本本拍照，每拍好一位就按「加入批改」，接著拍下一位。拍完全班，網頁已經在背景改好前面幾篇。打開第一篇，左邊是原稿，紅框標出 AI 建議改的地方；右邊逐條看原稿小圖，AI 看錯的按略過，級分覺得太嚴就調高一級，再請 AI 依新的級分重寫評語。最後一次列印全班的批改單，發下去讓孩子先寫錯字訂正。
+
+## 配對工具推薦
+
+- [#92 5W1H 靈感發射器 PRO版](https://cagoooo.github.io/Aura/)：寫作文之前，先用 5W1H 幫孩子把點子想清楚。
+- [#23 點石成金蜂 評語優化網頁版](https://cagoooo.github.io/comments/)：學期末要寫成績單評語時，接著用它把評語寫得更貼近孩子。
+- [#146 AI 作文批閱助教（試用版）](https://cagoooo.github.io/ai-essay-grader/)：本篇主角。
+
+## 適用對象
+
+- 要批改全班手寫作文的國小導師
+- 帶好幾個班作文的國語科任老師
+- 想試試 AI 批改，但擔心 AI 看錯字、改錯字的老師
+
+## 想試試？
+
+→ [前往 #146 AI 作文批閱助教（試用版）](https://cagoooo.github.io/ai-essay-grader/)
+
+沒有金鑰也沒關係，先按「看示範作文」，看看紅框和原稿小圖怎麼幫你把關；覺得可行，再花三分鐘申請一把自己的免費金鑰，拿班上一兩篇作文試試品質，也歡迎把試用心得告訴我。
+
+批改畫面的構想參考 Ray's Classroom Lab「AI 助教批閱工作站」（陳耿睿老師），程式為重新撰寫。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

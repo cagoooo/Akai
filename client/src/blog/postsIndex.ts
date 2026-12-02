@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "ai-essay-grader-146-copy-first-then-grade",
+    "title": "#146 AI 作文批閱助教（試用版）：先叫 AI「照抄」再批改，學生的錯字才不會被偷偷改對",
+    "excerpt": "阿凱老師個人製作的試用版小工具：把手寫直書作文拍照上傳，AI 先逐格照抄、再只看文字批改，每一處修正都框出原稿位置，由老師決定採用或略過。老師用自己的免費 Gemini 金鑰，試試 AI 批改的品質。",
+    "publishedAt": "2026-12-02",
+    "readingMinutes": 6,
+    "tags": [
+      "作文批改",
+      "手寫辨識",
+      "錯別字",
+      "Gemini",
+      "試用版"
+    ],
+    "toolIds": [
+      146,
+      92,
+      23
+    ],
+    "coverEmoji": "✍️",
+    "coverColor": "purple"
+  },
+  {
     "slug": "ocean-detective-145-seafood-observation",
     "title": "#145 海洋小偵探：從五張照片找線索，看看誰是誰",
     "excerpt": "小管、花枝、軟絲、透抽和章魚怎麼分？從照片、辨識口訣和五道題目出發，練習觀察與比較。",

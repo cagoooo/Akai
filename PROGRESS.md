@@ -14,6 +14,14 @@
 - Sentry 3S：`reCAPTCHA Timeout (b)` 來自 Google 腳本本身（訪客離線），`client/src/lib/sentry.ts` 新增 `isRecaptchaScriptTimeout`，`main.tsx` unhandledrejection 與 beforeSend 都略過；`functions/src/lib/errorAlertPolicy.ts` 同步加入雜訊規則並部署 onErrorLogCreated。
 - 後端測試要用 `npx vitest run --root functions errorAlertPolicy`（根目錄設定只涵蓋 client）。
 
+### 2026-12-02 新增工具 #146 AI 作文批閱助教（試用版） v3.6.293
+
+- 新增 #146「AI 作文批閱助教（試用版）｜手寫直書作文拍照批改」（language、Feather），寫入 `server/data/tools.json`（腳本 `scripts/add-tool-146.mjs`），client 端由 sync 產生。
+- 定位：阿凱老師個人製作、讓老師試用 AI 批改品質的小工具；卡片、文章與工具網站都不掛學校名稱（使用者要求：不是學校的正式做法）。
+- 客群：teacher（homeroom／subject），elementary；painPoints：assessment、teacher-workload、language-learning。
+- 卡片圖：Playwright 截正式站示範作文核對畫面 → 1024×1024 WebP；OG 圖 `generate-unified-og.mjs 146`。
+- 手寫長文 POST_146（配對 #92、#23）；試驗數字註明來源與樣本數，課堂段落標為情境示例。
+
 ### 2026-12-02 新增工具 #145 海洋小偵探 v3.6.291
 
 - 新增工具卡、客群推薦、實景預覽圖、社群圖片及手寫文章。
