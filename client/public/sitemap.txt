@@ -144,6 +144,7 @@ https://cagoooo.github.io/Akai/tool/141/
 https://cagoooo.github.io/Akai/tool/142/
 https://cagoooo.github.io/Akai/tool/143/
 https://cagoooo.github.io/Akai/tool/144/
+https://cagoooo.github.io/Akai/tool/145/
 https://cagoooo.github.io/Akai/blog/
 https://cagoooo.github.io/Akai/blog/cockpit-81-info-tech-class/
 https://cagoooo.github.io/Akai/blog/venue-46-no-more-paper-form/
@@ -290,5 +291,6 @@ https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/
 https://cagoooo.github.io/Akai/blog/pagamo-ntpc-workshop-142-question-set-efficiency/
 https://cagoooo.github.io/Akai/blog/zizhan-xinghe-143-hanzi-shooting-game/
 https://cagoooo.github.io/Akai/blog/smes-contest-results-144-honor-board/
+https://cagoooo.github.io/Akai/blog/ocean-detective-145-seafood-observation/
 https://cagoooo.github.io/Akai/akai-talk-2026/
 https://cagoooo.github.io/Akai/akai-talk-2026/AIFED2026_paper.pdf

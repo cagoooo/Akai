@@ -16213,7 +16213,49 @@ const POST_144: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_145: BlogPost = {
+  slug: 'ocean-detective-145-seafood-observation',
+  title: '#145 海洋小偵探：從五張照片找線索，看看誰是誰',
+  excerpt: '小管、花枝、軟絲、透抽和章魚怎麼分？從照片、辨識口訣和五道題目出發，練習觀察與比較。',
+  publishedAt: '2026-12-02', readingMinutes: 4,
+  tags: ['海洋教育', '海鮮辨識', '觀察比較', '自然科學', '互動學習'],
+  toolIds: [145], coverEmoji: '🔎', coverColor: 'blue',
+  body: `## 先別急著猜，看看哪裡不一樣
+
+小管、花枝、軟絲、透抽和章魚，乍看都有柔軟的身體和腕足。看到照片時，你會先注意到什麼？身體的長短、花紋，還是兩側的鰭？「海洋小偵探，猜猜我是誰？」把五張照片變成觀察題，讓孩子先說出自己的線索，再比較不同的想法。
+
+這個網站整理了石門國小學務處的有獎徵答活動，包含五題照片、辨識小卡和原始活動海報。它既是活動入口，也可以讓其他老師參考如何把海洋生物的外形差異變成討論素材。
+
+## 從照片到答案小抄
+
+題目區有①到⑤五張照片，每題都可從五種海鮮名稱中選一個。照片上的放大按鈕能幫助觀察細節；選了答案後，下方「我的答案小抄」會列出目前的選擇和已作答題數，也有複製與清除重來按鈕。
+
+要注意：**網站只整理選擇，不會自動送出，也不會對答案。** 網頁介紹的是紙本徵答：將答案抄到答案紙後投入學務處徵答箱。其他學校使用教材時，請依自己的課堂安排進行，不要把網頁點選誤認為已完成活動報名。
+
+## 用辨識小卡比較線索
+
+五張小卡各有照片、外形特徵和一句口訣。例如，小管的線索是細長，花枝有花紋，軟絲可注意身體兩側的鰭，透抽可看尾端的三角形鰭，章魚則有八隻腕足。每張卡也有「看說明單（有注音）」按鈕，可以開啟原本的說明單。
+
+觀察時不必只背口訣：可以請孩子指出照片中支持答案的地方，再和其他照片比較。照片角度或生物個體不同時，單一線索未必能解決所有辨識問題；可以一起回到小卡，找找還有哪些特徵值得觀察。
+
+## 情境示例：一堂觀察與比較課
+
+以下是可參考的教學設計，並非已發生的課堂紀錄。
+
+1. **先觀察**：投影一張題目照片，請學生描述看到的形狀或花紋，暫時不公布名稱。
+2. **再比較**：分組閱讀辨識小卡，找出支持或反對各個選項的線索，鼓勵孩子說出觀察和猜測。
+3. **整理想法**：回到五道題，逐題選擇並查看答案小抄；也可以先記下不同意見，再討論為什麼有不同判斷。
+4. **延伸提問**：請學生畫下兩種海鮮的外形，標出自己用來區分的特徵。老師可搭配其他可靠資料補充生物知識。
+
+## 給活動規劃者的參考
+
+網頁把照片題、提示卡、說明單、答案整理與海報放在同一頁，並提供前往原始公告的連結。學校若要設計自己的活動，可以參考這種「先看線索、再作答」的順序，並依實際活動方式清楚說明如何繳交。這個網站的答案不會線上提交，紙本活動的參加資格與辦法也應以原始公告為準。
+
+→ [前往海洋小偵探，猜猜我是誰？](https://cagoooo.github.io/ocean-detective-quiz/)
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

@@ -6391,5 +6391,56 @@
       }
     },
     "addedAt": "2026-12-01T11:59:15.476Z"
+  },
+  {
+    "id": 145,
+    "title": "海洋小偵探，猜猜我是誰？",
+    "description": "觀察五張海鮮照片，對照辨識小卡認識小管、花枝、軟絲、透抽和章魚；網站整理選擇，搭配紙本活動使用。",
+    "detailedDescription": "石門國小學務處的海洋有獎徵答網站，提供五張海鮮照片與選擇題，照片可放大觀看。五張辨識小卡介紹小管、花枝、軟絲、透抽及章魚的外形特徵與辨識口訣，也能開啟有注音的說明單。答案小抄整理選項，提供複製及清除重來；網站不會送出或對答案。活動海報可放大，並連結學校原始公告。頁面說明須將答案抄寫至紙本答案紙投入學務處徵答箱；其他學校可參考照片與小卡進行觀察和比較。",
+    "url": "https://cagoooo.github.io/ocean-detective-quiz/",
+    "icon": "BookOpen",
+    "category": "interactive",
+    "previewUrl": "/previews/tool_145.webp",
+    "ogPreviewUrl": "/previews/og/tool_145.webp",
+    "tags": [
+      "海洋教育",
+      "海鮮辨識",
+      "觀察比較",
+      "圖片題",
+      "辨識小卡",
+      "自然科學",
+      "食魚教育",
+      "互動學習",
+      "有獎徵答",
+      "國小"
+    ],
+    "audienceFit": {
+      "audiences": [
+        "teacher",
+        "student"
+      ],
+      "schoolLevels": [
+        "elementary"
+      ],
+      "teacherRoles": [
+        "homeroom",
+        "subject",
+        "admin"
+      ],
+      "painPoints": [
+        "creative-learning",
+        "classroom-management",
+        "event-management"
+      ],
+      "priority": 70,
+      "reasons": {
+        "teacher": "以五種海鮮照片、辨識口訣和圖片題，引導學生觀察外形並比較差異。",
+        "student": "先看海鮮照片和辨識小卡，再選出五題答案，並用答案小抄整理想法。",
+        "homeroom": "導師可以帶全班觀察照片，讓孩子說出選答案的線索。",
+        "subject": "自然或海洋教育課可利用小卡比較身體形狀、花紋和鰭。",
+        "admin": "活動承辦人員可參考海報、辨識小卡與紙本徵答結合的呈現方式。"
+      }
+    },
+    "addedAt": "2026-12-02T04:18:58.406831Z"
   }
 ]

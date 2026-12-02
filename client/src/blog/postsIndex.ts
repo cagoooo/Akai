@@ -15,6 +15,25 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "ocean-detective-145-seafood-observation",
+    "title": "#145 海洋小偵探：從五張照片找線索，看看誰是誰",
+    "excerpt": "小管、花枝、軟絲、透抽和章魚怎麼分？從照片、辨識口訣和五道題目出發，練習觀察與比較。",
+    "publishedAt": "2026-12-02",
+    "readingMinutes": 4,
+    "tags": [
+      "海洋教育",
+      "海鮮辨識",
+      "觀察比較",
+      "自然科學",
+      "互動學習"
+    ],
+    "toolIds": [
+      145
+    ],
+    "coverEmoji": "🔎",
+    "coverColor": "blue"
+  },
+  {
     "slug": "smes-contest-results-144-honor-board",
     "title": "#144 石門國小競賽榮譽榜：成績分好幾天出爐，也能一項一項放上網、名字還先遮好",
     "excerpt": "把校內語文競賽的得獎名單做成牛皮紙書卷風的公告網站：國語文、本土語文、英語文分區排，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，部署前自動檢查有沒有漏遮。",
