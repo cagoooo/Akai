@@ -2729,7 +2729,7 @@ PIRLS（Progress in International Reading Literacy Study）是國際閱讀素養
 
 **功能 E：三層成本護欄**
 - Cloudflare Turnstile 無感人機驗證
-- **每人每小時最多出題 5 次**
+- **教師登入後每日出題額度（以介面顯示為準）**
 - Cloud Functions 最多 10 個執行個體
 
 ## 2026 年 11 月新增：Chrome 擴充套件「PIRLS 閱讀題組小幫手」
@@ -4445,7 +4445,7 @@ const POST_20: BlogPost = {
 - **純前端單檔 HTML**（17,805 字元）
 - **Tailwind CSS**（\`cdn.tailwindcss.com\`）
 - **無後端、無 LLM、無 Web Audio**
-- 部署：\`smes.tyc.edu.tw/smes_html/typeEN.html\`
+- 部署：\`web.smes.tyc.edu.tw/smes_html/typeEN.html\`
 - 對應 GitHub repo 是後來搬到 GitHub 的 \`cagoooo/typeEN\` 版本
 
 ## 「手指提示」這個設計太重要
