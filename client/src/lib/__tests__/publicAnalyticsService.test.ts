@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as randomId from '../randomId';
 const mocks = vi.hoisted(() => ({ ready: vi.fn(), auth: vi.fn(), signedOut: vi.fn(() => false), lastSignInError: vi.fn((): unknown => null), callable: vi.fn(), httpsCallable: vi.fn() }));
 vi.mock('../userInteraction', () => ({ userInteractionReady: Promise.resolve() }));
-vi.mock('@/lib/firebase', () => ({ default: {}, waitForAppCheck: mocks.ready }));
+vi.mock('@/lib/firebase', () => ({ default: {}, auth: { currentUser: { uid: 'test' } }, waitForAppCheck: mocks.ready }));
 vi.mock('@/lib/authService', () => ({ ensureSignedIn: mocks.auth, isSignedOutThisSession: mocks.signedOut, getLastAnonymousSignInError: mocks.lastSignInError }));
 vi.mock('firebase/functions', () => ({ getFunctions: vi.fn(() => ({})), httpsCallable: mocks.httpsCallable }));
 import { invokePublicAnalytics, TOKEN_UNAVAILABLE_CODE } from '../publicAnalyticsService';
@@ -61,9 +61,33 @@ describe('統計送出前的驗證', () => {
     mocks.callable.mockRejectedValue(unauthenticated());
     await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: TOKEN_UNAVAILABLE_CODE });
   });
+  it('被拒後刷新權杖並以同一事件識別碼重試一次', async () => {
+    const refresh = vi.fn().mockResolvedValue('token');
+    mocks.auth.mockResolvedValue({ uid: 'test', getIdToken: refresh });
+    mocks.callable.mockRejectedValueOnce(unauthenticated()).mockResolvedValueOnce({ data: { ok: true } });
+    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).resolves.toBe(true);
+    expect(refresh).toHaveBeenCalledWith(true);
+    expect(mocks.callable).toHaveBeenCalledTimes(2);
+    expect(mocks.callable.mock.calls[0][0]).toEqual(mocks.callable.mock.calls[1][0]);
+  });
   it('拿得到權杖卻仍被當成未登入：照原錯誤回報，不掩蓋真問題', async () => {
     mocks.auth.mockResolvedValue({ uid: 'test', getIdToken: vi.fn().mockResolvedValue('token') });
     mocks.callable.mockRejectedValue(unauthenticated());
     await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: 'functions/unauthenticated' });
+    expect(mocks.callable).toHaveBeenCalledTimes(2);
+  });
+  it('刷新期間切換帳號時不重送', async () => {
+    mocks.auth.mockResolvedValue({ uid: 'other-user', getIdToken: vi.fn().mockResolvedValue('token') });
+    mocks.callable.mockRejectedValue(unauthenticated());
+    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: 'functions/unauthenticated' });
+    expect(mocks.callable).toHaveBeenCalledTimes(1);
+  });
+  it('刷新期間主動登出時不重送', async () => {
+    mocks.auth.mockResolvedValue({ uid: 'test', getIdToken: vi.fn().mockResolvedValue('token') });
+    mocks.signedOut.mockReturnValue(true);
+    mocks.callable.mockRejectedValue(unauthenticated());
+    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: 'functions/unauthenticated' });
+    expect(mocks.callable).toHaveBeenCalledTimes(1);
+    mocks.signedOut.mockReturnValue(false);
   });
 });

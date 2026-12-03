@@ -5,7 +5,7 @@ import { userInteractionReady } from './userInteraction';
 /**
  * 網路剛斷又恢復時，Auth 換新權杖會失敗，callable 就不帶權杖送出、後端回 unauthenticated
  * （2026-11-14 JAVASCRIPT-REACT-2C：離線約 30 秒，「Error getting token result」後 recordPublicAnalytics 回 401）。
- * 此時改丟這個代碼，呼叫端歸為「連線中斷」；拿得到權杖卻仍被拒，代表真的有問題，照原錯誤回報。
+ * 此時改丟這個代碼，呼叫端歸為「連線中斷」；如能刷新權杖，同一身份可重試一次。
  */
 export const TOKEN_UNAVAILABLE_CODE = 'analytics/token-unavailable';
 
@@ -46,10 +46,15 @@ export async function invokePublicAnalytics(payload: Record<string, unknown>): P
     await callable({ ...payload, eventId });
   } catch (err) {
     if ((err as { code?: unknown } | null)?.code === 'functions/unauthenticated') {
-      const tokenAvailable = await user.getIdToken().then(() => true, () => false);
+      const tokenAvailable = await user.getIdToken(true).then(() => true, () => false);
       if (!tokenAvailable) {
         throw Object.assign(new Error('連線中斷，暫時取不到登入權杖'), { code: TOKEN_UNAVAILABLE_CODE });
       }
+      // 登出或切換帳號後不可把舊使用者的事件送到新身份。
+      if (isSignedOutThisSession() || firebaseModule.auth?.currentUser?.uid !== user.uid) throw err;
+      // 保留同一 eventId，後端去重；再次失敗時照實向呼叫端回報。
+      await callable({ ...payload, eventId });
+      return true;
     }
     throw err;
   }
