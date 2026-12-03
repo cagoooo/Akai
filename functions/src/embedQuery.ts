@@ -7,37 +7,40 @@
  *   3. 拿 query 走 Gemini Embedding (taskType=RETRIEVAL_QUERY)
  *   4. 回傳向量 → client 跟 tool-embeddings.json 算 cosine similarity → top 5
  *
- * 需要的金鑰名稱為 GEMINI_API_KEY，值存於 Firebase Secret Manager，
- * 以 firebase functions:secrets:set GEMINI_API_KEY 設定（依提示貼上值，不寫進程式或註解）
+ * 使用專用的 AKAI_SEARCH_GEMINI_API_KEY，值存於 Secret Manager。
  *
- * Rate limit: 用 Firebase Auth UID 做 per-user 限流，避免單一使用者爆 API
- * Free tier: 1500 RPM 對教師量很夠用
+ * Rate limit: 使用 Firebase Auth UID 與 Firestore 跨執行個體限流。
  */
 
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { defineSecret } from "firebase-functions/params";
 import axios from "axios";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
+import { createHash } from "node:crypto";
 
-const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
+const GEMINI_API_KEY = defineSecret("AKAI_SEARCH_GEMINI_API_KEY");
 
 const MODEL = "gemini-embedding-001";
 const OUTPUT_DIM = 768; // 與 generate-tool-embeddings.mjs 同維度
 
-// 簡易 per-uid rate limit（記憶體版，function instance 內共享）
-const requestLog = new Map<string, number[]>();
 const MAX_REQUESTS_PER_MIN = 20; // 每使用者每分鐘最多 20 次（搜尋 debounced 500ms，正常人用不到）
 const WINDOW_MS = 60 * 1000;
 
-function checkRateLimit(uid: string): boolean {
+async function checkRateLimit(uid: string): Promise<boolean> {
     const now = Date.now();
-    const log = requestLog.get(uid) || [];
-    // 清掉超過 1 分鐘的紀錄
-    const recent = log.filter((ts) => now - ts < WINDOW_MS);
-    if (recent.length >= MAX_REQUESTS_PER_MIN) return false;
-    recent.push(now);
-    requestLog.set(uid, recent);
-    return true;
+    const ref = getFirestore().collection("_semanticSearchRateLimits")
+        .doc(createHash("sha256").update(uid).digest("hex"));
+    return getFirestore().runTransaction(async (tx) => {
+        const snapshot = await tx.get(ref);
+        const data = snapshot.data();
+        const start = typeof data?.startedAt === "number" ? data.startedAt : 0;
+        const active = now >= start && now - start < WINDOW_MS;
+        const count = active && typeof data?.count === "number" ? data.count : 0;
+        if (count >= MAX_REQUESTS_PER_MIN) return false;
+        tx.set(ref, { startedAt: active ? start : now, count: count + 1,
+            expiresAt: Timestamp.fromMillis(now + WINDOW_MS * 2) });
+        return true;
+    });
 }
 
 export const embedQuery = onCall(
@@ -59,7 +62,8 @@ export const embedQuery = onCall(
         }
 
         // ── 2. 速率限制 ──
-        if (!checkRateLimit(uid)) {
+        if (!await checkRateLimit(uid)) {
+            console.warn("[embedQuery] rate limit reached");
             throw new HttpsError(
                 "resource-exhausted",
                 "請稍等 1 分鐘後再試（每分鐘上限 20 次）",

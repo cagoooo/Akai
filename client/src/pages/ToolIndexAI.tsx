@@ -424,6 +424,12 @@ export function ToolIndexAI() {
             </div>
           )}
 
+          {searchMode === 'semantic' && (
+            <p style={{ fontSize: 12, color: tokens.muted2, marginTop: 8 }}>
+              語意搜尋使用免費 AI 額度，每位使用者每分鐘最多 20 次；請勿輸入學生個資或其他敏感資訊。
+            </p>
+          )}
+
           {/* 範例 query chips */}
           <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             <span style={{ fontSize: 11, color: tokens.muted2, fontWeight: 700, alignSelf: 'center' }}>

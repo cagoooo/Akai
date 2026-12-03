@@ -9,8 +9,7 @@ initializeApp();
 export { dailySnapshot, restoreFromSnapshot } from "./dailySnapshot";
 
 // 🆕 v3.6.36: Gemini Embedding 語意搜尋（給 #100 工具索引神器升級用）
-// 執行時需要的金鑰名稱為 GEMINI_API_KEY（值存於 Firebase Secret Manager，設定方式見 embedQuery.ts 檔頭）
-// 部署：firebase functions:secrets:set GEMINI_API_KEY && firebase deploy --only functions:embedQuery
+// 語意搜尋使用獨立的 AKAI_SEARCH_GEMINI_API_KEY，不影響其他服務的金鑰。
 export { embedQuery } from "./embedQuery";
 
 // 🆕 v3.6.53: Anonymous Auth health check（防 Identity Toolkit anonymous provider 漂移被關）
