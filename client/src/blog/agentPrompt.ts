@@ -66,7 +66,9 @@ interface DeployContext {
 const DEPLOY_GUIDES: Record<number, (ctx: DeployContext) => string> = {
   141: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「iPad 電量監控站」套用成我們學校的版本
 
-我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」套用到我們學校：每 15 分鐘自動從 Jamf Pro 讀取全校 iPad 電量，找出充電線可能有問題的平板，整理成網頁，必要時推播到 Google Chat。
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」套用到我們學校：每 30 分鐘自動從 Jamf Pro 讀取全校 iPad 電量，找出充電線可能有問題的平板，整理成網頁，必要時推播到 Google Chat。
+電量紀錄最多保留 14 天且不超過 80 筆；選用主動回報時預設每 30 分鐘送出一次清查要求。
+
 這個作品已經整理成給別校套用的開源範本（MIT 授權）。**請照原作品的設定方式套用，不要重寫程式，也不要先提改良方向**；想調整功能，等我們學校的版本上線、用過一陣子再說。
 
 ## 參考作品
@@ -103,13 +105,13 @@ GitHub 免費帳號的網頁是公開的，網頁會顯示 Jamf 的裝置名稱�
 用原作品的「Use this template」建立新的 Public repo（名稱可沿用 \`ipad-battery-monitor\`），不要用 Fork，也不要修改原作者的 repo。能在我的電腦執行指令的話，可以用 \`gh repo create <我的帳號>/ipad-battery-monitor --template cagoooo/ipad-battery-monitor --public --clone\`。剛建立時如果自動跑了一次失敗，是因為還沒放帳密，先不用處理。
 
 4. **在 Jamf 建立唯讀的 API 帳號**：
-帶我到 Jamf Pro「設定 → 系統 → API 角色與用戶端」：建一個角色，勾「讀取行動裝置」；要用「每小時請平板回報」再加傳送清查要求的權限（名稱以畫面為準，可以搜尋 Inventory）。再建用戶端、套用角色、啟用、產生用戶端密碼。這一步由我自己在 Jamf 畫面操作，你負責說明。
+帶我到 Jamf Pro「設定 → 系統 → API 角色與用戶端」：建一個角色，勾「讀取行動裝置」；要用「每 30 分鐘請平板回報（選用）」再加傳送清查要求的權限（名稱以畫面為準，可以搜尋 Inventory）。再建用戶端、套用角色、啟用、產生用戶端密碼。這一步由我自己在 Jamf 畫面操作，你負責說明。
 如果設定裡找不到「API 角色與用戶端」：由教育部／教育局統一建置的學校 Jamf，學校的管理帳號通常沒有這個權限（原作者學校就是這樣）。這時兩條路讓我選：先用學校的管理帳號密碼（原作者學校目前的做法），或請教育局的 Jamf 管理者幫學校建一個只能「讀取行動裝置、傳送清查要求」的 API 用戶端。用戶端方式程式有支援，但原作者還沒實際用過；兩種都設定時會先用用戶端，失敗自動改用帳號密碼。
 
 5. **把機密放進 GitHub 保險箱（Secrets）**：
 需要的名稱：\`JAMF_URL\`、\`JAMF_CLIENT_ID\`、\`JAMF_CLIENT_SECRET\`（沒有用戶端時改用 \`JAMF_USER\`、\`JAMF_PASSWORD\`），推播再加 \`GCHAT_WEBHOOK\`。
 **請不要叫我把密碼貼到對話裡**：請我自己到 repo 的 Settings → Secrets and variables → Actions 貼上，或在我自己的終端機執行 \`gh secret set JAMF_CLIENT_SECRET\`，等它提示時由我輸入。
-要「每小時請平板回報」的話，在同一頁的 Variables 新增 \`JAMF_SEND_UPDATE_INVENTORY\`，值填 \`1\`。
+要「每 30 分鐘請平板回報（選用）」的話，在同一頁的 Variables 新增 \`JAMF_SEND_UPDATE_INVENTORY\`，值填 \`1\`。
 
 6. **改 config.json（唯一要改的設定檔）**：
 - \`school\` 換成我們的校名和處室，網頁標題和頁尾會自動跟著換。
@@ -119,19 +121,19 @@ GitHub 免費帳號的網頁是公開的，網頁會顯示 Jamf 的裝置名稱�
 - 不要改 \`scripts/\`、\`site/\`、\`.github/\` 裡的程式。
 
 7. **開網頁發布、第一次執行**：
-Settings → Pages → Source 選 **GitHub Actions**。接著到 Actions 分頁執行「iPad 電量監控（每 15 分鐘）」→ Run workflow（或 \`gh workflow run monitor.yml\`）。變紅色叉叉時，用 \`gh run view <編號> --log-failed\` 看原因，用白話告訴我是哪一步、怎麼修；最常見的是 Jamf 網址或帳密打錯、Pages 沒開。
+Settings → Pages → Source 選 **GitHub Actions**。接著到 Actions 分頁執行「iPad 電量監控（每 30 分鐘）」→ Run workflow，首次架站且尚無資料檔時，勾選 \`initialize_history\` 建立空白紀錄（或 \`gh workflow run monitor.yml -f initialize_history=true\`）。只有資料檔回應 404 才會建立空白紀錄；其他讀取失敗會停止更新以保護既有資料。變紅色叉叉時，用 \`gh run view <編號> --log-failed\` 看原因，用白話告訴我是哪一步、怎麼修；最常見的是 Jamf 網址或帳密打錯、Pages 沒開。
 
 8. **一起檢查分車結果**：
 打開 \`https://<我的帳號>.github.io/<專案名稱>/\`，請我確認：平板總數跟 Jamf 差不多、每台車都分對、「其他」裡沒有應該分到車上的平板。分錯就回到第 6 步調整 \`config.json\`，推上去會自動重新產生。
 
 9. **（選用）Google Chat 推播**：
-在 Google Chat 建聊天室 → 應用程式與整合 → Webhook → 新增，網址由我自己存成 Secret \`GCHAT_WEBHOOK\`。之後學生機出現「電量危險、半夜沒充飽、連續低電量」才會推播，同一個問題不會每小時重複通知。
+在 Google Chat 建聊天室 → 應用程式與整合 → Webhook → 新增，網址由我自己存成 Secret \`GCHAT_WEBHOOK\`。之後學生機出現「電量危險、半夜沒充飽、連續低電量」才會推播，同一個問題不會因定期回報而重複通知。
 
 10. **（建議）用 Google Apps Script 當鬧鐘**：
 GitHub 內建排程常延遲好幾個小時，照 README 步驟 8 設定：建 Fine-grained token（只選這個 repo，Actions 設 Read and write）；新增 Apps Script，貼上 \`gas/Code.gs\`，把第一行的 \`REPO\` 改成「我的帳號/專案名稱」；token 由我自己存進「指令碼屬性」\`GITHUB_TOKEN\`；執行 \`setup\`，授權畫面由我自己按允許。
 
 11. **確認真的在自動跑**：
-設定好 30 分鐘後，請我看 Actions 是否大約每 15 分鐘有一次綠色勾勾、網頁上的「資料更新於」時間有沒有跟著變，都正常才算完成。
+設定 Apps Script 鬧鐘後，請我看 Actions 是否大約每 30 分鐘有一次綠色勾勾、網頁上的「資料更新於」時間有沒有跟著變，都正常才算完成。
 
 ## 授權與致謝
 

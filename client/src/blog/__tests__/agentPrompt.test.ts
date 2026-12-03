@@ -142,7 +142,7 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
   const monitor = {
     id: 141,
     title: 'iPad 電量監控站｜Jamf 充電車自動巡查',
-    description: '每 15 分鐘自動讀取 Jamf 的全校 iPad 電量。',
+    description: '每 30 分鐘自動讀取 Jamf 的全校 iPad 電量。',
     url: 'https://cagoooo.github.io/ipad-battery-monitor/',
     tags: ['Jamf', 'iPad'],
   };
@@ -170,6 +170,15 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
   it('學校 Jamf 由教育局統一管理、看不到 API 設定時有替代做法', () => {
     expect(prompt).toContain('找不到「API 角色與用戶端」');
     expect(prompt).toContain('請教育局的 Jamf 管理者');
+  });
+
+  it('使用目前的排程與首次初始化保護', () => {
+    expect(prompt).toContain('每 30 分鐘');
+    expect(prompt).not.toContain('每 15 分鐘');
+    expect(prompt).toContain('最多保留 14 天且不超過 80 筆');
+    expect(prompt).toContain('initialize_history');
+    expect(prompt).toContain('只有資料檔回應 404');
+    expect(prompt).toContain('其他讀取失敗會停止更新');
   });
 
   it('附原始碼、設定說明與工具介紹頁', () => {
