@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "hanzi-practice-147-stroke-order-worksheet",
+    "title": "#147 生字學習站：貼上這一課的生字，筆順動畫、描寫和田字格練習卷一次到位",
+    "excerpt": "老師把這一課的生字貼上，就有筆順動畫可以投影、學生用手指描寫會提醒筆順，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。",
+    "publishedAt": "2026-12-03",
+    "readingMinutes": 5,
+    "tags": [
+      "生字",
+      "筆順",
+      "田字格",
+      "練習卷",
+      "國語"
+    ],
+    "toolIds": [
+      147,
+      55,
+      71
+    ],
+    "coverEmoji": "✏️",
+    "coverColor": "orange"
+  },
+  {
     "slug": "ai-essay-grader-146-copy-first-then-grade",
     "title": "#146 AI 作文批閱助教（試用版）：先叫 AI「照抄」再批改，學生的錯字才不會被偷偷改對",
     "excerpt": "阿凱老師個人製作的試用版小工具：把手寫直書作文拍照上傳，AI 先逐格照抄、再只看文字批改，每一處修正都框出原稿位置，由老師決定採用或略過。老師用自己的免費 Gemini 金鑰，試試 AI 批改的品質。",

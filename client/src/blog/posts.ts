@@ -15890,7 +15890,81 @@ const POST_146: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_147: BlogPost = {
+  slug: 'hanzi-practice-147-stroke-order-worksheet',
+  title: '#147 生字學習站：貼上這一課的生字，筆順動畫、描寫和田字格練習卷一次到位',
+  excerpt:
+    '老師把這一課的生字貼上，就有筆順動畫可以投影、學生用手指描寫會提醒筆順，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。',
+  publishedAt: '2026-12-03',
+  readingMinutes: 5,
+  tags: ['生字', '筆順', '田字格', '練習卷', '國語'],
+  toolIds: [147, 55, 71],
+  coverEmoji: '✏️',
+  coverColor: 'orange',
+  body: `## 每一課的生字，老師都要再做一次
+
+國小國語課，每一課都有一排生字。上課要示範筆順，學生要練寫，回家還要一張練習卷。老師常見的做法是：黑板上一筆一筆寫給全班看、找出版社附的光碟播筆順，再用文書軟體一格一格排田字格，把範字和描紅字貼進去。
+
+一課做一次還好，可是一學期十幾課、每課十個左右的生字，光是排練習卷就很花時間；而且出版社的光碟和電子書，不一定在每間教室、每台平板上都打得開。
+
+我想要的很簡單：**把這一課的生字貼上去，示範、練習、練習卷就全部好了。**
+
+## #147 怎麼解？
+
+**貼上生字就開始**：選課本版本（康軒、南一、翰林或自訂）、年級學期、課次，再把生字貼進去。空白和標點會自動略過，重複的字只留一個。
+
+**筆順動畫**：每個字可以整個播放，也可以按「一筆一筆看」，適合投影時讓全班跟著空書。旁邊有筆順分解小格，正在寫的那一筆用紅色標出，部首也另外上色，講解字形結構時很好用。
+
+**描寫練習會提醒筆順**：學生用手指、觸控筆或滑鼠在田字格裡寫，筆順錯了當場提醒，連錯 3 次會出現提示，全部寫對的字得到一顆星星。描紅底可以打開或關掉，先描再默寫。
+
+**查字**：一鍵連到教育部國語辭典查讀音、部首、造詞，也連到教育部筆順學習網對照標準筆順。
+
+**田字格練習卷**：每個字一格黑色範字，接著幾格淺灰描紅、幾格空白，格數自己調。格子有田字格、米字格、方格三種，大小有 16、18、21 公釐（低年級用大格），還能在每個字上方附筆順分解。卷頭可以加班級、座號、姓名欄，列印時選「另存為 PDF」就能存檔或上傳到 Classroom。
+
+**存清單、分享連結**：輸入好的一課可以存成清單，下次打開就在旁邊；按「複製分享連結」，連結裡就帶著這一課的生字，貼到 LINE 群組或 Classroom，學生和家長點開就是同一課。
+
+## 先說清楚：筆順資料的限制
+
+筆順動畫和描寫判斷用的是開放資料 Hanzi Writer（Make Me a Hanzi）。這份資料的筆順依據和台灣教育部標準不完全相同，**少數字的筆順會不一樣**。所以網站最上方放了提醒：教學請以教育部筆順學習網為準。發現哪個字不同，可以在「查字」分頁按「回報筆順」，我再逐字修正。
+
+另外，網站不附出版社的生字表（那是出版社的內容），由老師自己貼上這一課的字。這也是為什麼它三個版本都能用：老師手上是哪一版，就貼哪一版的字。
+
+## 真實技術棧
+
+- 單一 HTML 網頁，部署在 GitHub Pages，不用登入
+- 筆順動畫與手寫筆順判斷：Hanzi Writer
+- 練習卷直接用網頁列印排版成 A4，字形用筆順資料畫成向量圖，印出來不會糊
+- 清單和星星只存在使用者自己的瀏覽器，不收集任何資料
+
+## 教學情境示例
+
+以下是設計時設想的使用方式，不是已發生的課堂紀錄：
+
+- **新課導讀**：投影筆順動畫，按「一筆一筆看」，全班跟著空書；講到部首時，紅色的部首剛好可以停下來說明。
+- **平板練習**：分享連結丟到班級群組，學生在平板上描寫，先開描紅底，寫熟了關掉描紅再寫一次，拿到星星的字就過關。
+- **回家功課**：同一課直接印田字格練習卷，低年級用 21 公釐大格、多兩格描紅；中年級改 18 公釐、多幾格空白。
+
+## 配對工具推薦
+
+- [#55 ㄅㄆㄇ注音大挑戰](https://cagoooo.github.io/zhuyin/)：低年級先把注音練熟，再接著學生字
+- [#71 成語填空大挑戰](https://cagoooo.github.io/typeTC/)：中高年級學完生字，用成語練詞語運用
+- [#147 生字學習站](https://cagoooo.github.io/hanzi-practice/)：本篇主角
+
+## 適用對象
+
+- 國小導師：國語課示範筆順、出回家練習卷
+- 國語科任與補救教學老師：依各班版本存好每一課的清單，重複使用
+- 國小學生：在平板上自己看筆順、描寫練習
+
+## 想試試？
+
+→ [前往 #147 生字學習站](https://cagoooo.github.io/hanzi-practice/)
+
+下一課要教的生字，現在就貼上去試試看：先看一次筆順動畫，再印一張練習卷，比對一下比你平常排版快了多少。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

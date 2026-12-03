@@ -741,6 +741,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/147/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1477,6 +1482,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/ai-essay-grader-146-copy-first-then-grade/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/hanzi-practice-147-stroke-order-worksheet/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

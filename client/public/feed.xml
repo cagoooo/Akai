@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 146+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 147+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Wed, 02 Dec 2026 12:08:52 GMT</pubDate>
-    <lastBuildDate>Thu, 03 Dec 2026 01:40:08 GMT</lastBuildDate>
+    <pubDate>Thu, 03 Dec 2026 04:31:28 GMT</pubDate>
+    <lastBuildDate>Thu, 03 Dec 2026 04:33:52 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：生字學習站｜筆順動畫＋描寫偵測＋田字格練習卷</title>
+      <link>https://cagoooo.github.io/Akai/tool/147/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/147</guid>
+      <pubDate>Thu, 03 Dec 2026 04:31:28 GMT</pubDate>
+      <description>老師貼上這一課的生字，就有筆順動畫、用手指描寫的筆順偵測，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。</description>
+      <category>生字</category>
+      <category>筆順</category>
+      <category>筆順動畫</category>
+      <category>描紅</category>
+      <category>田字格</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#147 生字學習站：貼上這一課的生字，筆順動畫、描寫和田字格練習卷一次到位</title>
+      <link>https://cagoooo.github.io/Akai/blog/hanzi-practice-147-stroke-order-worksheet/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/hanzi-practice-147-stroke-order-worksheet</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>老師把這一課的生字貼上，就有筆順動畫可以投影、學生用手指描寫會提醒筆順，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：AI 作文批閱助教（試用版）｜手寫直書作文拍照批改</title>
       <link>https://cagoooo.github.io/Akai/tool/146/</link>
@@ -309,27 +330,6 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/ccu-ai-workshop-133-one-photo-whole-lesson</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
       <description>為中正大學師培中心準備的 AI 數位教學工作坊，72 頁簡報從一張課本照片開始，把助教守則存成 Gemini 技能，再走到教學駕駛艙、概念動畫與找出 AI 的錯誤；學員課前先填 AI 問卷，現場用手機丟文字雲、投票、送彈幕，還能跟著講師同步翻頁。</description>
-      <category>blog</category>
-      <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：輔導紀錄小幫手</title>
-      <link>https://cagoooo.github.io/Akai/tool/132/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/132</guid>
-      <pubDate>Tue, 20 Oct 2026 08:31:54 GMT</pubDate>
-      <description>把老師口語、零散的描述或點選的狀況標籤，整理成「輔導內容重點＋聯繫內容」兩段正式輔導紀錄，一鍵複製到校務系統；學生姓名送出前自動換成代號，也能用座號批次補登。</description>
-      <category>輔導紀錄</category>
-      <category>校務系統登錄</category>
-      <category>去識別化</category>
-      <category>批次補登</category>
-      <category>座號制</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#132 從「他推了同學一把」到正式紀錄：姓名先換代號，再請 AI 幫忙寫</title>
-      <link>https://cagoooo.github.io/Akai/blog/counseling-record-132-deidentified-writing/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/counseling-record-132-deidentified-writing</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-      <description>輔導紀錄最難的不是記得發生什麼，而是改寫成能登錄的正式文字。#132 把口語描述或狀況標籤整理成兩段紀錄，送出前先把姓名換成代號，期末還能用座號批次補登。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
