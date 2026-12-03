@@ -1153,16 +1153,15 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "comment-7-ai-positive-language",
-    "title": "#7 點石成金蜂：勾 450+ 成語標籤 → AI 同時生成 12 種風格段落 + 二階段微調 + 全校共享 API Key 的單向轉換神器",
-    "excerpt": "#7 不是「直覺評語 → AI 優化」 — 真實流程是「老師從 450+ 成語詞庫勾學生特質標籤 → AI 把標籤串成段落」。12 種寫作風格同時並列生成（不是單一）、CommentAdjuster 二階段縮 / 擴 / 換說法 + 5 級語氣滑桿、全校共享 API Key（阿凱自掏腰包）、繁中強制條款源於 v2.6.2 簡體字事故。",
+    "title": "#7 點石成金：協助老師整理學生評語",
+    "excerpt": "點石成金是協助教師撰寫學生評語的工具。從觀察到的事實出發，整理成清楚、具體且尊重學生的文字，最後仍由老師檢查與調整。",
     "publishedAt": "2026-05-21",
-    "readingMinutes": 5,
+    "readingMinutes": 3,
     "tags": [
       "期末評語",
-      "Gemini 2.5 Flash",
-      "成語標籤",
-      "12 種風格",
-      "石門共享 Key"
+      "正向表述",
+      "教師工具",
+      "親師溝通"
     ],
     "toolIds": [
       7,
@@ -1471,7 +1470,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "mbti-97-campus-adventure-rpg",
     "title": "#97 MBTI 校園奇遇記：用 47 個 RPG 場景偷偷塞 SDG 多元議題的人格測驗",
-    "excerpt": "#97 MBTI 校園奇遇記不是傳統勾選題 MBTI 測驗，是 47 個校園 RPG 場景 + 12 個多元背景 NPC（客家、新住民、同志家庭、原住民…）+ 16 個結局頁。一鍵 fork 模板讓其他學校 3 分鐘自架。",
+    "excerpt": "#97 MBTI 校園奇遇記不是傳統勾選題 MBTI 測驗，是 47 個校園 RPG 場景 + 12 個多元背景 NPC（客家、新住民、同志家庭、原住民…）+ 16 個結局頁。另提供開源專案供有需要的學校參考。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
     "tags": [
