@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "message-gemini-skill-149-parent-reply",
+    "title": "#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫",
+    "excerpt": "「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。",
+    "publishedAt": "2026-12-04",
+    "readingMinutes": 5,
+    "tags": [
+      "Gemini 技能",
+      "教師回覆小幫手",
+      "親師溝通",
+      "LINE 截圖",
+      "個資遮蔽"
+    ],
+    "toolIds": [
+      149,
+      89,
+      148
+    ],
+    "coverEmoji": "💬",
+    "coverColor": "blue"
+  },
+  {
     "slug": "photopoet-gemini-skill-148-poem-card",
     "title": "#148 每天 3 首不夠寫？把「點亮詩意」裝進自己的 Gemini，照片寫詩、早安長輩圖繼續做",
     "excerpt": "「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。",

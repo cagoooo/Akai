@@ -7,7 +7,7 @@
  * - Stale While Revalidate: 圖片
  */
 
-const CACHE_VERSION = 'v3.6.301-acc2a26f-202612040826';
+const CACHE_VERSION = 'v3.6.302-7ace8632-202612041137';
 // 🏘️ cagoooo.github.io 底下的所有工具共用同一個快取空間（Cache Storage 以網域為單位），
 // 清快取時只能動 Akai 自己的快取，不可刪到其他工具的（v3.6.226 修正）
 const CACHE_PREFIX = 'akai-';

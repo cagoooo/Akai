@@ -16042,7 +16042,84 @@ const POST_148: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_149: BlogPost = {
+  slug: 'message-gemini-skill-149-parent-reply',
+  title: '#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫',
+  excerpt:
+    '「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。',
+  publishedAt: '2026-12-04',
+  readingMinutes: 5,
+  tags: ['Gemini 技能', '教師回覆小幫手', '親師溝通', 'LINE 截圖', '個資遮蔽'],
+  toolIds: [149, 89, 148],
+  coverEmoji: '💬',
+  coverColor: 'blue',
+  body: `## 回完第 2 位家長，微調一下就到上限了
+
+「教師回覆小幫手 Pro版」讓老師貼上家長訊息或 LINE 對話截圖、挑好情境與語氣，就能快速起草回覆。為了避免共用 API 額度被快速耗盡，原網站自 2026-11-19 起將每人每天的 AI 呼叫次數調整為 3 次（含產生回覆與 4 個調整按鈕各算 1 次）。
+
+但教學現場的家長訊息常常一口氣來好幾則：先處理一件下課碰撞、再回一位詢問活動細節的家長，只要多按一次「再溫和一點」，當天的 3 次額度就用完了。與其讓老師停下來等到隔天午夜，不如把這整套親師回覆的寫作規則做成技能包，交給老師自己的 Gemini 免費額度去跑。
+
+## #149 怎麼解？
+
+**把原網站的完整產出流程裝進技能檔** — 下載 \`message-skill.zip\`，裡面的 \`SKILL.md\` 與 3 份參考檔完整還原原網站規則：涵蓋孩童受傷、嚴重衝突、回應不理性訊息、學業問題、行為問題、家長正面回饋、家長要求會面、缺交作業、活動詢問、健康問題、一般詢問與其他共 **12 種親師情境**。
+
+**長度與語氣精準對應** — 保留 3 種長度（簡短 1–2 句不超過 60 字、標準 120–250 字、完整 300–500 字）與 5 級語氣（極正式、正式、平衡、親切、非常親切），寫作時維持台灣校園慣用詞彙。
+
+**現場老師本人視角與署名鐵律** — 明確要求以任教老師本人視角撰寫。只要在對話開頭或設定裡提過老師姓名，結尾就以「○○老師 敬上」署名；沒提供姓名時則省略署名，不自稱「教師助理」「AI 助手」或「小幫手」。
+
+**支援 LINE 截圖＋4 鍵一鍵微調** — 老師可以直接上傳對話截圖省去重打字；每次產出回覆後，技能會固定附上 1 到 4 號快捷選項（再溫和一點、再正式一點、縮短、加更多細節），直接回數字就能在原稿上調整。
+
+**下載同時自動跳轉安裝頁** — 按下「下載技能檔並開啟 Gemini 技能頁」的同一次點擊，除了下載 \`message-skill.zip\`，還會同步開啟新分頁直達 \`https://gemini.google.com/customize/skills\` 並顯示步驟提示，不必自己翻選單找入口。
+
+**免額度指令組裝器（含個資檢查）** — 習慣原網站的表單與滑桿操作，或想在貼到 AI 前先保護隱私？網站內建純瀏覽器運作的指令組裝器：可勾選 12 情境、長度、語氣滑桿並把學校、老師署名、年級存進本機瀏覽器；貼上家長訊息時會即時偵測身分證字號、手機號碼、信用卡號與 Email，提供「一鍵自動遮蔽」再複製送出。
+
+## 安裝只要三步
+
+1. 點網站的「下載技能檔並開啟 Gemini 技能頁」，取得 \`message-skill.zip\`（不用解壓縮），同時新分頁會直達 Gemini 技能頁。
+2. 用電腦在技能頁依序點 Create（建立）→ Upload（上傳）→ 選擇剛剛的 zip → Upload → Create。
+3. 在 Gemini 對話框輸入 \`/\`（新版為 \`@\`）選擇 \`teacher-parent-reply-pro\`，貼上家長訊息或上傳 LINE 截圖即可開始。
+
+要先知道的限制：依 Google 官方說明，Gemini 技能目前只開放給 18 歲以上的個人 Google 帳號（@gmail.com），學校帳號尚未開放，且上傳技能需在電腦網頁版進行（裝好後手機也能呼叫）。如果目前帳號還沒有技能選單，網站提供「複製完整指令（免裝技能直接貼）」與「一鍵複製整份技能說明」，貼到新對話開頭同樣能用。
+
+## 真實技術棧
+
+- 技能包：\`SKILL.md\` 置於壓縮檔頂層，附 \`references/scenarios.md\`、\`tone-and-length.md\`、\`privacy-and-signoff.md\` 3 份參考檔
+- 網站：Vite＋TypeScript 純前端，GitHub Pages 部署
+- 指令組裝與個資偵測：純瀏覽器端正則比對與 \`localStorage\` 儲存常用設定
+- 網站本身不呼叫任何 AI、不需登入、不收集家長訊息；原網站 #89 亦已同步加上每日 3 次用完後的引導卡片連往本站
+
+## 教學情境（情境示例）
+
+以下是依工具功能設想的使用方式，不是已發生的現場紀錄。
+
+**導師：面對措辭急切的家長截圖** — 傍晚收到家長長篇 LINE 訊息反映班上同學摩擦，先用指令組裝器貼上文字確認沒有誤含電話號碼，接著把截圖丟進裝好技能的 Gemini，選「嚴重衝突」與「完整、正式語氣」起草回覆，再回一個「1」微調成「再溫和一點」，確認無誤後再送出。
+
+**科任老師：跨班提醒缺交作業** — 在指令組裝器預先存好自己的老師姓名與科別備註，遇到不同班級的作業缺交時，切換年級與簡短／標準長度，迅速組出語氣一致且不帶指責感的提醒訊息。
+
+**行政同仁：校務活動詢問與突發事件說明** — 學務或教務處收到家長來訊詢問活動時間、服裝或請假流程時，透過技能條列重點資訊；若涉及較正式的說明，切換至「正式／極正式」語氣並於送出前由主管複核。
+
+## 配對工具推薦
+
+- [#89 教師回覆小幫手 Pro版](https://cagoooo.github.io/Message/)：原本的網頁版工具，點選即用並附本機歷史紀錄，每人每天 3 次
+- [#148 把「點亮詩意」SKILLS 技能包裝進 Gemini](https://cagoooo.github.io/photopoet-skill/)：同系列的 Gemini 技能下載站，照片寫詩與早安長輩圖改用自己額度
+- [#149 本篇主角](https://cagoooo.github.io/message-skill/)
+
+## 適用對象
+
+- 「教師回覆小幫手 Pro版」每天 3 次額度不夠用的導師與科任老師
+- 需要頻繁處理親師 LINE 對話、希望直接丟截圖起草並連續微調語氣的老師
+- 重視個資遮蔽、不希望家長訊息經過第三方網站伺服器的教師與行政同仁
+- 學校帳號尚未開放技能功能、想靠免安裝完整指令在 Gemini 照樣起草回覆的老師
+
+## 想試試？
+
+→ [前往 #149 教師回覆小幫手 Gemini 技能](https://cagoooo.github.io/message-skill/)
+
+把技能裝進自己的 Gemini，下次傍晚同時收到好幾則家長訊息時，就不必再等隔天午夜重置額度了。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

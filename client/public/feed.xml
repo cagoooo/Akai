@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 148+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 149+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Fri, 04 Dec 2026 00:24:07 GMT</pubDate>
-    <lastBuildDate>Fri, 04 Dec 2026 00:26:29 GMT</lastBuildDate>
+    <pubDate>Fri, 04 Dec 2026 03:34:00 GMT</pubDate>
+    <lastBuildDate>Fri, 04 Dec 2026 03:37:35 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,18 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：把「教師回覆小幫手」SKILLS 技能包裝進 Gemini｜親師溝通・家長回覆</title>
+      <link>https://cagoooo.github.io/Akai/tool/149/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/149</guid>
+      <pubDate>Fri, 04 Dec 2026 03:34:00 GMT</pubDate>
+      <description>下載「教師回覆小幫手」的 Gemini 技能檔並自動跳轉安裝頁，用自己 Gemini 免費額度草擬親師回覆；完整保留 12 種情境、5 級語氣、3 種長度、LINE 截圖與 4 鍵微調，另附含個資遮蔽的免額度指令組裝器。</description>
+      <category>Gemini 技能</category>
+      <category>SKILLS</category>
+      <category>SKILL.md</category>
+      <category>教師回覆小幫手</category>
+      <category>親師溝通</category>
+    </item>
     <item>
       <title>🆕 新工具：把「點亮詩意」SKILLS 技能包裝進 Gemini｜照片寫詩・早安長輩圖</title>
       <link>https://cagoooo.github.io/Akai/tool/148/</link>
@@ -36,6 +48,15 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <description>「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫</title>
+      <link>https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -309,27 +330,6 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/moda-briefing-135-public-code-report</guid>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
       <description>從一人資訊組的需求、AI 協作開發，到 Fortify 初掃 40 筆中風險以上一路修到 0，再到錯誤通報與開源再利用。這份向數位發展部報告的簡報，把整段上架過程攤開來給你看。</description>
-      <category>blog</category>
-      <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：桃園市石門國小品牌群島</title>
-      <link>https://cagoooo.github.io/Akai/tool/134/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/134</guid>
-      <pubDate>Mon, 02 Nov 2026 13:39:44 GMT</pubDate>
-      <description>把石門國小「鱻鯉鰭源，石門活閱」閱讀品牌方案做成 12 座 3D 浮空島：逛島看課程與成果，查即時天氣、水庫水位和校園公告；孩子找小河馬、闖十二島閱讀挑戰，再到圖書館讀懂共讀書，分四段領證書。</description>
-      <category>品牌學校</category>
-      <category>閱讀教育</category>
-      <category>石門國小</category>
-      <category>3D 互動網站</category>
-      <category>浮空島</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#134 把一本品牌方案變成十二座浮空島：石門國小品牌群島</title>
-      <link>https://cagoooo.github.io/Akai/blog/smes-island-134-reading-brand-sky-city/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/smes-island-134-reading-brand-sky-city</guid>
-      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
-      <description>厚厚的品牌方案很用心，卻很少人從頭翻到尾。把它改寫成一座可以逛的 3D 天空之城，孩子找小河馬，家長看成果，老師看課程地圖。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
