@@ -10,14 +10,7 @@ import "./styles/blog-article.css";
 import { registerServiceWorker } from "./serviceWorkerRegistration"; // Added import
 import { initSentry, captureException, isAbortedRequestError, isEmptyRejectionReason, isInjectedUserScriptError, isRecaptchaScriptTimeout } from "./lib/sentry";
 import { shouldReportErrorToFirestore } from './lib/errorReporting';
-import { installStaleChunkRecovery, isChunkLoadError, removeLegacyHealParam } from './lib/chunkRecovery';
-
-// ── 🛟 PWA chunk 404 自動 self-heal ─────────────────────────────────
-// 場景：deploy 換新 chunk hash 後，舊分頁/舊 HTML 仍引用已被新 build 蓋掉的 chunk → 404
-// 策略：與 App / ErrorBoundary 共用 chunkRecovery 額度（每頁一次、每版兩次），
-//       保留 SW 與快取直接重新載入；HTML 走 Network First，重載即取得新版入口
-installStaleChunkRecovery();
-removeLegacyHealParam();
+import { isChunkLoadError } from './lib/chunkRecovery';
 
 // 最早初始化 Sentry（必須在 createRoot 前）
 initSentry();

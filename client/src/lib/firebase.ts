@@ -18,6 +18,7 @@ import {
   Auth,
 } from 'firebase/auth';
 import { isBrowserStorageAvailable } from './browserStorage';
+import { getFirestoreCacheMode } from './firestoreCacheLease';
 
 // 從環境變數讀取 Firebase 設定
 const firebaseConfig = {
@@ -74,10 +75,10 @@ if (hasValidConfig) {
     // 若次分頁查詢被後端拒絕（如匿名登入跨分頁同步延遲），主分頁 removeAndCleanupTarget 讀不到
     // queriesByTarget.get(targetId) 會丟 TypeError，接著整個 AsyncQueue 鎖死 b815 直到重新整理
     // （2026-11-30 JAVASCRIPT-REACT-3M～3P，iPhone Safari）。
-    // 改用單分頁模式後：第 1 個分頁維持 IndexedDB 離線快取，同時開啟的第 2 個分頁由 SDK 自動
-    // 降級為記憶體快取並獨立連線，不再跨分頁代送或互拖死，也一併消除租約交接與身分同步延遲。
+    // 新版分頁先用 Web Locks 協調：只有持鎖分頁啟用 IndexedDB，其餘分頁直接使用記憶體。
+    // 不支援 Web Locks 時維持原有 Firebase 單分頁行為，避免清除或接管既有離線資料。
     db = initializeFirestore(app, {
-      localCache: storageAvailable
+      localCache: storageAvailable && getFirestoreCacheMode() === 'persistent'
         ? persistentLocalCache({ tabManager: persistentSingleTabManager({ forceOwnership: false }) })
         : memoryLocalCache(),
     });
