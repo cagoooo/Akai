@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 149+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 150+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Fri, 04 Dec 2026 03:34:00 GMT</pubDate>
-    <lastBuildDate>Fri, 04 Dec 2026 03:37:35 GMT</lastBuildDate>
+    <pubDate>Fri, 04 Dec 2026 04:08:50 GMT</pubDate>
+    <lastBuildDate>Fri, 04 Dec 2026 04:09:44 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,18 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：教師備課技能包｜把教案規劃流程帶進 Gemini</title>
+      <link>https://cagoooo.github.io/Akai/tool/150/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/150</guid>
+      <pubDate>Fri, 04 Dec 2026 04:08:50 GMT</pubDate>
+      <description>下載教師備課 SKILL.md，開啟 Gemini 技能頁，讓 AI 助手依科目、年級與單元協助規劃十二項教案內容，並提供使用步驟與範例指令。</description>
+      <category>教師備課</category>
+      <category>教案設計</category>
+      <category>Gemini 技能</category>
+      <category>SKILL.md</category>
+      <category>AI 教案</category>
+    </item>
     <item>
       <title>🆕 新工具：把「教師回覆小幫手」SKILLS 技能包裝進 Gemini｜親師溝通・家長回覆</title>
       <link>https://cagoooo.github.io/Akai/tool/149/</link>
@@ -57,6 +69,15 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <description>「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#150 把備課流程帶進 AI 助手：教師備課技能包</title>
+      <link>https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -309,27 +330,6 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/pagamo-pirls-talk-136-article-to-question-set</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
       <description>這是阿凱老師為 PaGamO 教師社群線上分享（2026-12-11）準備的 16 頁互動簡報：用五個關卡講清楚怎麼用 PIRLS 閱讀題組小幫手，把網頁文章、截圖或 YouTube 影片變成四層次題組並一鍵送進 PaGamO，聽眾用手機參與文字雲與投票。</description>
-      <category>blog</category>
-      <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：公共程式平臺上架報告</title>
-      <link>https://cagoooo.github.io/Akai/tool/135/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/135</guid>
-      <pubDate>Tue, 03 Nov 2026 08:35:50 GMT</pubDate>
-      <description>石門國小資訊組長向數位發展部報告「科技教育創新專區」上架公共程式平臺的互動簡報：從一人資訊組的需求、AI 協作開發、Fortify 與 Mend 資安檢測，到錯誤通報、SEO／GEO 與開源再利用。</description>
-      <category>公共程式</category>
-      <category>數位發展部</category>
-      <category>資安檢測</category>
-      <category>Fortify</category>
-      <category>開源授權</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#135 一所小學的程式，送上公共程式平臺：二十分鐘講完三週的資安檢測</title>
-      <link>https://cagoooo.github.io/Akai/blog/moda-briefing-135-public-code-report/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/moda-briefing-135-public-code-report</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>從一人資訊組的需求、AI 協作開發，到 Fortify 初掃 40 筆中風險以上一路修到 0，再到錯誤通報與開源再利用。這份向數位發展部報告的簡報，把整段上架過程攤開來給你看。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>

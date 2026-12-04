@@ -6665,5 +6665,51 @@
       }
     },
     "addedAt": "2026-12-04T03:34:00.421Z"
+  },
+  {
+    "id": 150,
+    "title": "教師備課技能包｜把教案規劃流程帶進 Gemini",
+    "description": "下載教師備課 SKILL.md，開啟 Gemini 技能頁，讓 AI 助手依科目、年級與單元協助規劃十二項教案內容，並提供使用步驟與範例指令。",
+    "detailedDescription": "教師備課技能包將數位備課小幫手的教案規劃流程整理成 SKILL.md，讓老師下載後交給 Gemini 或支援技能的其他 AI 助手。下載時會嘗試自動開啟 Gemini 技能頁，網站也提供手動入口與安裝步驟。\n\n## 技能協助規劃什麼\n\n依教師提供的科目、年級、單元與需求，規劃學習目標、先備知識、教材教具、教學方法、三階段活動與時間、評量、差異化策略及跨領域連結等十二項教案內容。沒有指定時間時，技能建議以 40 分鐘規劃並標明假設；活動時間總和與課綱代碼應由老師核對。\n\n## 如何使用\n\n1. 在網站下載 SKILL.md，並開啟 Gemini 技能頁。\n2. 登入後在技能頁選「建立」與「上傳」，選擇下載的檔案；其他 AI 助手請依各自文件安裝。\n3. 描述科目、年級、單元與班級需求，也可複製網站的範例指令開始對話。\n\n本站提供技能檔與安裝引導，不直接呼叫 AI；教案由所使用的 AI 助手產生，其帳號、功能和額度限制依服務而定。是否能產出 Word 檔取決於所用工具。Gemini 技能需登入並符合服務條件，手機 App 目前不能上傳技能。教案內容與課綱代碼應由教師確認。",
+    "url": "https://cagoooo.github.io/prepare-skills/",
+    "icon": "BookOpen",
+    "category": "teaching",
+    "previewUrl": "/previews/tool_150.webp",
+    "ogPreviewUrl": "/previews/og/tool_150.webp",
+    "tags": [
+      "教師備課",
+      "教案設計",
+      "Gemini 技能",
+      "SKILL.md",
+      "AI 教案",
+      "十二年國教",
+      "教學活動",
+      "差異化教學",
+      "課堂評量",
+      "跨領域教學"
+    ],
+    "audienceFit": {
+      "audiences": [
+        "teacher"
+      ],
+      "teacherRoles": [
+        "homeroom",
+        "subject",
+        "admin"
+      ],
+      "painPoints": [
+        "lesson-planning",
+        "teacher-workload",
+        "content-creation"
+      ],
+      "priority": 82,
+      "reasons": {
+        "teacher": "下載備課技能檔交給支援技能的 AI 助手，依科目、年級與單元規劃教案，並由教師檢查活動時間、評量與課綱。",
+        "homeroom": "導師可以提供班級情況與學習需求，請 AI 助手提出三階段教學活動及差異化建議，再依實際學生調整。",
+        "subject": "科任老師可輸入不同年級和單元，使用共同的十二項教案架構整理目標、教具、活動和評量。",
+        "admin": "兼任行政的教師規劃教學或校本課程時，可運用同一份技能指引整理教案；教案仍需依學校規範審閱。"
+      }
+    },
+    "addedAt": "2026-12-04T04:08:50.129019Z"
   }
 ]

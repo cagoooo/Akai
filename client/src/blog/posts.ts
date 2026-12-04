@@ -16119,7 +16119,62 @@ const POST_149: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_150: BlogPost = {
+  slug: 'lesson-plan-gemini-skill-150',
+  title: '#150 把備課流程帶進 AI 助手：教師備課技能包',
+  excerpt: '下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。',
+  publishedAt: '2026-12-04',
+  readingMinutes: 4,
+  tags: ['教師備課', '教案設計', 'Gemini 技能', '十二年國教', '差異化教學'],
+  toolIds: [150, 58, 137],
+  coverEmoji: '📚',
+  coverColor: 'green',
+  body: `## 把備課流程帶在身邊
+
+規劃一堂課，除了想好單元，還要考慮學生的先備知識、教具、活動時間與評量。當老師希望繼續討論教案，也許想在熟悉的 AI 助手中保留一套清楚的工作步驟。
+
+「教師備課技能包」將數位備課小幫手的教案規劃流程整理成技能檔，提供給 Gemini 或支援技能的其他 AI 助手使用。網站的角色是提供下載與使用指引；實際內容由老師選用的 AI 助手產生，老師仍是最後的教學設計者。
+
+## 技能檔會引導什麼？
+
+開始時，AI 助手會確認科目、年級與單元，也可納入教學時間、目標、教材或班級需求。已有資訊不用重複提供；沒有指定時間時，技能指引以 40 分鐘作為假設並標明。
+
+教案採用十二項內容：科目、年級、單元、教學時間、學習目標、先備知識、教材教具、教學方法、教學活動、評量方式、差異化策略、跨領域或議題連結。其中教學活動分成引起動機、發展活動、綜合活動，並檢查各階段時間是否加總為課程時間。
+
+技能也要求 AI 助手檢查目標與評量是否相符；提到課綱代碼時應有可靠依據，無法核對就標示待確認。AI 建議仍可能有錯，請教師對照課綱、教材及班級情況調整。
+
+## 從下載到開始使用
+
+1. 在網站下載 SKILL.md。下載時會嘗試開啟 Gemini 技能頁；若新分頁被擋住，也可以點網站上的「開啟 Gemini 技能頁」。
+2. 登入 Gemini 技能頁，選擇建立、上傳並選取剛下載的檔案。其他支援技能的 AI 助手，請依該服務的安裝方式處理。
+3. 告訴助手要規劃的科目、年級與單元。網站提供一段自然課範例，按「複製範例指令」後可自行改成要教的內容。
+4. 閱讀產出的教案，檢查課綱、時間分配與評量，再針對需要調整的地方繼續對話。
+
+Gemini 技能功能需要登入並符合服務條件，部分學校帳號可能尚未開放；手機 App 目前不能上傳技能，請使用瀏覽器。AI 服務可能有各自的使用限制。是否能建立 Word 檔取決於所用助手的功能，技能本身不保證每種工具都能產出檔案。
+
+## 情境示例：從課堂需求開始討論
+
+以下為依功能設想的使用方式，不是已發生的課堂紀錄。
+
+**導師準備自然課**：老師輸入四年級、水的三態變化、40 分鐘，以及班上學生的學習差異，請助手提出觀察活動與分組方式；收到草案後再依教室設備和學生狀況修改。
+
+**科任老師規劃不同年級單元**：以相同技能指引討論兩個年級的課程，分別核對每份教案的年級適切性、評量方式與活動時間，避免把同一份教案直接套用到所有班級。
+
+**兼任行政的教師籌備校本課程**：先描述可使用的設備、課程節數與學校格式，再把 AI 建議作為討論草稿，由課程團隊核對與修訂。
+
+## 與原備課網站搭配
+
+[#58 教師數位備課教案小幫手](https://cagoooo.github.io/prepare/)提供網頁式教案產生流程；需要在支援技能的 AI 助手中繼續規劃時，可以試試本技能包。兩者的帳號、使用方式及額度各由所用服務決定。
+
+[#137 PaGamO 題組技能下載器](https://cagoooo.github.io/pagamo-gemini/skill.html)提供另一種技能應用：整理閱讀題組。可在完成課程規劃後，依實際教學需要選擇合適的工具。
+
+## 開始規劃你的下一堂課
+
+前往[教師備課技能包](https://cagoooo.github.io/prepare-skills/)下載技能檔，從科目、年級與單元開始，和 AI 助手一起把教學想法整理成可再修改的草案。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_150, POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

@@ -146,5 +146,6 @@ export const TOOL_URL_MAP: Record<string, number> = {
   "https://cagoooo.github.io/ai-essay-grader/": 146,
   "https://cagoooo.github.io/hanzi-practice/": 147,
   "https://cagoooo.github.io/photopoet-skill/": 148,
-  "https://cagoooo.github.io/message-skill/": 149
+  "https://cagoooo.github.io/message-skill/": 149,
+  "https://cagoooo.github.io/prepare-skills/": 150
 };

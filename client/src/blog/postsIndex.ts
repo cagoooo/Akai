@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "lesson-plan-gemini-skill-150",
+    "title": "#150 把備課流程帶進 AI 助手：教師備課技能包",
+    "excerpt": "下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。",
+    "publishedAt": "2026-12-04",
+    "readingMinutes": 4,
+    "tags": [
+      "教師備課",
+      "教案設計",
+      "Gemini 技能",
+      "十二年國教",
+      "差異化教學"
+    ],
+    "toolIds": [
+      150,
+      58,
+      137
+    ],
+    "coverEmoji": "📚",
+    "coverColor": "green"
+  },
+  {
     "slug": "message-gemini-skill-149-parent-reply",
     "title": "#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫",
     "excerpt": "「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。",
