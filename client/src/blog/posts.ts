@@ -16174,7 +16174,91 @@ Gemini 技能功能需要登入並符合服務條件，部分學校帳號可能�
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_150, POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_151: BlogPost = {
+  slug: 'domain-meeting-go-gemini-skill-151-meeting-report',
+  title: '#151 每天 3 份會議摘要不夠用？把「領域共備GO」裝進自己的 Gemini，社群紀錄照樣一鍵匯出 Word／PDF',
+  excerpt:
+    '「領域共備GO」每個帳號每天 3 份會議摘要，學期末社群成果一多就不夠用。#151 把照片描述與會議總結的整套流程改寫成 Gemini 技能，再附一個免費排版工具，匯出的 Word／PDF 和原網站同款。',
+  publishedAt: '2026-12-04',
+  readingMinutes: 5,
+  tags: ['Gemini 技能', '領域共備GO', '會議紀錄', '社群共備', 'Word 匯出'],
+  toolIds: [151, 84, 148],
+  coverEmoji: '📰',
+  coverColor: 'pink',
+  body: `## 社群成果要交了，第 4 份紀錄卻寫不出來
+
+「領域共備GO」讓老師上傳會議照片、填好領域與主題，AI 就會寫出每張照片的觀察描述和整場會議的總結，再一鍵匯出含簽到表的 Word 或 PDF。為了讓共用的 AI 額度撐得下去，網站改成每個帳號每天 3 份會議摘要（照片描述另有每天張數上限）。
+
+平常這樣很夠用。但學期末各領域社群的成果一起要交，一位負責彙整的老師可能一天要整理好幾場備課、觀課、議課的紀錄，3 份很快就用完。與其請老師等到隔天，不如把「寫會議紀錄的方法」整包交給老師自己的 Gemini。
+
+## #151 怎麼解？
+
+**一份技能檔，帶走網站的寫作規則** — 下載 \`domain-meeting-report.zip\`，裡面的 SKILL.md 寫著和網站相同的要求：照片描述每張 60～100 字、專注在教學活動與互動；會議總結 600～1000 字，把照片裡的教具與互動細節寫進總結。
+
+**6 種會議類別，重點各不同** — 備課會議寫教學目標、教材與流程；觀課紀錄寫課堂氛圍與學生反應；議課總整理寫回饋與改善建議；講座研討報告寫核心知能與應用規劃；社群會議紀錄寫分工進度與共識；其他類別則全面整理。每一類都附建議段落和常見錯誤。
+
+**缺什麼一次問完** — 只丟照片說「幫我寫會議紀錄」也可以，技能會把還缺的領域、類別、主題、日期、成員一次列出來，不會一題一題追問；日期說「今天」「上週三」會換算成實際日期讓老師確認。
+
+**去識別化寫法** — 照片描述一律用「老師」「與會老師」「學生們」，不描述長相，也不會把成員名單上的名字對到照片裡的人。
+
+**報告資料包** — 最後 Gemini 會把會議資訊、照片描述與總結放進一個固定格式的區塊，按右上角「複製」就能帶走。
+
+## 免費排版工具：版面和原網站同款
+
+技能網站裡有一個報告排版工具。按「從剪貼簿貼上」，欄位會自動填好；再依序放入同樣的照片，就能下載：
+
+- **Word**：基本資訊表、與會人員簽到表（一人一列，含簽到與簽退欄）、2×2 照片紀錄、會議總結
+- **PDF**：同樣的內容，會議總結用期刊雙欄版面（首字下沉、■ 項目符號）
+
+版面直接沿用原網站的匯出程式。全部在瀏覽器裡完成，照片不會上傳到任何地方，也不花任何額度；文字欄位會暫存在本機，不小心重新整理也不會不見。
+
+## 安裝只要三步
+
+1. 在網站下載 zip，不用解壓縮。
+2. 按網站上的「打開 Gemini 技能頁」，會直接開到 Gemini 的技能頁（需先登入），點 Create（建立）→ Upload（上傳），選 zip。
+3. 在對話框輸入 \`/\`（新版是 \`@\`）選技能，上傳會議照片。
+
+要先知道的限制：依 Google 官方說明，Gemini 技能目前只開放給 18 歲以上的個人 Google 帳號，學校帳號尚未開放，上傳也要用電腦。帳號還不能用技能時，網站有「複製技能說明」按鈕，貼到 Gemini 對話開頭（或貼進 Gem 的指示欄）就好。
+
+原網站也做了配合：當天次數用完時，畫面會跳出提醒卡，附安裝三步驟和「前往下載技能」「打開 Gemini 技能頁」兩個按鈕，老師不用自己找。
+
+## 真實技術棧
+
+- 技能：SKILL.md＋3 份 Markdown 參考檔，打包成 zip（SKILL.md 放在最上層，符合 Gemini 上傳規定）
+- 網站：Vite＋TypeScript 純前端，GitHub Pages 部署；Word 用 docx 套件在瀏覽器產生，PDF 用瀏覽器列印另存
+- 網站本身不呼叫任何 AI、不需登入、不收集資料；有新版本時會在畫面下方提示重新整理
+
+## 教學情境（情境示例）
+
+以下是依工具功能設想的使用方式，不是已發生的會議紀錄。
+
+**數學領域備課會議** — 會後拍了 3 張照片：老師們圍著分數圓形板討論、白板上的教學流程、桌上的學習單。把照片丟給 Gemini，說「數學領域備課會議，主題是三年級分數差異化教學，成員是……」，得到照片描述與總結；複製資料包貼進排版工具，下載 Word 交給教務處。
+
+**公開觀課後的議課** — 同一場公開授課，觀課紀錄和議課總整理各做一份：用同一批照片，只把會議類別換掉，總結的重點就會從「學生學習反應」換成「具體改善建議」。
+
+**教務處彙整社群成果** — 請各領域召集人都用這套技能與排版工具產出紀錄，交上來的檔案格式一致，彙整時不用再一份份調整版面。
+
+## 配對工具推薦
+
+- [#84 會議記錄自動產出平台 (Pro版)](https://cagoooo.github.io/domain-meeting-go/)：原本的網站，同一頁完成上傳、AI 產生與匯出，每個帳號每天 3 份會議摘要
+- [#148 點亮詩意 Gemini 技能](https://cagoooo.github.io/photopoet-skill/)：同樣是「把一套流程裝進自己的 Gemini」的技能系列
+- [#151 本篇主角](https://cagoooo.github.io/domain-meeting-go-skill/)
+
+## 適用對象
+
+- 「領域共備GO」每天 3 份不夠用的老師
+- 負責彙整領域社群、公開授課紀錄的召集人
+- 需要整理研習或講座書面紀錄的教務處、行政同仁
+
+## 想試試？
+
+→ [前往 #151 領域共備GO Gemini 技能](https://cagoooo.github.io/domain-meeting-go-skill/)
+
+先把技能裝進自己的 Gemini，下次社群成果一次要交好幾份，就不用等到隔天了。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

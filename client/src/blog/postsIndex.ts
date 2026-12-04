@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "domain-meeting-go-gemini-skill-151-meeting-report",
+    "title": "#151 每天 3 份會議摘要不夠用？把「領域共備GO」裝進自己的 Gemini，社群紀錄照樣一鍵匯出 Word／PDF",
+    "excerpt": "「領域共備GO」每個帳號每天 3 份會議摘要，學期末社群成果一多就不夠用。#151 把照片描述與會議總結的整套流程改寫成 Gemini 技能，再附一個免費排版工具，匯出的 Word／PDF 和原網站同款。",
+    "publishedAt": "2026-12-04",
+    "readingMinutes": 5,
+    "tags": [
+      "Gemini 技能",
+      "領域共備GO",
+      "會議紀錄",
+      "社群共備",
+      "Word 匯出"
+    ],
+    "toolIds": [
+      151,
+      84,
+      148
+    ],
+    "coverEmoji": "📰",
+    "coverColor": "pink"
+  },
+  {
     "slug": "lesson-plan-gemini-skill-150",
     "title": "#150 把備課流程帶進 AI 助手：教師備課技能包",
     "excerpt": "下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。",
