@@ -746,6 +746,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/148/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1487,6 +1492,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/hanzi-practice-147-stroke-order-worksheet/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

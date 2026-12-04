@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "photopoet-gemini-skill-148-poem-card",
+    "title": "#148 每天 3 首不夠寫？把「點亮詩意」裝進自己的 Gemini，照片寫詩、早安長輩圖繼續做",
+    "excerpt": "「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。",
+    "publishedAt": "2026-12-04",
+    "readingMinutes": 5,
+    "tags": [
+      "Gemini 技能",
+      "點亮詩意",
+      "早安長輩圖",
+      "照片寫詩",
+      "圖卡排版"
+    ],
+    "toolIds": [
+      148,
+      91,
+      137
+    ],
+    "coverEmoji": "🌙",
+    "coverColor": "purple"
+  },
+  {
     "slug": "hanzi-practice-147-stroke-order-worksheet",
     "title": "#147 生字學習站：貼上這一課的生字，筆順動畫、描寫和田字格練習卷一次到位",
     "excerpt": "老師把這一課的生字貼上，就有筆順動畫可以投影、學生用手指描寫會提醒筆順，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。",

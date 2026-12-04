@@ -15965,7 +15965,84 @@ const POST_147: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_148: BlogPost = {
+  slug: 'photopoet-gemini-skill-148-poem-card',
+  title: '#148 每天 3 首不夠寫？把「點亮詩意」裝進自己的 Gemini，照片寫詩、早安長輩圖繼續做',
+  excerpt:
+    '「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。',
+  publishedAt: '2026-12-04',
+  readingMinutes: 5,
+  tags: ['Gemini 技能', '點亮詩意', '早安長輩圖', '照片寫詩', '圖卡排版'],
+  toolIds: [148, 91, 137],
+  coverEmoji: '🌙',
+  coverColor: 'purple',
+  body: `## 第 4 首寫不出來的那一刻
+
+「點亮詩意」上傳一張照片就能寫出一首詩，也能做成早安長輩圖。為了讓網站的 AI 額度撐得久一點，2026-11-19 起改成每位老師每天 3 首。
+
+後台的數字很誠實：2026-11-19 到 12-03 之間，來寫詩的 10 位使用者裡，有 5 位在某一天把 3 首用完（資料來源：點亮詩意 Firestore 使用紀錄）。早安問候語是這段時間最多人選的風格，22 首裡占 10 首。
+
+也就是說，限制是必要的，但想多寫幾首的人確實存在。與其讓老師等到隔天，不如把「寫詩的方法」整包交給老師自己的 Gemini。
+
+## #148 怎麼解？
+
+**一份技能檔，把網站的寫詩規則帶走** — 下載 \`photopoet-skill.zip\`，裡面的 SKILL.md 寫著和網站相同的 6 種詩風要求：現代詩、七言絕句、五言絕句、俳句、台語白話、早安問候語。七言就是 4 句 × 7 字，寫完會自己數一次字數。
+
+**說「早安」就直接做長輩圖** — 技能看到「早安」「長輩圖」「祝福」這些詞，會直接用早安問候語的寫法，不用再選一次風格。
+
+**換一首、換角度** — 同一張照片可以要求重寫，技能會換主體、換情緒或換時間感，避免和上一首撞句。
+
+**三份參考檔** — 各詩風的範例與常見錯誤、夜空與月白兩種配色的圖卡設計規則，以及早安長輩圖的提示詞範本，都放在技能包裡。
+
+**免費圖卡排版工具** — AI 畫圖時，圖上的中文字偶爾會寫錯。所以網站內建和「點亮詩意」同一套畫圖卡的程式：選照片、貼上詩、選版型與配色，按下載。原圖烙印、圖左詩右、IG 限時動態、桌布、IG 方形、LINE 分享方塊、明信片 7 種版型都有，字一定和貼上的一樣。
+
+## 安裝只要三步
+
+1. 在網站下載 zip，不用解壓縮。
+2. 用電腦打開 Gemini 網頁版，依序點 Customize（自訂）→ Skills（技能）→ Create（建立）→ Upload（上傳），選 zip。
+3. 在對話框輸入 \`/\`（新版是 \`@\`）選技能，上傳照片。
+
+要先知道的限制：依 Google 官方說明，Gemini 技能目前只開放給 18 歲以上的個人 Google 帳號，學校帳號尚未開放，上傳也只能在電腦網頁版或 Mac 版。帳號還不能用技能也沒關係，網站有「複製技能說明」按鈕，把整份說明貼到 Gemini 對話開頭，再上傳照片就好，只是每開一個新對話要貼一次。
+
+## 真實技術棧
+
+- 技能：SKILL.md＋3 份 Markdown 參考檔，打包成 zip（SKILL.md 放在最上層，符合 Gemini 上傳規定）
+- 網站：Vite＋TypeScript 純前端，GitHub Pages 部署
+- 圖卡：Canvas 在瀏覽器裡排版，程式直接沿用「點亮詩意」的版型模組
+- 網站本身不呼叫任何 AI、不需登入、不收集資料
+
+## 教學情境（情境示例）
+
+以下是依工具功能設想的使用方式，不是已發生的課堂紀錄。
+
+**導師：運動會隔天的家長群組** — 把班上接力賽的照片丟給 Gemini，說「做一張早安長輩圖」，得到一段溫暖的問候；再到排版工具選「LINE 分享方塊」，下載後貼進家長群組。照片裡有學生正臉時，先確認肖像同意。
+
+**國語老師：看圖寫詩的示範** — 備課時用同一張校園照片，請 Gemini 依序寫七言絕句、五言絕句和俳句，投影比較三種詩體的字數與節奏，再讓學生自己試寫。
+
+**行政：節慶問候圖卡** — 教師節或新年的祝福圖，用活動照片配上一句祝福，以明信片或 LINE 方塊版型輸出，字不會出錯。
+
+## 配對工具推薦
+
+- [#91 點亮詩意 Pro](https://cagoooo.github.io/PhotoPoet/)：原本的網站，有詩牆、歷史紀錄與朗讀，每天 3 首
+- [#137 PaGamO 題組 SKILLS 技能下載器](https://cagoooo.github.io/pagamo-gemini/)：同樣是「把一套流程裝進自己的 Gemini」的技能系列
+- [#148 本篇主角](https://cagoooo.github.io/photopoet-skill/)
+
+## 適用對象
+
+- 「點亮詩意」每天 3 首不夠用的老師
+- 常在家長群組或家族群組傳早安圖的老師
+- 想示範各種詩體寫法的國語文、藝術老師
+- 需要做節慶問候圖卡的行政同仁
+
+## 想試試？
+
+→ [前往 #148 點亮詩意 Gemini 技能](https://cagoooo.github.io/photopoet-skill/)
+
+先下載技能檔裝進自己的 Gemini，明天第 4 首照片就不用等了。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。
