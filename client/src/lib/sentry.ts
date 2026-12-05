@@ -512,10 +512,30 @@ function whenReady(fn: (s: SentryModule) => void) {
   else if (scheduled && pending.length < 50) pending.push(fn);
 }
 
+/**
+ * Sentry 還沒載入前，App 內建瀏覽器塞進頁面的腳本就出錯（2026-12-05 JAVASCRIPT-REACT-40：
+ * iOS 16.7 WKWebView，首頁，沒有麵包屑、連「Sentry 初始化成功」都還沒出現）。
+ * WebKit 給的 ErrorEvent 常常沒有 error 物件，只剩一行訊息字串，補送後沒有堆疊，
+ * isInAppBrowserInjectedError 看不到位置就認不出來。改在補送前用 ErrorEvent 自己帶的位置判斷：
+ * - 記在頁面本身第 1 行（站方每個頁面第 1 行只有 <!DOCTYPE html>，同 isPageDocumentFirstLine）；或
+ * - 沒有錯誤物件、訊息是 window.webkit.messageHandlers 不存在（站方程式從未使用 messageHandlers）。
+ * 站方腳本出錯一定帶 Error 物件、位置在 /assets/ 檔案，不受影響。
+ */
+export function isEarlyInAppBrowserInjectedError(
+  event: Pick<ErrorEvent, 'error' | 'message' | 'filename' | 'lineno'>,
+): boolean {
+  if (isPageDocumentFirstLine({ filename: event.filename, lineno: event.lineno })) return true;
+  return !(event.error instanceof Error)
+    && /\bwindow\.webkit\.messageHandlers\b/.test(event.message ?? '');
+}
+
 // Sentry 載入前的全域錯誤：先記下來，就緒後補送（之後由 Sentry 自己的 handler 接手）
 function onEarlyError(event: ErrorEvent) {
+  if (isEarlyInAppBrowserInjectedError(event)) return;
   const err = event.error ?? event.message;
-  whenReady((s) => s.captureException(err, { extra: { source: 'early-window-error' } }));
+  whenReady((s) => s.captureException(err, {
+    extra: { source: 'early-window-error', filename: event.filename, lineno: event.lineno, colno: event.colno },
+  }));
 }
 
 export function initSentry() {

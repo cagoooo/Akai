@@ -11,6 +11,7 @@ import {
   isAutomatedBrowser,
   isFrozenErrorSandbox,
   isInAppBrowserInjectedError,
+  isEarlyInAppBrowserInjectedError,
   isBrowserStorageLost,
   isEmptyRejectionReason,
   isRecaptchaScriptTimeout,
@@ -554,6 +555,35 @@ describe('App 內建瀏覽器自己注入的腳本出錯不送進 Sentry', () =>
     expect(isInAppBrowserInjectedError(iosMinified(
       { filename: 'https://cagoooo.github.io/Akai/', function: 'T' },
     ))).toBe(false);
+  });
+
+  // 2026-12-05 JAVASCRIPT-REACT-40：iOS 16.7 WKWebView，Sentry 載入前就出錯，ErrorEvent 只有訊息字串、沒有堆疊
+  const earlyEvent = (overrides: Partial<Pick<ErrorEvent, 'error' | 'message' | 'filename' | 'lineno'>>) => ({
+    error: null, message: '', filename: '', lineno: 0, ...overrides,
+  });
+  const webkitMessage = "TypeError: undefined is not an object (evaluating 'window.webkit.messageHandlers')";
+
+  it('Sentry 載入前：沒有錯誤物件、只剩 messageHandlers 訊息，或記在頁面第 1 行，略過', () => {
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({ message: webkitMessage }))).toBe(true);
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({
+      message: 'TypeError: T is not a function', filename: 'https://cagoooo.github.io/Akai/', lineno: 1,
+    }))).toBe(true);
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({
+      error: new TypeError('x'), message: 'TypeError: x', filename: 'https://cagoooo.github.io/Akai/tool/10/', lineno: 1,
+    }))).toBe(true);
+  });
+
+  it('Sentry 載入前：站方檔案出錯、頁面其他行、或帶錯誤物件的一般錯誤，照常回報', () => {
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({
+      error: new TypeError('boom'), message: 'TypeError: boom', filename: 'https://cagoooo.github.io/Akai/assets/index-abc.js', lineno: 1,
+    }))).toBe(false);
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({
+      message: 'ReferenceError: foo is not defined', filename: 'https://cagoooo.github.io/Akai/', lineno: 42,
+    }))).toBe(false);
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({
+      error: new TypeError(webkitMessage), message: webkitMessage, filename: 'https://cagoooo.github.io/Akai/assets/index-abc.js', lineno: 3,
+    }))).toBe(false);
+    expect(isEarlyInAppBrowserInjectedError(earlyEvent({ message: 'Script error.' }))).toBe(false);
   });
 });
 
