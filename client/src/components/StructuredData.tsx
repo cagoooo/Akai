@@ -6,7 +6,7 @@ const SITE_URL = 'https://cagoooo.github.io/Akai';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const SCHOOL_NAME = '桃園市龍潭區石門國民小學';
 const SITE_NAME = '科技教育創新專區';
-const AUTHOR_NAME = '黃凱揚（阿凱老師）';
+const AUTHOR_NAME = '阿凱老師';
 
 export function WebsiteSchema() {
   const schema = {
@@ -158,9 +158,9 @@ export function OrganizationSchema() {
     '@type': 'Person',
     '@id': `${SITE_URL}/#akai`,
     name: AUTHOR_NAME,
-    alternateName: ['阿凱老師', '黃凱揚', 'Akai', 'cagoooo'],
+    alternateName: ['Akai', 'cagoooo'],
     url: `${SITE_URL}/`,
-    sameAs: [AUTHOR_URL, 'https://github.com/cagoooo'],
+    sameAs: [AUTHOR_URL, 'https://www.threads.com/@18888kkkkkk', 'https://github.com/cagoooo'],
     jobTitle: '國小教師 / 教育科技工具開發者',
     worksFor: {
       '@type': 'EducationalOrganization',

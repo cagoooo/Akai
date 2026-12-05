@@ -18,7 +18,7 @@ const __dirname = path.dirname(__filename);
 
 // 網站基礎 URL
 const SITE_URL = 'https://cagoooo.github.io/Akai';
-const AUTHOR_NAME = '黃凱揚（阿凱老師）';
+const AUTHOR_NAME = '阿凱老師';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const AKAI_REPO_URL = 'https://github.com/cagoooo/Akai';
 
