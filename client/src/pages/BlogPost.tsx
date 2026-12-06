@@ -8,8 +8,8 @@
 
 import { Link, useParams } from 'wouter';
 import { LoadingProgress } from '@/components/LoadingProgress';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from '@/lib/remarkGfmSafe';
 import rehypeRaw from 'rehype-raw';
@@ -24,6 +24,14 @@ import { BulletinBackToTop } from '@/components/bulletin/BulletinBackToTop';
 import { BulletinSupportButton } from '@/components/bulletin/BulletinSupport';
 import { PageHead } from '@/components/PageHead';
 import { notifyEngagementAfterHomeEntry, trackEvent } from '@/lib/analytics';
+import {
+  BLOG_STATS_QUERY_KEY,
+  blogPostStatsQueryKey,
+  EMPTY_BLOG_POST_STATS,
+  fetchBlogPostStats,
+  recordBlogView,
+  type BlogPostStats,
+} from '@/lib/blogStatsService';
 import { BlogArticleLayout } from '@/components/blog/BlogArticleLayout';
 import { BlogHero } from '@/components/blog/BlogHero';
 import { BlogLeftRail } from '@/components/blog/BlogLeftRail';
@@ -93,6 +101,7 @@ export function BlogPost() {
   const post = loadedAsync ? loaded.post : undefined;
 
   // 「相關工具」只需要 id、標題、分類，讀輕量目錄即可（從首頁過來時直接用快取）
+  const queryClient = useQueryClient();
   const { data: tools } = useQuery({
     queryKey: HOME_CATALOGUE_QUERY_KEY,
     queryFn: fetchHomeCatalogue,
@@ -100,10 +109,38 @@ export function BlogPost() {
     enabled: !!post,
   });
 
-  // scroll to top + GA 上報
+  const { data: postStats } = useQuery({
+    queryKey: blogPostStatsQueryKey(post?.slug ?? ''),
+    queryFn: () => fetchBlogPostStats(post!.slug),
+    staleTime: 60 * 1000,
+    enabled: !!post,
+  });
+
+  const bumpPostStat = useCallback(
+    (slug: string, field: 'views' | 'promptCopies') => {
+      queryClient.setQueryData<BlogPostStats>(blogPostStatsQueryKey(slug), (prev) => {
+        const base = prev ?? EMPTY_BLOG_POST_STATS;
+        return { ...base, [field]: base[field] + 1 };
+      });
+      queryClient.setQueryData<Record<string, BlogPostStats>>(BLOG_STATS_QUERY_KEY, (prev) => {
+        if (!prev) return prev;
+        const base = prev[slug] ?? EMPTY_BLOG_POST_STATS;
+        return { ...prev, [slug]: { ...base, [field]: base[field] + 1 } };
+      });
+    },
+    [queryClient],
+  );
+
+  const handlePromptCopied = useCallback(() => {
+    if (!post) return;
+    bumpPostStat(post.slug, 'promptCopies');
+  }, [post, bumpPostStat]);
+
+  // scroll to top + GA 上報 + 部落格點閱計數
   useEffect(() => {
     window.scrollTo(0, 0);
     if (post) {
+      let active = true;
       trackEvent('blog_read', {
         slug: post.slug,
         title: post.title,
@@ -118,8 +155,16 @@ export function BlogPost() {
         readingMinutes: post.readingMinutes,
         source: 'blog_post',
       });
+      void recordBlogView(post.slug).then((recorded) => {
+        if (active && recorded) {
+          bumpPostStat(post.slug, 'views');
+        }
+      });
+      return () => {
+        active = false;
+      };
     }
-  }, [params.slug, post]);
+  }, [params.slug, post, bumpPostStat]);
 
   const readingProgress = useReadingProgress();
   const sections = useExtractedSections(post?.body);
@@ -227,6 +272,12 @@ export function BlogPost() {
   const facts = [
     { key: '發布', value: new Date(post.publishedAt).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' }) },
     { key: '閱讀', value: `${post.readingMinutes} min` },
+    ...(postStats
+      ? [
+          { key: '點閱', value: `${postStats.views.toLocaleString('zh-TW')} 次` },
+          { key: 'AI 複製', value: `${postStats.promptCopies.toLocaleString('zh-TW')} 次` },
+        ]
+      : []),
     { key: '分類', value: post.tags[0] || '教學情境' },
     { key: '收錄', value: `${post.toolIds.length} 工具` },
   ];
@@ -285,6 +336,8 @@ export function BlogPost() {
             emoji={post.coverEmoji}
             date={post.publishedAt}
             readingMinutes={post.readingMinutes}
+            views={postStats?.views}
+            promptCopies={postStats?.promptCopies}
             tags={post.tags}
             variant="editorial"
           />
@@ -408,7 +461,14 @@ export function BlogPost() {
       <BulletinFooter />
       <BulletinBackToTop />
       <BulletinSupportButton />
-      <Suspense fallback={null}><BlogAgentPromptCopier post={post} tools={relatedTools} /></Suspense>
+      <Suspense fallback={null}>
+        <BlogAgentPromptCopier
+          post={post}
+          tools={relatedTools}
+          promptCopies={postStats?.promptCopies}
+          onPromptCopied={handlePromptCopied}
+        />
+      </Suspense>
     </>
   );
 }

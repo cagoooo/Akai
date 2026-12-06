@@ -7,6 +7,8 @@ interface BlogHeroProps {
   emoji?: string;
   date: string;        // ISO
   readingMinutes: number;
+  views?: number;
+  promptCopies?: number;
   author?: string;
   tags?: string[];
   variant?: 'editorial' | 'sticky';
@@ -34,6 +36,8 @@ export function BlogHero({
   emoji,
   date,
   readingMinutes,
+  views,
+  promptCopies,
   author = '阿凱',
   tags = [],
   variant = 'editorial',
@@ -75,6 +79,25 @@ export function BlogHero({
           <span className="bp-hero__meta-item">📅 {formatDate(date)}</span>
           <span className="bp-hero__meta-dot" aria-hidden="true" />
           <span className="bp-hero__meta-item">📖 {readingMinutes} 分鐘閱讀</span>
+          {typeof views === 'number' && (
+            <>
+              <span className="bp-hero__meta-dot" aria-hidden="true" />
+              <span className="bp-hero__meta-item" title="這篇文章的累計點閱人次">
+                👁️ {views.toLocaleString('zh-TW')} 次點閱
+              </span>
+            </>
+          )}
+          {typeof promptCopies === 'number' && (
+            <>
+              <span className="bp-hero__meta-dot" aria-hidden="true" />
+              <span
+                className="bp-hero__meta-item"
+                title="有多少人複製這篇的 AI 開發提示詞去客製化自己的版本"
+              >
+                🤖 {promptCopies.toLocaleString('zh-TW')} 次 AI 複製
+              </span>
+            </>
+          )}
         </div>
 
         {tags.length > 0 && (

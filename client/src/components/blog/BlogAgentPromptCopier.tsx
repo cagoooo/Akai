@@ -2,12 +2,17 @@ import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { buildAgentPrompt, ensurePromptTools, hasMainTool, type PromptPost, type PromptTool } from '@/blog/agentPrompt';
 import { trackEvent } from '@/lib/analytics';
+import { recordBlogPromptCopy } from '@/lib/blogStatsService';
 import { HOME_CATALOGUE_QUERY_KEY, fetchHomeCatalogue } from '@/lib/toolCatalogue';
 
 interface Props {
   post: PromptPost;
   /** 首頁輕量目錄裡跟這篇文章有關的工具；文章頁剛打開時可能還是空的 */
   tools: readonly PromptTool[];
+  /** 這篇文章的 AI 提示詞累計複製次數 */
+  promptCopies?: number;
+  /** 成功上報新的複製紀錄時通知父層樂觀更新 */
+  onPromptCopied?: () => void;
 }
 
 /** 把「之後才會拿到的文字」寫進剪貼簿。
@@ -31,7 +36,7 @@ async function writeLaterText(textPromise: Promise<string>): Promise<void> {
  * 浮動按鈕：複製這篇文章專屬的 AI 開發提示詞（含工具原始碼 repo 連結），
  * 讓讀者貼給自己的 AI 助手，規劃改良成適合自己情境的小工具。
  */
-export function BlogAgentPromptCopier({ post, tools }: Props) {
+export function BlogAgentPromptCopier({ post, tools, promptCopies, onPromptCopied }: Props) {
   const queryClient = useQueryClient();
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -55,6 +60,9 @@ export function BlogAgentPromptCopier({ post, tools }: Props) {
       }
       setCopied(true);
       trackEvent('blog_agent_prompt_copy', { slug: post.slug, tool_id: post.toolIds[0] });
+      void recordBlogPromptCopy(post.slug).then((recorded) => {
+        if (recorded) onPromptCopied?.();
+      });
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
       /* 剪貼簿被瀏覽器拒絕時安靜失敗 */
@@ -76,6 +84,14 @@ export function BlogAgentPromptCopier({ post, tools }: Props) {
     >
       <span aria-hidden="true">{loading ? '⏳' : copied ? '✓' : '🤖'}</span>
       <span aria-live="polite">{label}</span>
+      {typeof promptCopies === 'number' && promptCopies > 0 && (
+        <span
+          className="bp-template-copier__count"
+          title={`已有 ${promptCopies.toLocaleString('zh-TW')} 次複製 AI 開發提示詞`}
+        >
+          {promptCopies.toLocaleString('zh-TW')}
+        </span>
+      )}
     </button>
   );
 }

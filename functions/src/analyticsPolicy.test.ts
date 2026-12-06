@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   analyticsRateLimitBuckets,
   appCheckDecision,
+  isAnalyticsKind,
   nextRateLimitState,
+  validateBlogSlug,
   validateEventId,
 } from './analyticsPolicy';
 
@@ -49,5 +51,16 @@ describe('公開分析安全政策', () => {
     expect(validateEventId(undefined)).toBeNull();
     expect(() => validateEventId('short')).toThrow('invalid event id');
     expect(() => validateEventId('<script>alert(1)</script>')).toThrow('invalid event id');
+  });
+
+  it('blogEngagement 納入公開分析白名單，且只接受合法文章 slug', () => {
+    expect(isAnalyticsKind('blogEngagement')).toBe(true);
+    expect(validateBlogSlug('cockpit-81-info-tech-class')).toBe('cockpit-81-info-tech-class');
+    expect(validateBlogSlug('tool-151')).toBe('tool-151');
+    expect(() => validateBlogSlug('')).toThrow('invalid blog slug');
+    expect(() => validateBlogSlug('../evil')).toThrow('invalid blog slug');
+    expect(() => validateBlogSlug('HasUpperCase')).toThrow('invalid blog slug');
+    expect(() => validateBlogSlug('a/b')).toThrow('invalid blog slug');
+    expect(() => validateBlogSlug(123)).toThrow('invalid blog slug');
   });
 });

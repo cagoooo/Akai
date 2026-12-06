@@ -4,6 +4,7 @@ export const ANALYTICS_KINDS = [
   'recommendation',
   'toolIndexQuery',
   'webVital',
+  'blogEngagement',
 ] as const;
 
 export type AnalyticsKind = (typeof ANALYTICS_KINDS)[number];
@@ -33,6 +34,7 @@ export const RATE_LIMITS: Record<AnalyticsKind, RateLimitPolicy> = {
   recommendation: { limit: 600, windowMs: HOUR_MS },
   toolIndexQuery: { limit: 120, windowMs: HOUR_MS },
   webVital: { limit: 120, windowMs: HOUR_MS },
+  blogEngagement: { limit: 120, windowMs: HOUR_MS },
 };
 
 export function isAnalyticsKind(value: string): value is AnalyticsKind {
@@ -49,6 +51,15 @@ export function analyticsRateLimitBuckets(
     // 共用出口 IP 採較寬額度，但仍獨立限制匿名 UID 輪替攻擊。
     { scope: 'ip', identityValue: ip, useExpandedLimit: true },
   ];
+}
+
+export function validateBlogSlug(value: unknown): string {
+  if (typeof value !== 'string') throw new Error('invalid blog slug');
+  const slug = value.trim();
+  if (!slug || slug.length > 120 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error('invalid blog slug');
+  }
+  return slug;
 }
 
 export function validateEventId(value: unknown): string | null {

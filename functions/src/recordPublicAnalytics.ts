@@ -13,6 +13,7 @@ import {
   appCheckDecision,
   isAnalyticsKind,
   nextRateLimitState,
+  validateBlogSlug,
   validateEventId,
   type AnalyticsKind,
   type RateLimitState,
@@ -464,6 +465,30 @@ async function recordWebVital(data: Record<string, unknown>): Promise<void> {
     });
 }
 
+async function recordBlogEngagement(data: Record<string, unknown>): Promise<void> {
+  let slug: string;
+  try {
+    slug = validateBlogSlug(data.slug);
+  } catch {
+    throw new HttpsError('invalid-argument', 'invalid blog slug');
+  }
+  const action = enumValue(data.action, new Set(['view', 'prompt_copy']), 'blog action');
+  const field = action === 'view' ? 'views' : 'promptCopies';
+  const timeField = action === 'view' ? 'lastViewedAt' : 'lastPromptCopiedAt';
+  await getFirestore()
+    .collection('blogStats')
+    .doc(slug)
+    .set(
+      {
+        slug,
+        [field]: FieldValue.increment(1),
+        [timeField]: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+      { merge: true },
+    );
+}
+
 export const recordPublicAnalytics = onCall(
   {
     region: REGION,
@@ -523,6 +548,9 @@ export const recordPublicAnalytics = onCall(
           break;
         case 'webVital':
           await recordWebVital(data);
+          break;
+        case 'blogEngagement':
+          await recordBlogEngagement(data);
           break;
       }
       if (claim.ref) {

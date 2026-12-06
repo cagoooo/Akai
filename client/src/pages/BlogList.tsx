@@ -17,6 +17,12 @@ import { POSTS_INDEX, type BlogPostMeta } from '@/blog/postsIndex';
 import { generateMiniPosts, hasMiniPosts } from '@/blog/miniPosts';
 import type { EducationalTool } from '@/lib/data';
 import { HOME_CATALOGUE_QUERY_KEY, fetchHomeCatalogue } from '@/lib/toolCatalogue';
+import {
+  BLOG_STATS_QUERY_KEY,
+  EMPTY_BLOG_POST_STATS,
+  fetchAllBlogStats,
+  type BlogPostStats,
+} from '@/lib/blogStatsService';
 import { tokens } from '@/design/tokens';
 import { Tape } from '@/components/primitives/Tape';
 import { BulletinHeader } from '@/components/bulletin/BulletinHeader';
@@ -98,29 +104,45 @@ function getToolPlatform(tool: EducationalTool | undefined): PlatformKey | null 
   return 'thirdparty';
 }
 
+type BlogSortKey = 'latest' | 'views' | 'promptCopies';
+
 // ── URL 雙向同步 ─────────────────────────────────────
 // 分類 chip 改成單選（避免使用者點越多 AND 邏輯越篩越少）
-function readFiltersFromUrl(): { q: string; cat: string | null; platform: PlatformKey } {
-  if (typeof window === 'undefined') return { q: '', cat: null, platform: 'all' };
+function readFiltersFromUrl(): { q: string; cat: string | null; platform: PlatformKey; sort: BlogSortKey } {
+  if (typeof window === 'undefined') return { q: '', cat: null, platform: 'all', sort: 'latest' };
   const params = new URLSearchParams(window.location.search);
   const platformRaw = params.get('platform') || 'all';
   // 兼容舊 ?cat=A,B 格式（只取第一個）
   const catRaw = params.get('cat') || '';
   const cat = catRaw.split(',').filter(Boolean)[0] || null;
   const validKeys: PlatformKey[] = ['all', 'github', 'gsites', 'xoops', 'firebase', 'thirdparty'];
+  const sortRaw = params.get('sort') || 'latest';
+  const validSorts: BlogSortKey[] = ['latest', 'views', 'promptCopies'];
   return {
     q: params.get('q') || '',
     cat,
     platform: (validKeys.includes(platformRaw as PlatformKey) ? platformRaw : 'all') as PlatformKey,
+    sort: (validSorts.includes(sortRaw as BlogSortKey) ? sortRaw : 'latest') as BlogSortKey,
   };
 }
 
-function writeFiltersToUrl({ q, cat, platform }: { q: string; cat: string | null; platform: PlatformKey }) {
+function writeFiltersToUrl({
+  q,
+  cat,
+  platform,
+  sort,
+}: {
+  q: string;
+  cat: string | null;
+  platform: PlatformKey;
+  sort: BlogSortKey;
+}) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams();
   if (q) params.set('q', q);
   if (cat) params.set('cat', cat);
   if (platform !== 'all') params.set('platform', platform);
+  if (sort !== 'latest') params.set('sort', sort);
   const search = params.toString();
   const newUrl = window.location.pathname + (search ? '?' + search : '');
   window.history.replaceState(null, '', newUrl);
@@ -132,6 +154,7 @@ export function BlogList() {
   const searchEnabled = !!query.trim();
   const [selectedCat, setSelectedCat] = useState<string | null>(initial.cat);
   const [platform, setPlatform] = useState<PlatformKey>(initial.platform);
+  const [sortBy, setSortBy] = useState<BlogSortKey>(initial.sort);
 
   // 瀏覽列表只需要工具的標題、網址（post → platform 對應）與摘要，讀輕量目錄即可（從首頁過來時直接用快取）。
   const { data: tools } = useQuery({
@@ -139,6 +162,16 @@ export function BlogList() {
     queryFn: fetchHomeCatalogue,
     staleTime: 5 * 60 * 1000,
   });
+
+  // 部落格文章點閱數與 AI 開發提示詞複製次數（公開可讀，2 分鐘快取）
+  const { data: blogStatsMap } = useQuery<Record<string, BlogPostStats>>({
+    queryKey: BLOG_STATS_QUERY_KEY,
+    queryFn: fetchAllBlogStats,
+    staleTime: 2 * 60 * 1000,
+  });
+
+  const getPostStats = (slug: string): BlogPostStats =>
+    blogStatsMap?.[slug] ?? EMPTY_BLOG_POST_STATS;
 
   // 瀏覽列表只需 metadata；開始搜尋時才補上全文，保留原本 body 搜尋能力。
   const { data: fullPosts, isFetching: postsLoading, isError: postsError, refetch: retryPosts } = useQuery({
@@ -172,8 +205,8 @@ export function BlogList() {
 
   // URL query sync
   useEffect(() => {
-    writeFiltersToUrl({ q: query, cat: selectedCat, platform });
-  }, [query, selectedCat, platform]);
+    writeFiltersToUrl({ q: query, cat: selectedCat, platform, sort: sortBy });
+  }, [query, selectedCat, platform, sortBy]);
 
   // 建立 toolId → platform 的 Map（tools 載入後計算）
   const toolPlatformMap = useMemo(() => {
@@ -245,6 +278,20 @@ export function BlogList() {
       result = searchResults
         .map((r) => r.item)
         .filter((p) => matchedSlugs.has(p.slug) && result.some((rp) => rp.slug === p.slug));
+    } else if (sortBy === 'views') {
+      result = [...result].sort((a, b) => {
+        const diff = getPostStats(b.slug).views - getPostStats(a.slug).views;
+        if (diff !== 0) return diff;
+        return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+      });
+    } else if (sortBy === 'promptCopies') {
+      result = [...result].sort((a, b) => {
+        const diff = getPostStats(b.slug).promptCopies - getPostStats(a.slug).promptCopies;
+        if (diff !== 0) return diff;
+        const viewDiff = getPostStats(b.slug).views - getPostStats(a.slug).views;
+        if (viewDiff !== 0) return viewDiff;
+        return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+      });
     } else {
       // 沒搜尋字 → 按發佈日期倒序
       result = [...result].sort(
@@ -252,23 +299,37 @@ export function BlogList() {
       );
     }
     return result;
-  }, [posts, platform, selectedCat, query, fuse, toolPlatformMap]);
+  }, [posts, platform, selectedCat, query, fuse, toolPlatformMap, sortBy, blogStatsMap]);
 
   const totalCount = posts.length;
   const hasFilters = !!query.trim() || !!selectedCat || platform !== 'all';
 
   // ── magazine split：sticky 首篇當 hero、次 2 篇做副焦點，其餘走 grid ──
   // 條件特意不用 hasFilters：希望平台篩選時 magazine 仍顯示，hero 換成該平台代表作。
-  // 只在「有搜尋字 / 有選分類」時才退回單一 grid（搜尋結果太少不適合做 magazine）。
-  const showMagazine = !query.trim() && !selectedCat && filteredPosts.length >= 3;
+  // 只在「有搜尋字 / 有選分類 / 切換成點閱或 AI 複製排行」時才退回單一 grid，讓排行順序清楚。
+  const showMagazine = !query.trim() && !selectedCat && sortBy === 'latest' && filteredPosts.length >= 3;
   const heroPost = showMagazine ? filteredPosts[0] : null;
   const featuredPosts = showMagazine ? filteredPosts.slice(1, 3) : [];
   const gridPosts = showMagazine ? filteredPosts.slice(3) : filteredPosts;
 
-  // 按發布日期挑選文章，不以虛構閱讀次數代表人氣。
-  const recentPosts = useMemo(() => showMagazine
-    ? [...filteredPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3)
-    : [], [filteredPosts, showMagazine]);
+  // 有真實點閱紀錄時顯示熱門點閱 TOP 3；尚無點閱紀錄時維持按發布日期排序。
+  const hasAnyBlogViews = useMemo(
+    () => Boolean(blogStatsMap && Object.values(blogStatsMap).some((s) => s.views > 0)),
+    [blogStatsMap],
+  );
+  const recentPosts = useMemo(() => {
+    if (!showMagazine) return [];
+    if (hasAnyBlogViews) {
+      return [...filteredPosts]
+        .sort((a, b) => {
+          const diff = getPostStats(b.slug).views - getPostStats(a.slug).views;
+          if (diff !== 0) return diff;
+          return b.publishedAt.localeCompare(a.publishedAt);
+        })
+        .slice(0, 3);
+    }
+    return [...filteredPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
+  }, [filteredPosts, showMagazine, hasAnyBlogViews, blogStatsMap]);
 
   // hero data-pf 屬性（用 PlatformKey 字串直接對應 CSS [data-pf="github"] 等）
   // 平台 chip 篩選時 hero 變那個平台的主題色；否則 fallback 到 hero 文章自己的部署平台
@@ -600,8 +661,59 @@ export function BlogList() {
               )}
             </>
           ) : (
-            <span>📌 全部文章（按發佈日期倒序）</span>
+            <span>
+              📌 全部文章（
+              {sortBy === 'views'
+                ? '按點閱人次由高到低'
+                : sortBy === 'promptCopies'
+                  ? '按 AI 開發提示詞複製次數由高到低'
+                  : '按發佈日期倒序'}
+              ）
+            </span>
           )}
+          <div
+            role="group"
+            aria-label="文章排序方式"
+            style={{
+              marginLeft: 'auto',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              flexWrap: 'wrap',
+            }}
+          >
+            {(
+              [
+                { key: 'latest', label: '🕒 最新發布' },
+                { key: 'views', label: '👁️ 最多點閱' },
+                { key: 'promptCopies', label: '🤖 最多 AI 複製' },
+              ] as const
+            ).map((opt) => {
+              const active = sortBy === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setSortBy(opt.key)}
+                  aria-pressed={active}
+                  style={{
+                    padding: '4px 11px',
+                    fontSize: 12,
+                    fontFamily: tokens.font.tc,
+                    fontWeight: active ? 900 : 700,
+                    color: active ? '#fff' : tokens.ink,
+                    background: active ? tokens.ink : '#fff',
+                    border: `1.8px solid ${tokens.ink}`,
+                    borderRadius: 999,
+                    cursor: 'pointer',
+                    boxShadow: active ? '2px 2px 0 rgba(0,0,0,.22)' : '1.5px 1.5px 0 rgba(0,0,0,.12)',
+                  }}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* 沒結果引導 */}
@@ -685,6 +797,18 @@ export function BlogList() {
                       </span>
                       <span>📖 {heroPost.readingMinutes} min</span>
                       <span>🧩 {heroPost.toolIds.length} tools</span>
+                      {blogStatsMap && (
+                        <>
+                          <span title="累計點閱人次">
+                            👁️ {getPostStats(heroPost.slug).views.toLocaleString('zh-TW')}
+                          </span>
+                          {getPostStats(heroPost.slug).promptCopies > 0 && (
+                            <span title="AI 開發提示詞複製次數">
+                              🤖 {getPostStats(heroPost.slug).promptCopies.toLocaleString('zh-TW')}
+                            </span>
+                          )}
+                        </>
+                      )}
                       <span className="read-cta">
                         閱讀全文 <span className="arrow" aria-hidden="true">→</span>
                       </span>
@@ -727,7 +851,18 @@ export function BlogList() {
                         {' · '}
                         {post.readingMinutes} min
                       </span>
-                      <span>{post.toolIds.length} tools</span>
+                      <span>
+                        {blogStatsMap ? (
+                          <>
+                            👁️ {getPostStats(post.slug).views.toLocaleString('zh-TW')}
+                            {getPostStats(post.slug).promptCopies > 0
+                              ? ` · 🤖 ${getPostStats(post.slug).promptCopies.toLocaleString('zh-TW')}`
+                              : ''}
+                          </>
+                        ) : (
+                          `${post.toolIds.length} tools`
+                        )}
+                      </span>
                     </div>
                   </Link>
                 );
@@ -742,9 +877,19 @@ export function BlogList() {
             <div className="bp-trending-head">
               <span className="bp-trending-flame" aria-hidden="true">🔥</span>
               <h2 id="bp-trending-title" className="bp-trending-title">
-                近期文章 <span className="en">· Recent Articles</span>
+                {hasAnyBlogViews ? (
+                  <>
+                    熱門點閱 TOP 3 <span className="en">· Popular Articles</span>
+                  </>
+                ) : (
+                  <>
+                    近期文章 <span className="en">· Recent Articles</span>
+                  </>
+                )}
               </h2>
-              <span className="bp-trending-sub">按發布日期排序</span>
+              <span className="bp-trending-sub">
+                {hasAnyBlogViews ? '依真實點閱人次排序' : '按發布日期排序'}
+              </span>
             </div>
             <div className="bp-trending-grid">
               {recentPosts.map((post, idx) => {
@@ -752,7 +897,10 @@ export function BlogList() {
                 const ppd = pp ? PLATFORM_CHIPS.find((p) => p.key === pp) : null;
                 const rankClass = `rank-${idx + 1}`;
                 const rankNum = String(idx + 1).padStart(2, '0');
-                const badgeText = '教學分享';
+                const stats = getPostStats(post.slug);
+                const badgeText = hasAnyBlogViews
+                  ? `👁️ ${stats.views.toLocaleString('zh-TW')} 次`
+                  : '教學分享';
                 return (
                   <Link
                     key={post.slug}
@@ -775,6 +923,11 @@ export function BlogList() {
                         })}
                       </span>
                       <span>· {post.readingMinutes} min</span>
+                      {hasAnyBlogViews && stats.promptCopies > 0 && (
+                        <span title="AI 開發提示詞複製次數">
+                          · 🤖 {stats.promptCopies.toLocaleString('zh-TW')}
+                        </span>
+                      )}
                       <span className="badge">{badgeText}</span>
                     </div>
                   </Link>
@@ -837,7 +990,20 @@ export function BlogList() {
                         })}
                       </span>
                       <span>📖 {post.readingMinutes} min</span>
-                      <span>{post.toolIds.length} tool{post.toolIds.length === 1 ? '' : 's'}</span>
+                      {blogStatsMap ? (
+                        <>
+                          <span title="累計點閱人次">
+                            👁️ {getPostStats(post.slug).views.toLocaleString('zh-TW')}
+                          </span>
+                          {(getPostStats(post.slug).promptCopies > 0 || sortBy === 'promptCopies') && (
+                            <span title="AI 開發提示詞複製次數">
+                              🤖 {getPostStats(post.slug).promptCopies.toLocaleString('zh-TW')}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span>{post.toolIds.length} tool{post.toolIds.length === 1 ? '' : 's'}</span>
+                      )}
                     </div>
                   </Link>
                 </li>
