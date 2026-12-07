@@ -67,6 +67,7 @@ const DEPLOY_GUIDES: Record<number, (ctx: DeployContext) => string> = {
   141: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「iPad 電量監控站」套用成我們學校的版本
 
 我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」套用到我們學校：每 30 分鐘自動從 Jamf Pro 讀取全校 iPad 電量，找出充電線可能有問題的平板，整理成網頁，必要時推播到 Google Chat。
+點任何一台平板，詳情窗有「🔧 到 Jamf 排查這台」按鈕，會另開分頁直接跳到這台在 Jamf 的資產頁（網址用 Jamf 裡每台平板的裝置 ID 組成，例：\`https://xxxx.jamfcloud.com/mobileDevices.html?id=95&o=r\`），登入仍由網管自己輸入帳密，網頁不存任何帳密；這個功能沿用 Secret \`JAMF_URL\`，不用另外設定。
 電量紀錄最多保留 14 天且不超過 80 筆；選用主動回報時預設每 30 分鐘送出一次清查要求。
 
 這個作品已經整理成給別校套用的開源範本（MIT 授權）。**請照原作品的設定方式套用，不要重寫程式，也不要先提改良方向**；想調整功能，等我們學校的版本上線、用過一陣子再說。
@@ -125,6 +126,7 @@ Settings → Pages → Source 選 **GitHub Actions**。接著到 Actions 分頁�
 
 8. **一起檢查分車結果**：
 打開 \`https://<我的帳號>.github.io/<專案名稱>/\`，請我確認：平板總數跟 Jamf 差不多、每台車都分對、「其他」裡沒有應該分到車上的平板。分錯就回到第 6 步調整 \`config.json\`，推上去會自動重新產生。
+再請我點任一台平板、按「🔧 到 Jamf 排查這台」：另開的分頁登入 Jamf 後，應該正好是那一台的資產頁（裝置名稱相同）。按鈕沒出現，通常是 \`JAMF_URL\` 不是 \`https://\` 開頭或多了路徑；Jamf 後台網址跟抓資料用的不同時，可在 \`config.json\` 加選填欄位 \`jamfConsoleUrl\`。
 
 9. **（選用）Google Chat 推播**：
 在 Google Chat 建聊天室 → 應用程式與整合 → Webhook → 新增，網址由我自己存成 Secret \`GCHAT_WEBHOOK\`。之後學生機出現「電量危險、半夜沒充飽、連續低電量」才會推播，同一個問題不會因定期回報而重複通知。

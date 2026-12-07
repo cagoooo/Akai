@@ -181,6 +181,13 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
     expect(prompt).toContain('其他讀取失敗會停止更新');
   });
 
+  it('提到各台平板一鍵跳轉 Jamf 排查，且不放帳密', () => {
+    expect(prompt).toContain('到 Jamf 排查這台');
+    expect(prompt).toContain('mobileDevices.html?id=95&o=r');
+    expect(prompt).toContain('網頁不存任何帳密');
+    expect(prompt).toContain('jamfConsoleUrl');
+  });
+
   it('附原始碼、設定說明與工具介紹頁', () => {
     expect(prompt).toContain('https://github.com/cagoooo/ipad-battery-monitor#給其他學校改成自己的版本');
     expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/141/');
