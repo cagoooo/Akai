@@ -50,8 +50,12 @@ export async function invokePublicAnalytics(payload: Record<string, unknown>): P
       if (!tokenAvailable) {
         throw Object.assign(new Error('連線中斷，暫時取不到登入權杖'), { code: TOKEN_UNAVAILABLE_CODE });
       }
-      // 登出或切換帳號後不可把舊使用者的事件送到新身份。
-      if (isSignedOutThisSession() || firebaseModule.auth?.currentUser?.uid !== user.uid) throw err;
+      // 登出或切換帳號後不可把舊使用者的事件送到新身份；這次照設計略過，不當成錯誤回報
+      // （2026-12-08 JAVASCRIPT-REACT-42：iPhone 開頁 3 秒後 IndexedDB 被關閉，請求沒帶身分回 401，身分已變所以沒重送）
+      if (isSignedOutThisSession() || firebaseModule.auth?.currentUser?.uid !== user.uid) {
+        console.info('登入身分已改變，本次雲端統計未送出。');
+        return false;
+      }
       // 保留同一 eventId，後端去重；再次失敗時照實向呼叫端回報。
       await callable({ ...payload, eventId });
       return true;

@@ -76,17 +76,20 @@ describe('統計送出前的驗證', () => {
     await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: 'functions/unauthenticated' });
     expect(mocks.callable).toHaveBeenCalledTimes(2);
   });
-  it('刷新期間切換帳號時不重送', async () => {
+  it('刷新期間身分改變：不重送、安靜略過（JAVASCRIPT-REACT-42）', async () => {
     mocks.auth.mockResolvedValue({ uid: 'other-user', getIdToken: vi.fn().mockResolvedValue('token') });
     mocks.callable.mockRejectedValue(unauthenticated());
-    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: 'functions/unauthenticated' });
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).resolves.toBe(false);
     expect(mocks.callable).toHaveBeenCalledTimes(1);
+    expect(info).toHaveBeenCalledWith('登入身分已改變，本次雲端統計未送出。');
   });
-  it('刷新期間主動登出時不重送', async () => {
+  it('刷新期間主動登出時不重送、安靜略過', async () => {
     mocks.auth.mockResolvedValue({ uid: 'test', getIdToken: vi.fn().mockResolvedValue('token') });
     mocks.signedOut.mockReturnValue(true);
     mocks.callable.mockRejectedValue(unauthenticated());
-    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).rejects.toMatchObject({ code: 'functions/unauthenticated' });
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    await expect(invokePublicAnalytics({ kind: 'visitorCount' })).resolves.toBe(false);
     expect(mocks.callable).toHaveBeenCalledTimes(1);
     mocks.signedOut.mockReturnValue(false);
   });
