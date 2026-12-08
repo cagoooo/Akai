@@ -64,6 +64,119 @@ interface DeployContext {
  * 這類工具用通用的「參考後重新開發」提示詞，Agent 會從零重寫、提出改良方向，反而做不出來（2026-11-27 使用者要求檢查 #141）。
  */
 const DEPLOY_GUIDES: Record<number, (ctx: DeployContext) => string> = {
+  // #117 線上調代課：通用提示詞會叫 AI 改做純前端小工具，建不出試算表＋Apps Script 後端（2026-12-08）
+  117: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「線上調代課系統」建置成我們學校的版本
+
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」建置成我們學校自己的版本。
+系統原創為新北市中和高中教學組 詩穎老師的公開模板。
+
+## 參考作品
+
+${toolBlock(tool)}
+- 介紹文章：${articleUrl}
+
+**請先照原系統建起來、確認能用，之後再客製化。不要從零重寫。**
+
+## 架構（請不要更換）
+
+GitHub Pages（\`docs/\` 靜態前端＋Google 登入）→ Google Apps Script 網頁應用程式（\`gas/\`）→ Google 試算表（資料庫）。
+指令碼是「綁定在試算表上」的（程式使用 \`getActiveSpreadsheet()\`），不能建立獨立指令碼。
+
+## 我們學校的資料（請先填好；不確定的留空）
+
+- 學校全名、簡稱：
+- 老師登入用的 Google 帳號網域（例：xxx.tyc.edu.tw）：
+- 系統管理員姓名與信箱（教學組長、資訊組長）：
+- 我的 GitHub 帳號（沒有就寫「沒有」）：
+- 我的電腦（Windows／Mac）與程式經驗：
+- 學校用什麼排課軟體、能不能匯出班級課表 PDF：
+- 每天幾節、代課鐘點費單價、開學日與週數：
+
+⚠️ 密碼、Webhook 網址不要貼在對話裡。
+
+## 請你這樣協助我
+
+用白話說明，一次只做一步，下指令前先說用途，我確認後才往下。指令名稱以目前版本的 \`--help\` 與官方畫面為準。
+
+### 第 0 步：準備電腦與帳號
+安裝並確認版本：Git、Node.js LTS、clasp（\`npm install -g @google/clasp\`）、GitHub CLI（選用）。
+需要：GitHub 帳號、建置用的學校 Google 帳號。到 https://script.google.com/home/usersettings 開啟「Google Apps Script API」。
+
+### 第 1 步：複製原始碼（先不要上傳）
+\`git clone --depth 1 https://github.com/cagoooo/smes-substitute.git\`，刪掉裡面的 \`.git\` 後重新 \`git init\`，讓它成為我們自己的專案。
+
+### 第 2 步：換掉原學校的連線與帳號設定（最重要，完成前不可部署）
+- \`docs/index.html\`：\`API_URL\`、\`OAUTH_CLIENT_ID\` 是原學校的，先清空，第 6～8 步填我們自己的。
+- 帳號設定：把 \`gas/School.local.example.js\` 複製成 \`gas/School.local.js\`，填我們的管理員；\`extraRoster\` 沒有需要就保持空陣列。這個檔案已列入 \`.gitignore\`，不可提交。
+- 全專案搜尋 \`@mail2.smes\`、\`@gmail.com\`、\`AKfycb\`、\`googleusercontent\`、\`EXTRA_ROSTER\`，逐筆給我看。如果程式裡還有寫死的別人帳號（舊版原始碼），一律移除或換成我們的。
+
+### 第 3 步：換成我們學校的名稱
+全專案搜尋 \`石門\`、\`龍潭\`、\`smes\`、\`cagoooo.github.io/smes-substitute\`，包含：
+\`gas/code.js\` 的 \`SCHOOL_NAME\`、\`SCHOOL_SHORT\`、兩處 \`FRONTEND_URL\` 預設值、網域錯誤訊息；\`docs/index.html\` 的標題、分享標籤、登入說明、\`EXPORT_CONFIG\`；\`docs/manifest.webmanifest\`、\`docs/guide.html\`、\`docs/checklist.html\`；\`gas/SetupTemplate.js\` 的說明文字與 \`SEMESTER_START\`、\`WEEK_COUNT\`；\`scripts/generate-og.mjs\`（改完重新產生分享圖）。
+**保留**：\`LICENSE\` 版權標示、詩穎老師原創連結、阿凱老師署名與連結（可加註「某某國小改作」）。
+
+### 第 4 步：建立試算表與指令碼
+\`clasp login\`（由我自己按授權）。先把 \`gas/appsscript.json\` 另存一份備份，再到 \`gas/\` 執行 \`clasp create-script --type sheets --title "<校名>調代課系統" --rootDir .\`。
+這個指令會覆蓋 \`appsscript.json\`，請用備份蓋回去（時區 Asia/Taipei、webapp 設定），再 \`clasp push -f\`。用 \`clasp status\` 確認 \`School.local.js\` 有在推送清單。
+\`gas/.clasp.json\` 不可提交到公開 repo。
+
+### 第 5 步：初始化試算表
+打開新試算表並重新整理，選「📅 系統出單功能 → 🧰 初始化…空白模板」（授權畫面由我自己按）。
+注意：這個動作會清空全部工作表，之後有真實資料就不要再按。
+
+### 第 6 步：Google 登入設定
+先確認 GitHub Pages 網址是 \`https://<帳號>.github.io/<專案>/\`。
+到 Google Cloud Console 建專案 → 設定 OAuth 同意畫面 → 建立「網頁應用程式」用戶端 ID，
+「已授權的 JavaScript 來源」填 \`https://<帳號>.github.io\`。學校網域若限制第三方應用程式，請網域管理員放行。
+
+### 第 7 步：指令碼屬性與部署後端
+Apps Script「專案設定 → 指令碼屬性」新增：
+- \`OAUTH_CLIENT_ID\`（**必填**：沒填的話後端不會檢查登入權杖是不是發給本系統的）
+- \`FRONTEND_URL\`（我們的 Pages 網址）
+- \`ALLOWED_DOMAINS\`（我們的網域，逗號分隔）
+- \`SUB_FEE_PER_PERIOD\`（鐘點費單價）
+- 選用：\`GOOGLE_CHAT_WEBHOOK\`、\`TEACHER_CHAT_WEBHOOK\`
+- \`APP_TOKEN\` 由初始化自動產生，確認存在即可
+部署 → 新增部署 → 網頁應用程式：執行身分「我」、存取權「所有人」。拿到 \`/exec\` 網址。
+
+### 第 8 步：上線前端
+把 \`/exec\` 網址與用戶端 ID 填入 \`docs/index.html\`。
+提交前確認 \`git status\` 沒有 \`School.local.js\`、\`.clasp.json\`。分支用 \`main\`，建立 GitHub repo 並推送；Settings → Pages → Source 選 **GitHub Actions**（已附 \`.github/workflows/deploy.yml\`）。
+用手機和電腦各開一次正式網址。
+
+### 第 9 步：放入學校資料
+1. \`Email對照表\`：姓名、信箱、身分（管理員／行政／教師）。姓名必須和課表完全一致。
+2. \`週次對照表\`：依行事曆調整，假日留空。
+3. \`系統設定\`：各代課類別單價。
+4. \`教學節數\`：依職務名冊。
+
+### 第 10 步：匯入課表（最可能需要改程式）
+內建的 PDF 解析器是照石門國小排課軟體的版面寫的（固定座標、字級、「X年X班」標題），**其他學校很可能解析失敗**。
+先在管理畫面用「預覽」測一個年級，不要直接匯入。失敗時二選一：
+(a) 依 \`gas/ScheduleImport.js\` 與初始化範例的欄位格式，直接整理進「排課資料庫」和「教師課表」；
+(b) 用姓名換成假名的樣本，修改 \`docs/index.html\` 的 \`parseImportPage\`。
+真實課表與名單不可放進公開 repo。
+
+### 第 11 步：驗收（用兩個測試帳號，全部通過才算完成）
+- 名單內可登入、名單外與外網域被擋
+- 代課申請 → 受邀人收到信 → 同意／拒絕 → 狀態正確
+- 調課申請流程同上
+- 試算表列印代課單、調課單三聯，抬頭是我們的校名
+- 鐘點結算金額正確
+- \`Email對照表\` 裡沒有任何不認識的帳號
+
+### 第 12 步：之後更新後端（網址不變）
+\`clasp push -f\` → \`clasp create-version "說明"\` → \`clasp update-deployment <deploymentId> -V <版本號>\`。
+
+完成後再討論客製化，每次只改一項並重新驗收。
+
+## 授權與致謝
+
+- 原始碼是 MIT 授權：保留 \`LICENSE\` 的版權標示與詩穎老師原創連結。
+- 頁尾保留阿凱老師署名連結，可加註「某某國小改作・參考自 阿凱老師 #${tool.id}」。
+- 工具介紹頁：${creditUrl}
+- 原始碼：${repo}
+`,
   141: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「iPad 電量監控站」套用成我們學校的版本
 
 我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」套用到我們學校：每 30 分鐘自動從 Jamf Pro 讀取全校 iPad 電量，找出充電線可能有問題的平板，整理成網頁，必要時推播到 Google Chat。

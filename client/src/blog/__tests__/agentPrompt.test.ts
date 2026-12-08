@@ -199,3 +199,32 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
     expect(other).toContain('提出 2～3 個改良方向');
   });
 });
+
+describe('直接建置版提示詞（#117 線上調代課系統）', () => {
+  const substitute = {
+    id: 117,
+    title: '石門國小線上調代課系統',
+    description: '全校課表與線上調代課系統。',
+    url: 'https://cagoooo.github.io/smes-substitute/',
+  };
+  const prompt = buildAgentPrompt({ slug: 'substitute-117', title: '#117 T', toolIds: [117] }, [substitute]);
+
+  it('照原架構建置，不改做純前端小工具', () => {
+    expect(prompt).toContain('不要從零重寫');
+    expect(prompt).not.toContain('提出 2～3 個改良方向');
+    expect(prompt).not.toContain('localStorage');
+  });
+
+  it('涵蓋從新電腦到驗收的必要步驟與設定', () => {
+    for (const key of ['第 0 步', '第 12 步', 'clasp create-script', 'School.local.js', 'API_URL', 'OAUTH_CLIENT_ID', 'FRONTEND_URL', 'ALLOWED_DOMAINS', 'GitHub Actions', '驗收']) {
+      expect(prompt).toContain(key);
+    }
+  });
+
+  it('附原始碼、介紹文章與工具介紹頁', () => {
+    expect(prompt).toContain('https://github.com/cagoooo/smes-substitute');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/blog/substitute-117/');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/117/');
+    expect(prompt).not.toContain('@@');
+  });
+});
