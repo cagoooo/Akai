@@ -8,7 +8,7 @@
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
     <pubDate>Tue, 08 Dec 2026 04:32:17 GMT</pubDate>
-    <lastBuildDate>Tue, 08 Dec 2026 04:32:50 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:01:45 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -254,7 +254,7 @@
       <link>https://cagoooo.github.io/Akai/tool/141/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/141</guid>
       <pubDate>Thu, 26 Nov 2026 12:21:55 GMT</pubDate>
-      <description>石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置，點任一台還能一鍵另開 Jamf 該台資產頁排查，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。</description>
+      <description>石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置；失聯太久的平板分色標示、優先聯繫，清單和格子上按「Jamf」就另開該台資產頁排查，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。</description>
       <category>iPad 管理</category>
       <category>Jamf Pro</category>
       <category>平板充電車</category>
@@ -266,7 +266,7 @@
       <link>https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>學生借平板才發現沒電，多半是充電線沒插好或壞了。#141 每 30 分鐘自動從 Jamf 讀取全校 iPad 電量，把半夜沒充飽、連續低電量的平板排成待檢查清單，充電車格子圖協助找到需要檢查的位置，點一台還能一鍵另開 Jamf 該台頁面排查；程式已開源，別校改設定檔就能套用。</description>
+      <description>學生借平板才發現沒電，多半是充電線沒插好或壞了。#141 每 30 分鐘自動從 Jamf 讀取全校 iPad 電量，把半夜沒充飽、連續低電量的平板排成待檢查清單，充電車格子圖協助找到需要檢查的位置，失聯太久的分色標示，清單上按一下就另開 Jamf 該台頁面排查；程式已開源，別校改設定檔就能套用。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>

@@ -175,7 +175,7 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
   it('使用目前的排程與首次初始化保護', () => {
     expect(prompt).toContain('每 30 分鐘');
     expect(prompt).not.toContain('每 15 分鐘');
-    expect(prompt).toContain('最多保留 14 天且不超過 80 筆');
+    expect(prompt).toContain('電量紀錄保留 14 天');
     expect(prompt).toContain('initialize_history');
     expect(prompt).toContain('只有資料檔回應 404');
     expect(prompt).toContain('其他讀取失敗會停止更新');
