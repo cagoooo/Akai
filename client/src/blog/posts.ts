@@ -16264,7 +16264,66 @@ const POST_151: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_152: BlogPost = {
+  slug: 'math-fish-152-night-market-mental-math',
+  title: '#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡',
+  excerpt:
+    '把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。',
+  publishedAt: '2026-12-08',
+  readingMinutes: 4,
+  tags: ['心算', '九九乘法', '數學遊戲', '派題', '免登入'],
+  toolIds: [152, 115, 26],
+  coverEmoji: '🐟',
+  coverColor: 'orange',
+  body: `## 練心算，可不可以不只是寫考卷
+
+心算要熟，得一題一題反覆做。問題是做到第三張練習卷，很多孩子的眼神就飄走了。
+
+石門的孩子對活魚和夜市撈金魚都不陌生，於是有了這個點子：把算式掛在攤位招牌上，讓答案變成水裡游來游去的魚。想拿分，就要先算出來，再把那一條撈起來。
+
+## 一局是怎麼進行的
+
+**看招牌、找魚、撈起來。** 每條魚頭上都有一個數字，點到寫著正確答案的魚就得分，連續答對會有連擊加分。撈錯會扣一格紙網耐力，紙網破了老闆幫你換一支，不會直接出局。
+
+**開局倒數、最後衝刺。** 3、2、1 之後開始，最後 10 秒得分變 1.5 倍。池裡偶爾出現黃金活魚和道具魚，道具能修補紙網或讓魚群慢下來。
+
+**四位角色。** 小鱻魚隊長撈黃金活魚多拿分，夜市阿公的紙網多一格耐力，神算小狐比較快升連擊倍率，招財機甲貓的撈網範圍大一點。
+
+**一個人或兩個人。** 單人是和電腦對手比，分三種強度。雙人是一人一座魚池，可以各自衝分，也可以同題搶答；直拿平板時改成上下兩池，按「面對面」把上方畫面轉過去，兩個人就能對坐著玩。
+
+## 老師端：派題與錯題
+
+大廳可以依進度勾選題型：加減乘除、九九乘法指定段數、簡易方程，再調數字上限和時間。按「派題連結 / QR」投影出來，學生掃描後打開的就是同一組設定。
+
+玩完會出現學習診斷卡：正確率、平均思考秒數、哪幾題撈錯、正解是多少，還能針對最弱的題型再玩一局。
+
+## 課堂可以這樣排（情境示例，不是已發生的課堂紀錄）
+
+- **暖身**：投影一局，全班喊答案，由一位同學上台點魚。
+- **分組**：兩人一台平板對戰，輸的一方指出自己撈錯的那一題。
+- **回家**：把當天進度的派題連結貼到班級群組或線上教室，讓孩子自己挑戰。
+
+## 使用前看一下
+
+- 英雄榜是所有玩家共用的公開排行榜，按「送出上榜」才會登記，姓名會先遮罩，建議填暱稱。
+- 遊戲裡的「AI 對手」是程式寫好的電腦角色，沒有呼叫任何 AI 模型。
+- 手機、平板與教室大觸屏的版面都有設計，但上課前仍建議用實際要使用的裝置先開一局。
+
+## 配對工具推薦
+
+- [#115 萌獸數學道館](/tool/115)
+- [#26 九九乘法表練習器](/tool/26)
+- [#152 數學 × 活魚大作戰](/tool/152)
+
+## 想試試？
+
+→ [前往 #152 數學 × 活魚大作戰](/tool/152)
+
+先勾一段自己班上最不熟的乘法，撈一局看看。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

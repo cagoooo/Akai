@@ -1,6 +1,6 @@
 # 阿凱老師 · 科技教育創新專區
 
-> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 151 款教學與校務工具及 152 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。
+> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 152 款教學與校務工具及 153 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。
 
 **站點**：https://cagoooo.github.io/Akai/  
 **作者**：黃凱揚（阿凱老師）／GitHub: cagoooo<br>
@@ -12,15 +12,15 @@
 
 ## 主要頁面
 
-- [首頁工具集](https://cagoooo.github.io/Akai/): 互動公佈欄首頁，呈現全部 151 款工具的拍立得拼貼 + 分類篩選 + 許願池
-- [部落格](https://cagoooo.github.io/Akai/blog): 152 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題
+- [首頁工具集](https://cagoooo.github.io/Akai/): 互動公佈欄首頁，呈現全部 152 款工具的拍立得拼貼 + 分類篩選 + 許願池
+- [部落格](https://cagoooo.github.io/Akai/blog): 153 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題
 - [100 工具達成宣傳影片](https://cagoooo.github.io/Akai/share/100.html): 5:32 宣傳影片（含旁白與同步字幕）
 - [許願池](https://cagoooo.github.io/Akai/wish/): 蒐集老師、家長、學生對下一個工具的需求
 - [GitHub Repository](https://github.com/cagoooo/Akai): 完整原始碼，可自由 fork 自架
 
 ## 教師情境快速索引
 
-以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 151 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
+以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 152 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
 
 - **想讓國小學生掃 QR Code 即時投票**：[#3 學生即時投票系統](https://cagoooo.github.io/Akai/tool/3/)；實際工具：https://cagoooo.github.io/vote/。
 - **想用 AI 產生 PIRLS 閱讀理解題目**：[#4 PIRLS閱讀理解生成](https://cagoooo.github.io/Akai/tool/4/) 或 [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/)；兩者都對應 PIRLS 四層次閱讀評量。
@@ -38,7 +38,7 @@
 
 完整版約 500-800 KB，適合 OpenAI custom GPT / Claude Project / Perplexity Spaces 等需要深度 ingest 的場景。
 
-## 工具集（151 款，按分類）
+## 工具集（152 款，按分類）
 
 每款工具都是阿凱老師親手打造的單一用途網頁，可在瀏覽器直接開啟，無需安裝。
 
@@ -89,7 +89,7 @@
 - [#131 iWIN 兒少上網問卷結果閱讀站](https://cagoooo.github.io/Akai/tool/131/): 將 115 年度 iWIN 兒少上網問卷的石門國小回饋與全國結果連結收在一頁，提供複製網址、已讀標記及三步閱讀建議，協助教師先查資料，再規劃班級宣導與數位素養討論。 標籤：iWIN、兒少上網、問卷結果、報告閱讀、數位素養、網路使用行為。 實際工具：https://cagoooo.github.io/iwin-115-survey/。教學情境文章：https://cagoooo.github.io/Akai/blog/iwin-survey-131-report-reading/
 - [#132 輔導紀錄小幫手](https://cagoooo.github.io/Akai/tool/132/): 把老師口語、零散的描述或點選的狀況標籤，整理成「輔導內容重點＋聯繫內容」兩段正式輔導紀錄，一鍵複製到校務系統；學生姓名送出前自動換成代號，也能用座號批次補登。 標籤：輔導紀錄、校務系統登錄、去識別化、批次補登、座號制、親師聯繫。 實際工具：https://cagoooo.github.io/counseling/。教學情境文章：https://cagoooo.github.io/Akai/blog/counseling-record-132-deidentified-writing/
 - [#140 聖誕趴團練歌詞投影｜吉他譜＋伴唱同步](https://cagoooo.github.io/Akai/tool/140/): 石門國小教職員樂團團練歌本的公開示範版：吉他和弦譜可以改演唱調、自動算出變調夾夾第幾格；一鍵切成大螢幕歌詞投影，長句自動分上下排，選一個音檔就能讓歌詞跟著伴唱自動換頁。 標籤：吉他和弦譜、變調夾、歌詞投影、伴唱同步、去人聲伴奏、教職員樂團。 實際工具：https://claude.ai/artifact/4tmMZXgcqRa91Phfxqj18S。教學情境文章：https://cagoooo.github.io/Akai/blog/band-lyrics-projection-140-karaoke-sync/
-- [#141 iPad 電量監控站｜Jamf 充電車自動巡查](https://cagoooo.github.io/Akai/tool/141/): 石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。 標籤：iPad 管理、Jamf Pro、平板充電車、電量監控、充電線檢查、資訊組。 實際工具：https://cagoooo.github.io/ipad-battery-monitor/。教學情境文章：https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/
+- [#141 iPad 電量監控站｜Jamf 充電車自動巡查](https://cagoooo.github.io/Akai/tool/141/): 石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置，點任一台還能一鍵另開 Jamf 該台資產頁排查，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。 標籤：iPad 管理、Jamf Pro、平板充電車、電量監控、一鍵跳轉 Jamf 排查、充電線檢查。 實際工具：https://cagoooo.github.io/ipad-battery-monitor/。教學情境文章：https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/
 - [#151 把「領域共備GO」SKILLS 技能包裝進 Gemini｜社群會議紀錄・Word／PDF 報告](https://cagoooo.github.io/Akai/tool/151/): 下載「領域共備GO」的 Gemini 技能檔，上傳會議照片就能寫照片描述與 600～1000 字會議總結；再用免費排版工具匯出和原網站同款的 Word／PDF 報告。 標籤：Gemini 技能、SKILLS、SKILL.md、領域共備GO、會議紀錄、社群共備。 實際工具：https://cagoooo.github.io/domain-meeting-go-skill/。教學情境文章：https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/
 
 ### 教學設計（29 款）
@@ -124,7 +124,7 @@
 - [#142 PaGamO 出題效率翻倍｜教師研習簡報](https://cagoooo.github.io/Akai/tool/142/): 阿凱老師為新北市教師線上研習（2026-12-02，2 小時）準備的 35 頁互動簡報：介紹 PIRLS 閱讀題組小幫手、PaGamO 教師後台上傳與派發題組、Gemini 技能＋題組下載器，附現場實作的低中高年級練習短文、時程列與班級小管家倒數。 標籤：PaGamO、PIRLS、閱讀素養、教師研習、線上研習、互動簡報。 實際工具：https://cagoooo.github.io/pagamo-ntpc-1202/。教學情境文章：https://cagoooo.github.io/Akai/blog/pagamo-ntpc-workshop-142-question-set-efficiency/
 - [#150 教師備課技能包｜把教案規劃流程帶進 Gemini](https://cagoooo.github.io/Akai/tool/150/): 下載教師備課 SKILL.md，開啟 Gemini 技能頁，讓 AI 助手依科目、年級與單元協助規劃十二項教案內容，並提供使用步驟與範例指令。 標籤：教師備課、教案設計、Gemini 技能、SKILL.md、AI 教案、十二年國教。 實際工具：https://cagoooo.github.io/prepare-skills/。教學情境文章：https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/
 
-### 趣味遊戲（27 款）
+### 趣味遊戲（28 款）
 
 - [#6 蜂類配對消消樂](https://cagoooo.github.io/Akai/tool/6/): 阿凱老師打造的記憶配對消消樂遊戲，三種難度搭配注音、唐詩、英單、水果等六大主題包，老師改 JSON 就能新增主題，純靜態 PWA 離線可玩。 標籤：遊戲、蜜蜂、配對、消消樂、自然。 實際工具：https://cagoooo.github.io/bee/。教學情境文章：https://cagoooo.github.io/Akai/blog/bee-6-pair-game/
 - [#9 超級瑪莉歐冒險](https://cagoooo.github.io/Akai/tool/9/): 阿凱老師打造的瀏覽器版超級瑪莉歐冒險遊戲，支援鍵盤＋觸控雙模式操作，內建關卡選擇、計分、金幣與成就系統，純前端開瀏覽器就能玩。 標籤：遊戲、瑪莉歐、冒險、跳躍、經典。 實際工具：https://cagoooo.github.io/mario-game/。教學情境文章：https://cagoooo.github.io/Akai/blog/mario-9-platformer-adventure/
@@ -153,6 +153,7 @@
 - [#121 仙人掌大逃亡：奔跑吧小墨龍](https://cagoooo.github.io/Akai/tool/121/): 全新東方水墨畫風網頁無盡跑酷遊戲！靈敏操控小墨龍跳躍與俯衝，穿梭千重仙人掌陣，支援手機與電腦極速對決，挑戰最高分紀錄。 標籤：跑酷、水墨、無盡跑酷、小墨龍、教育遊戲、課間遊戲。 實際工具：https://cagoooo.github.io/ink-dragon-runner/。教學情境文章：https://cagoooo.github.io/Akai/blog/ink-dragon-runner-121-cactus-escape/
 - [#126 DEADZONE 能量防線：3D 塔防射擊](https://cagoooo.github.io/Akai/tool/126/): 三種能量武器、三種防禦塔、十波殭屍。在彎道埋伏、用有限能源在「多蓋一座塔」與「升級舊塔」之間取捨，撐過十波守住能源核心。角色不受傷害、敵人只攻核心，失敗原因落在策略而不是手速，動腦但不挫折；桌機鍵鼠、手機雙搖桿都能玩。 標籤：3D塔防、能量武器、殭屍防守、策略思考、資源取捨、Three.js。 實際工具：https://cagoooo.github.io/zombie/。教學情境文章：https://cagoooo.github.io/Akai/blog/deadzone-126-3d-tower-defense-energy-weapons/
 - [#143 字戰星河｜全漢字橫向捲軸射擊遊戲](https://cagoooo.github.io/Akai/tool/143/): 敵機、子彈、爆炸全都是漢字的橫向捲軸射擊遊戲：駕駛「勇」「剛」「疾」戰機穿越八大星域，用「狙」追蹤雷射、「捕」收編敵機當副機，圖鑑收錄 78 種敵機字。免安裝，電腦、平板、手機都能玩。 標籤：漢字、射擊遊戲、橫向捲軸、文字遊戲、認字、捕獲圖鑑。 實際工具：https://cagoooo.github.io/zizhan-xinghe/。教學情境文章：https://cagoooo.github.io/Akai/blog/zizhan-xinghe-143-hanzi-shooting-game/
+- [#152 數學 × 活魚大作戰｜夜市撈金魚 3D 心算遊戲](https://cagoooo.github.io/Akai/tool/152/): 看到算式，撈起寫著正確答案的那條魚！夜市撈金魚版的 3D 心算遊戲：低中高年級題型自由勾選，可單人挑戰電腦對手或雙人雙池對戰，老師能用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。 標籤：心算、九九乘法、四則運算、數學遊戲、撈金魚、雙人對戰。 實際工具：https://cagoooo.github.io/math-fish/。教學情境文章：https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/
 
 ### 語言學習（17 款）
 
@@ -214,10 +215,11 @@
 - [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/): 升級版 PIRLS 閱讀理解出題平台：上傳課文照片或貼上文章，AI 依四層次（訊息提取、直接推論、詮釋整合、評估批判）出題並附答後講解，可匯出 PaGamO、Kahoot 等平台；另有已上架商店的 Chrome 擴充套件，在任何網頁截圖、讀取全文或用 YouTube 影片就能出題，一鍵送進 PaGamO 並自動上傳。 標籤：PIRLS、閱讀理解、AI 出題、四層次提問、答後講解、Chrome 擴充套件。 實際工具：https://cagoooo.github.io/pirls-questioncraft/。教學情境文章：https://cagoooo.github.io/Akai/blog/pirls-87-questioncraft-rewrite/
 - [#137 PaGamO題組SKILLS技能下載器](https://cagoooo.github.io/Akai/tool/137/): 把 Gemini 技能產出的 PIRLS 閱讀題組資料貼上，一鍵下載 PaGamO 官方題組範本格式的 Excel，下載後自動打開 PaGamO 批量上傳頁；首頁就有 pagamo-reading-set 技能檔下載與圖文安裝教學的入口。 標籤：PaGamO、PIRLS、閱讀素養、Gemini 技能、SKILLS、閱讀題組。 實際工具：https://cagoooo.github.io/pagamo-gemini/。教學情境文章：https://cagoooo.github.io/Akai/blog/pagamo-gemini-skill-137-question-set-downloader/
 
-## 教學情境深度長文（152 篇）
+## 教學情境深度長文（153 篇）
 
 每篇文章 5-10 分鐘閱讀，包含真實教學現場數據、學生回饋、實作思路、與其他工具的搭配建議。
 
+- [#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡](https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/) (2026-12-08): 把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。
 - [#148 每天 3 首不夠寫？把「點亮詩意」裝進自己的 Gemini，照片寫詩、早安長輩圖繼續做](https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card/) (2026-12-04): 「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。
 - [#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫](https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/) (2026-12-04): 「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。
 - [#150 把備課流程帶進 AI 助手：教師備課技能包](https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/) (2026-12-04): 下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。
@@ -228,7 +230,7 @@
 - [#144 石門國小競賽榮譽榜：成績分好幾天出爐，也能一項一項放上網、名字還先遮好](https://cagoooo.github.io/Akai/blog/smes-contest-results-144-honor-board/) (2026-12-01): 把校內語文競賽的得獎名單做成牛皮紙書卷風的公告網站：國語文、本土語文、英語文分區排，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，部署前自動檢查有沒有漏遮。
 - [#142 PaGamO 出題效率翻倍：一份讓老師兩小時內從「裝起來」走到「派給學生」的研習簡報](https://cagoooo.github.io/Akai/blog/pagamo-ntpc-workshop-142-question-set-efficiency/) (2026-11-27): 新北市教師線上研習（2026-12-02）的 35 頁互動簡報：從 PIRLS 閱讀題組小幫手出題、PaGamO 教師後台上傳與派發題組，到 Gemini 技能＋題組下載器與 SKILL.md 拆解，附低中高年級練習短文與現場實作。
 - [#143 字戰星河：當「梟」會拍翅膀、「哀」會低頭，射擊遊戲也能讓孩子多看一眼漢字](https://cagoooo.github.io/Akai/blog/zizhan-xinghe-143-hanzi-shooting-game/) (2026-11-27): 一款敵機、子彈、爆炸全都是漢字的橫向捲軸射擊遊戲：三架文字戰機、八大星域、「狙」追蹤雷射與「捕」收編副機，圖鑑收錄 78 種敵機字，每個字還會照字義做小動作。免安裝、免帳號，電腦平板手機都能玩。
-- [#141 不用再每天登入 Jamf：讓網頁每 30 分鐘幫你巡一次平板充電車](https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/) (2026-11-26): 學生借平板才發現沒電，多半是充電線沒插好或壞了。#141 每 30 分鐘自動從 Jamf 讀取全校 iPad 電量，把半夜沒充飽、連續低電量的平板排成待檢查清單，充電車格子圖協助找到需要檢查的位置；程式已開源，別校改設定檔就能套用。
+- [#141 不用再每天登入 Jamf：讓網頁每 30 分鐘幫你巡一次平板充電車](https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/) (2026-11-26): 學生借平板才發現沒電，多半是充電線沒插好或壞了。#141 每 30 分鐘自動從 Jamf 讀取全校 iPad 電量，把半夜沒充飽、連續低電量的平板排成待檢查清單，充電車格子圖協助找到需要檢查的位置，點一台還能一鍵另開 Jamf 該台頁面排查；程式已開源，別校改設定檔就能套用。
 - [#140 讓歌詞自己翻頁：教職員樂團的聖誕趴團練歌本，從吉他譜做到去人聲伴唱](https://cagoooo.github.io/Akai/blog/band-lyrics-projection-140-karaoke-sync/) (2026-11-24): 老師們要組團上台唱 10 首歌，每個人手上的譜都不一樣，投影要有人專門按下一頁。#140 把吉他譜、大螢幕歌詞投影和伴唱同步做成同一份歌本：改調自動算變調夾，長句自動分上下排，選好伴唱音檔，歌詞就跟著音樂翻頁。
 - [#139 把石門水庫蓋進 Minecraft：跟著關主阿凱老師，從校門口一路走到大壩頂](https://cagoooo.github.io/Akai/blog/xianyu-minecraft-139-shimen-hometown-course/) (2026-11-23): 學生每天經過三坑老街、看得到石門水庫，卻不一定說得出它們的故事。#139 鱻魚特色學園把學校附近一帶用開放地圖縮小蓋進 Minecraft 教育版：4 站闖關、6 個景點打卡、7 個走讀點、魔王關和 8 枚徽章，沒裝遊戲的孩子也能在網頁版玩到同一套題目。
 - [#138 家長問「幾點放學」「明天停課嗎」：把學校客服放進校內一台 Mac，不送雲端 AI](https://cagoooo.github.io/Akai/blog/shimen-ollama-138-local-parent-helpdesk/) (2026-11-22): 請假怎麼請、在學證明去哪申請、明天要不要停課——這些問題每天都有人問。#138 石小客服把家長客服放在學校自己的 Mac 上，用本機 Ollama 的 Gemma 回答，資料只來自校網與學校提供的資料；公告與停課直接列原文，每晚掃描校網寫成草稿，審核通過才生效。
@@ -373,7 +375,7 @@
 
 ## 關於阿凱老師
 
-阿凱老師（cagoooo）是桃園市龍潭區石門國民小學的資訊組長（科任＋行政），自 2024 年起獨立開發教育工具，至今已達成 151 款。技術棧使用 React 18 + TypeScript + Vite + Tailwind CSS + Firebase，主站部署於 GitHub Pages。所有工具開源於 [cagoooo/Akai](https://github.com/cagoooo/Akai)，採 MIT License。
+阿凱老師（cagoooo）是桃園市龍潭區石門國民小學的資訊組長（科任＋行政），自 2024 年起獨立開發教育工具，至今已達成 152 款。技術棧使用 React 18 + TypeScript + Vite + Tailwind CSS + Firebase，主站部署於 GitHub Pages。所有工具開源於 [cagoooo/Akai](https://github.com/cagoooo/Akai)，採 MIT License。
 
 **石門國小（smes = Shih Men）**：「smes」是 Shih Men Elementary School 縮寫，學校全名為「桃園市龍潭區石門國民小學」，校網 https://www.smes.tyc.edu.tw/
 

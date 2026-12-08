@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "math-fish-152-night-market-mental-math",
+    "title": "#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡",
+    "excerpt": "把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。",
+    "publishedAt": "2026-12-08",
+    "readingMinutes": 4,
+    "tags": [
+      "心算",
+      "九九乘法",
+      "數學遊戲",
+      "派題",
+      "免登入"
+    ],
+    "toolIds": [
+      152,
+      115,
+      26
+    ],
+    "coverEmoji": "🐟",
+    "coverColor": "orange"
+  },
+  {
     "slug": "domain-meeting-go-gemini-skill-151-meeting-report",
     "title": "#151 每天 3 份會議摘要不夠用？把「領域共備GO」裝進自己的 Gemini，社群紀錄照樣一鍵匯出 Word／PDF",
     "excerpt": "「領域共備GO」每個帳號每天 3 份會議摘要，學期末社群成果一多就不夠用。#151 把照片描述與會議總結的整套流程改寫成 Gemini 技能，再附一個免費排版工具，匯出的 Word／PDF 和原網站同款。",

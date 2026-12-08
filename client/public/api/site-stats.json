@@ -1,12 +1,12 @@
 {
-  "toolCount": 151,
+  "toolCount": 152,
   "displayCount": "150+",
   "categoryCounts": {
     "communication": 10,
     "utilities": 47,
     "interactive": 17,
     "reading": 4,
-    "games": 27,
+    "games": 28,
     "teaching": 29,
     "language": 17
   },
@@ -16,9 +16,9 @@
   },
   "ogImage": "/og-preview-a0377e8c789ac873.png",
   "ogImageAbsolute": "https://cagoooo.github.io/Akai/og-preview-a0377e8c789ac873.png",
-  "generatedAt": "2026-12-04T05:35:50.866Z",
-  "ogImageHeatmap": "/og-preview-heatmap-247d4d0d53fb74fa.png",
-  "ogImageHeatmapAbsolute": "https://cagoooo.github.io/Akai/og-preview-heatmap-247d4d0d53fb74fa.png",
+  "generatedAt": "2026-12-08T04:32:49.581Z",
+  "ogImageHeatmap": "/og-preview-heatmap-c3689f4fbfaaed81.png",
+  "ogImageHeatmapAbsolute": "https://cagoooo.github.io/Akai/og-preview-heatmap-c3689f4fbfaaed81.png",
   "ogImageCelebration": "/og-preview-celebration-100-31af5b0a4b3a6232.png",
   "ogImageCelebrationAbsolute": "https://cagoooo.github.io/Akai/og-preview-celebration-100-31af5b0a4b3a6232.png"
 }

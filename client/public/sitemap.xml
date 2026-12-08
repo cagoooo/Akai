@@ -766,6 +766,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/152/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1527,6 +1532,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

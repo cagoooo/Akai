@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 151+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 152+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Fri, 04 Dec 2026 05:29:29 GMT</pubDate>
-    <lastBuildDate>Fri, 04 Dec 2026 05:35:51 GMT</lastBuildDate>
+    <pubDate>Tue, 08 Dec 2026 04:32:17 GMT</pubDate>
+    <lastBuildDate>Tue, 08 Dec 2026 04:32:50 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：數學 × 活魚大作戰｜夜市撈金魚 3D 心算遊戲</title>
+      <link>https://cagoooo.github.io/Akai/tool/152/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/152</guid>
+      <pubDate>Tue, 08 Dec 2026 04:32:17 GMT</pubDate>
+      <description>看到算式，撈起寫著正確答案的那條魚！夜市撈金魚版的 3D 心算遊戲：低中高年級題型自由勾選，可單人挑戰電腦對手或雙人雙池對戰，老師能用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。</description>
+      <category>心算</category>
+      <category>九九乘法</category>
+      <category>四則運算</category>
+      <category>數學遊戲</category>
+      <category>撈金魚</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡</title>
+      <link>https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：把「領域共備GO」SKILLS 技能包裝進 Gemini｜社群會議紀錄・Word／PDF 報告</title>
       <link>https://cagoooo.github.io/Akai/tool/151/</link>
@@ -233,19 +254,19 @@
       <link>https://cagoooo.github.io/Akai/tool/141/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/141</guid>
       <pubDate>Thu, 26 Nov 2026 12:21:55 GMT</pubDate>
-      <description>石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。</description>
+      <description>石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置，點任一台還能一鍵另開 Jamf 該台資產頁排查，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。</description>
       <category>iPad 管理</category>
       <category>Jamf Pro</category>
       <category>平板充電車</category>
       <category>電量監控</category>
-      <category>充電線檢查</category>
+      <category>一鍵跳轉 Jamf 排查</category>
     </item>
     <item>
       <title>📖 教學情境：#141 不用再每天登入 Jamf：讓網頁每 30 分鐘幫你巡一次平板充電車</title>
       <link>https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>學生借平板才發現沒電，多半是充電線沒插好或壞了。#141 每 30 分鐘自動從 Jamf 讀取全校 iPad 電量，把半夜沒充飽、連續低電量的平板排成待檢查清單，充電車格子圖協助找到需要檢查的位置；程式已開源，別校改設定檔就能套用。</description>
+      <description>學生借平板才發現沒電，多半是充電線沒插好或壞了。#141 每 30 分鐘自動從 Jamf 讀取全校 iPad 電量，把半夜沒充飽、連續低電量的平板排成待檢查清單，充電車格子圖協助找到需要檢查的位置，點一台還能一鍵另開 Jamf 該台頁面排查；程式已開源，別校改設定檔就能套用。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -309,27 +330,6 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/shimen-ollama-138-local-parent-helpdesk</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
       <description>請假怎麼請、在學證明去哪申請、明天要不要停課——這些問題每天都有人問。#138 石小客服把家長客服放在學校自己的 Mac 上，用本機 Ollama 的 Gemma 回答，資料只來自校網與學校提供的資料；公告與停課直接列原文，每晚掃描校網寫成草稿，審核通過才生效。</description>
-      <category>blog</category>
-      <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：PaGamO題組SKILLS技能下載器</title>
-      <link>https://cagoooo.github.io/Akai/tool/137/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/137</guid>
-      <pubDate>Fri, 20 Nov 2026 01:48:37 GMT</pubDate>
-      <description>把 Gemini 技能產出的 PIRLS 閱讀題組資料貼上，一鍵下載 PaGamO 官方題組範本格式的 Excel，下載後自動打開 PaGamO 批量上傳頁；首頁就有 pagamo-reading-set 技能檔下載與圖文安裝教學的入口。</description>
-      <category>PaGamO</category>
-      <category>PIRLS</category>
-      <category>閱讀素養</category>
-      <category>Gemini 技能</category>
-      <category>SKILLS</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#137 題目出好了卻卡在貼範本：用一份 Gemini 技能和一個下載器，把閱讀題組直接送進 PaGamO</title>
-      <link>https://cagoooo.github.io/Akai/blog/pagamo-gemini-skill-137-question-set-downloader/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/pagamo-gemini-skill-137-question-set-downloader</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>用 Gemini 出題很快，把題目一格一格搬進 PaGamO 題組範本才是最累的一步。#137 用一份 Gemini 技能把出題規則固定下來（5／8／10 題、PIRLS 四層次、引導式解說），再用下載器把題組資料一鍵轉成官方範本 Excel。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
