@@ -456,10 +456,13 @@ async function generateOG(tool, faviconImg) {
   ctx.fillText(NO_SCHOOL_TOOL_IDS.has(tool.id) ? 'cagoooo.github.io/Akai' : '桃園市石門國小 · cagoooo.github.io/Akai', 102, avY + 17);
 
   // 最近更新浮水印 — 讓 LINE/FB 分享看到站還活著
-  const updateLabel = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit' });
+  // 只修版面、不是內容更新時，用 OG_UPDATE_LABEL=2026/05 重產可保留原本的月份
+  const updateLabel = process.env.OG_UPDATE_LABEL
+    || new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit' });
   ctx.fillStyle = 'rgba(255,255,255,.5)';
   ctx.font = '600 11px "NotoSansTC"';
-  ctx.fillText(`📅 最近更新 ${updateLabel}`, 102, avY + 33);
+  // 不要加 emoji：NotoSansTC 沒有彩色 emoji 字形，成品會變成方框
+  ctx.fillText(`最近更新 ${updateLabel}`, 102, avY + 33);
 
   // 右：URL 膠囊
   ctx.fillStyle = C.accent;
