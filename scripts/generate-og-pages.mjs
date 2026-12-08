@@ -145,7 +145,7 @@ function generateToolPageHtml(tool, relatedPosts = []) {
   const imgWidth = isUnifiedOg ? 1200 : 1024;
   const imgHeight = isUnifiedOg ? 630 : 1024;
 
-  const fullTitle = `${tool.title} - 阿凱老師教育工具`;
+  const fullTitle = `${tool.seoTitle || tool.title} - 阿凱老師教育工具`;
 
   return `<!DOCTYPE html>
 <html lang="zh-TW">

@@ -41,7 +41,7 @@ interface HomeProps extends BaseProps {
 
 interface ToolProps extends BaseProps {
   mode: 'tool';
-  tool: Pick<EducationalTool, 'id' | 'title' | 'description' | 'url'> & {
+  tool: Pick<EducationalTool, 'id' | 'title' | 'seoTitle' | 'description' | 'url'> & {
     previewUrl?: string;
     ogPreviewUrl?: string;
     tags?: string[];
@@ -85,7 +85,7 @@ export function PageHead(props: Props) {
   // ── Tool mode ──
   if (props.mode === 'tool') {
     const { tool, isArticle = true } = props;
-    const title = `${tool.title} · 阿凱老師教育工具`;
+    const title = `${tool.seoTitle || tool.title} · 阿凱老師教育工具`;
     const description = tool.description;
     const url = `${SITE_URL}/tool/${tool.id}/`;
     const image = resolveToolImage(tool, version);

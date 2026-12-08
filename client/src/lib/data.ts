@@ -7,6 +7,8 @@ export type ToolCategory = 'communication' | 'teaching' | 'language' | 'reading'
 export interface EducationalTool {
   id: number;
   title: string;
+  /** 只用在搜尋結果與分享的頁面標題；卡片、內文仍顯示 title */
+  seoTitle?: string;
   description: string;
   detailedDescription?: string;  // 詳細說明
   url: string;
