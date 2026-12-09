@@ -152,6 +152,7 @@ https://cagoooo.github.io/Akai/tool/149/
 https://cagoooo.github.io/Akai/tool/150/
 https://cagoooo.github.io/Akai/tool/151/
 https://cagoooo.github.io/Akai/tool/152/
+https://cagoooo.github.io/Akai/tool/153/
 https://cagoooo.github.io/Akai/blog/
 https://cagoooo.github.io/Akai/blog/cockpit-81-info-tech-class/
 https://cagoooo.github.io/Akai/blog/venue-46-no-more-paper-form/
@@ -306,5 +307,6 @@ https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/
 https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/
 https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/
 https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/
+https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama/
 https://cagoooo.github.io/Akai/akai-talk-2026/
 https://cagoooo.github.io/Akai/akai-talk-2026/AIFED2026_paper.pdf

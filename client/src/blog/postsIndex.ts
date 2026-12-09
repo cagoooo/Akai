@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "paperworld-153-walk-fish-town-paper-diorama",
+    "title": "#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書",
+    "excerpt": "石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。",
+    "publishedAt": "2026-12-09",
+    "readingMinutes": 5,
+    "tags": [
+      "走讀課程",
+      "在地文化",
+      "3D 紙雕",
+      "閱讀闖關",
+      "注音"
+    ],
+    "toolIds": [
+      153,
+      139,
+      128
+    ],
+    "coverEmoji": "🗺️",
+    "coverColor": "green"
+  },
+  {
     "slug": "math-fish-152-night-market-mental-math",
     "title": "#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡",
     "excerpt": "把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。",

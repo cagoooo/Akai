@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 152+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 153+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Tue, 08 Dec 2026 04:32:17 GMT</pubDate>
-    <lastBuildDate>Tue, 08 Dec 2026 09:44:52 GMT</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 13:50:09 GMT</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 13:53:49 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：走讀魚鄉｜水與文化的 3D 紙雕走讀世界</title>
+      <link>https://cagoooo.github.io/Akai/tool/153/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/153</guid>
+      <pubDate>Wed, 09 Dec 2026 13:50:09 GMT</pubDate>
+      <description>把桃園龍潭石門水庫周邊做成一座立體紙雕繪本：跟著黃帽小同學走六條年級路線、33 個景點立牌讀介紹，走到水邊還會搭上小船或 SUP。再用「閱讀闖關」找文章證據，一、二年級有注音。免安裝、免登入。</description>
+      <category>走讀課程</category>
+      <category>在地文化</category>
+      <category>石門水庫</category>
+      <category>3D 紙雕</category>
+      <category>閱讀闖關</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書</title>
+      <link>https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：數學 × 活魚大作戰｜夜市撈金魚 3D 心算遊戲</title>
       <link>https://cagoooo.github.io/Akai/tool/152/</link>
@@ -309,27 +330,6 @@
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/xianyu-minecraft-139-shimen-hometown-course</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <description>學生每天經過三坑老街、看得到石門水庫，卻不一定說得出它們的故事。#139 鱻魚特色學園把學校附近一帶用開放地圖縮小蓋進 Minecraft 教育版：4 站闖關、6 個景點打卡、7 個走讀點、魔王關和 8 枚徽章，沒裝遊戲的孩子也能在網頁版玩到同一套題目。</description>
-      <category>blog</category>
-      <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：Ollama 石門線上客服系統</title>
-      <link>https://cagoooo.github.io/Akai/tool/138/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/138</guid>
-      <pubDate>Sun, 22 Nov 2026 09:50:00 GMT</pubDate>
-      <description>石門國小自架的家長線上客服「石小客服」：跑在學校一台 Mac 上，用本機 Ollama 的 Gemma 模型回答請假、轉學、證明申請、上放學時間等問題，資料只取自校網與學校提供的資料，不送雲端 AI；公告與颱風停課直接列原文。</description>
-      <category>家長客服</category>
-      <category>親師溝通</category>
-      <category>本機 AI</category>
-      <category>Ollama</category>
-      <category>Gemma</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#138 家長問「幾點放學」「明天停課嗎」：把學校客服放進校內一台 Mac，不送雲端 AI</title>
-      <link>https://cagoooo.github.io/Akai/blog/shimen-ollama-138-local-parent-helpdesk/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/shimen-ollama-138-local-parent-helpdesk</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <description>請假怎麼請、在學證明去哪申請、明天要不要停課——這些問題每天都有人問。#138 石小客服把家長客服放在學校自己的 Mac 上，用本機 Ollama 的 Gemma 回答，資料只來自校網與學校提供的資料；公告與停課直接列原文，每晚掃描校網寫成草稿，審核通過才生效。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>

@@ -16332,7 +16332,77 @@ const POST_152: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_153: BlogPost = {
+  slug: 'paperworld-153-walk-fish-town-paper-diorama',
+  title: '#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書',
+  excerpt:
+    '石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。',
+  publishedAt: '2026-12-09',
+  readingMinutes: 5,
+  tags: ['走讀課程', '在地文化', '3D 紙雕', '閱讀闖關', '注音'],
+  toolIds: [153, 139, 128],
+  coverEmoji: '🗺️',
+  coverColor: 'green',
+  body: `## 走讀很好，但出發前要做的功課很多
+
+帶孩子走進社區，比在教室講十遍都有感。可是每一站要講什麼、孩子要先知道什麼、回來怎麼確認有沒有讀懂，備起來都不輕鬆。
+
+石門國小「水與文化」走讀課程，把學校周邊的活魚街、客家文化館、石門大壩、水庫環境教育館、三坑老街等地方整理成六條年級路線。《走讀魚鄉》就是這套課程的線上版：把整個區域做成一本會立起來的紙雕立體書，出發前先翻一遍。
+
+## 打開網址就是一座紙雕世界
+
+**先選年級。** 一到六年級各有一條路線（趣讀、悅讀、細讀、漫讀、好讀、品讀），選好後左上角的「現在的任務」卡會告訴孩子下一步要做什麼。
+
+**跟著黃帽小同學走。** 小同學沿著路線走，走近景點，紙雕立牌像立體繪本一樣立起來。點開立牌讀介紹，讀完就能蓋章，目前共 33 個景點。
+
+**水邊搭船。** 路線走到水庫和河道時，小同學會改搭小船、竹筏、SUP 或香蕉船，不會走在水面上。
+
+**自由逛逛。** 不想照路線走，也可以旋轉、縮放整個世界，看哪個立牌有趣就點哪個；另有真實地圖，能接到 Google 地圖街景與導航（標「約略位置」的是推估座標）。
+
+## 讀完再闖關：答錯只給線索
+
+闖關分低、中、高三個年段，各 3 組題組，共 31 題。每一組要先在紙雕世界蓋好相關景點的章才會打開，題目都得回到短文裡找答案。
+
+答錯時不會直接公布答案：第一次提示「回到哪一站、找哪幾個字」，第二次才用螢光筆標出線索句。孩子練的是「依據文章回答」，不是猜。
+
+三組完成後，孩子要選一個最想推薦的景點、寫下原因，才能領「活魚社區走讀小達人」證書。證書上的 QR Code 掃描後能核對真偽，畫面只顯示年段、完成日期和遮罩過的姓名。
+
+## 給低年級與課堂的設計
+
+- **注音**：一、二年級的說明卡和闖關預設顯示課本式注音，右上角可以開關。
+- **語音**：低年段題目有預先錄好的朗讀，也能按鈕重聽。
+- **現場蓋章海報**：有一份可列印的海報，貼在現場，孩子用平板相機掃 QR Code 就蓋章並打開介紹。
+- **換平板接續**：輸入班級座號登入，印章和進度會跟著帳號，換一台平板也能接著玩。
+- **老師示範**：網址加上 \`?quizopen\` 可以讓關卡全開，上課投影示範很方便。
+
+## 課堂可以這樣排（情境示例，不是已發生的課堂紀錄）
+
+- **走讀前一週**：投影「自由逛逛」，請孩子找出自己去過的景點，說說當時看到什麼。
+- **走讀當天**：用現場海報的 QR Code 蓋章，把紙上的景點和身邊的真實景色對起來。
+- **走讀後**：讓孩子闖關，看哪一題最常被卡住；老師再回到那一站的短文，和全班一起找證據句。
+
+## 使用前看一下
+
+- 景點與題目以石門國小周邊的在地內容為主。外校老師不必照搬路線，可以把「路線＋立牌＋闖關＋證書」的結構，當成設計自己家鄉課的範例。
+- 網站**不呼叫任何 AI 模型**，語音是事先錄好的音檔。
+- 作答紀錄會送到學校端的試算表，由學校老師查看；公開頁面上的證書查驗只顯示遮罩後的姓名。
+- 3D 畫面在舊型平板上可能比較吃力，上課前建議用實際要使用的裝置先開一次。
+
+## 配對工具推薦
+
+- [#139 鱻魚特色學園｜Minecraft 教育版課程世界](https://cagoooo.github.io/xianyu-minecraft/)
+- [#128 石門・心晴校園](https://cagoooo.github.io/shimen-campus-game/)
+- [#153 走讀魚鄉](https://cagoooo.github.io/PaperWorld/)
+
+## 想試試？
+
+→ [前往 #153 走讀魚鄉](https://cagoooo.github.io/PaperWorld/)
+
+先選自己班的年級，沿著路線走到第一個景點，看看紙雕立牌是怎麼立起來的。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。
