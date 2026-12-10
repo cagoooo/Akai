@@ -282,7 +282,9 @@ const BROWSER_STORAGE_LOST = [
   // WebKit 自己的資料庫交易已經結束還被拿來讀資料（App 內建瀏覽器常見），Firestore 開啟離線快取就失敗
   // （2026-11-26 JAVASCRIPT-REACT-3G：iPhone WKWebView，iOS 26.4.2，首頁開啟 1 秒內 createOrUpgrade 失敗）；
   // App Check 存權杖時的單數說法「a record」也收進來
-  /Attempt to get (?:a record|records) from database without an in-progress transaction/i,
+  // 清資料時也一樣（2026-12-11 JAVASCRIPT-REACT-45～4A：iPhone 的 Google App，/tool/11/ 開 9 分鐘後
+  // 「delete range」失敗，Firestore 隨即 b815，重新整理才恢復）
+  /Attempt to (?:get (?:a record|records)|delete range) from database without an in-progress transaction/i,
 ];
 
 /** 瀏覽器整個擋掉本機儲存時，碰 localStorage／IndexedDB 丟的訊息（Safari「阻擋所有 Cookie」等，JAVASCRIPT-REACT-31） */
@@ -304,6 +306,35 @@ export function createBrowserStorageLostClassifier() {
     event.level = 'warning';
     event.fingerprint = ['browser-indexeddb-lost'];
     event.tags = { ...event.tags, browserStorage: 'indexeddb-lost' };
+    return event;
+  };
+}
+
+/**
+ * 瀏覽器內建翻譯（Edge、Chrome）會把頁面上的文字節點換掉，React 更新畫面時找不到原本的節點，
+ * 丟出 removeChild／insertBefore 錯誤；ErrorBoundary 會自動重新渲染
+ * （2026-12-10 JAVASCRIPT-REACT-43／44：Windows Edge 把網站翻成簡體中文，按「最新工具」時出錯）。
+ * 只在「確定頁面被翻譯過」時歸類，沒翻譯的同樣錯誤是站方 bug，照常回報。
+ */
+const DOM_DESYNC = /Failed to execute '(?:removeChild|insertBefore)' on 'Node'/;
+
+export function isPageTranslated(doc: Document = document): boolean {
+  const root = doc.documentElement;
+  // 站方固定是 zh-TW、程式從不改它；被改掉就是翻譯工具改的
+  if (root.lang && root.lang !== 'zh-TW') return true;
+  if (root.classList.contains('translated-ltr') || root.classList.contains('translated-rtl')) return true;
+  return doc.querySelector('[_msttexthash], [_msthash], [_mstaria-label]') !== null;
+}
+
+export function createTranslatedDomDesyncClassifier(translated: () => boolean = () => isPageTranslated()) {
+  let reported = false;
+  return (event: SentryEvent): SentryEvent | null => {
+    if (!eventTexts(event).some((text) => DOM_DESYNC.test(text)) || !translated()) return event;
+    if (reported) return null;
+    reported = true;
+    event.level = 'warning';
+    event.fingerprint = ['dom-desync-translation'];
+    event.tags = { ...event.tags, pageTranslated: 'yes' };
     return event;
   };
 }
@@ -575,6 +606,7 @@ export function initSentry() {
       const classifyAppCheckRetryFailing = createAppCheckRetryFailingClassifier();
       const classifyFirestoreStreamAbort = createFirestoreStreamAbortClassifier();
       const classifyBrowserStorageLost = createBrowserStorageLostClassifier();
+      const classifyTranslatedDomDesync = createTranslatedDomDesyncClassifier();
       const automated = isAutomatedBrowser(navigator);
       Sentry.init({
         dsn,
@@ -618,6 +650,7 @@ export function initSentry() {
           if (!classifyAppCheckRetryFailing(lockChecked)) return null;
           if (!classifyFirestoreStreamAbort(lockChecked)) return null;
           if (!classifyBrowserStorageLost(lockChecked)) return null;
+          if (!classifyTranslatedDomDesync(lockChecked)) return null;
           const skewChecked = classifyFirestoreClockSkew(lockChecked);
           return skewChecked && classifyFirestoreLease(skewChecked);
         },

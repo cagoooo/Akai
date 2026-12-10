@@ -2,6 +2,11 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.320] - 2026-12-11 — 兩種瀏覽器端錯誤不再誤發告警
+
+- iPhone 瀏覽器中斷本機資料庫（`delete range … without an in-progress transaction` 與隨後的 b815）歸到固定的儲存中斷問題，同頁只報一筆、不推 Google Chat。
+- 瀏覽器翻譯頁面造成的 removeChild／insertBefore 錯誤，確認頁面被翻譯過才歸到固定問題、降為 warning。
+
 ## [3.6.319] - 2026-12-10 — 暫時抓不到 sw.js 不再誤發告警
 
 - 瀏覽器以 TypeError 回報「sw.js load failed」時，比照既有做法先確認伺服器，正常或連不上就不通知。

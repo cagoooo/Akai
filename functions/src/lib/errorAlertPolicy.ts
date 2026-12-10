@@ -56,7 +56,7 @@ const NOISE_MESSAGE_PATTERNS: readonly RegExp[] = [
     // Chrome 打不開磁碟上的資料庫檔案（2026-11-25 JAVASCRIPT-REACT-3F），前端已歸到固定 issue
     /Internal error opening backing store for indexedDB\.open/i,
     // WebKit 交易已結束還被拿來讀資料（2026-11-26 JAVASCRIPT-REACT-3G），前端已歸到固定 issue
-    /Attempt to get (?:a record|records) from database without an in-progress transaction/i,
+    /Attempt to (?:get (?:a record|records)|delete range) from database without an in-progress transaction/i,
     // Google reCAPTCHA 腳本自己連不上伺服器逾時（2026-12-02 JAVASCRIPT-REACT-3S），站方修不到
     /^reCAPTCHA Timeout(?: \([^()]*\))?$/,
 ];

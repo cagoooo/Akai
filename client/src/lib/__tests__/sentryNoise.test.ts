@@ -3,6 +3,8 @@ import {
   createAppCheckLockClassifier,
   createAppCheckRetryFailingClassifier,
   createBrowserStorageLostClassifier,
+  createTranslatedDomDesyncClassifier,
+  isPageTranslated,
   createFirestoreStreamAbortClassifier,
   createUnreliableNetworkTracker,
   isAbortedRequestError,
@@ -367,6 +369,9 @@ describe('瀏覽器 IndexedDB 連線斷掉：同一頁只回報一次', () => {
     exceptionEvent('Error', 'UnknownError: Internal error opening backing store for indexedDB.open.'),
     // 2026-11-26 JAVASCRIPT-REACT-3G：iPhone WKWebView 開頁時 WebKit 交易已結束（未處理的 IndexedDbTransactionError）
     exceptionEvent('IndexedDbTransactionError', "IndexedDB transaction 'createOrUpgrade' failed: UnknownError: Attempt to get records from database without an in-progress transaction"),
+    // 2026-12-11 JAVASCRIPT-REACT-45～4A：iPhone Google App，清資料時交易已結束，接著 b815
+    consoleEvent('[2026-12-10T22:14:04.618Z]  @firebase/firestore: Firestore (12.8.0): INTERNAL UNHANDLED ERROR:  Attempt to delete range from database without an in-progress transaction'),
+    exceptionEvent('Error', 'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"Attempt to delete range from database without an in-progress transaction"}'),
   ];
 
   it('第一筆降為 warning 並歸到固定 issue，之後同一頁略過', () => {
@@ -635,5 +640,33 @@ describe('沒人接住的連線中斷（Vite 預先下載分塊失敗）不送 S
     expect(isUnhandledNetworkRejection(rejectionEvent('generic'), err)).toBe(false);
     const bug = new TypeError("Cannot read properties of undefined (reading 'map')");
     expect(isUnhandledNetworkRejection(rejectionEvent('auto.browser.global_handlers.onunhandledrejection'), bug)).toBe(false);
+  });
+});
+
+describe('瀏覽器翻譯造成的 DOM 脫節：確定翻譯過才歸類', () => {
+  const message = "Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.";
+
+  it('翻譯過的頁面只回報第一筆、降為 warning', () => {
+    const classify = createTranslatedDomDesyncClassifier(() => true);
+    const first = classify(exceptionEvent('NotFoundError', message));
+    expect(first?.level).toBe('warning');
+    expect(first?.fingerprint).toEqual(['dom-desync-translation']);
+    expect(classify(consoleEvent(`[ErrorBoundary] 偵測到 DOM 脫節錯誤，自動重試恢復渲染... ${message}`))).toBeNull();
+  });
+
+  it('沒翻譯的頁面、或其他錯誤照常回報', () => {
+    const untouched = exceptionEvent('NotFoundError', message);
+    expect(createTranslatedDomDesyncClassifier(() => false)(untouched)).toBe(untouched);
+    expect(untouched.fingerprint).toBeUndefined();
+    const other = exceptionEvent('TypeError', 'x is not a function');
+    expect(createTranslatedDomDesyncClassifier(() => true)(other)).toBe(other);
+  });
+
+  it('認得出 Edge、Chrome 翻譯過的頁面', () => {
+    const page = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+    expect(isPageTranslated(page('<html lang="zh-TW"><body><p>石門</p></body></html>'))).toBe(false);
+    expect(isPageTranslated(page('<html lang="zh-Hans"><body></body></html>'))).toBe(true);
+    expect(isPageTranslated(page('<html lang="zh-TW" class="translated-ltr"><body></body></html>'))).toBe(true);
+    expect(isPageTranslated(page('<html lang="zh-TW"><body><p _msttexthash="1">石门</p></body></html>'))).toBe(true);
   });
 });
