@@ -16402,7 +16402,62 @@ const POST_153: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_154: BlogPost = {
+  slug: 'energy-knowledge-king-154-reading-comprehension',
+  title: '#154 能源知識王：把闖關題庫讀成一個故事',
+  excerpt:
+    '能源教育不只選答案：把題庫知識改寫成小安和阿公的能源偵探故事，可投影、列印、下載學習單，並保留能源競賽活動頁供辦理活動參考。',
+  publishedAt: '2026-12-10',
+  readingMinutes: 4,
+  tags: ['能源教育', '閱讀理解', '節能減碳', '學習單', '活動網站'],
+  toolIds: [154, 136, 12],
+  coverEmoji: '💡',
+  coverColor: 'green',
+  body: `## 一份題庫，能不能讀成一個故事
+
+能源教育常見的做法是上網闖關：選一個答案、按下一題。孩子很快就記住哪個選項是對的，卻不一定說得出為什麼。
+
+《能源知識王》原本是一個能源教育線上競賽的活動網站。競賽結束後，我們把能源署「節約能源 闖關遊戲」題庫裡的知識，改寫成一篇可以慢慢讀、可以討論的文章。
+
+## 閱讀頁有什麼
+
+**一篇故事體長文。** 《給發燙地球的退燒處方》從小安把冷氣開到最強說起，阿公帶著小安一路追查：地球為什麼變熱、能源有哪些、臺灣的能源從哪裡來、家裡怎麼省電、自己能做什麼。
+
+**不只找答案的題目。** 除了擷取訊息，還有推論、整合應用和問答題，例如「淨零排放和完全不排放有什麼不同」。參考答案預設收合。
+
+**上課用得到的小功能。** 投影時可以放大字體，也能直接列印，或下載 Word 學習單；另有含 106 題與解答的完整版。
+
+## 活動頁有什麼
+
+四步驟過關說明、三張截圖的準備清單、可投影的 QR Code 和活動海報放在同一頁。想辦類似活動的老師，可以參考這樣的安排。競賽已於 115 年 12 月 7 日結束，上傳表單限原辦理學校的帳號。
+
+## 課堂可以這樣排（情境示例，不是已發生的課堂紀錄）
+
+- **第一段**：投影文章，一人讀一段，遇到「碳足跡」「淨零排放」停下來用自己的話說一次。
+- **第二段**：兩人一組做選擇題，答案不同時回文章找段落編號當證據。
+- **回家**：和家人看一次電費單，挑兩件做得到的節能行動，下次回來分享。
+
+## 使用前看一下
+
+- 參考答案和 Word 檔是公開的，要拿同樣的題目當評量時請另行出題。
+- 能源政策可能調整，請以政府最新公告為準。
+- 本站不呼叫任何 AI 模型。
+
+## 配對工具推薦
+
+- [#136 好文章一鍵變題組](/tool/136)
+- [#12 PIRLS閱讀理解網](/tool/12)
+- [#154 能源知識王](/tool/154)
+
+## 想試試？
+
+→ [前往 #154 能源知識王](/tool/154)
+
+先投影第一段，問孩子一句：「地球又不是人，怎麼會發燒？」
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

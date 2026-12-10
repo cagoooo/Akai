@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "energy-knowledge-king-154-reading-comprehension",
+    "title": "#154 能源知識王：把闖關題庫讀成一個故事",
+    "excerpt": "能源教育不只選答案：把題庫知識改寫成小安和阿公的能源偵探故事，可投影、列印、下載學習單，並保留能源競賽活動頁供辦理活動參考。",
+    "publishedAt": "2026-12-10",
+    "readingMinutes": 4,
+    "tags": [
+      "能源教育",
+      "閱讀理解",
+      "節能減碳",
+      "學習單",
+      "活動網站"
+    ],
+    "toolIds": [
+      154,
+      136,
+      12
+    ],
+    "coverEmoji": "💡",
+    "coverColor": "green"
+  },
+  {
     "slug": "paperworld-153-walk-fish-town-paper-diorama",
     "title": "#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書",
     "excerpt": "石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。",

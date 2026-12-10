@@ -776,6 +776,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/154/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1547,6 +1552,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
