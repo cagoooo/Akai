@@ -4,7 +4,7 @@ import { SchoolLogo } from './SchoolLogo';
 import { ThreadsHeaderButton } from './BulletinThreadsFollow';
 
 /**
- * 公佈欄頁首：校徽 + 站名 + 副標；右側是「追蹤阿凱老師的 Threads」按鈕 + E2 公佈欄膠帶
+ * 公佈欄頁首：校徽（點了回首頁）+ 站名 + 副標；右側是「追蹤阿凱老師的 Threads」按鈕 + E2 公佈欄膠帶
  * 訪客計數交給既有 VisitorCounter 元件（在 Home.tsx 層級渲染）
  */
 /**
@@ -26,11 +26,9 @@ export function BulletinHeader({ titleAs = 'h1' }: { titleAs?: 'h1' | 'div' }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
         <a
-          href="https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="前往石門國小官方網站（另開新視窗）"
-          title="前往石門國小官方網站"
+          href={import.meta.env.BASE_URL}
+          aria-label="回到阿凱老師教育科技專區首頁"
+          title="回首頁"
           style={{
             width: 64,
             height: 64,
