@@ -30,7 +30,9 @@ export function isServiceWorkerScriptFetchFailure(error: unknown): boolean {
   if (error instanceof Error && SW_SCRIPT_FETCH_FAILURE.test(error.message)) return true;
   const { name, message } = (error ?? {}) as { name?: unknown; message?: unknown };
   if (name === 'TypeError' && message === WEBKIT_SW_UPDATE_INTERNAL_ERROR) return true;
-  return name === 'SecurityError' && typeof message === 'string' && WEBKIT_SW_SCRIPT_LOAD_FAILURE.test(message);
+  // 同一句話有的版本丟 SecurityError、有的丟 TypeError（2026-12-09 JAVASCRIPT-REACT-1X，之後伺服器正常）
+  return (name === 'SecurityError' || name === 'TypeError')
+    && typeof message === 'string' && WEBKIT_SW_SCRIPT_LOAD_FAILURE.test(message);
 }
 
 interface ReportOptions {
