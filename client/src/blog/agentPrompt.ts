@@ -179,8 +179,8 @@ Apps Script「專案設定 → 指令碼屬性」新增：
 `,
   141: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「iPad 電量監控站」套用成我們學校的版本
 
-我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」套用到我們學校：每 30 分鐘自動從 Jamf Pro 讀取全校 iPad 電量，找出充電線可能有問題的平板，整理成網頁，必要時推播到 Google Chat。
-點任何一台平板，詳情窗有「🔧 到 Jamf 排查這台」按鈕，會另開分頁直接跳到這台在 Jamf 的資產頁（網址用 Jamf 裡每台平板的裝置 ID 組成，例：\`https://xxxx.jamfcloud.com/mobileDevices.html?id=95&o=r\`），登入仍由網管自己輸入帳密，網頁不存任何帳密；這個功能沿用 Secret \`JAMF_URL\`，不用另外設定。
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把「#${tool.id} ${tool.title}」套用到我們學校：設定 Google Apps Script 鬧鐘後約每 30 分鐘從 Jamf Pro 讀取全校 iPad 上次回報的電量，找出充電線可能有問題的平板，整理成網頁，必要時推播到 Google Chat。
+點任何一台平板，詳情窗有「🔧 到 Jamf 排查這台」按鈕，會另開分頁直接跳到這台在 Jamf 的資產頁（網址用 Jamf 裡每台平板的裝置 ID 組成，例：\`https://xxxx.jamfcloud.com/mobileDevices.html?id=95&o=r\`），登入仍由網管自己輸入帳密，公開網頁不存帳密；自動讀取用的帳密放在 GitHub Secrets；這個功能沿用 Secret \`JAMF_URL\`，不用另外設定。
 超過 3 天沒更新電量的平板分成「失聯」（也沒跟 Jamf 聯絡）和「有連線但電量沒更新」兩區；超過 30 天標橘色、超過 60 天標紅色，超過 30 天沒連線的另列「優先聯繫」。這兩區的清單、以及充電車總覽裡要留意的格子，也都有直接開 Jamf 的按鈕。
 電量紀錄保留 14 天（最近 48 小時全部保留，更舊的每 3 小時一筆）；選用主動回報時預設每 30 分鐘送出一次清查要求。
 
@@ -245,7 +245,7 @@ Settings → Pages → Source 選 **GitHub Actions**。接著到 Actions 分頁�
 在 Google Chat 建聊天室 → 應用程式與整合 → Webhook → 新增，網址由我自己存成 Secret \`GCHAT_WEBHOOK\`。之後學生機出現「電量危險、半夜沒充飽、連續低電量」才會推播，同一個問題不會因定期回報而重複通知。
 
 10. **（建議）用 Google Apps Script 當鬧鐘**：
-GitHub 內建排程常延遲好幾個小時，照 README 步驟 8 設定：建 Fine-grained token（只選這個 repo，Actions 設 Read and write）；新增 Apps Script，貼上 \`gas/Code.gs\`，把第一行的 \`REPO\` 改成「我的帳號/專案名稱」；token 由我自己存進「指令碼屬性」\`GITHUB_TOKEN\`；執行 \`setup\`，授權畫面由我自己按允許。
+未設定鬧鐘時只有約每 6 小時的 GitHub 備援排程，且可能延遲；若要約每 30 分鐘更新，照 README 步驟 8 設定：建 Fine-grained token（只選這個 repo，Actions 設 Read and write）；新增 Apps Script，貼上 \`gas/Code.gs\`，找到 \`var REPO = ...\` 那一行，將引號內的值改成「我的帳號/專案名稱」；token 由我自己存進「指令碼屬性」\`GITHUB_TOKEN\`；執行 \`setup\`，授權畫面由我自己按允許。
 
 11. **確認真的在自動跑**：
 設定 Apps Script 鬧鐘後，請我看 Actions 是否大約每 30 分鐘有一次綠色勾勾、網頁上的「資料更新於」時間有沒有跟著變，都正常才算完成。

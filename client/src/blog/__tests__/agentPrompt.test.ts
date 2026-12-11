@@ -185,7 +185,7 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
   it('提到各台平板一鍵跳轉 Jamf 排查，且不放帳密', () => {
     expect(prompt).toContain('到 Jamf 排查這台');
     expect(prompt).toContain('mobileDevices.html?id=95&o=r');
-    expect(prompt).toContain('網頁不存任何帳密');
+    expect(prompt).toContain('公開網頁不存帳密');
     expect(prompt).toContain('jamfConsoleUrl');
   });
 
