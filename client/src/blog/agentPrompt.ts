@@ -196,7 +196,7 @@ ${toolBlock(tool)}
 
 - 學校簡稱、全名、負責處室（例：石門國小／桃園市龍潭區石門國民小學／資訊組）：
 - Jamf Pro 網址（例：https://xxxx.jamfcloud.com）：
-- 我在 Jamf 有沒有權限建立「API 角色與用戶端」：
+- 是否有可讀取行動裝置的 Jamf 管理帳號：
 - 平板的裝置名稱或使用者名稱，請舉 3～5 個實際例子（例：STU3-12、SMES-ENG1-05）：
 - 有哪幾台充電車、每台車在網頁上要叫什麼（例：STU3 是 3 年級車）：
 - 哪些是老師機（只顯示，不列入待檢查與推播）：
@@ -204,7 +204,7 @@ ${toolBlock(tool)}
 - 我的 GitHub 帳號（還沒有就寫「沒有」）：
 - 我的電腦（Windows／Mac／Chromebook）與程式經驗：
 
-⚠️ Jamf 密碼、用戶端密碼、GitHub 金鑰、Webhook 網址都不要寫在這裡，也不要貼到對話裡。
+⚠️ Jamf 密碼、GitHub 金鑰、Webhook 網址都不要寫在這裡，也不要貼到對話裡。
 
 ## 請你這樣協助我
 
@@ -219,13 +219,12 @@ GitHub 免費帳號的網頁是公開的，網頁會顯示 Jamf 的裝置名稱�
 3. **複製成我們學校的專案**：
 用原作品的「Use this template」建立新的 Public repo（名稱可沿用 \`ipad-battery-monitor\`），不要用 Fork，也不要修改原作者的 repo。能在我的電腦執行指令的話，可以用 \`gh repo create <我的帳號>/ipad-battery-monitor --template cagoooo/ipad-battery-monitor --public --clone\`。剛建立時如果自動跑了一次失敗，是因為還沒放帳密，先不用處理。
 
-4. **在 Jamf 建立唯讀的 API 帳號**：
-帶我到 Jamf Pro「設定 → 系統 → API 角色與用戶端」：建一個角色，勾「讀取行動裝置」；要用「每 30 分鐘請平板回報（選用）」再加傳送清查要求的權限（名稱以畫面為準，可以搜尋 Inventory）。再建用戶端、套用角色、啟用、產生用戶端密碼。這一步由我自己在 Jamf 畫面操作，你負責說明。
-如果設定裡找不到「API 角色與用戶端」：由教育部／教育局統一建置的學校 Jamf，學校的管理帳號通常沒有這個權限（原作者學校就是這樣）。這時兩條路讓我選：先用學校的管理帳號密碼（原作者學校目前的做法），或請教育局的 Jamf 管理者幫學校建一個只能「讀取行動裝置、傳送清查要求」的 API 用戶端。用戶端方式程式有支援，但原作者還沒實際用過；兩種都設定時會先用用戶端，失敗自動改用帳號密碼。
+4. **準備學校的 Jamf 帳號**：
+使用學校現有的 Jamf 管理帳號和密碼，不需要另外申請 API 用戶端。帳號需要能讀取行動裝置；若要定期請平板回報，也需要能傳送清查要求。
 
 5. **把機密放進 GitHub 保險箱（Secrets）**：
-需要的名稱：\`JAMF_URL\`、\`JAMF_CLIENT_ID\`、\`JAMF_CLIENT_SECRET\`（沒有用戶端時改用 \`JAMF_USER\`、\`JAMF_PASSWORD\`），推播再加 \`GCHAT_WEBHOOK\`。
-**請不要叫我把密碼貼到對話裡**：請我自己到 repo 的 Settings → Secrets and variables → Actions 貼上，或在我自己的終端機執行 \`gh secret set JAMF_CLIENT_SECRET\`，等它提示時由我輸入。
+需要的名稱：\`JAMF_URL\`、\`JAMF_USER\`、\`JAMF_PASSWORD\`，推播再加 \`GCHAT_WEBHOOK\`。
+**請不要叫我把密碼貼到對話裡**：請我自己到 repo 的 Settings → Secrets and variables → Actions 貼上，或在我自己的終端機執行 \`gh secret set JAMF_PASSWORD\`，等它提示時由我輸入。
 要「每 30 分鐘請平板回報（選用）」的話，在同一頁的 Variables 新增 \`JAMF_SEND_UPDATE_INVENTORY\`，值填 \`1\`。
 
 6. **改 config.json（唯一要改的設定檔）**：

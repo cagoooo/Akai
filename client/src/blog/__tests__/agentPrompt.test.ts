@@ -157,7 +157,7 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
   });
 
   it('涵蓋別校要改的設定：config.json、Jamf Secrets、Pages、Apps Script 鬧鐘', () => {
-    for (const key of ['config.json', 'JAMF_URL', 'JAMF_CLIENT_SECRET', 'GCHAT_WEBHOOK', 'JAMF_SEND_UPDATE_INVENTORY', 'GitHub Actions', 'gas/Code.gs']) {
+    for (const key of ['config.json', 'JAMF_URL', 'JAMF_USER', 'JAMF_PASSWORD', 'GCHAT_WEBHOOK', 'JAMF_SEND_UPDATE_INVENTORY', 'GitHub Actions', 'gas/Code.gs']) {
       expect(prompt).toContain(key);
     }
   });
@@ -167,9 +167,10 @@ describe('直接套用版提示詞（#141 iPad 電量監控站）', () => {
     expect(prompt).toContain('學生姓名或學號');
   });
 
-  it('學校 Jamf 由教育局統一管理、看不到 API 設定時有替代做法', () => {
-    expect(prompt).toContain('找不到「API 角色與用戶端」');
-    expect(prompt).toContain('請教育局的 Jamf 管理者');
+  it('使用學校現有的 Jamf 帳號設定', () => {
+    expect(prompt).toContain('使用學校現有的 Jamf 管理帳號和密碼');
+    expect(prompt).not.toContain('API 角色與用戶端');
+    expect(prompt).not.toContain('請教育局的 Jamf 管理者');
   });
 
   it('使用目前的排程與首次初始化保護', () => {
