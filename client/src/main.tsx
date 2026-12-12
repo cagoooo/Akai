@@ -75,9 +75,16 @@ window.addEventListener('unhandledrejection', async (event) => {
 });
 
 // 延遲 Service Worker 註冊，確保不影響首屏 TBT
-window.addEventListener('load', () => {
+// 2026-12-12：若執行到這裡時頁面已經載完（load 事件早就發生過），之後掛的 load 監聽器永遠等不到，
+// Service Worker 就永遠不會註冊（E2E「全新訪客第一次造訪」連續逾時即為此因）。所以已載完就直接執行。
+function onPageLoaded() {
   registerServiceWorker();
   // 真實使用者效能監控（RUM）— 上報 LCP / INP / CLS / FCP / TTFB
   // 同時送 GA (全量) + Firestore (25% 取樣)，不影響首屏 TBT
   import('./lib/analytics').then((m) => m.initWebVitals()).catch(() => { /* noop */ });
-});
+}
+if (document.readyState === 'complete') {
+  onPageLoaded();
+} else {
+  window.addEventListener('load', onPageLoaded, { once: true });
+}
