@@ -58,6 +58,8 @@ export function BulletinVisitorCounter() {
   const [totalVisits, setTotalVisits] = useState(0);
   const [dailyVisits, setDailyVisits] = useState<Record<string, number> | undefined>(undefined);
   const [loading, setLoading] = useState(true);
+  // 是否已經有可顯示的數字（即時資料、備援資料或上次的快取）；沒有就顯示「—」，不要假裝是 0
+  const [hasValue, setHasValue] = useState(false);
   const [justUpdated, setJustUpdated] = useState(false);
   const [milestonesReachedAt, setMilestonesReachedAt] = useState<Record<string, unknown> | undefined>(undefined);
   const reduceMotion = useReducedMotion();
@@ -66,9 +68,71 @@ export function BulletinVisitorCounter() {
   // 那些寫入工作已抽到 lib/visitorTracker.ts → trackPageVisit()，
   // 並在 App.tsx 開機時呼叫一次（不論落地頁是哪一個都會被計入）。
   // 本元件只負責訂閱 visitorStats/global 並顯示數字。
+  //
+  // 備援（2026-12-12）：iPad／iPhone Safari 與郵件內建瀏覽器偶爾卡在開啟 IndexedDB，
+  // onSnapshot 不回資料也不報錯，數字會永遠停在「—」。
+  // 所以：① 先顯示上次存的數字；② 4 秒內沒收到即時資料就改用 REST 抓一次（20 秒再試一次）；
+  // ③ 之後只要即時資料到了就以即時資料為準。
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;
     let cancelled = false;
+    let gotLiveSnapshot = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    function applyStats(data: { totalVisits: number; dailyVisits?: Record<string, number>; milestonesReachedAt?: Record<string, unknown> }) {
+      setDailyVisits(data.dailyVisits);
+      setMilestonesReachedAt(data.milestonesReachedAt);
+      setTotalVisits((prev) => {
+        if (prev !== 0 && prev !== data.totalVisits) {
+          setJustUpdated(true);
+          setTimeout(() => setJustUpdated(false), 1800);
+        }
+        return data.totalVisits;
+      });
+      setHasValue(true);
+      setLoading(false);
+      try {
+        localStorage.setItem('totalVisits', String(data.totalVisits));
+      } catch { /* ignore */ }
+    }
+
+    /** 讀上次存的數字；有就先顯示。回傳是否讀到 */
+    function readCache(): boolean {
+      let cached = 0;
+      try {
+        cached = parseInt(localStorage.getItem('totalVisits') || '0', 10);
+      } catch { /* ignore */ }
+      if (Number.isFinite(cached) && cached > 0) {
+        setTotalVisits((prev) => (prev > 0 ? prev : cached));
+        setHasValue(true);
+        return true;
+      }
+      return false;
+    }
+
+    /** 即時連線失敗時的降級：用快取，並結束「載入中」狀態 */
+    function loadFromCache() {
+      readCache();
+      setLoading(false);
+    }
+
+    async function loadViaRest() {
+      if (cancelled || gotLiveSnapshot) return;
+      const { fetchVisitorStatsViaRest } = await import('@/lib/visitorStatsRest');
+      const data = await fetchVisitorStatsViaRest();
+      // 這段時間內即時資料已經到了就不要用備援資料蓋掉
+      if (cancelled || gotLiveSnapshot) return;
+      if (!data) {
+        setLoading(false);
+        return;
+      }
+      applyStats(data);
+    }
+
+    // 先放上次的數字，讓使用者不用乾等；即時資料到了會自然更新
+    readCache();
+    timers.push(setTimeout(() => void loadViaRest(), 4000));
+    timers.push(setTimeout(() => void loadViaRest(), 20000));
 
     (async () => {
       try {
@@ -81,43 +145,30 @@ export function BulletinVisitorCounter() {
             (snapshot) => {
               if (cancelled) return;
               if (snapshot.exists()) {
-                const data = snapshot.data() as VisitorStats;
-                setDailyVisits(data.dailyVisits);
-                setMilestonesReachedAt(data.milestonesReachedAt);
-                setTotalVisits((prev) => {
-                  if (prev !== 0 && prev !== data.totalVisits) {
-                    setJustUpdated(true);
-                    setTimeout(() => setJustUpdated(false), 1800);
-                  }
-                  return data.totalVisits;
-                });
-                setLoading(false);
-                try {
-                  localStorage.setItem('totalVisits', String(data.totalVisits));
-                } catch { /* ignore */ }
+                gotLiveSnapshot = true;
+                applyStats(snapshot.data() as VisitorStats);
               }
             },
             (err) => {
               console.warn('[BulletinVisitorCounter] onSnapshot 失敗:', err);
               loadFromCache();
+              void loadViaRest();
             }
           );
         } else {
           loadFromCache();
+          void loadViaRest();
         }
       } catch (err) {
         console.warn('[BulletinVisitorCounter] 初始化失敗:', err);
         loadFromCache();
+        void loadViaRest();
       }
     })();
 
-    function loadFromCache() {
-      setTotalVisits(parseInt(localStorage.getItem('totalVisits') || '0', 10));
-      setLoading(false);
-    }
-
     return () => {
       cancelled = true;
+      timers.forEach(clearTimeout);
       if (unsubscribe) unsubscribe();
     };
   }, []);
@@ -141,8 +192,8 @@ export function BulletinVisitorCounter() {
 
   // 破萬（及之後的 2 萬、3 萬…）後 14 天顯示慶祝貼紙
   const celebrateMilestone = useMemo(
-    () => (loading ? null : getMilestoneCelebration(totalVisits, milestonesReachedAt)),
-    [loading, totalVisits, milestonesReachedAt],
+    () => (!hasValue ? null : getMilestoneCelebration(totalVisits, milestonesReachedAt)),
+    [hasValue, totalVisits, milestonesReachedAt],
   );
 
   return (
@@ -245,7 +296,7 @@ export function BulletinVisitorCounter() {
               letterSpacing: '-0.02em',
             }}
           >
-            {loading ? '—' : <AnimatedNumber value={totalVisits} />}
+            {hasValue ? <AnimatedNumber value={totalVisits} /> : '—'}
           </div>
         </div>
       </div>
@@ -342,7 +393,7 @@ export function BulletinVisitorCounter() {
               fontFamily: tokens.font.tc,
             }}
           >
-            {achievedAll ? '已達成 🎉' : `${progressLabel}%・還差 ${remaining.toLocaleString()} 人`}
+            {!hasValue ? (loading ? '載入中…' : '暫時抓不到人次') : achievedAll ? '已達成 🎉' : `${progressLabel}%・還差 ${remaining.toLocaleString()} 人`}
           </span>
           <span>{nextMilestone.toLocaleString()}</span>
         </div>
