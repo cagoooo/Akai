@@ -103,6 +103,9 @@ jobs:
           bash scripts/run-in-isolated-network.sh npx vite build --outDir ../.synthetic-artifact/public
           bash scripts/run-in-isolated-network.sh node scripts/prepare-route-loading-synthetic.mjs
 
+      - name: Verify synthetic online and offline behavior
+        run: bash scripts/run-in-isolated-network.sh npx playwright test --config=playwright.synthetic.config.ts e2e/network-status.spec.ts
+
       - name: E2E smoke tests in isolated network
         run: bash scripts/run-in-isolated-network.sh npx playwright test --config=playwright.synthetic.config.ts
 

@@ -19,3 +19,6 @@ if [[ "$ready" != 1 ]]; then echo 'Synthetic preview unavailable' >&2; exit 1; f
   --url=http://127.0.0.1:4181/Akai/ \
   --url=http://127.0.0.1:4181/Akai/tool/81/ \
   --url=http://127.0.0.1:4181/Akai/blog/cockpit-81-info-tech-class
+
+# Filesystem target writes a local manifest and reports only; no network upload.
+"$lhci" upload --no-lighthouserc --target=filesystem --outputDir=.lighthouseci

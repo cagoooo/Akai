@@ -53,6 +53,14 @@ export const test = base.extend<{ isolateBrowserNetwork: void }, { denyProxy: { 
     if (!baseURL) throw new Error('E2E requires an explicit loopback baseURL');
     const origin = new URL(baseURL);
     if (!['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname)) throw new Error('E2E baseURL must be loopback');
+    // Simulated browser state is distinct from kernel egress. Preserve both
+    // offline and online transitions for dedicated offline UX tests.
+    await context.addInitScript(() => {
+      let online = true;
+      Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => online });
+      window.addEventListener('offline', () => { online = false; }, true);
+      window.addEventListener('online', () => { online = true; }, true);
+    });
     const permitted = (url: string) => {
       try { return new URL(url).origin === origin.origin; } catch { return false; }
     };
