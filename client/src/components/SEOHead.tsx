@@ -84,7 +84,7 @@ export function SEOHead({
             {/* 額外優化 */}
             <meta name="robots" content="index, follow" />
             <meta name="googlebot" content="index, follow" />
-            <meta name="theme-color" content="#3b82f6" />
+            <meta name="theme-color" content="#c99a6c" />
         </Helmet>
     );
 }

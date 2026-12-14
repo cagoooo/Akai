@@ -7,7 +7,7 @@
  * - Stale While Revalidate: 圖片
  */
 
-const CACHE_VERSION = 'v3.6.317-25ece8e0-202612100808';
+const CACHE_VERSION = 'v3.6.321-634c3d3b-202612141525';
 // 🏘️ cagoooo.github.io 底下的所有工具共用同一個快取空間（Cache Storage 以網域為單位），
 // 清快取時只能動 Akai 自己的快取，不可刪到其他工具的（v3.6.226 修正）
 const CACHE_PREFIX = 'akai-';
@@ -40,7 +40,7 @@ function isVersionedCache(key) {
     LEGACY_VERSIONED_CACHE.test(key)
   );
 }
-const MAX_IMAGE_CACHE_ENTRIES = 400; // 圖片快取最多 400 張（81 工具 × 預覽 + 校徽/favicon/icon 等）
+const MAX_IMAGE_CACHE_ENTRIES = 800; // 圖片快取最多 800 張（154+ 工具 × 預覽/OG + 校徽/favicon/icon 等）
 
 // 獲取 base path (支援 GitHub Pages)
 const BASE_PATH = self.location.pathname.replace('sw.js', '');

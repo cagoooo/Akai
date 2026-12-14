@@ -88,7 +88,7 @@ syncFile('client/index.html', [
     pattern: /https:\/\/cagoooo\.github\.io\/Akai\/og-preview(?:-[a-f0-9]+)?\.png/g,
     replacement: ogImageAbsolute,
   },
-  // 工具數量字串：「N+ 款」「N+ 教育工具」「N 款國小教育工具」
+  // 工具數量字串：「N+ 款」「N+ 教育工具」「N 款國小教育工具」「N 多款工具」
   {
     pattern: /\d+\+ 款國小教育工具/g,
     replacement: `${displayCount} 款國小教育工具`,
@@ -96,6 +96,10 @@ syncFile('client/index.html', [
   {
     pattern: /\d+\+ 款教育/g,
     replacement: `${displayCount} 款教育`,
+  },
+  {
+    pattern: /目前已有 \d+(?:\+ 款| 多款)工具/g,
+    replacement: `目前已有 ${displayCount} 款工具`,
   },
   // 靜態 JSON-LD 的 Organization / Person / WebSite 描述，避免首頁 meta 與結構化資料各說各話
   {
@@ -118,16 +122,29 @@ syncFile('client/public/manifest.json', [
   { pattern: /\d+\+ 款教育/g, replacement: `${displayCount} 款教育` },
 ]);
 
-// 3) SEOHead.tsx
+// 3) SEOHead.tsx / PageHead.tsx / StructuredData.tsx / BlogPostingSchema.tsx
+const ogFileName = stats.ogImage.replace(/^\//, '');
 syncFile('client/src/components/SEOHead.tsx', [
   // DEFAULT_IMAGE 結尾的 og-preview*.png
   {
     pattern: /og-preview(?:-[a-f0-9]+)?\.png/g,
-    replacement: stats.ogImage.replace(/^\//, ''),
+    replacement: ogFileName,
   },
   { pattern: /\d+\+ 款國小教育/g, replacement: `${displayCount} 款國小教育` },
   { pattern: /\d+\+ 款教育/g, replacement: `${displayCount} 款教育` },
 ]);
+for (const p of [
+  'client/src/components/PageHead.tsx',
+  'client/src/components/StructuredData.tsx',
+  'client/src/components/blog/BlogPostingSchema.tsx',
+]) {
+  syncFile(p, [
+    {
+      pattern: /og-preview(?:-[a-f0-9]+)?\.png/g,
+      replacement: ogFileName,
+    },
+  ]);
+}
 
 // 4) README.md（badge + 副標）
 syncFile('README.md', [

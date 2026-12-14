@@ -30,6 +30,7 @@ import { BulletinFooter } from '@/components/bulletin/BulletinFooter';
 import { BulletinBackToTop } from '@/components/bulletin/BulletinBackToTop';
 import { BulletinSupportButton } from '@/components/bulletin/BulletinSupport';
 import { PageHead } from '@/components/PageHead';
+import { BreadcrumbSchema } from '@/components/StructuredData';
 
 // 七大分類 chip（同 tools.json category 集合，blog 內的 tags 第一個通常對應）
 const CATEGORY_CHIPS = [
@@ -363,8 +364,14 @@ export function BlogList() {
       <PageHead
         mode="custom"
         title="📖 教學情境部落格 · 阿凱老師教育工具集"
-        description="阿凱老師親手撰寫的 98 篇工具使用情境長文 — 涵蓋 5 大部署平台（GitHub Pages / Google Sites / XOOPS 校網 / Firebase / 第三方），每篇含實測數字與配對推薦。"
+        description={`阿凱老師親手撰寫的 ${totalCount} 篇工具使用情境長文 — 涵蓋 5 大部署平台（GitHub Pages / Google Sites / XOOPS 校網 / Firebase / 第三方），每篇含實測數字與配對推薦。`}
         path="/blog/"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: '科技教育創新專區', url: 'https://cagoooo.github.io/Akai/' },
+          { name: '教學情境部落格', url: 'https://cagoooo.github.io/Akai/blog/' },
+        ]}
       />
       <BulletinHeader titleAs="div" />
 
@@ -411,7 +418,7 @@ export function BlogList() {
           <Link
             href="/"
             className="bulletin-blog-back-home"
-            aria-label="回工具公佈欄首頁逛 100 個工具"
+            aria-label="回工具公佈欄首頁逛全部工具"
             style={{
               marginTop: 18,
               display: 'inline-flex',

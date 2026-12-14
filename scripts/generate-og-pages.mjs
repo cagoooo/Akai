@@ -22,6 +22,43 @@ const AUTHOR_NAME = '阿凱老師';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const AKAI_REPO_URL = 'https://github.com/cagoooo/Akai';
 
+// 搜尋引擎、社群預覽與 AI 爬蟲白名單：命中者不執行 SPA 重導，直接讀取靜態全文與結構化資料
+const BOT_UA_PATTERN = 'facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|YandexBot|DuckDuckBot|LineBot|Line-Networking|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|Google-Extended|Applebot|Applebot-Extended|CCBot|Bytespider';
+
+const CATEGORY_LABELS = {
+  communication: '親師溝通',
+  teaching: '教學設計',
+  language: '語言學習',
+  reading: '閱讀理解',
+  utilities: '實用工具',
+  games: '趣味遊戲',
+  interactive: '即時互動',
+};
+
+function getHomeOgImageUrl() {
+  try {
+    const statsPath = path.resolve(__dirname, '../client/public/api/site-stats.json');
+    if (fs.existsSync(statsPath)) {
+      const s = JSON.parse(fs.readFileSync(statsPath, 'utf-8'));
+      if (s.ogImageAbsolute) return s.ogImageAbsolute;
+    }
+  } catch { /* fallback */ }
+  return `${SITE_URL}/apple-touch-icon.png`;
+}
+
+function breadcrumbSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 function escapeHtml(text) {
   return String(text ?? '')
     .replace(/&/g, '&amp;')
@@ -187,8 +224,9 @@ function generateToolPageHtml(tool, relatedPosts = []) {
        Googlebot / Bingbot / 社群爬蟲會停留讀取 meta 與 JSON-LD。-->
   <meta name="robots" content="index, follow">
 
-  <!-- Canonical -->
+  <!-- Canonical & Hreflang -->
   <link rel="canonical" href="${pageUrl}">
+  <link rel="alternate" hreflang="zh-TW" href="${pageUrl}">
 
   <!-- Schema.org SoftwareApplication — Google rich snippets / 富片段 -->
   <script type="application/ld+json">
@@ -228,6 +266,13 @@ function generateToolPageHtml(tool, relatedPosts = []) {
   ${codeSchema ? `<script type="application/ld+json">
   ${JSON.stringify({ '@context': 'https://schema.org', ...codeSchema })}
   </script>` : ''}
+  <script type="application/ld+json">
+  ${JSON.stringify(breadcrumbSchema([
+    { name: '科技教育創新專區', url: `${SITE_URL}/` },
+    { name: CATEGORY_LABELS[tool.category] || tool.category || '教育工具', url: `${SITE_URL}/?category=${encodeURIComponent(tool.category || '')}` },
+    { name: tool.title, url: pageUrl },
+  ]))}
+  </script>
 
   <!-- Redirect to SPA -->
   <script>
@@ -236,10 +281,10 @@ function generateToolPageHtml(tool, relatedPosts = []) {
       var ua = navigator.userAgent || '';
       var path = window.location.pathname;
       
-      // 檢測是否為社群平台爬蟲（用於抓取 OG 資訊）
+      // 檢測是否為社群平台、搜尋引擎或 AI 爬蟲（用於抓取 OG 與全文）
       // 注意：LINE 內建瀏覽器用戶 (Line/xxx) 不是爬蟲，應該正常載入應用
       // LineBot 或 Line-Networking 才是爬蟲
-      var isSocialBot = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|YandexBot|LineBot|Line-Networking/i.test(ua);
+      var isSocialBot = /${BOT_UA_PATTERN}/i.test(ua);
       
       // 如果不是爬蟲，重定向到主應用
       if (!isSocialBot) {
@@ -347,7 +392,7 @@ function generateWishPageHtml() {
   <script>
     (function() {
       var ua = navigator.userAgent || '';
-      var isSocialBot = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|YandexBot|LineBot|Line-Networking/i.test(ua);
+      var isSocialBot = /${BOT_UA_PATTERN}/i.test(ua);
       if (!isSocialBot) {
         // 使用 sessionStorage 傳遞「請開啟許願池對話框」的信號，
         // 避免用 ?wish=1 query string 需要載入後再清除（會造成三次 URL 變動）
@@ -409,7 +454,7 @@ function generateHeatmapPageHtml() {
   const pageUrl = `${SITE_URL}/share/heatmap.html`;
 
   // 從 site-stats.json 讀 ogImageHeatmap（由 generate-home-og-heatmap.mjs 寫入）
-  let heatmapImageUrl = `${SITE_URL}/og-preview.png`;
+  let heatmapImageUrl = getHomeOgImageUrl();
   let toolCount = 90;
   try {
     const statsPath = path.resolve(__dirname, '../client/public/api/site-stats.json');
@@ -464,7 +509,7 @@ function generateHeatmapPageHtml() {
   <script>
     (function() {
       var ua = navigator.userAgent || '';
-      var isSocialBot = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|YandexBot|LineBot|Line-Networking/i.test(ua);
+      var isSocialBot = /${BOT_UA_PATTERN}/i.test(ua);
       if (!isSocialBot) {
         // 一般使用者 → 主頁
         window.location.replace('/Akai/');
@@ -953,15 +998,8 @@ function generateBlogIndexHtml(posts) {
   const title = '📖 教學情境部落格 · 阿凱老師教育工具集';
   const description = `阿凱老師親手撰寫的工具使用情境長文 — ${posts.length} 篇文章，每篇講一個熱門工具如何解決真實教學現場的問題，含實測數字、學生回饋、配對推薦。`;
 
-  // 用最新一篇的 cover emoji 當 OG 圖（fallback 用主 OG）
-  let imageUrl = `${SITE_URL}/og-preview.png`;
-  try {
-    const statsPath = path.resolve(__dirname, '../client/public/api/site-stats.json');
-    if (fs.existsSync(statsPath)) {
-      const s = JSON.parse(fs.readFileSync(statsPath, 'utf-8'));
-      if (s.ogImageAbsolute) imageUrl = s.ogImageAbsolute;
-    }
-  } catch { /* fallback */ }
+  // 用首頁最新帶 hash 的 OG 圖作為部落格列表分享圖
+  const imageUrl = getHomeOgImageUrl();
 
   return `<!DOCTYPE html>
 <html lang="zh-TW">
@@ -984,10 +1022,17 @@ function generateBlogIndexHtml(posts) {
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${imageUrl}">
   <link rel="canonical" href="${pageUrl}">
+  <link rel="alternate" hreflang="zh-TW" href="${pageUrl}">
+  <script type="application/ld+json">
+  ${JSON.stringify(breadcrumbSchema([
+    { name: '科技教育創新專區', url: `${SITE_URL}/` },
+    { name: '教學情境部落格', url: pageUrl },
+  ]))}
+  </script>
   <script>
     (function() {
       var ua = navigator.userAgent || '';
-      var isBot = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|YandexBot|LineBot|Line-Networking/i.test(ua);
+      var isBot = /${BOT_UA_PATTERN}/i.test(ua);
       // 不能直接 replace('/Akai/blog') — GH Pages 看到沒 trailing slash 的目錄會 301 加 /，
       // 又載入同個 landing 造成無限循環。改走 /Akai/?redirect=... 讓主頁的 SPA 接管。
       if (!isBot) {
@@ -1018,8 +1063,8 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
   const codeSchemas = relatedTools.map(sourceCodeSchema).filter(Boolean);
   const title = `${post.title} · 阿凱老師教學情境長文`;
   const description = post.excerpt;
-  // OG 圖 — 用第一個相關工具的 ogPreviewUrl
-  let imageUrl = `${SITE_URL}/og-preview.png`;
+  // OG 圖 — 用第一個相關工具的 ogPreviewUrl，fallback 用最新首頁 OG 圖
+  let imageUrl = getHomeOgImageUrl();
   if (post.toolIds && post.toolIds.length > 0) {
     imageUrl = `${SITE_URL}/previews/og/tool_${post.toolIds[0]}.webp`;
   }
@@ -1100,15 +1145,23 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
   <meta name="twitter:image" content="${imageUrl}">
   <meta name="twitter:image:alt" content="${post.title} 封面圖">
   <link rel="canonical" href="${pageUrl}">
+  <link rel="alternate" hreflang="zh-TW" href="${pageUrl}">
 
   <!-- Schema.org: BlogPosting — Google rich snippets + AI 知識圖譜 -->
   <script type="application/ld+json">
   ${JSON.stringify(blogPostingSchema, null, 2)}
   </script>
+  <script type="application/ld+json">
+  ${JSON.stringify(breadcrumbSchema([
+    { name: '科技教育創新專區', url: `${SITE_URL}/` },
+    { name: '教學情境部落格', url: `${SITE_URL}/blog/` },
+    { name: post.title, url: pageUrl },
+  ]))}
+  </script>
   <script>
     (function() {
       var ua = navigator.userAgent || '';
-      var isBot = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterest|Googlebot|bingbot|YandexBot|LineBot|Line-Networking/i.test(ua);
+      var isBot = /${BOT_UA_PATTERN}/i.test(ua);
       // 同 blog 列表的修法：不能直接 replace 沒 trailing slash 的目錄路徑（無限循環）
       if (!isBot) {
         window.location.replace('/Akai/?redirect=' + encodeURIComponent('/Akai/blog/${post.slug}'));

@@ -21,9 +21,19 @@ import { Helmet } from 'react-helmet-async';
 import type { EducationalTool } from '@/lib/data';
 
 const SITE_URL = 'https://cagoooo.github.io/Akai';
-const DEFAULT_OG_FALLBACK = '/og-preview.png'; // 萬一 site-stats.json 讀不到的兜底
+const DEFAULT_OG_FALLBACK = '/og-preview-a0377e8c789ac873.png'; // 由 sync-meta-from-stats.mjs 自動同步
 const AUTHOR_NAME = '黃凱揚（阿凱老師）';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
+
+const CATEGORY_LABELS: Record<string, string> = {
+  communication: '親師溝通',
+  teaching: '教學設計',
+  language: '語言學習',
+  reading: '閱讀理解',
+  utilities: '實用工具',
+  games: '趣味遊戲',
+  interactive: '即時互動',
+};
 
 interface BaseProps {
   /** 強制 override 的 cache buster；不傳則自動讀 VITE_APP_VERSION */
@@ -34,7 +44,7 @@ interface BaseProps {
 
 interface HomeProps extends BaseProps {
   mode: 'home';
-  /** 從 useSiteStats 拿到的 ogImageAbsolute，沒拿到時 fallback 到 SITE_URL/og-preview.png */
+  /** 從 useSiteStats 拿到的 ogImageAbsolute，沒拿到時 fallback 到 SITE_URL/og-preview-a0377e8c789ac873.png */
   ogImage?: string;
   toolCount?: number;
 }
@@ -42,6 +52,7 @@ interface HomeProps extends BaseProps {
 interface ToolProps extends BaseProps {
   mode: 'tool';
   tool: Pick<EducationalTool, 'id' | 'title' | 'seoTitle' | 'description' | 'url'> & {
+    category?: string;
     previewUrl?: string;
     ogPreviewUrl?: string;
     tags?: string[];
@@ -128,6 +139,17 @@ export function PageHead(props: Props) {
       // 暫不寫 aggregateRating（除非有真實評分，否則 Google 會降權處理）
     };
 
+    const categoryLabel = (tool.category && CATEGORY_LABELS[tool.category]) || tool.category || '教育工具';
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '科技教育創新專區', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: categoryLabel, item: `${SITE_URL}/?category=${encodeURIComponent(tool.category || '')}` },
+        { '@type': 'ListItem', position: 3, name: tool.title, item: url },
+      ],
+    };
+
     return (
       <Helmet>
         <title>{title}</title>
@@ -135,6 +157,7 @@ export function PageHead(props: Props) {
         <meta name="description" content={description} />
         <meta name="keywords" content={keywords} />
         <link rel="canonical" href={url} />
+        <link rel="alternate" hrefLang="zh-TW" href={url} />
 
         <meta property="og:type" content={isArticle ? 'article' : 'website'} />
         <meta property="og:title" content={title} />
@@ -158,9 +181,12 @@ export function PageHead(props: Props) {
         <meta name="twitter:description" content={description} />
         {image && <meta name="twitter:image" content={image} />}
 
-        {/* Schema.org SoftwareApplication — Google rich snippets */}
+        {/* Schema.org SoftwareApplication + BreadcrumbList — Google rich snippets */}
         <script type="application/ld+json">
           {JSON.stringify(softwareSchema)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbSchema)}
         </script>
       </Helmet>
     );
@@ -179,6 +205,7 @@ export function PageHead(props: Props) {
         <meta name="title" content={title} />
         <meta name="description" content={description} />
         <link rel="canonical" href={url} />
+        <link rel="alternate" hrefLang="zh-TW" href={url} />
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />

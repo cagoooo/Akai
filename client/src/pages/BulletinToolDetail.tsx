@@ -169,6 +169,8 @@ function RelatedTools({ currentTool, tools }: { currentTool: EducationalTool; to
                   {previewSrc ? (
                     <img
                       src={previewSrc}
+                      width={400}
+                      height={320}
                       decoding="async"
                       alt={tool.title}
                       loading="lazy"

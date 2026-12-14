@@ -23,6 +23,7 @@ import { BulletinFooter } from '@/components/bulletin/BulletinFooter';
 import { BulletinBackToTop } from '@/components/bulletin/BulletinBackToTop';
 import { BulletinSupportButton } from '@/components/bulletin/BulletinSupport';
 import { PageHead } from '@/components/PageHead';
+import { BreadcrumbSchema } from '@/components/StructuredData';
 import { notifyEngagementAfterHomeEntry, trackEvent } from '@/lib/analytics';
 import {
   BLOG_STATS_QUERY_KEY,
@@ -288,6 +289,7 @@ export function BlogPost() {
         mode="custom"
         title={`${post.title} · 阿凱老師教學情境長文`}
         description={post.excerpt}
+        image={post.toolIds[0] ? `/previews/og/tool_${post.toolIds[0]}.webp` : undefined}
         path={`/blog/${post.slug}/`}
       />
 
@@ -298,8 +300,17 @@ export function BlogPost() {
         publishedAt={post.publishedAt}
         readingMinutes={post.readingMinutes}
         body={post.body}
+        image={post.toolIds[0] ? `/previews/og/tool_${post.toolIds[0]}.webp` : undefined}
         tags={post.tags}
         relatedTools={relatedTools}
+      />
+
+      <BreadcrumbSchema
+        items={[
+          { name: '科技教育創新專區', url: 'https://cagoooo.github.io/Akai/' },
+          { name: '教學情境部落格', url: 'https://cagoooo.github.io/Akai/blog/' },
+          { name: post.title, url: `https://cagoooo.github.io/Akai/blog/${post.slug}/` },
+        ]}
       />
 
       <BulletinHeader titleAs="div" />

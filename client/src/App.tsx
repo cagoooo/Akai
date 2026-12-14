@@ -3,7 +3,6 @@ import { Suspense, lazy, useEffect } from "react";
 import { Router, Switch, Route, useLocation } from "wouter";
 import { HelmetProvider } from "react-helmet-async";
 import { SEOHead } from "@/components/SEOHead";
-import { WebsiteSchema, OrganizationSchema } from "@/components/StructuredData";
 import { LazyMotion } from "framer-motion";
 
 // 動態載入 Framer Motion 特徵
@@ -214,8 +213,6 @@ function App() {
     <HelmetProvider>
       <ErrorBoundary>
         <SEOHead />
-        <WebsiteSchema />
-        <OrganizationSchema />
 
         <QueryClientProvider client={queryClient}>
           {/* 路由等待以可存取的階段進度提示呈現。 */}

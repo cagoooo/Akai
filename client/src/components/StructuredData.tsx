@@ -143,7 +143,7 @@ export function OrganizationSchema() {
     alternateName: ['阿凱老師教育工具集', 'Akai Educational Tools'],
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon-512.png`,
-    image: `${SITE_URL}/og-preview.png`,
+    image: `${SITE_URL}/og-preview-a0377e8c789ac873.png`,
     description: `${SCHOOL_NAME}${AUTHOR_NAME}建立的科技教育工具與教學情境長文專區，提供免費、免註冊、可直接用於國小教學現場的工具。`,
     sameAs: [
       AUTHOR_URL,

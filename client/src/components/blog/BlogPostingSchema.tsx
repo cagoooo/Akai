@@ -7,6 +7,7 @@ interface BlogPostingSchemaProps {
   publishedAt: string; // ISO
   readingMinutes: number;
   body: string;
+  image?: string;
   tags?: string[];
   relatedTools?: Array<{
     id: number;
@@ -23,6 +24,7 @@ const AUTHOR_NAME = '黃凱揚（阿凱老師）';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const PUBLISHER_NAME = '科技教育創新專區';
 const PUBLISHER_LOGO = `${SITE_URL}/icon-512.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-preview-a0377e8c789ac873.png`;
 
 /**
  * 為部落格文章內頁注入 schema.org BlogPosting JSON-LD。
@@ -35,10 +37,14 @@ export function BlogPostingSchema({
   publishedAt,
   readingMinutes,
   body,
+  image,
   tags = [],
   relatedTools = [],
 }: BlogPostingSchemaProps) {
   const url = `${SITE_URL}/blog/${slug}/`;
+  const resolvedImage = image
+    ? (/^https?:\/\//.test(image) ? image : `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}`)
+    : (relatedTools[0] ? `${SITE_URL}/previews/og/tool_${relatedTools[0].id}.webp` : DEFAULT_OG_IMAGE);
   const wordCount = body.length; // 中文以字元數估算（en wordCount 不適用 CJK）
   const keywords = Array.from(
     new Set([
@@ -65,7 +71,7 @@ export function BlogPostingSchema({
     timeRequired: `PT${readingMinutes}M`,
     isAccessibleForFree: true,
     keywords: keywords.join(', '),
-    image: `${SITE_URL}/og-preview.png`,
+    image: resolvedImage,
     author: {
       '@type': 'Person',
       '@id': `${SITE_URL}/#akai`,
