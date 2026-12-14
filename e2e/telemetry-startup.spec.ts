@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test.use({ serviceWorkers: 'block' });
 test('首屏不啟動驗證；未通過驗證時不傳送雲端統計', async ({ page, baseURL }) => {

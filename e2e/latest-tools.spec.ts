@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // 2026-11-28：自動提示改成角落小便利貼，不再自動打開大視窗；按「看看」或頁首入口才展開三張卡
 test('族群精靈關閉後只滑出角落小提示；按看看展開三張卡、回訪不再提示、仍能重看與定位', async ({ page }, testInfo) => {

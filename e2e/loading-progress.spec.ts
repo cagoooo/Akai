@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test.use({ serviceWorkers: 'block' });
 test('手機載入階段會前進，完成後移除，減少動態設定生效', async ({ page }) => {
