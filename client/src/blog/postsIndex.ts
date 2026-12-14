@@ -1574,7 +1574,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "classroom-interaction-11-easy",
     "title": "#11 剛好學：13 種以上課堂互動＋AI 出閱讀測驗，現在連 Chrome 側邊欄都能直接把網頁變考題",
-    "excerpt": "全班只有幾個人舉手，其他人到底懂不懂？剛好學讓每個學生用手機作答：是非、選擇、繪圖、錄音、文字雲、分組競賽一應俱全。新推出的 Chrome 擴充套件，還能把正在看的網頁一鍵改寫成適齡短文並出好閱讀測驗。",
+    "excerpt": "免費免安裝課堂即時互動平台！學生掃 QR Code 就能作答，內建搶答、投票、文字雲、繪圖、分組競賽等 13 種以上模式；搭配 Chrome 擴充套件，還能把網頁一鍵轉成 PIRLS 閱讀測驗。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
     "tags": [
@@ -1955,7 +1955,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "typing-21-zhuyin-keymap",
     "title": "#21 中文注音打字遊戲：完整 ㄅㄆㄇ→鍵盤鍵位對照 + 180 秒倒數 + 字元下落物理遊戲",
-    "excerpt": "#21 真實名稱「中文注音打字遊戲」— 學生要在 180 秒內輸入正確的注音符號或對應按鍵來消滅從天而降的字元。內建完整 ㄅㄆㄇ → 鍵盤鍵位對照表（ㄅ→1 / ㄆ→q / ㄇ→a / ㄈ→z⋯）+ Tailwind + 純前端 26KB 單檔 XOOPS VM 部署。",
+    "excerpt": "免費線上國小中打練習與中文注音打字遊戲！內建完整 ㄅㄆㄇ 鍵盤鍵位對照表（ㄅ→1、ㄆ→q、ㄇ→a、ㄈ→z）與 180 秒倒數下落字元挑戰，免安裝打開瀏覽器就能練習注音輸入。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
     "tags": [
@@ -2291,7 +2291,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "poet-14-elder-greeting-image",
     "title": "#14 早安長輩圖產生器：用照片與 AI 詩詞製作問候圖",
-    "excerpt": "用照片或照片網址搭配 AI 繁體中文詩詞，製作早安問候圖，適合家庭分享與語文創作。",
+    "excerpt": "免費線上長輩圖與 AI 早安圖產生器！上傳自己的照片或輸入圖片網址，自動搭配 AI 繁體中文詩詞與問候語，免安裝快速下載分享給親友，也能用於國小語文創作。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 3,
     "tags": [
