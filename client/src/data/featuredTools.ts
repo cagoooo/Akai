@@ -28,4 +28,4 @@ export const FEATURED_TOOL_IDS: number[] = [
   149, // [fallback] 把「教師回覆小幫手」SKILLS 技能包裝進 Gemini｜親師溝通・家長回覆
 ];
 
-/** 自動產生：2026-12-14T07:25:57.405Z */
+/** 自動產生：2026-12-14T07:37:51.484Z */

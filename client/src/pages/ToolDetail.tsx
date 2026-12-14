@@ -49,6 +49,7 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { ReviewList } from '@/components/ReviewList';
 import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
+import { ToolFaqSection } from '@/components/ToolFaqSection';
 
 // 分類專屬配色 - 大膽漸層
 const categoryGradients: Record<ToolCategory, { bg: string; text: string; border: string; glow: string }> = {
@@ -804,6 +805,9 @@ export function ToolDetail() {
                             </motion.div>
                         </motion.section>
                     )}
+
+                    {/* 老師常見問題（FAQ，對應 FAQPage Schema） */}
+                    <ToolFaqSection toolId={tool.id} variant="classic" />
 
                     {/* 相關推薦（v3.6.286 移到評論區上方，先被看到） */}
                     <RelatedTools currentTool={tool} tools={allTools || []} />

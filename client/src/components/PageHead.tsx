@@ -19,6 +19,9 @@
 
 import { Helmet } from 'react-helmet-async';
 import type { EducationalTool } from '@/lib/data';
+import toolFaqsRaw from '@/data/toolFaqs.json';
+
+const TOOL_FAQS = toolFaqsRaw as Record<string, Array<{ question: string; answer: string }>>;
 
 const SITE_URL = 'https://cagoooo.github.io/Akai';
 const DEFAULT_OG_FALLBACK = '/og-preview-a0377e8c789ac873.png'; // 由 sync-meta-from-stats.mjs 自動同步
@@ -140,6 +143,21 @@ export function PageHead(props: Props) {
     };
 
     const categoryLabel = (tool.category && CATEGORY_LABELS[tool.category]) || tool.category || '教育工具';
+    const faqs = TOOL_FAQS[String(tool.id)] || [];
+    const faqSchema = faqs.length
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        }
+      : null;
     const breadcrumbSchema = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -181,13 +199,18 @@ export function PageHead(props: Props) {
         <meta name="twitter:description" content={description} />
         {image && <meta name="twitter:image" content={image} />}
 
-        {/* Schema.org SoftwareApplication + BreadcrumbList — Google rich snippets */}
+        {/* Schema.org SoftwareApplication + BreadcrumbList (+ FAQPage) — Google rich snippets */}
         <script type="application/ld+json">
           {JSON.stringify(softwareSchema)}
         </script>
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbSchema)}
         </script>
+        {faqSchema && (
+          <script type="application/ld+json">
+            {JSON.stringify(faqSchema)}
+          </script>
+        )}
       </Helmet>
     );
   }

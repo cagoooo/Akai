@@ -14,6 +14,7 @@ import { PageHead } from '@/components/PageHead';
 import { BulletinRelatedTools } from '@/components/bulletin/BulletinRelatedTools';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
+import { ToolFaqSection } from '@/components/ToolFaqSection';
 
 import { type EducationalTool } from '@/lib/data';
 import { getToolStats, trackToolUsage, type ToolStats } from '@/lib/firestoreService';
@@ -1017,6 +1018,9 @@ export function BulletinToolDetail() {
             )}
           </div>
         </section>
+
+        {/* 老師常見問題（FAQ，與 FAQPage JSON-LD 同步） */}
+        <ToolFaqSection toolId={tool.id} variant="bulletin" />
 
         {/* 麵包屑（膠帶風格） */}
         <section

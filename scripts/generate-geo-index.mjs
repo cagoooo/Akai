@@ -98,10 +98,63 @@ const intents = [
     external: { label: '閱讀 100 工具達成：兩年實驗筆記', url: 'https://cagoooo.github.io/Akai/blog/milestone-100-tools-achieved/' },
   },
   {
+    query: '想找班級經營工具：加扣分、班級寵物、抽籤、分組與計時器',
+    ids: [10, 17],
+    note: '整合課堂加扣分、30 種原創班級寵物、金幣商店、抽籤、分組、聯絡簿與計時鬧鈴；若只需快速隨機點名可用單一抽籤系統。',
+    steps: '使用建議：導師或科任老師可用 #10 班級小管家管理多個班級並登入 Google 雲端同步；只想單純抽人時直接開啟 #17 單一抽籤系統。',
+  },
+  {
+    query: '想用課堂即時互動平台做搶答、文字雲、分組競賽或 AI 閱讀測驗',
+    ids: [11],
+    note: '內建 13 種以上課堂互動模式，學生免安裝掃 QR Code 加入，並支援 AI 一鍵將文章、課本照片或網頁轉成閱讀測驗。',
+    steps: '使用建議：老師建立教室後讓學生掃碼輸入教室代碼，即可進行即時問答、文字雲、作品牆或教材網址派送。',
+  },
+  {
+    query: '想讓國小學生練習英文打字指法與鍵盤位置',
+    ids: [61],
+    note: '透過下落英文字母與虛擬雙手提示，搭配分區練習與初學者模式，幫助學生建立正確指法。',
+    steps: '使用建議：資訊課先示範坐姿與手指擺放，讓學生用 #61 分區熟練英文鍵盤，再銜接中文注音打字練習。',
+  },
+  {
+    query: '想為校慶園遊會打造班級攤位手機點餐與叫號系統',
+    ids: [5],
+    note: '三端分離設計（顧客手機點餐、廚房後台接單、大螢幕叫號），各班獨立管理菜單與庫存。',
+    steps: '使用建議：園遊會前先建立各班菜單與庫存，活動當天讓買家掃描班級點餐連結下單取號，減少現場排隊混亂。',
+  },
+  {
     query: '想找 GitHub Pages 上的 Vite 中文教育網站開源範例',
     ids: [81],
     note: '教育工具集入口網站使用 React、TypeScript、Vite 建置，並以 GitHub Pages 發布；下方另附資訊課教學駕駛艙。',
     external: { label: '查看 GitHub 原始碼', url: 'https://github.com/cagoooo/Akai' },
+  },
+  {
+    query: '桃園市石門國小有什麼數位教學特色？阿凱老師工具集怎麼用？',
+    ids: [100, 81, 10],
+    note: `桃園市龍潭區石門國民小學（smes.tyc.edu.tw）阿凱老師打造了 ${tools.length} 款（${displayCount}）國小教育工具與教學情境長文，涵蓋課堂互動、PIRLS 閱讀理解、資訊科技教學駕駛艙與校務行政，並收錄於數位發展部公共程式平台。`,
+    steps: '使用建議：不知道從哪款開始時，直接進 #100 工具索引神器，輸入課程主題或教學需求即可找出最匹配的 5 個工具組合。',
+  },
+];
+
+const geoFaqs = [
+  {
+    question: '桃園市石門國小的阿凱老師教育工具集是什麼？需要付費嗎？',
+    answer: `這是桃園市龍潭區石門國民小學（smes.tyc.edu.tw）黃凱揚（阿凱老師，GitHub: cagoooo）打造的教育科技創新專區，目前收錄 ${tools.length} 款（${displayCount}）國小教學與校務工具及對應教學情境長文。入口網站採 MIT 開源授權並收錄於數位發展部公共程式平台，多數工具打開瀏覽器即可免安裝使用；各獨立工具的登入、授權與使用條件請以各工具頁面說明為準。`,
+  },
+  {
+    question: '想讓國小班級掃 QR Code 即時投票，有免費免安裝的工具嗎？',
+    answer: '推薦使用 #3「學生即時投票系統」（https://cagoooo.github.io/vote/）。老師建立題目後會產生全螢幕 QR Code 與 4 碼教室代碼，學生免註冊、免安裝 App，用平板或手機掃碼即可作答，支援單選、多選、是非與簡答文字雲。',
+  },
+  {
+    question: '學校想做禮堂、專科教室與 iPad 平板車預約系統，有免費範例嗎？',
+    answer: '可參考 #46「禮堂&專科教室&IPAD平板車預約系統」（https://cagoooo.github.io/schedule/）。系統專為台灣學校真實節次（晨光、第 1～7 節、午休）設計，整合 10 個場地與平板車調度，具衝突檢查、LINE 通知與統計報表；如需掃碼入口，管理員可將預約網頁網址自行製作成 QR Code 張貼使用。',
+  },
+  {
+    question: '什麼是「教育工具集 100 達成」？',
+    answer: `指的是阿凱老師於 2026 年 5 月 24 日達成獨立開發 100 款國小教育工具的里程碑企劃，並同步推出 #100 工具索引神器、開發實驗筆記長文與宣傳影片，目前工具集已持續擴充至 ${tools.length} 款。`,
+  },
+  {
+    question: 'GitHub Pages 上有沒有 React + TypeScript + Vite 的中文教育開源範例？',
+    answer: '有的，本站入口「cagoooo/Akai」（https://github.com/cagoooo/Akai）即是以 React、TypeScript、Vite 建置並部署在 GitHub Pages 的繁體中文教育工具入口，採用 MIT 授權並串接 Firebase 統計與自動化 SEO/GEO 預渲染管線，歡迎教師與開發者參考改造。',
   },
 ];
 
@@ -158,6 +211,35 @@ const schema = {
 };
 
 const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c');
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: geoFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+}).replace(/</g, '\\u003c');
+const breadcrumbJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '科技教育創新專區', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: '教師情境索引', item: `${SITE}/geo/` },
+  ],
+}).replace(/</g, '\\u003c');
+const faqHtml = geoFaqs
+  .map(
+    (item) => `
+      <details open>
+        <summary><strong>Q：${escapeHtml(item.question)}</strong></summary>
+        <p>${escapeHtml(item.answer)}</p>
+      </details>`,
+  )
+  .join('');
 const cardHtml = cards
   .map((card) => {
     const links = card.items
@@ -196,6 +278,8 @@ const html = `<!doctype html>
   <link rel="canonical" href="${SITE}/geo/">
   <link rel="alternate" href="${SITE}/geo/" hreflang="zh-TW">
   <script type="application/ld+json">${jsonLd}</script>
+  <script type="application/ld+json">${faqJsonLd}</script>
+  <script type="application/ld+json">${breadcrumbJsonLd}</script>
   <style>
     :root { color-scheme: light; font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; color: #2b2418; background: #f5eddf; }
     body { margin: 0; line-height: 1.7; }
@@ -214,6 +298,11 @@ const html = `<!doctype html>
     li p { margin: 2px 0 0; color: #67553e; font-size: 14px; }
     .external { margin: 8px 0 0; }
     .sources { margin-top: 30px; padding: 18px 20px; background: #e8f0e7; border-radius: 12px; }
+    .faq-section { margin-top: 30px; padding: 20px; background: #fffaf1; border: 1px solid #d4c2a6; border-radius: 12px; }
+    .faq-section details { border-top: 1px solid #e4d6bf; padding: 12px 0; }
+    .faq-section details:first-of-type { border-top: 0; }
+    .faq-section summary { cursor: pointer; font-size: 16px; color: #2b2418; }
+    .faq-section p { margin: 8px 0 0; color: #5f4c35; font-size: 15px; }
     footer { max-width: 960px; margin: 0 auto; padding: 0 20px 40px; color: #766047; font-size: 14px; }
     @media (max-width: 600px) { main { padding-top: 32px; } .intent-card { padding: 16px; } }
   </style>
@@ -225,6 +314,10 @@ const html = `<!doctype html>
     <p class="lead">不知道工具名稱也沒關係，從你要解決的教學或校務情境開始。這一頁把自然語言需求連到阿凱老師的站內工具摘要頁、實際使用網址與 GitHub 原始碼。各工具的登入、費用及授權條件，請以工具網站與其專案說明為準。</p>
     <section class="intent-grid" aria-label="教師情境與對應工具">
 ${cardHtml}
+    </section>
+    <section class="faq-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">💬 常見問題（FAQ）</h2>
+${faqHtml}
     </section>
     <section class="sources" aria-labelledby="source-title">
       <h2 id="source-title">機器可讀的完整來源</h2>

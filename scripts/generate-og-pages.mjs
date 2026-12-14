@@ -59,6 +59,39 @@ function breadcrumbSchema(items) {
   };
 }
 
+function loadToolFaqs() {
+  try {
+    const p = path.resolve(__dirname, '../client/src/data/toolFaqs.json');
+    if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf-8'));
+  } catch { /* fallback */ }
+  return {};
+}
+
+const TOOL_FAQS = loadToolFaqs();
+
+function faqPageSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+function renderFaqSection(items) {
+  if (!items?.length) return '';
+  return `<section class="faq">
+    <h2>💬 老師常見問題（FAQ）</h2>
+    ${items.map((item) => `<details open><summary><strong>Q：${escapeHtml(item.question)}</strong></summary><p>${escapeHtml(item.answer)}</p></details>`).join('\n    ')}
+  </section>`;
+}
+
 function escapeHtml(text) {
   return String(text ?? '')
     .replace(/&/g, '&amp;')
@@ -170,6 +203,7 @@ function generateToolPageHtml(tool, relatedPosts = []) {
   const pageUrl = `${SITE_URL}/tool/${tool.id}/`;
   const repo = toolRepoUrl(tool.url);
   const codeSchema = sourceCodeSchema(tool);
+  const faqs = TOOL_FAQS[String(tool.id)] || [];
 
   // 優先用 ogPreviewUrl（1200×630 設計過的社群分享圖）
   // 沒有才 fallback 到 previewUrl（1024×1024 卡片預覽截圖）
@@ -273,6 +307,9 @@ function generateToolPageHtml(tool, relatedPosts = []) {
     { name: tool.title, url: pageUrl },
   ]))}
   </script>
+  ${faqs.length ? `<script type="application/ld+json">
+  ${JSON.stringify(faqPageSchema(faqs))}
+  </script>` : ''}
 
   <!-- Redirect to SPA -->
   <script>
@@ -307,6 +344,7 @@ function generateToolPageHtml(tool, relatedPosts = []) {
       ${repo ? `<a class="secondary" href="${repo}" rel="noopener">💻 開源原始碼（GitHub）</a>` : ''}
     </p>
     ${tool.detailedDescription ? `<article>${renderMarkdown(tool.detailedDescription)}</article>` : ''}
+    ${renderFaqSection(faqs)}
     ${tool.tags?.length ? `<p class="meta">標籤：${tool.tags.map((tag) => `#${escapeHtml(tag)}`).join('　')}</p>` : ''}
     ${relatedPosts.length ? `<h2>相關教學情境文章</h2>
     <ul>

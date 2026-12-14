@@ -23,6 +23,7 @@ const ROOT = resolve(__dirname, '..');
 const TOOLS_JSON = resolve(ROOT, 'client/public/api/tools.json');
 const POSTS_TS = resolve(ROOT, 'client/src/blog/posts.ts');
 const STATS_JSON = resolve(ROOT, 'client/public/api/site-stats.json');
+const TOOL_FAQS_JSON = resolve(ROOT, 'client/src/data/toolFaqs.json');
 const OUT = resolve(ROOT, 'client/public/llms.txt');
 const OUT_FULL = resolve(ROOT, 'client/public/llms-full.txt');
 
@@ -144,6 +145,10 @@ function main() {
   let stats = {};
   try {
     stats = JSON.parse(readFileSync(STATS_JSON, 'utf-8'));
+  } catch { /* fallback */ }
+  let toolFaqs = {};
+  try {
+    toolFaqs = JSON.parse(readFileSync(TOOL_FAQS_JSON, 'utf-8'));
   } catch { /* fallback */ }
   const posts = extractBlogPosts();
   const primaryPostByToolId = new Map();
@@ -274,6 +279,14 @@ function main() {
     full += `\n${clean(t.description)}\n\n`;
     if (t.detailedDescription) {
       full += `### 完整描述\n\n${t.detailedDescription}\n\n`;
+    }
+    const faqs = toolFaqs[String(t.id)] || [];
+    if (faqs.length) {
+      full += `### 老師常見問題（FAQ）\n\n`;
+      for (const f of faqs) {
+        full += `- **Q：${f.question}**\n  A：${f.answer}\n`;
+      }
+      full += `\n`;
     }
     full += `---\n\n`;
   }

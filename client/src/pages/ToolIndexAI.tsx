@@ -19,6 +19,9 @@ import ReactMarkdown from 'react-markdown';
 import { resolveInternalLink } from '@/lib/resolveLink';
 import remarkGfm from '@/lib/remarkGfmSafe';
 import { PageHead } from '@/components/PageHead';
+import { BreadcrumbSchema, FAQSchema } from '@/components/StructuredData';
+import { ToolFaqSection, type ToolFaqItem } from '@/components/ToolFaqSection';
+import toolFaqsRaw from '@/data/toolFaqs.json';
 import { trackEvent, logToolIndexQuery } from '@/lib/analytics';
 import { isSemanticSearchAvailable, semanticSearch } from '@/lib/embeddingSearch';
 import type { EducationalTool } from '@/lib/data';
@@ -239,6 +242,14 @@ export function ToolIndexAI() {
         image="/previews/og/tool_100.webp"
         path="/tool/100/"
       />
+      <BreadcrumbSchema
+        items={[
+          { name: '科技教育創新專區', url: 'https://cagoooo.github.io/Akai/' },
+          { name: '實用工具', url: 'https://cagoooo.github.io/Akai/?category=utilities' },
+          { name: '工具索引神器 · 智能推薦', url: 'https://cagoooo.github.io/Akai/tool/100/' },
+        ]}
+      />
+      <FAQSchema items={(toolFaqsRaw as Record<string, ToolFaqItem[]>)['100'] || []} />
 
       <BulletinHeader titleAs="div" />
 
@@ -500,6 +511,9 @@ export function ToolIndexAI() {
             另外有「語意搜尋（測試版）」：把你的句子送去 Gemini 轉成向量，和每個工具的介紹比對相似度，
             讓「我想讓害羞學生開口」這類抽象描述也能找到對的工具；需要連線，失敗時會自動改回字面比對。
           </p>
+        </div>
+        <div style={{ marginTop: 28 }}>
+          <ToolFaqSection toolId={100} variant="bulletin" />
         </div>
       </main>
 
