@@ -26,6 +26,7 @@ export interface VisitorStats {
 }
 
 export interface ToolStats {
+    source?: 'local' | 'cloud';
     toolId: number;
     totalClicks: number;
     lastUsedAt: Timestamp | null;
@@ -238,6 +239,7 @@ export async function getToolStats(toolId: number): Promise<ToolStats | null> {
         const localClicks = parseInt(localStorage.getItem(localKey) || '0');
         if (localClicks > 0) {
             return {
+                source: 'local',
                 toolId,
                 totalClicks: localClicks,
                 lastUsedAt: null,
@@ -258,6 +260,7 @@ export async function getToolStats(toolId: number): Promise<ToolStats | null> {
             //    顯示「尚無紀錄」。這裡統一 fallback 成 lastUsedAt，讓兩條寫入路徑都對得上。
             const data = docSnap.data() as Partial<ToolStats> & { lastClickedAt?: Timestamp | null };
             return {
+                source: 'cloud',
                 toolId,
                 totalClicks: data.totalClicks ?? 0,
                 lastUsedAt: data.lastUsedAt ?? data.lastClickedAt ?? null,

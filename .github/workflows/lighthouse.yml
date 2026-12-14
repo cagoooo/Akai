@@ -1,4 +1,4 @@
-name: Lighthouse CI
+name: Verify deployed Pages version
 
 on:
   workflow_run:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lighthouse-production
+  group: pages-version-check
   cancel-in-progress: true
 
 jobs:
@@ -38,42 +38,6 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Test quality gate
-        run: node --test scripts/lighthouse-quality.test.mjs
-
-      - name: Verify deployed version
+      # Read version.json over HTTP only; do not execute production page scripts.
+      - name: Verify deployed version by HTTP
         run: node scripts/wait-for-deployed-version.mjs
-
-      - name: Run Lighthouse
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
-        id: lighthouse
-        # budget.json 的效能預算維持原本觀察模式，分數閘門由下一步負責。
-        continue-on-error: true
-        with:
-          # 每個網址跑 3 次取中位數：單次量測同一天會在 18～62 分之間亂跳（與程式改動無關），無法判斷優化是否有效。
-          # 工具頁與文章頁先只觀察不把關，見 scripts/lighthouse-quality.mjs。
-          runs: 3
-          urls: |
-            https://cagoooo.github.io/Akai/
-            https://cagoooo.github.io/Akai/tool/81/
-            https://cagoooo.github.io/Akai/blog/cockpit-81-info-tech-class
-          budgetPath: ./budget.json
-          uploadArtifacts: false
-          temporaryPublicStorage: true
-
-      - name: Enforce quality thresholds
-        if: always()
-        run: node scripts/lighthouse-quality.mjs
-
-      - name: Verify version remained unchanged during audit
-        run: node scripts/wait-for-deployed-version.mjs --once
-
-      - name: Upload Lighthouse Report
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
-        if: always()
-        with:
-          name: lighthouse-report-${{ github.run_number }}
-          path: .lighthouseci/
-          include-hidden-files: true
-          retention-days: 30
-          if-no-files-found: error

@@ -1,0 +1,13 @@
+import { createConnection, createServer } from 'node:net';
+import { networkInterfaces } from 'node:os';
+import assert from 'node:assert/strict';
+const names = Object.keys(networkInterfaces());
+assert.deepEqual(names, ['lo'], 'Only loopback may exist');
+const server = createServer(socket => socket.end('synthetic'));
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const port = server.address().port;
+await new Promise((resolve,reject) => { const s=createConnection(port,'127.0.0.1'); s.on('connect',resolve);s.on('error',reject);s.on('data',()=>s.end()); });
+await new Promise(resolve => server.close(resolve));
+const code = await new Promise(resolve => { const s=createConnection(443,'192.0.2.1'); s.setTimeout(2000,()=>{s.destroy();resolve('TIMEOUT')});s.on('connect',()=>{s.destroy();resolve('CONNECTED')});s.on('error',e=>resolve(e.code)); });
+assert.equal(code, 'ENETUNREACH', 'Non-loopback access must be unreachable before tests start');
+console.log('Loopback available; synthetic external address unreachable');

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // 每次測試使用隔離瀏覽器與可控制的 SW，涵蓋等待、失敗及接管後重新載入。
 test.use({ serviceWorkers: 'block' });
