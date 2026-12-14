@@ -17,7 +17,7 @@ import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
 import { ToolFaqSection } from '@/components/ToolFaqSection';
 
 import { type EducationalTool } from '@/lib/data';
-import { getToolStats, trackToolUsage, type ToolStats } from '@/lib/firestoreService';
+import { getToolStats, trackToolUsage } from '@/lib/firestoreService';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useRecentTools } from '@/hooks/useRecentTools';
 import { useAchievements } from '@/hooks/useAchievements';
@@ -299,14 +299,7 @@ export function BulletinToolDetail() {
     trackAchievement(tool.id, tool.category);
     setStampTrigger((t) => t + 1);
 
-    // 點下去的「瞬間」就同步樂觀 +1（先於導頁、不等任何 await），使用者當場看到數字跳動。
-    // ⚠️ 只在 prev 存在時 +1，且絕不用 trackToolUsage 回傳值覆蓋快取（那是本機 localStorage
-    //    計數，會把真實值蓋成個位數）。詳見 firestoreService.trackToolUsage 註解。
-    queryClient.setQueryData<ToolStats | null>(['toolStats', tool.id], (prev) =>
-      prev ? { ...prev, totalClicks: prev.totalClicks + 1 } : prev
-    );
-    // 寫後端 + 成功後 invalidate 校正：callable 已 await 完伺服器原子 +1，重抓必拿到含本次
-    // 點擊的權威值，補救「prev 尚未回→樂觀 +1 被吞掉」的競態，並回填 lastUsedAt。
+    // 重新讀取已確認的統計，避免把尚未送出的點擊算進全站累計。
     trackToolUsage(tool.id)
       .then(() => queryClient.invalidateQueries({ queryKey: ['toolStats', tool.id] }))
       .catch((err) => safeDiagnostic('追蹤工具使用失敗:', err, 'error'));
@@ -714,9 +707,9 @@ export function BulletinToolDetail() {
                   pinColor={tokens.pin[0]}
                   bg={tokens.note.blue}
                   emoji="✨"
-                  label="累計使用"
+                  label={stats?.source === 'local' ? '本機計數' : stats?.source === 'cloud' ? '全站累計' : '統計載入中'}
                   value={stats ? stats.totalClicks.toLocaleString() : '—'}
-                  subtitle="次被點開"
+                  subtitle={stats?.source === 'local' ? '本機點擊紀錄（可能已送出）' : '次被點開'}
                 />
                 <StatCard
                   tilt={1.2}
@@ -727,7 +720,7 @@ export function BulletinToolDetail() {
                   value={
                     stats?.lastUsedAt
                       ? new Date(stats.lastUsedAt.toDate?.() ?? stats.lastUsedAt).toLocaleDateString('zh-TW')
-                      : '尚無紀錄'
+                      : stats?.source === 'local' ? '未記錄' : '尚無紀錄'
                   }
                   subtitle="最近一次點擊"
                 />
@@ -791,7 +784,7 @@ export function BulletinToolDetail() {
                 marginTop: 16,
               }}
             >
-            {stats && stats.totalClicks > 0 && (
+            {stats?.source && stats.totalClicks > 0 && (
               <div
                 style={{
                   display: 'inline-flex',
@@ -809,7 +802,7 @@ export function BulletinToolDetail() {
                   transform: 'rotate(-1deg)',
                 }}
               >
-                🔥 已被使用 {stats.totalClicks.toLocaleString()} 次
+                {stats.source === 'local' ? '本機點擊紀錄' : '🔥 全站已被使用'} {stats.totalClicks.toLocaleString()} 次
               </div>
             )}
             {blogPost && (
