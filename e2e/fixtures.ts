@@ -41,6 +41,14 @@ export const test = base.extend<{ isolateBrowserNetwork: void }, { denyProxy: { 
     const browser = await playwright[browserName].launch({ ...launchOptions, proxy: { server: `http://127.0.0.1:${denyProxy.port}` } });
     try { await use(browser); } finally { await browser.close(); }
   }, { scope: 'worker' }],
+  page: async ({ page, isolateBrowserNetwork }, use) => {
+    // The renderer sees only loopback and otherwise starts offline. Toggle CDP
+    // after page creation so normal-flow tests have online semantics. The OS
+    // namespace still prevents egress; offline tests may toggle it again.
+    await page.context().setOffline(true);
+    await page.context().setOffline(false);
+    await use(page);
+  },
   isolateBrowserNetwork: [async ({ context, baseURL }, use) => {
     if (!baseURL) throw new Error('E2E requires an explicit loopback baseURL');
     const origin = new URL(baseURL);
