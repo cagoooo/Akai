@@ -16457,7 +16457,78 @@ const POST_154: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_155: BlogPost = {
+  slug: 'muse-workshop-155-ai-assistant-for-teachers',
+  title: '#155 讓 AI 助理幫老師跑腿：先把那一句話說清楚',
+  excerpt:
+    '交代 AI 助理做事，差別常在那一句指令。這份 Muse 研習簡報加指令組合器，用目標、範圍、格式、限制四塊積木，陪老師從第一次註冊走到第一件做完的事。',
+  publishedAt: '2026-12-16',
+  readingMinutes: 5,
+  tags: ['AI 助理', '教師研習', '提示詞', '行政減量', '個資安全'],
+  toolIds: [155, 149, 150],
+  coverEmoji: '🤖',
+  coverColor: 'orange',
+  body: `## 雜事不大，可是很多
+
+下週要找三篇閱讀素材、要寫一張校外教學通知、信箱裡有幾封還沒回、公文附件有十幾頁。每一件都不難，難的是一直切換、一直盯著。
+
+聊天型的 AI 是你問一句、它答一句，接下來還是自己做。Muse 這類 AI 助理的用法不一樣：你交代目標，它分步驟去查、去整理。問題也跟著來了：話沒說清楚，它就照自己的意思做；該停下來的地方沒先講好，就讓人不放心。
+
+這份研習簡報和指令組合器，處理的就是這兩件事。
+
+## 四塊積木拼成一句指令
+
+- **目標**：要它完成什麼。
+- **範圍**：年級、時間、資料從哪裡來。
+- **格式**：表格、條列，還是三行重點。
+- **限制**：哪些事它不能自己決定。
+
+四塊裡最重要的是「限制」。「只讀信，不要寄出」「只查資料，不要下載或付費」這種話寫進指令，比事後補救省事。
+
+## 指令組合器怎麼用
+
+打開 [Muse 指令組合器](https://cagoooo.github.io/muse-workshop/builder/)，先選身分：班導師、科任老師、行政・處室，或生活日常。接著挑情境，一共 80 個。
+
+例如班導師點「家長通知單」，四塊積木就填好了：分成標題、說明、注意事項、回條四段，先給草稿、不要直接寄出，不要出現學生姓名。畫面上用白底紅字標出【主題】和【年級】，換成自己的內容，按「複製指令」貼到 Muse。
+
+常用的指令可以「存起來」，只留在這台裝置的瀏覽器。需要每週固定做的事，例如週一早上整理行事曆，可以加上定時執行。
+
+## 簡報走一遍會碰到什麼
+
+34 張投影片照研習的順序排：先看示範，一起註冊（含關掉模型訓練），練指令公式，再做五個日常情境：整理要回的信、每週行事曆、公文重點、用 Chrome 外掛查資料、比價做表格。最後是安全界線和實作分享。
+
+投影用投影片版，老師自己拿手機看會自動切成閱讀版。電腦上按 R 切換版面，N 打開講者備註。
+
+## 給想自己辦研習的人（情境示例，不是已發生的研習紀錄）
+
+- **只有一節課**：只帶指令公式和組合器，每人挑一個自己下週真的要做的事，拼出一句指令，兩兩互看「限制」有沒有漏。
+- **有 90 分鐘**：照簡報議程走，註冊和動手做的段落不要壓縮，安全那段也不要砍。
+- **沒辦法現場註冊**：先用組合器練習把需求寫清楚，產出的句子也能改貼到學校平常用的其他 AI。
+
+## 用之前先記住
+
+- Muse 只限 18 歲以上使用，學生不能用。
+- 姓名、成績、輔導紀錄都不要貼給它。
+- 日期、金額、網址要自己點開核對。
+- 寄出、刪除、購買之前看清楚再同意；不用的連接就關掉。
+- 簡報裡的功能與費用整理自公開報導和影片，以 Muse 官方畫面為準。
+- 簡報和組合器本身不呼叫任何 AI 模型。
+
+## 配對工具推薦
+
+- [#149 教師回覆小幫手技能包](/tool/149)：回覆家長訊息想固定一套語氣時。
+- [#150 教師備課技能包](/tool/150)：要規劃一整份教案時。
+- [#155 Muse 研習簡報](/tool/155)：本篇主角。
+
+## 想試試？
+
+→ [前往 #155 Muse 研習簡報](/tool/155)
+
+先別急著連帳號。挑一件不用登入的事，把四塊積木填滿，看看它做得如何。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

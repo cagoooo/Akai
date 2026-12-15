@@ -40,6 +40,8 @@ for (const [rawUrl, id] of Object.entries(TOOL_URL_MAP)) {
  * 比對方式同 normalizeUrl：去掉協定、結尾斜線、轉小寫，命中這個前綴就不改寫。
  */
 const KEEP_EXTERNAL_PREFIXES = [
+  // Muse 研習（#155）的指令組合器：直接開組合器，不改寫成工具介紹頁
+  'cagoooo.github.io/muse-workshop/builder',
   'cagoooo.github.io/pirls-questioncraft/extension',
   // 剛好學（#11）的擴充套件教學頁與下載檔（v3.6.215）
   'cagoooo.github.io/akailao/extension.html',

@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "muse-workshop-155-ai-assistant-for-teachers",
+    "title": "#155 讓 AI 助理幫老師跑腿：先把那一句話說清楚",
+    "excerpt": "交代 AI 助理做事，差別常在那一句指令。這份 Muse 研習簡報加指令組合器，用目標、範圍、格式、限制四塊積木，陪老師從第一次註冊走到第一件做完的事。",
+    "publishedAt": "2026-12-16",
+    "readingMinutes": 5,
+    "tags": [
+      "AI 助理",
+      "教師研習",
+      "提示詞",
+      "行政減量",
+      "個資安全"
+    ],
+    "toolIds": [
+      155,
+      149,
+      150
+    ],
+    "coverEmoji": "🤖",
+    "coverColor": "orange"
+  },
+  {
     "slug": "energy-knowledge-king-154-reading-comprehension",
     "title": "#154 能源知識王：把闖關題庫讀成一個故事",
     "excerpt": "能源教育不只選答案：把題庫知識改寫成小安和阿公的能源偵探故事，可投影、列印、下載學習單，並保留能源競賽活動頁供辦理活動參考。",

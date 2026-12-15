@@ -781,6 +781,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/155/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1557,6 +1562,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
