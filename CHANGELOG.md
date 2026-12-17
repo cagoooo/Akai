@@ -2,6 +2,11 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.323] - 2026-12-17 — 電腦硬碟滿了造成的資料庫錯誤不再誤發告警
+
+- Windows Chrome 在硬碟已滿時打不開網站資料庫（`Encountered full disk while opening backing store`），Firestore 隨即連續記下一串「寫入失敗」；歸到固定的儲存中斷問題，同頁只報一筆、不推 Google Chat。
+- 只認「打不開資料庫檔案」這句；手機瀏覽器配額用完的 `The quota has been exceeded.` 仍照常回報。
+
 ## [3.6.322] - 2026-12-16 — 新增 #155 Muse 研習簡報
 
 - 工具卡片、手寫長文 POST_155、卡片圖與分享圖；客群為教師（導師、科任、行政）。

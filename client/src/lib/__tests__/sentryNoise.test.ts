@@ -372,6 +372,9 @@ describe('瀏覽器 IndexedDB 連線斷掉：同一頁只回報一次', () => {
     // 2026-12-11 JAVASCRIPT-REACT-45～4A：iPhone Google App，清資料時交易已結束，接著 b815
     consoleEvent('[2026-12-10T22:14:04.618Z]  @firebase/firestore: Firestore (12.8.0): INTERNAL UNHANDLED ERROR:  Attempt to delete range from database without an in-progress transaction'),
     exceptionEvent('Error', 'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"Attempt to delete range from database without an in-progress transaction"}'),
+    // 2026-12-17 JAVASCRIPT-REACT-4B／4D：Windows Chrome 硬碟滿了，開不了資料庫（Firestore 寫入失敗 26 筆＋未處理的 QuotaExceededError）
+    consoleEvent("[2026-12-17T00:46:53.786Z]  @firebase/firestore: Firestore (12.8.0): AsyncQueue Failed to persist write: IndexedDbTransactionError: [code=unavailable]: IndexedDB transaction 'Locally write mutations' failed: QuotaExceededError: Encountered full disk while opening backing store for indexedDB.open."),
+    exceptionEvent('QuotaExceededError', 'Encountered full disk while opening backing store for indexedDB.open.'),
   ];
 
   it('第一筆降為 warning 並歸到固定 issue，之後同一頁略過', () => {

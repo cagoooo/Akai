@@ -22,6 +22,7 @@ describe("isKnownNoise", () => {
         "Attempt to delete range from database without an in-progress transaction",
         'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"Attempt to delete range from database without an in-progress transaction"}',
         "UnknownError: Internal error opening backing store for indexedDB.open.",
+        "QuotaExceededError: Encountered full disk while opening backing store for indexedDB.open.",
         "IndexedDB transaction 'createOrUpgrade' failed: UnknownError: Attempt to get records from database without an in-progress transaction",
         "IndexedDB transaction 'Allocate target' failed: NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': One of the specified object stores was not found.",
     ])("把已知第三方雜訊擋下來：%s", (message) => {

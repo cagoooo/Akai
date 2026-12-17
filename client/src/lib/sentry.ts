@@ -279,6 +279,10 @@ const BROWSER_STORAGE_LOST = [
   // Chrome 打不開這個網站在磁碟上的資料庫檔案（檔案損毀、磁碟空間不足、使用者設定檔被鎖住），
   // 丟出沒人接住的 UnknownError（2026-11-25 JAVASCRIPT-REACT-3F：Windows Chrome 157，首頁開著 4 分半後出現）
   /Internal error opening backing store for indexedDB\.open/i,
+  // 同一件事的「磁碟已滿」說法：電腦硬碟滿了，Chrome 開不了網站資料庫（2026-12-17 JAVASCRIPT-REACT-4B／4D：
+  // Windows Chrome 159，首頁，1 秒內 26 筆 Firestore「Failed to persist write」加 1 筆未處理 QuotaExceededError）。
+  // 只認「opening backing store」這句；手機瀏覽器配額用完的「The quota has been exceeded.」不同，照常回報
+  /Encountered full disk while opening backing store for indexedDB\.open/i,
   // WebKit 自己的資料庫交易已經結束還被拿來讀資料（App 內建瀏覽器常見），Firestore 開啟離線快取就失敗
   // （2026-11-26 JAVASCRIPT-REACT-3G：iPhone WKWebView，iOS 26.4.2，首頁開啟 1 秒內 createOrUpgrade 失敗）；
   // App Check 存權杖時的單數說法「a record」也收進來
