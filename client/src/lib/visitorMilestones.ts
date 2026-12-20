@@ -59,17 +59,58 @@ export function getMilestoneProgress(totalVisits: number): MilestoneProgress {
   };
 }
 
-/** 從這一關起才在首頁放慶祝貼紙（與後端 NOTIFY_VISITOR_MILESTONES 對齊） */
+/** 從這一關起才在首頁放慶祝貼紙與倒數（與後端 NOTIFY_VISITOR_MILESTONES 對齊） */
 export const CELEBRATE_FROM_MILESTONE = 10000;
-/** 慶祝貼紙顯示幾天 */
+/** 距離大關卡還差多少人以內，提前切換為衝刺倒數模式 */
+export const COUNTDOWN_LEAD_VISITS = 500;
+/** 慶祝貼紙與暖金賀幅顯示幾天 */
 export const CELEBRATION_DAYS = 14;
 /** 後端沒記到達成時間時的備援：超過里程碑還不到這麼多人，視為剛達成 */
 const CELEBRATION_FALLBACK_VISITS = 300;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export interface MilestoneCountdown {
+  targetMilestone: number;
+  remaining: number;
+  progress: number;
+}
+
+export type MilestonePhase =
+  | { phase: 'celebrating'; milestone: number; daysSince: number | null }
+  | { phase: 'countdown'; milestone: number; remaining: number }
+  | { phase: 'normal'; milestone: number; remaining: number };
+
+/** 統一解析後端達成時間（相容毫秒數、Firestore Timestamp、以及 REST 備援的 ISO 字串） */
+export function parseMilestoneTimestamp(raw: unknown): number | null {
+  if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
+  if (typeof raw === 'string') {
+    const parsed = Date.parse(raw);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  if (raw && typeof (raw as { toMillis?: unknown }).toMillis === 'function') {
+    const ms = (raw as { toMillis: () => number }).toMillis();
+    return typeof ms === 'number' && Number.isFinite(ms) ? ms : null;
+  }
+  return null;
+}
+
+/** 將 milestonesReachedAt 壓平成可存進 localStorage 的毫秒數字典 */
+export function serializeReachedAt(
+  reachedAt: Record<string, unknown> | undefined,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!reachedAt) return out;
+  for (const [key, value] of Object.entries(reachedAt)) {
+    const ms = parseMilestoneTimestamp(value);
+    if (ms !== null) out[key] = ms;
+  }
+  return out;
+}
 
 /**
  * 首頁要不要顯示「突破 N 人次」慶祝貼紙；要的話回傳該里程碑。
  *
- * @param reachedAt 後端記錄的 milestonesReachedAt（值是 Firestore Timestamp 或毫秒數）
+ * @param reachedAt 後端記錄的 milestonesReachedAt（值是 Firestore Timestamp、毫秒數或 ISO 字串）
  */
 export function getMilestoneCelebration(
   totalVisits: number,
@@ -79,18 +120,88 @@ export function getMilestoneCelebration(
   const { prevMilestone } = getMilestoneProgress(totalVisits);
   if (prevMilestone < CELEBRATE_FROM_MILESTONE) return null;
 
-  const raw = reachedAt?.[String(prevMilestone)];
-  const reachedMs =
-    typeof raw === 'number'
-      ? raw
-      : raw && typeof (raw as { toMillis?: unknown }).toMillis === 'function'
-        ? (raw as { toMillis: () => number }).toMillis()
-        : null;
-
-  if (reachedMs !== null && Number.isFinite(reachedMs)) {
-    return nowMs - reachedMs < CELEBRATION_DAYS * 24 * 60 * 60 * 1000 ? prevMilestone : null;
+  const reachedMs = parseMilestoneTimestamp(reachedAt?.[String(prevMilestone)]);
+  if (reachedMs !== null) {
+    return nowMs - reachedMs < CELEBRATION_DAYS * DAY_MS ? prevMilestone : null;
   }
   return totalVisits - prevMilestone < CELEBRATION_FALLBACK_VISITS ? prevMilestone : null;
+}
+
+/** 距離大關卡 ≤ COUNTDOWN_LEAD_VISITS 人以內時，回傳倒數資訊；否則回傳 null */
+export function getMilestoneCountdown(totalVisits: number): MilestoneCountdown | null {
+  const { nextMilestone, remaining, progress, achievedAll } = getMilestoneProgress(totalVisits);
+  if (achievedAll || nextMilestone < CELEBRATE_FROM_MILESTONE) return null;
+  if (remaining <= 0 || remaining > COUNTDOWN_LEAD_VISITS) return null;
+  return {
+    targetMilestone: nextMilestone,
+    remaining,
+    progress,
+  };
+}
+
+/** 判斷目前首頁應處於「慶祝期」「倒數衝刺期」或「一般狀態」 */
+export function getMilestonePhase(
+  totalVisits: number,
+  reachedAt: Record<string, unknown> | undefined,
+  nowMs: number = Date.now(),
+): MilestonePhase {
+  const celebrating = getMilestoneCelebration(totalVisits, reachedAt, nowMs);
+  if (celebrating !== null) {
+    const reachedMs = parseMilestoneTimestamp(reachedAt?.[String(celebrating)]);
+    const daysSince = reachedMs !== null ? Math.max(0, Math.floor((nowMs - reachedMs) / DAY_MS)) : null;
+    return { phase: 'celebrating', milestone: celebrating, daysSince };
+  }
+  const countdown = getMilestoneCountdown(totalVisits);
+  if (countdown !== null) {
+    return { phase: 'countdown', milestone: countdown.targetMilestone, remaining: countdown.remaining };
+  }
+  const { nextMilestone, remaining } = getMilestoneProgress(totalVisits);
+  return { phase: 'normal', milestone: nextMilestone, remaining };
+}
+
+/** 格式化指定里程碑的達成日期（YYYY/MM/DD）；資料缺漏時回傳 null */
+export function formatMilestoneDate(
+  reachedAt: Record<string, unknown> | undefined,
+  milestone: number,
+): string | null {
+  const ms = parseMilestoneTimestamp(reachedAt?.[String(milestone)]);
+  if (ms === null) return null;
+  const d = new Date(ms);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}/${month}/${day}`;
+}
+
+const CONFETTI_FIRED_KEY_PREFIX = 'akai_visitor_confetti_fired_';
+const BANNER_DISMISSED_KEY_PREFIX = 'akai_visitor_banner_dismissed_';
+
+export function hasAutoFiredCelebration(milestone: number): boolean {
+  try {
+    return localStorage.getItem(`${CONFETTI_FIRED_KEY_PREFIX}${milestone}`) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markAutoFiredCelebration(milestone: number): void {
+  try {
+    localStorage.setItem(`${CONFETTI_FIRED_KEY_PREFIX}${milestone}`, '1');
+  } catch { /* 私密模式等情況下略過 */ }
+}
+
+export function isCelebrationBannerDismissed(milestone: number): boolean {
+  try {
+    return localStorage.getItem(`${BANNER_DISMISSED_KEY_PREFIX}${milestone}`) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function dismissCelebrationBanner(milestone: number): void {
+  try {
+    localStorage.setItem(`${BANNER_DISMISSED_KEY_PREFIX}${milestone}`, '1');
+  } catch { /* 私密模式等情況下略過 */ }
 }
 
 /**

@@ -26,6 +26,7 @@ import { BulletinBoard } from '@/components/bulletin/BulletinBoard';
 import { BulletinHeader } from '@/components/bulletin/BulletinHeader';
 import { BulletinHero } from '@/components/bulletin/BulletinHero';
 import { BulletinMilestone100 } from '@/components/bulletin/BulletinMilestone100';
+import { BulletinVisitorCelebrationBanner } from '@/components/bulletin/BulletinVisitorCelebrationBanner';
 import { BulletinSpeechBanner } from '@/components/bulletin/BulletinSpeechBanner';
 import { BulletinQuickNav } from '@/components/bulletin/BulletinQuickNav';
 import { BulletinLeaderboard } from '@/components/bulletin/BulletinLeaderboard';
@@ -397,6 +398,7 @@ export function BulletinHome() {
         onLocateTool={locateRecommendedTool}
       />
       <BulletinMilestone100 onWishClick={() => setShowWishingWellFromShortcut(true)} />
+      <BulletinVisitorCelebrationBanner onWishClick={() => setShowWishingWellFromShortcut(true)} />
       <BulletinSpeechBanner />
       <main id="main-content">
       <BulletinHero toolCount={toolsWithStats.length} />

@@ -23,6 +23,7 @@ export interface VisitorStats {
     totalVisits: number;
     dailyVisits: Record<string, number>;
     lastVisitAt: Timestamp | null;
+    milestonesReachedAt?: Record<string, unknown>;
 }
 
 export interface ToolStats {

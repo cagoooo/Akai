@@ -448,7 +448,7 @@ export function Home() {
               {showSecondaryContent && (
                 <section className="p-3 sm:p-4 rounded-lg bg-green-50">
                   <Suspense fallback={<div className="h-32 rounded-xl bg-green-100/50 animate-pulse" />}>
-                    <VisitorCounter />
+                    <VisitorCounter onWishClick={() => setShowWishingWell(true)} />
                   </Suspense>
                 </section>
               )}

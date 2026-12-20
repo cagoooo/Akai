@@ -1486,6 +1486,38 @@ body {
   .bulletin-visitor-progress {
     width: 100% !important;
   }
+  .bulletin-visitor-celebration,
+  .bulletin-visitor-countdown {
+    position: static !important;
+    transform: rotate(0deg) !important;
+    white-space: normal !important;
+    text-align: center;
+    align-self: center;
+  }
+  .bulletin-visitor-action-row {
+    justify-content: center !important;
+  }
+  .bulletin-visitor-action-row button {
+    min-height: 36px;
+  }
+  .bulletin-visitor-celebration-wrap {
+    padding: 4px 12px 10px !important;
+  }
+  .bulletin-visitor-celebration-banner {
+    padding: 14px 44px 14px 14px !important;
+    transform: rotate(0deg) !important;
+  }
+  .bulletin-visitor-celebration-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .bulletin-visitor-celebration-actions button {
+    min-height: 40px;
+  }
+  .bulletin-visitor-celebration-close {
+    width: 34px !important;
+    height: 34px !important;
+  }
 
   /* Header 手機版置中 */
   .bulletin-header {

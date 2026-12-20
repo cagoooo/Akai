@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { animate, m as motion, useMotionValue, useTransform } from 'framer-motion';
+import { animate, m as motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { UserCheck, Award, Star, Trophy, Crown, Diamond, Rocket, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
-import { getMilestoneProgress } from "@/lib/visitorMilestones";
+import { ConfettiBurst } from "@/components/primitives/ConfettiBurst";
+import { trackEvent } from "@/lib/analytics";
+import {
+  formatMilestoneDate,
+  getMilestonePhase,
+  getMilestoneProgress,
+  hasAutoFiredCelebration,
+  markAutoFiredCelebration,
+} from "@/lib/visitorMilestones";
 import type { VisitorStats } from "@/lib/firestoreService";
+
+const SITE_SHARE_URL = 'https://cagoooo.github.io/Akai/';
 
 // Define milestones for the counter
 const MILESTONES = [
@@ -78,9 +88,10 @@ function MilestoneProgress({ currentVisits }: { currentVisits: number }) {
   );
 }
 
-export function VisitorCounter() {
+export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {}) {
   const { toast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   // 使用 localStorage 記錄最高里程碑，確保重新載入頁面不會重複通知
   const lastMilestoneRef = useRef<number>(
     parseInt(localStorage.getItem('lastAchievedMilestone') || '0')
@@ -90,10 +101,12 @@ export function VisitorCounter() {
   const [stats, setStats] = useState<VisitorStats>({
     totalVisits: 0,
     dailyVisits: {},
-    lastVisitAt: null
+    lastVisitAt: null,
   });
   const [loading, setLoading] = useState(true);
   const [showNewVisitAnimation, setShowNewVisitAnimation] = useState(false);
+  const [confettiTick, setConfettiTick] = useState(0);
+  const [shareFeedback, setShareFeedback] = useState<'idle' | 'copied' | 'fallback'>('idle');
 
   // 載入訪客統計並監聽即時更新
   useEffect(() => {
@@ -243,8 +256,8 @@ export function VisitorCounter() {
         duration: 5000,
       });
 
-      // 播放成就解鎖動畫
-      if (cardRef.current) {
+      // 播放成就解鎖動畫（防禦性呼叫，避免不支援 Web Animations API 的環境報錯）
+      if (cardRef.current && typeof cardRef.current.animate === 'function') {
         cardRef.current.animate([
           { transform: 'scale(1)', boxShadow: '0 0 0 rgba(59, 130, 246, 0)' },
           { transform: 'scale(1.05)', boxShadow: '0 0 30px rgba(59, 130, 246, 0.5)' },
@@ -260,12 +273,55 @@ export function VisitorCounter() {
   const today = new Date().toISOString().split("T")[0];
   const totalVisits = stats.totalVisits || 0;
   const todayVisits = stats.dailyVisits?.[today] || 0;
+  const phaseInfo = totalVisits > 0 ? getMilestonePhase(totalVisits, stats.milestonesReachedAt) : null;
+  const isCelebrating = phaseInfo?.phase === 'celebrating';
+  const isCountdown = phaseInfo?.phase === 'countdown';
+  const activeMilestone = phaseInfo?.milestone ?? getMilestoneProgress(totalVisits).nextMilestone;
+  const achievedDate = isCelebrating && phaseInfo ? formatMilestoneDate(stats.milestonesReachedAt, phaseInfo.milestone) : null;
+
+  useEffect(() => {
+    if (!isCelebrating || phaseInfo?.phase !== 'celebrating') return;
+    if (reduceMotion) return;
+    if (hasAutoFiredCelebration(phaseInfo.milestone)) return;
+    const target = phaseInfo.milestone;
+    const timer = window.setTimeout(() => {
+      markAutoFiredCelebration(target);
+      setConfettiTick((n) => n + 1);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [isCelebrating, phaseInfo, reduceMotion]);
+
+  const handleShareInvite = async () => {
+    trackEvent('visitor_milestone_share', { milestone: activeMilestone, source: 'classic_counter' });
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(SITE_SHARE_URL);
+        setShareFeedback('copied');
+        toast({
+          title: '已複製網站連結！',
+          description: `快貼到教師群一起見證 ${activeMilestone.toLocaleString()} 人次`,
+        });
+      } else {
+        setShareFeedback('fallback');
+      }
+    } catch {
+      setShareFeedback('fallback');
+    }
+    window.setTimeout(() => setShareFeedback('idle'), 3000);
+  };
+
+  const handleReplayConfetti = () => {
+    setConfettiTick((n) => n + 1);
+    trackEvent('visitor_milestone_confetti', { milestone: activeMilestone, source: 'classic_counter' });
+  };
 
   return (
+    <>
+    <ConfettiBurst trigger={confettiTick} />
     <Card
       ref={cardRef}
       className={cn(
-        "bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 text-primary-foreground visitor-counter-card",
+        "relative bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 text-primary-foreground visitor-counter-card",
         "transform transition-all duration-300 hover:scale-[1.02]",
         "shadow-lg shadow-blue-500/20",
         showNewVisitAnimation ? "shadow-xl shadow-primary/40" : ""
@@ -317,6 +373,60 @@ export function VisitorCounter() {
         {/* 進度條 - 緊湊設計 */}
         <MilestoneProgress currentVisits={totalVisits} />
 
+        {/* 倒數衝刺期／慶祝期（與 BulletinVisitorCounter 雙胞胎對齊） */}
+        {isCountdown && phaseInfo?.phase === 'countdown' && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-amber-900/30 bg-amber-100 px-3 py-2 text-amber-950">
+            <span className="text-xs sm:text-sm font-extrabold">
+              🔥 倒數最後 {phaseInfo.remaining.toLocaleString()} 人・派對準備中！
+            </span>
+            <button
+              type="button"
+              onClick={handleShareInvite}
+              className="rounded-full border border-amber-900/40 bg-white px-3 py-1 text-xs font-extrabold text-amber-950 hover:bg-amber-50 transition-colors"
+            >
+              {shareFeedback === 'copied'
+                ? '✅ 已複製連結！'
+                : shareFeedback === 'fallback'
+                  ? '請複製網址列'
+                  : '📣 邀同事一起衝'}
+            </button>
+          </div>
+        )}
+
+        {isCelebrating && phaseInfo?.phase === 'celebrating' && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-amber-900/30 bg-gradient-to-r from-yellow-200 via-amber-200 to-orange-200 px-3 py-2.5 text-slate-900">
+            <div className="text-xs sm:text-sm font-extrabold leading-snug">
+              <div>🎉 突破 {phaseInfo.milestone.toLocaleString()} 人次！謝謝老師們</div>
+              {achievedDate && (
+                <div className="text-[11px] font-bold text-amber-950/90 mt-0.5">
+                  {achievedDate} 達成・謝謝一路陪伴
+                </div>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleReplayConfetti}
+                className="rounded-full border border-slate-900 bg-white px-3 py-1 text-xs font-extrabold text-slate-900 hover:bg-amber-50 transition-colors"
+              >
+                再撒一次 🎉
+              </button>
+              {onWishClick && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('visitor_milestone_wish_click', { milestone: phaseInfo.milestone, source: 'classic_counter' });
+                    onWishClick();
+                  }}
+                  className="rounded-full border border-slate-900 bg-red-700 px-3 py-1 text-xs font-extrabold text-white hover:bg-red-800 transition-colors"
+                >
+                  ✨ 許願下一個工具 →
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* 訪問次數增加時的動畫特效 */}
         {showNewVisitAnimation && (
           <motion.div
@@ -331,5 +441,6 @@ export function VisitorCounter() {
         )}
       </CardContent>
     </Card>
+    </>
   );
 }
