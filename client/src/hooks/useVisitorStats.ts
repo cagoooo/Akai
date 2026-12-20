@@ -5,7 +5,11 @@
  * Firestore onSnapshot 連線與 REST 備援，不重複消耗讀取配額，數字與撒花按鈕也 100% 同步。
  */
 import { useEffect, useState } from 'react';
-import { serializeReachedAt } from '@/lib/visitorMilestones';
+import {
+  getPreviewVisitorSnapshot,
+  parsePreviewMilestoneMode,
+  serializeReachedAt,
+} from '@/lib/visitorMilestones';
 
 export interface VisitorStatsState {
   totalVisits: number;
@@ -15,6 +19,7 @@ export interface VisitorStatsState {
   hasValue: boolean;
   justUpdated: boolean;
   confettiTick: number;
+  isPreview: boolean;
 }
 
 const REACHED_CACHE_KEY = 'visitorMilestonesReachedAt';
@@ -38,7 +43,26 @@ function readCachedStats(): Pick<VisitorStatsState, 'totalVisits' | 'milestonesR
   return { totalVisits, milestonesReachedAt, hasValue: totalVisits > 0 };
 }
 
+function readPreviewMode() {
+  if (typeof window === 'undefined') return null;
+  return parsePreviewMilestoneMode(window.location.search);
+}
+
 function createInitialState(): VisitorStatsState {
+  const preview = readPreviewMode();
+  if (preview) {
+    const mock = getPreviewVisitorSnapshot(preview);
+    return {
+      totalVisits: mock.totalVisits,
+      dailyVisits: undefined,
+      milestonesReachedAt: mock.milestonesReachedAt,
+      loading: false,
+      hasValue: true,
+      justUpdated: false,
+      confettiTick: 0,
+      isPreview: true,
+    };
+  }
   const cached = readCachedStats();
   return {
     totalVisits: cached.totalVisits,
@@ -48,6 +72,7 @@ function createInitialState(): VisitorStatsState {
     hasValue: cached.hasValue,
     justUpdated: false,
     confettiTick: 0,
+    isPreview: false,
   };
 }
 
@@ -104,6 +129,26 @@ function startSubscription() {
   started = true;
   const runId = ++activeRunId;
   gotLiveSnapshot = false;
+
+  // 網址列帶有 ?previewMilestone=countdown 或 ?previewMilestone=20000 時，
+  // 純前端顯示模擬資料，不連 Firestore、不寫 localStorage，也不影響正式訪客
+  const preview = readPreviewMode();
+  if (preview) {
+    const mock = getPreviewVisitorSnapshot(preview);
+    state = {
+      totalVisits: mock.totalVisits,
+      dailyVisits: undefined,
+      milestonesReachedAt: mock.milestonesReachedAt,
+      loading: false,
+      hasValue: true,
+      justUpdated: false,
+      confettiTick: 0,
+      isPreview: true,
+    };
+    emit();
+    return;
+  }
+
   // 每次啟動重新讀取快取，讓頁面切回或單元測試環境都能拿到當下的 localStorage
   const cached = readCachedStats();
   state = {
@@ -114,6 +159,7 @@ function startSubscription() {
     hasValue: cached.hasValue,
     justUpdated: false,
     confettiTick: 0,
+    isPreview: false,
   };
   emit();
 
@@ -199,6 +245,17 @@ function stopSubscription() {
     unsubscribe();
     unsubscribe = undefined;
   }
+  // 最後一個訂閱者離開後清空記憶體狀態，避免切換網址（例如預覽參數）或測試案例間殘留舊值
+  state = {
+    totalVisits: 0,
+    dailyVisits: undefined,
+    milestonesReachedAt: undefined,
+    loading: true,
+    hasValue: false,
+    justUpdated: false,
+    confettiTick: 0,
+    isPreview: false,
+  };
 }
 
 export function fireVisitorConfetti() {
@@ -211,7 +268,12 @@ export function useVisitorStats() {
   useEffect(() => {
     const listener = () => forceUpdate((n) => n + 1);
     listeners.add(listener);
-    startSubscription();
+    if (!started) {
+      startSubscription();
+    } else {
+      // 另一元件可能已在同一批次掛載並完成同步 emit：補觸發一次避免本元件停留在舊快照
+      listener();
+    }
     return () => {
       listeners.delete(listener);
       if (listeners.size === 0) {

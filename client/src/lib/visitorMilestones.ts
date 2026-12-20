@@ -204,6 +204,49 @@ export function dismissCelebrationBanner(milestone: number): void {
   } catch { /* 私密模式等情況下略過 */ }
 }
 
+export type PreviewMilestoneMode =
+  | { kind: 'countdown'; target: number }
+  | { kind: 'celebrating'; milestone: number };
+
+/**
+ * 解析網址列的純前端預覽參數 `?previewMilestone=countdown` 或 `?previewMilestone=20000`。
+ * 僅允許已知大關卡（≥ 10,000），避免無效參數破壞版面；預覽模式不會寫入資料庫或 localStorage。
+ */
+export function parsePreviewMilestoneMode(search: string): PreviewMilestoneMode | null {
+  if (!search) return null;
+  try {
+    const raw = new URLSearchParams(search).get('previewMilestone')?.trim();
+    if (!raw) return null;
+    if (raw === 'countdown') return { kind: 'countdown', target: 20000 };
+    if (/^\d+$/.test(raw)) {
+      const value = Number(raw);
+      if (value >= CELEBRATE_FROM_MILESTONE && VISITOR_MILESTONES.includes(value)) {
+        return { kind: 'celebrating', milestone: value };
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** 依預覽模式產生純前端模擬訪客資料 */
+export function getPreviewVisitorSnapshot(
+  mode: PreviewMilestoneMode,
+  nowMs: number = Date.now(),
+): { totalVisits: number; milestonesReachedAt: Record<string, number> } {
+  if (mode.kind === 'countdown') {
+    return {
+      totalVisits: Math.max(0, mode.target - 112),
+      milestonesReachedAt: {},
+    };
+  }
+  return {
+    totalVisits: mode.milestone + 18,
+    milestonesReachedAt: { [String(mode.milestone)]: nowMs },
+  };
+}
+
 /**
  * 依最近的成長速度估算還要多久達成下一個里程碑。
  * 把「還差 4,552 人」這種靜態數字變成「大約 2 個月」這種有盼頭的敘事。

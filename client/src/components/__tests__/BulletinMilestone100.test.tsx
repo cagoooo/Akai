@@ -48,4 +48,19 @@ describe('破百橫幅不再晚到把英雄區往下推（CLS）', () => {
     await waitFor(() => expect(screen.getByTestId('milestone-celebration')).toBeInTheDocument());
     expect(fetchMock.mock.calls[0][0]).toContain('api/site-stats.json');
   });
+
+  it('兩萬人慶祝期間傳入 compact 時收起兩顆影片按鈕，並移除過期的 NEW 標記', async () => {
+    vi.stubEnv('VITE_MILESTONE_STATS', JSON.stringify(seed));
+    const BulletinMilestone100 = await loadBanner();
+
+    const { rerender } = render(<BulletinMilestone100 />);
+    expect(screen.getByText(/看 5:32 宣傳影片/)).toBeInTheDocument();
+    expect(screen.getByText(/聽 7:02 Kiki & Gordon 對談/)).toBeInTheDocument();
+    expect(screen.queryByText(/深度版 · NEW/)).not.toBeInTheDocument();
+
+    rerender(<BulletinMilestone100 compact />);
+    expect(screen.getByTestId('milestone-celebration')).toBeInTheDocument();
+    expect(screen.queryByText(/看 5:32 宣傳影片/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/聽 7:02 Kiki & Gordon 對談/)).not.toBeInTheDocument();
+  });
 });

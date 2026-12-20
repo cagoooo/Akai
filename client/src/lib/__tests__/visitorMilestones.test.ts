@@ -9,9 +9,11 @@ import {
   getMilestoneCountdown,
   getMilestonePhase,
   getMilestoneProgress,
+  getPreviewVisitorSnapshot,
   hasAutoFiredCelebration,
   isCelebrationBannerDismissed,
   markAutoFiredCelebration,
+  parsePreviewMilestoneMode,
 } from '../visitorMilestones';
 
 describe('getMilestoneProgress', () => {
@@ -175,5 +177,33 @@ describe('里程碑倒數與慶祝階段', () => {
     dismissCelebrationBanner(20000);
     expect(isCelebrationBannerDismissed(20000)).toBe(true);
     expect(isCelebrationBannerDismissed(30000)).toBe(false);
+  });
+
+  it('parsePreviewMilestoneMode 正確辨識倒數與大關卡預覽，拒絕無效參數', () => {
+    expect(parsePreviewMilestoneMode('?previewMilestone=countdown')).toEqual({
+      kind: 'countdown',
+      target: 20000,
+    });
+    expect(parsePreviewMilestoneMode('?previewMilestone=20000')).toEqual({
+      kind: 'celebrating',
+      milestone: 20000,
+    });
+    expect(parsePreviewMilestoneMode('?previewMilestone=30000')).toEqual({
+      kind: 'celebrating',
+      milestone: 30000,
+    });
+    expect(parsePreviewMilestoneMode('?previewMilestone=5000')).toBeNull();
+    expect(parsePreviewMilestoneMode('?previewMilestone=999999')).toBeNull();
+    expect(parsePreviewMilestoneMode('?previewMilestone=abc')).toBeNull();
+    expect(parsePreviewMilestoneMode('')).toBeNull();
+
+    expect(getPreviewVisitorSnapshot({ kind: 'countdown', target: 20000 }, now)).toEqual({
+      totalVisits: 19888,
+      milestonesReachedAt: {},
+    });
+    expect(getPreviewVisitorSnapshot({ kind: 'celebrating', milestone: 20000 }, now)).toEqual({
+      totalVisits: 20018,
+      milestonesReachedAt: { '20000': now },
+    });
   });
 });

@@ -7,12 +7,15 @@ import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
 import { ConfettiBurst } from "@/components/primitives/ConfettiBurst";
 import { trackEvent } from "@/lib/analytics";
+import { shareSiteInvite } from "@/lib/shareInvite";
 import {
   formatMilestoneDate,
   getMilestonePhase,
   getMilestoneProgress,
+  getPreviewVisitorSnapshot,
   hasAutoFiredCelebration,
   markAutoFiredCelebration,
+  parsePreviewMilestoneMode,
 } from "@/lib/visitorMilestones";
 import type { VisitorStats } from "@/lib/firestoreService";
 
@@ -92,24 +95,40 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
   const { toast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const previewAutoFiredRef = useRef<number | null>(null);
+  const previewMode = typeof window !== 'undefined' ? parsePreviewMilestoneMode(window.location.search) : null;
+  const isPreview = previewMode !== null;
   // 使用 localStorage 記錄最高里程碑，確保重新載入頁面不會重複通知
   const lastMilestoneRef = useRef<number>(
     parseInt(localStorage.getItem('lastAchievedMilestone') || '0')
   );
 
   // 訪問計數狀態
-  const [stats, setStats] = useState<VisitorStats>({
-    totalVisits: 0,
-    dailyVisits: {},
-    lastVisitAt: null,
+  const [stats, setStats] = useState<VisitorStats>(() => {
+    if (previewMode) {
+      const mock = getPreviewVisitorSnapshot(previewMode);
+      return {
+        totalVisits: mock.totalVisits,
+        dailyVisits: {},
+        lastVisitAt: null,
+        milestonesReachedAt: mock.milestonesReachedAt,
+      };
+    }
+    return {
+      totalVisits: 0,
+      dailyVisits: {},
+      lastVisitAt: null,
+    };
   });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isPreview);
   const [showNewVisitAnimation, setShowNewVisitAnimation] = useState(false);
   const [confettiTick, setConfettiTick] = useState(0);
-  const [shareFeedback, setShareFeedback] = useState<'idle' | 'copied' | 'fallback'>('idle');
+  const [shareFeedback, setShareFeedback] = useState<'idle' | 'shared' | 'copied' | 'fallback'>('idle');
+  const [celebrationImageUrl, setCelebrationImageUrl] = useState<string | null>(null);
 
-  // 載入訪客統計並監聽即時更新
+  // 載入訪客統計並監聽即時更新（預覽模式跳過 Firestore 與 localStorage 寫入）
   useEffect(() => {
+    if (isPreview) return;
     let unsubscribe: (() => void) | undefined;
 
     const initStats = async () => {
@@ -225,18 +244,19 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
 
     initStats();
     return () => unsubscribe?.();
-  }, []);
+  }, [isPreview]);
 
-  // 同步本地快取
+  // 同步本地快取（預覽模式不寫入）
   useEffect(() => {
+    if (isPreview) return;
     if (stats.totalVisits > 0) {
       localStorage.setItem('totalVisits', stats.totalVisits.toString());
     }
-  }, [stats.totalVisits]);
+  }, [stats.totalVisits, isPreview]);
 
-  // Check for milestone achievements
+  // Check for milestone achievements（預覽模式不彈舊通知也不寫入 localStorage）
   useEffect(() => {
-    if (!stats?.totalVisits) return;
+    if (isPreview || !stats?.totalVisits) return;
 
     // 檢查是否達到新的里程碑 (從大到小檢查，確保顯示最大的里程碑)
     const sortedMilestones = [...MILESTONES].sort((a, b) => b.value - a.value);
@@ -282,30 +302,54 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
   useEffect(() => {
     if (!isCelebrating || phaseInfo?.phase !== 'celebrating') return;
     if (reduceMotion) return;
-    if (hasAutoFiredCelebration(phaseInfo.milestone)) return;
     const target = phaseInfo.milestone;
+    if (isPreview) {
+      if (previewAutoFiredRef.current === target) return;
+      const timer = window.setTimeout(() => {
+        previewAutoFiredRef.current = target;
+        setConfettiTick((n) => n + 1);
+      }, 350);
+      return () => window.clearTimeout(timer);
+    }
+    if (hasAutoFiredCelebration(target)) return;
     const timer = window.setTimeout(() => {
       markAutoFiredCelebration(target);
       setConfettiTick((n) => n + 1);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [isCelebrating, phaseInfo, reduceMotion]);
+  }, [isCelebrating, phaseInfo, reduceMotion, isPreview]);
+
+  useEffect(() => {
+    if (!isCelebrating || phaseInfo?.milestone !== 20000) return;
+    let cancelled = false;
+    const base = import.meta.env.BASE_URL || '/';
+    fetch(`${base}api/site-stats.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ogImageCelebration20000?: string } | null) => {
+        if (cancelled || !data?.ogImageCelebration20000) return;
+        const clean = data.ogImageCelebration20000.replace(/^\/+/, '');
+        setCelebrationImageUrl(`${base}${clean}`);
+      })
+      .catch(() => { /* ignore */ });
+    return () => {
+      cancelled = true;
+    };
+  }, [isCelebrating, phaseInfo?.milestone]);
 
   const handleShareInvite = async () => {
-    trackEvent('visitor_milestone_share', { milestone: activeMilestone, source: 'classic_counter' });
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(SITE_SHARE_URL);
-        setShareFeedback('copied');
-        toast({
-          title: '已複製網站連結！',
-          description: `快貼到教師群一起見證 ${activeMilestone.toLocaleString()} 人次`,
-        });
-      } else {
-        setShareFeedback('fallback');
-      }
-    } catch {
-      setShareFeedback('fallback');
+    trackEvent('visitor_milestone_share', { milestone: activeMilestone, source: 'classic_counter', preview: isPreview });
+    const result = await shareSiteInvite({
+      title: '阿凱老師教育科技專區',
+      text: `網站快突破 ${activeMilestone.toLocaleString()} 人次啦！一起來逛免費教學小工具～`,
+      url: SITE_SHARE_URL,
+    });
+    if (result === 'cancelled') return;
+    setShareFeedback(result);
+    if (result === 'copied') {
+      toast({
+        title: '已複製網站連結！',
+        description: `快貼到教師群一起見證 ${activeMilestone.toLocaleString()} 人次`,
+      });
     }
     window.setTimeout(() => setShareFeedback('idle'), 3000);
   };
@@ -376,19 +420,26 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
         {/* 倒數衝刺期／慶祝期（與 BulletinVisitorCounter 雙胞胎對齊） */}
         {isCountdown && phaseInfo?.phase === 'countdown' && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-amber-900/30 bg-amber-100 px-3 py-2 text-amber-950">
-            <span className="text-xs sm:text-sm font-extrabold">
-              🔥 倒數最後 {phaseInfo.remaining.toLocaleString()} 人・派對準備中！
+            <span className="text-xs sm:text-sm font-extrabold flex flex-wrap items-center gap-2">
+              <span>🔥 倒數最後 {phaseInfo.remaining.toLocaleString()} 人・派對準備中！</span>
+              {isPreview && (
+                <span className="rounded-full border border-amber-900 bg-orange-100 px-2 py-0.5 text-[11px] font-black">
+                  預覽模式
+                </span>
+              )}
             </span>
             <button
               type="button"
               onClick={handleShareInvite}
               className="rounded-full border border-amber-900/40 bg-white px-3 py-1 text-xs font-extrabold text-amber-950 hover:bg-amber-50 transition-colors"
             >
-              {shareFeedback === 'copied'
-                ? '✅ 已複製連結！'
-                : shareFeedback === 'fallback'
-                  ? '請複製網址列'
-                  : '📣 邀同事一起衝'}
+              {shareFeedback === 'shared'
+                ? '✅ 已開啟分享選單'
+                : shareFeedback === 'copied'
+                  ? '✅ 已複製連結！'
+                  : shareFeedback === 'fallback'
+                    ? '請複製網址列'
+                    : '📣 邀同事一起衝'}
             </button>
           </div>
         )}
@@ -396,7 +447,14 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
         {isCelebrating && phaseInfo?.phase === 'celebrating' && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-amber-900/30 bg-gradient-to-r from-yellow-200 via-amber-200 to-orange-200 px-3 py-2.5 text-slate-900">
             <div className="text-xs sm:text-sm font-extrabold leading-snug">
-              <div>🎉 突破 {phaseInfo.milestone.toLocaleString()} 人次！謝謝老師們</div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span>🎉 突破 {phaseInfo.milestone.toLocaleString()} 人次！謝謝老師們</span>
+                {isPreview && (
+                  <span className="rounded-full border border-amber-900 bg-orange-100 px-2 py-0.5 text-[11px] font-black text-amber-950">
+                    預覽模式
+                  </span>
+                )}
+              </div>
               {achievedDate && (
                 <div className="text-[11px] font-bold text-amber-950/90 mt-0.5">
                   {achievedDate} 達成・謝謝一路陪伴
@@ -411,6 +469,18 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
               >
                 再撒一次 🎉
               </button>
+              {celebrationImageUrl && (
+                <a
+                  href={celebrationImageUrl}
+                  download="akai-20000-celebration.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('visitor_milestone_image_click', { milestone: phaseInfo.milestone, source: 'classic_counter', preview: isPreview })}
+                  className="rounded-full border border-slate-900 bg-white px-3 py-1 text-xs font-extrabold text-slate-900 hover:bg-amber-50 transition-colors"
+                >
+                  🖼️ 存紀念圖
+                </a>
+              )}
               {onWishClick && (
                 <button
                   type="button"

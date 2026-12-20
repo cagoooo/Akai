@@ -4,7 +4,7 @@
  * 與「破百工具」的檸檬黃常駐膠帶區隔，改採「琥珀暖金＋珊瑚紅」派對風。
  * 只在達標後 14 天內且使用者尚未手動收合時顯示；按 × 後依里程碑記進 localStorage。
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { tokens } from '@/design/tokens';
 import { Tape } from '@/components/primitives/Tape';
 import { useVisitorStats } from '@/hooks/useVisitorStats';
@@ -16,6 +16,30 @@ import {
   isCelebrationBannerDismissed,
 } from '@/lib/visitorMilestones';
 
+/** 讀取 20,000 紀念圖路徑（直接 fetch，避免未包 QueryClientProvider 的環境出錯） */
+function useCelebrationImage20k(enabled: boolean): string | null {
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    const base = import.meta.env.BASE_URL || '/';
+    fetch(`${base}api/site-stats.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ogImageCelebration20000?: string } | null) => {
+        if (cancelled || !data?.ogImageCelebration20000) return;
+        const clean = data.ogImageCelebration20000.replace(/^\/+/, '');
+        setImageUrl(`${base}${clean}`);
+      })
+      .catch(() => { /* 圖片讀不到就單純不顯示按鈕 */ });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled]);
+
+  return imageUrl;
+}
+
 interface BulletinVisitorCelebrationBannerProps {
   /** 點擊「許願下一個工具 →」開啟許願池 */
   onWishClick?: () => void;
@@ -24,34 +48,35 @@ interface BulletinVisitorCelebrationBannerProps {
 export function BulletinVisitorCelebrationBanner({
   onWishClick,
 }: BulletinVisitorCelebrationBannerProps) {
-  const { totalVisits, hasValue, milestonesReachedAt, fireConfetti } = useVisitorStats();
+  const { totalVisits, hasValue, milestonesReachedAt, fireConfetti, isPreview } = useVisitorStats();
   const [dismissedMilestone, setDismissedMilestone] = useState<number | null>(null);
 
-  if (!hasValue) return null;
+  const phaseInfo = hasValue ? getMilestonePhase(totalVisits, milestonesReachedAt) : null;
+  const isCelebrating20k = phaseInfo?.phase === 'celebrating' && phaseInfo.milestone === 20000;
+  const celebrationImageUrl = useCelebrationImage20k(isCelebrating20k);
 
-  const phaseInfo = getMilestonePhase(totalVisits, milestonesReachedAt);
-  if (phaseInfo.phase !== 'celebrating') return null;
+  if (!phaseInfo || phaseInfo.phase !== 'celebrating') return null;
 
   const { milestone } = phaseInfo;
-  if (dismissedMilestone === milestone || isCelebrationBannerDismissed(milestone)) {
+  if (dismissedMilestone === milestone || (!isPreview && isCelebrationBannerDismissed(milestone))) {
     return null;
   }
 
   const achievedDate = formatMilestoneDate(milestonesReachedAt, milestone);
 
   const handleDismiss = () => {
-    dismissCelebrationBanner(milestone);
+    if (!isPreview) dismissCelebrationBanner(milestone);
     setDismissedMilestone(milestone);
-    trackEvent('visitor_milestone_banner_dismiss', { milestone });
+    trackEvent('visitor_milestone_banner_dismiss', { milestone, preview: isPreview });
   };
 
   const handleReplay = () => {
     fireConfetti();
-    trackEvent('visitor_milestone_confetti', { milestone, source: 'banner' });
+    trackEvent('visitor_milestone_confetti', { milestone, source: 'banner', preview: isPreview });
   };
 
   const handleWish = () => {
-    trackEvent('visitor_milestone_wish_click', { milestone, source: 'banner' });
+    trackEvent('visitor_milestone_wish_click', { milestone, source: 'banner', preview: isPreview });
     onWishClick?.();
   };
 
@@ -112,9 +137,28 @@ export function BulletinVisitorCelebrationBanner({
                 fontWeight: 900,
                 color: tokens.ink,
                 lineHeight: 1.3,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                flexWrap: 'wrap',
               }}
             >
-              突破 {milestone.toLocaleString()} 人次啦！
+              <span>突破 {milestone.toLocaleString()} 人次啦！</span>
+              {isPreview && (
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 900,
+                    color: '#7c2d12',
+                    background: '#ffedd5',
+                    border: '1.5px solid #9a3412',
+                    borderRadius: 999,
+                    padding: '1px 8px',
+                  }}
+                >
+                  預覽模式
+                </span>
+              )}
             </div>
             <div
               style={{
@@ -160,6 +204,33 @@ export function BulletinVisitorCelebrationBanner({
           >
             再撒一次 🎉
           </button>
+          {celebrationImageUrl && (
+            <a
+              href={celebrationImageUrl}
+              download="akai-20000-celebration.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('visitor_milestone_image_click', { milestone, source: 'banner', preview: isPreview })}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                textDecoration: 'none',
+                background: '#ffffff',
+                color: tokens.ink,
+                border: `2px solid ${tokens.ink}`,
+                borderRadius: 999,
+                padding: '7px 14px',
+                fontSize: 13,
+                fontWeight: 800,
+                fontFamily: tokens.font.tc,
+                cursor: 'pointer',
+                boxShadow: '2px 2px 0 rgba(0,0,0,.2)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              🖼️ 存紀念圖
+            </a>
+          )}
           {onWishClick && (
             <button
               type="button"

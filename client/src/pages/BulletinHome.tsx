@@ -20,7 +20,9 @@ import { useAutoPopupReady } from '@/hooks/useAutoPopupReady';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { useSortOptions } from '@/hooks/useSortOptions';
 import { useToolClickStats } from '@/hooks/useToolClickStats';
+import { useVisitorStats } from '@/hooks/useVisitorStats';
 import { useToast } from '@/hooks/use-toast';
+import { getMilestonePhase } from '@/lib/visitorMilestones';
 
 import { BulletinBoard } from '@/components/bulletin/BulletinBoard';
 import { BulletinHeader } from '@/components/bulletin/BulletinHeader';
@@ -185,6 +187,9 @@ export function BulletinHome() {
   const { recentIds, addToRecent } = useRecentTools();
   const { currentSort, sortTools } = useSortOptions();
   const { clicksById, deltas7d, hasDeltaHistory } = useToolClickStats();
+  const { totalVisits, hasValue: hasVisitorValue, milestonesReachedAt } = useVisitorStats();
+  const isVisitorCelebrating =
+    hasVisitorValue && getMilestonePhase(totalVisits, milestonesReachedAt).phase === 'celebrating';
 
   // URL 雙向同步
   useEffect(() => {
@@ -397,7 +402,10 @@ export function BulletinHome() {
         onNudgeVisibleChange={setLatestNudgeVisible}
         onLocateTool={locateRecommendedTool}
       />
-      <BulletinMilestone100 onWishClick={() => setShowWishingWellFromShortcut(true)} />
+      <BulletinMilestone100
+        onWishClick={() => setShowWishingWellFromShortcut(true)}
+        compact={isVisitorCelebrating}
+      />
       <BulletinVisitorCelebrationBanner onWishClick={() => setShowWishingWellFromShortcut(true)} />
       <BulletinSpeechBanner />
       <main id="main-content">

@@ -24,6 +24,8 @@ export interface SiteStats {
   milestones?: Record<string, string>;
   ogImage?: string;
   ogImageAbsolute?: string;
+  ogImageCelebration20000?: string;
+  ogImageCelebration20000Absolute?: string;
   generatedAt?: string;
 }
 

@@ -47,4 +47,14 @@ describe('傳統版首頁訪客計數器雙胞胎對齊', () => {
     fireEvent.click(screen.getByRole('button', { name: /許願下一個工具/ }));
     expect(onWishClick).toHaveBeenCalledTimes(1);
   });
+
+  it('?previewMilestone=20000 在傳統版顯示預覽慶祝且不污染 localStorage', async () => {
+    window.history.replaceState(null, '', '/classic?previewMilestone=20000');
+    snapshotData = { totalVisits: 19208, dailyVisits: {} };
+    render(<VisitorCounter />);
+    await waitFor(() => expect(screen.getByText(/突破 20,000 人次！謝謝老師們/)).toBeTruthy());
+    expect(screen.getByText(/預覽模式/)).toBeInTheDocument();
+    expect(localStorage.getItem('totalVisits')).toBeNull();
+    window.history.replaceState(null, '', '/');
+  });
 });

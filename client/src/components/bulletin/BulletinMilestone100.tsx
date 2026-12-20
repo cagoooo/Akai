@@ -66,9 +66,12 @@ function daysBetween(isoA: string, isoB: string | Date): number {
 
 export function BulletinMilestone100({
   onWishClick,
+  compact = false,
 }: {
   /** 「許願下一個工具」按鈕點擊回呼（連到許願池） */
   onWishClick?: () => void;
+  /** 訪客里程碑慶祝期間（如破兩萬 14 天內）收起兩顆影片大按鈕，讓出首屏焦點 */
+  compact?: boolean;
 }) {
   // 建置時內嵌的統計：第一個畫面就能畫出橫幅。沒有內嵌資料（例如測試環境）才退回 fetch，
   // 原本「抓到才畫」會讓橫幅晚出現、把下方整個英雄區往下推（CLS）。
@@ -107,11 +110,11 @@ export function BulletinMilestone100({
   // 「慶祝第 N 天」小徽章仍只在前 CELEBRATION_DAYS 天顯示，之後自動收起）
   if (tool100At) {
     const daysSince = daysBetween(tool100At, new Date());
-    return <CelebrationBanner achievedAt={tool100At} daysSince={daysSince} />;
+    return <CelebrationBanner achievedAt={tool100At} daysSince={daysSince} compact={compact} />;
   }
 
   // 已達 100 但沒記錄達成日（資料異常 fallback）— 顯示一次慶祝
-  return <CelebrationBanner achievedAt={new Date().toISOString()} daysSince={0} />;
+  return <CelebrationBanner achievedAt={new Date().toISOString()} daysSince={0} compact={compact} />;
 }
 
 // ── 子元件 1：倒數 banner ─────────────────────────────────────
@@ -274,9 +277,11 @@ function CountdownBanner({
 function CelebrationBanner({
   achievedAt,
   daysSince,
+  compact = false,
 }: {
   achievedAt: string;
   daysSince: number;
+  compact?: boolean;
 }) {
   const dateStr = new Date(achievedAt).toLocaleDateString('zh-TW', {
     year: 'numeric',
@@ -438,7 +443,9 @@ function CelebrationBanner({
           </div>
         </a>
 
-        {/* 🎬 紀念短片 CTA — v3.6.56 新增，連到 share/100.html (新分頁，video 觀賞頁) */}
+        {/* 🎬 紀念短片 CTA — 兩萬人等大型訪客慶祝期（compact）暫時收起，讓出首屏版面 */}
+        {!compact && (
+          <>
         <a
           href={`${base}share/100.html`}
           target="_blank"
@@ -533,8 +540,10 @@ function CelebrationBanner({
         >
           <span style={{ fontSize: 18 }}>🎙️</span>
           <span>聽 7:02 Kiki & Gordon 對談</span>
-          <span style={{ fontSize: 11, opacity: 0.72, fontWeight: 700 }}>深度版 · NEW</span>
+          <span style={{ fontSize: 11, opacity: 0.72, fontWeight: 700 }}>深度版</span>
         </a>
+          </>
+        )}
       </div>
     </>
   );
