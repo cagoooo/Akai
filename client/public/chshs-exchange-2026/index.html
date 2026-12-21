@@ -82,6 +82,7 @@ a.tool i{font-style:normal;font-size:13px;color:var(--teal)}
 .big{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.4;color:var(--ink)}
 .big em{font-style:normal;color:var(--sun)}
 .go{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:999px;background:var(--teal);color:#032224;font-weight:700;text-decoration:none}
+button.go{border:0;font:inherit;font-weight:700;cursor:pointer}
 .go:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 nav{display:flex;align-items:center;gap:10px;padding:10px max(16px,4vw,env(safe-area-inset-left));border-top:1px solid var(--line)}
 #foot{padding:8px max(16px,4vw,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
@@ -177,9 +178,9 @@ nav button:disabled{opacity:.35;cursor:default}
   <article class="slide">
    <p class="k">謝謝</p>
    <h2>謝謝詩穎老師的分享</h2>
-   <p class="big">一校做好的模板，<em>另一校改良，再傳給下一校</em>。</p>
-   <p>這次交流聊到的工具，都整理在阿凱老師教育工具集，原始碼公開、歡迎取用改良。</p>
-   <a class="go" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener">打開阿凱老師教育工具集</a>
+   <p class="big">因為詩穎老師願意<em>公開分享調代課模板</em>，石門國小才能少走很多冤枉路。</p>
+   <p>謝謝詩穎老師撥出時間交流，也謝謝中和高中把做法分享出來。期待之後繼續互相學習，讓兩所學校的行政工作都更輕鬆一點。</p>
+   <button class="go" id="again" type="button">回到第一頁</button>
   </article>
  </div>
  <nav>
@@ -201,7 +202,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-4';
+const APP_VERSION='2026.12.21-5';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
@@ -260,7 +261,7 @@ let cur=0,hover=null;
 const go=i=>{i=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'})};
 const show=i=>{cur=i;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));num.textContent=`${i+1} / ${N}`;prev.disabled=i===0;next.disabled=i===N-1};
 deck.addEventListener('scroll',()=>{const i=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));if(i!==cur)show(i)},{passive:true});
-prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);document.getElementById('again').onclick=()=>go(0);
 [...dots.children].forEach((d,i)=>d.onclick=()=>go(i));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
 const rs=new ResizeObserver(()=>deck.scrollLeft=cur*deck.clientWidth);rs.observe(deck);
