@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>石門國小 × 中和高中 AI 行政減量交流</title>
 <meta name="claude:search" content="一份 3D 互動簡報：左邊是可左右滑動的投影片，右邊是用 Blender 建模、three.js 即時渲染的 3D 場景，兩座塔之間有發光的橋，周圍環繞著工具方塊和問題光球；一側有水庫大壩、跳躍的魚，另一側有星形校徽、天文台、游泳池和小山。內容是兩所學校之間 AI 行政減量的交流，包含想請教的問題與可分享的教育小工具清單。可用方向鍵切換，拖曳轉動 3D 場景，滾輪或雙指縮放。">
-<meta name="description" content="石門國小阿凱老師與中和高中詩穎老師的 AI 行政減量交流 3D 互動簡報：交流時想一起聊的四件事，加上 12 個可以直接取用的行政減量小工具。">
+<meta name="description" content="石門國小阿凱老師與中和高中詩穎老師的 AI 行政減量交流 3D 互動簡報：交流時想一起聊的四件事，加上 13 個可以直接取用的行政減量小工具。">
 <meta name="author" content="阿凱老師（桃園市石門國小）">
 <meta name="theme-color" content="#062a2c">
 <link rel="canonical" href="https://cagoooo.github.io/Akai/chshs-exchange-2026/">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="阿凱老師教育工具集">
 <meta property="og:title" content="石門國小 × 中和高中 AI 行政減量交流｜3D 互動簡報">
-<meta property="og:description" content="把重複的行政流水線交給 AI 和小工具：交流時想一起聊的四件事，加上 12 個行政減量小工具。可以縮放、轉動的 3D 場景。">
+<meta property="og:description" content="把重複的行政流水線交給 AI 和小工具：交流時想一起聊的四件事，加上 13 個行政減量小工具。可以縮放、轉動的 3D 場景。">
 <meta property="og:url" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/">
 <meta property="og:image" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/og-image.png">
 <meta property="og:image:secure_url" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/og-image.png">
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="石門國小與中和高中兩座塔，中間有金色拱橋，旁邊是石門水庫和活魚攤">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="石門國小 × 中和高中 AI 行政減量交流｜3D 互動簡報">
-<meta name="twitter:description" content="交流時想一起聊的四件事，加上 12 個行政減量小工具。">
+<meta name="twitter:description" content="交流時想一起聊的四件事，加上 13 個行政減量小工具。">
 <meta name="twitter:image" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,13 +137,13 @@ nav button:disabled{opacity:.35;cursor:default}
 <section id="side">
  <div id="deck">
   <article class="slide">
-   <p class="k">2026 年 12 月 線上交流</p>
+   <p class="k">2026 年 12 月 22 日 10:00–12:00 線上交流</p>
    <h1>AI 行政減量交流<span>把重複的行政流水線，交給 AI 和小工具</span></h1>
    <div class="who">
     <div class="a"><b>桃園市龍潭區石門國小</b>阿凱老師</div>
     <div class="b"><b>新北市中和高中</b>詩穎老師</div>
    </div>
-   <p class="when">AI 行政減量經驗交流</p>
+   <p class="when">AI 行政減量經驗交流 · 兩小時慢慢聊</p>
    <p class="hint">用 ← → 鍵、下方按鈕或左右滑動換頁；在 3D 場景上拖曳可以轉動。</p>
   </article>
   <article class="slide">
@@ -201,7 +201,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-3';
+const APP_VERSION='2026.12.21-4';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
@@ -226,12 +226,13 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.tes
 {
 const B='https://cagoooo.github.io/Akai/blog/';
 const Q=[
- {b:'鼓勵同仁自己動手',l:'鼓勵',t:'行政同仁自己用 AI 做減量小工具，學校可以怎麼鼓勵、怎麼認可成果？'},
- {b:'把流程一鍵串起來',l:'串流程',t:'從人工核對、開單據到產生收據，哪些行政流程最值得先串成一鍵完成？'},
+ {b:'獎勵金怎麼推',l:'獎勵金',t:'AI 開發行政減量軟體 1000 元獎勵金，經費來源和審核標準是什麼？怎麼避免做一堆沒人用的工具？'},
+ {b:'晚自習系統怎麼串',l:'晚自習',t:'主任團隊的 AI 晚自習系統，從人工核對、開單據到產生收據，怎麼串起來、誰把關？'},
  {b:'讓同事願意用',l:'推動',t:'行政同仁開始用 AI 工具，最有效的是研習、示範，還是直接給做好的工具？'},
  {b:'個資與資安',l:'個資',t:'行政工具碰到學生和教師資料時，學校怎麼把關？有沒有內部的規範或審核流程？'}
 ];
 const T=[
+ {n:156,g:1,t:'公文自動填入小幫手',d:'一鍵簽辦、批次歸檔、送校網，純本機不碰憑證；12/21 上午又收 8 則五星評論',w:'12/21',s:'gongwen-autofill-156-tw-school-open-source'},
  {n:155,g:1,t:'Muse 研習：讓 AI 助理幫老師跑腿',d:'用目標、範圍、格式、限制四塊積木寫指令，附指令組合器',w:'12/16',s:'muse-workshop-155-ai-assistant-for-teachers'},
  {n:151,g:1,t:'領域共備GO 的 Gemini 技能',d:'社群會議紀錄改用自己的 Gemini 產出，一鍵匯出 Word／PDF',w:'12/4',s:'domain-meeting-go-gemini-skill-151-meeting-report'},
  {n:149,g:1,t:'教師回覆小幫手的 Gemini 技能',d:'親師訊息回覆，內建個資遮蔽的指令組裝器',w:'12/4',s:'message-gemini-skill-149-parent-reply'},
