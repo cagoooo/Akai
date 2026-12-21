@@ -2,6 +2,13 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.326] - 2026-12-21 — 新增 #156 公文自動填入小幫手（MIT 開源）＋外縣市 AI 改造提示詞
+
+- 新增工具卡片 `#156 公文自動填入小幫手｜學校公文自動化外掛`（指向公開開源倉 `cagoooo/tw-school-gongwen-autofill`）、1024×1024 實機卡片圖、統一 OG 分享圖與手寫長文 `POST_156`。
+- 客群推薦涵蓋全國各學段學校行政人員（教務、學務、總務、輔導、其他等全處室，省略排除性 `departments` 欄位）。
+- 擴充 `toolRepoUrl()` 支援直接指向 `github.com/cagoooo/<repo>` 的開源專案，並為 `#156` 打造專屬的部落格左下角「複製 AI 開發提示詞」（`DEPLOY_GUIDES[156]`），引導全國各縣市學校組長帶自己的 AI Agent 讀懂 `docs/ADAPTATION-GUIDE.md`、產出專屬縣市改造規格 `.md` 並守住 100% 本機運行／不碰自然人憑證 PIN 碼等四條安全底線。
+- `resolveLink.ts` 保留 `ADAPTATION-GUIDE.md` 與 GitHub Issues 子路徑直接外開。
+
 ## [3.6.323] - 2026-12-17 — 電腦硬碟滿了造成的資料庫錯誤不再誤發告警
 
 - Windows Chrome 在硬碟已滿時打不開網站資料庫（`Encountered full disk while opening backing store`），Firestore 隨即連續記下一串「寫入失敗」；歸到固定的儲存中斷問題，同頁只報一筆、不推 Google Chat。

@@ -1,6 +1,6 @@
 # 阿凱老師 · 科技教育創新專區
 
-> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 155 款教學與校務工具及 156 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。
+> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 156 款教學與校務工具及 157 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。
 
 **站點**：https://cagoooo.github.io/Akai/  
 **作者**：黃凱揚（阿凱老師）／GitHub: cagoooo<br>
@@ -12,15 +12,15 @@
 
 ## 主要頁面
 
-- [首頁工具集](https://cagoooo.github.io/Akai/): 互動公佈欄首頁，呈現全部 155 款工具的拍立得拼貼 + 分類篩選 + 許願池
-- [部落格](https://cagoooo.github.io/Akai/blog/): 156 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題
+- [首頁工具集](https://cagoooo.github.io/Akai/): 互動公佈欄首頁，呈現全部 156 款工具的拍立得拼貼 + 分類篩選 + 許願池
+- [部落格](https://cagoooo.github.io/Akai/blog/): 157 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題
 - [100 工具達成宣傳影片](https://cagoooo.github.io/Akai/share/100.html): 5:32 宣傳影片（含旁白與同步字幕）
 - [許願池](https://cagoooo.github.io/Akai/wish/): 蒐集老師、家長、學生對下一個工具的需求
 - [GitHub Repository](https://github.com/cagoooo/Akai): 完整原始碼，可自由 fork 自架
 
 ## 教師情境快速索引
 
-以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 155 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
+以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 156 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
 
 - **想讓國小學生掃 QR Code 即時投票**：[#3 學生即時投票系統](https://cagoooo.github.io/Akai/tool/3/)；實際工具：https://cagoooo.github.io/vote/。
 - **想用 AI 產生 PIRLS 閱讀理解題目**：[#4 PIRLS閱讀理解生成](https://cagoooo.github.io/Akai/tool/4/) 或 [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/)；兩者都對應 PIRLS 四層次閱讀評量。
@@ -38,11 +38,11 @@
 
 完整版約 500-800 KB，適合 OpenAI custom GPT / Claude Project / Perplexity Spaces 等需要深度 ingest 的場景。
 
-## 工具集（155 款，按分類）
+## 工具集（156 款，按分類）
 
 每款工具都是阿凱老師親手打造的單一用途網頁，可在瀏覽器直接開啟，無需安裝。
 
-### 實用工具（47 款）
+### 實用工具（48 款）
 
 - [#2 行政業務協調系統](https://cagoooo.github.io/Akai/tool/2/): 阿凱老師打造的學校行政業務協調系統，整合共用日曆、跨部門行程管理與 LINE 推播提醒，讓教務、學務、總務、輔導各處室一站搞定協作排程。 標籤：行政、協調、校務、管理。 實際工具：https://cagoooo.github.io/staff/。教學情境文章：https://cagoooo.github.io/Akai/blog/staff-2-admin-coordination/
 - [#5 校園點餐系統](https://cagoooo.github.io/Akai/tool/5/): 阿凱老師打造的校慶園遊會點餐系統，各班攤位上線開菜單，買家手機點餐取號，廚房後台一鍵管理訂單，告別現場排隊吼價的混亂。 標籤：點餐、午餐、訂餐、校園、便利。 實際工具：https://cagoooo.github.io/vendor/。教學情境文章：https://cagoooo.github.io/Akai/blog/vendor-5-campus-food-order/
@@ -91,6 +91,7 @@
 - [#140 聖誕趴團練歌詞投影｜吉他譜＋伴唱同步](https://cagoooo.github.io/Akai/tool/140/): 石門國小教職員樂團團練歌本的公開示範版：吉他和弦譜可以改演唱調、自動算出變調夾夾第幾格；一鍵切成大螢幕歌詞投影，長句自動分上下排，選一個音檔就能讓歌詞跟著伴唱自動換頁。 標籤：吉他和弦譜、變調夾、歌詞投影、伴唱同步、去人聲伴奏、教職員樂團。 實際工具：https://claude.ai/artifact/4tmMZXgcqRa91Phfxqj18S。教學情境文章：https://cagoooo.github.io/Akai/blog/band-lyrics-projection-140-karaoke-sync/
 - [#141 iPad 電量監控站｜Jamf 充電車自動巡查](https://cagoooo.github.io/Akai/tool/141/): 石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置；失聯太久的平板分色標示、優先聯繫，清單和格子上按「Jamf」就另開該台資產頁排查，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。 標籤：iPad 管理、Jamf Pro、平板充電車、電量監控、一鍵跳轉 Jamf 排查、失聯平板追蹤。 實際工具：https://cagoooo.github.io/ipad-battery-monitor/。教學情境文章：https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/
 - [#151 把「領域共備GO」SKILLS 技能包裝進 Gemini｜社群會議紀錄・Word／PDF 報告](https://cagoooo.github.io/Akai/tool/151/): 下載「領域共備GO」的 Gemini 技能檔，上傳會議照片就能寫照片描述與 600～1000 字會議總結；再用免費排版工具匯出和原網站同款的 Word／PDF 報告。 標籤：Gemini 技能、SKILLS、SKILL.md、領域共備GO、會議紀錄、社群共備。 實際工具：https://cagoooo.github.io/domain-meeting-go-skill/。教學情境文章：https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/
+- [#156 公文自動填入小幫手｜學校公文自動化外掛](https://cagoooo.github.io/Akai/tool/156/): MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。 標籤：公文系統、Chrome 擴充功能、行政減量、無障礙公告、WCAG、PDF 解析。 實際工具：https://github.com/cagoooo/tw-school-gongwen-autofill。教學情境文章：https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/
 
 ### 教學設計（30 款）
 
@@ -218,10 +219,11 @@
 - [#137 PaGamO題組SKILLS技能下載器](https://cagoooo.github.io/Akai/tool/137/): 把 Gemini 技能產出的 PIRLS 閱讀題組資料貼上，一鍵下載 PaGamO 官方題組範本格式的 Excel，下載後自動打開 PaGamO 批量上傳頁；首頁就有 pagamo-reading-set 技能檔下載與圖文安裝教學的入口。 標籤：PaGamO、PIRLS、閱讀素養、Gemini 技能、SKILLS、閱讀題組。 實際工具：https://cagoooo.github.io/pagamo-gemini/。教學情境文章：https://cagoooo.github.io/Akai/blog/pagamo-gemini-skill-137-question-set-downloader/
 - [#154 能源知識王｜能源競賽活動網站＋閱讀理解](https://cagoooo.github.io/Akai/tool/154/): 把能源教育競賽做成一個網站：過關步驟、上傳準備清單、QR Code 與活動海報一頁看完，另有六年級能源閱讀理解文章，可線上閱讀、放大字體、列印或下載 Word 學習單。 標籤：能源教育、節能減碳、閱讀理解、學習單、再生能源、競賽活動網站。 實際工具：https://cagoooo.github.io/energy-knowledge-king/。教學情境文章：https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/
 
-## 教學情境深度長文（156 篇）
+## 教學情境深度長文（157 篇）
 
 每篇文章 5-10 分鐘閱讀，包含真實教學現場數據、學生回饋、實作思路、與其他工具的搭配建議。
 
+- [#156 把公文自動填入小幫手 MIT 開源：桃園開箱即用，全台各縣市四步改裝](https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/) (2026-12-21): 每天在公文系統重複擬便簽、找檔號、存查歸檔、改無障礙公告貼校網？這套 MIT 開源 Chrome 擴充功能讓桃園各校一鍵開工，更整理了超過 60% 全台通用的核心與外縣市四步改造手冊。
 - [#155 讓 AI 助理幫老師跑腿：先把那一句話說清楚](https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/) (2026-12-16): 交代 AI 助理做事，差別常在那一句指令。這份 Muse 研習簡報加指令組合器，用目標、範圍、格式、限制四塊積木，陪老師從第一次註冊走到第一件做完的事。
 - [#154 能源知識王：把闖關題庫讀成一個故事](https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/) (2026-12-10): 能源教育不只選答案：把題庫知識改寫成小安和阿公的能源偵探故事，可投影、列印、下載學習單，並保留能源競賽活動頁供辦理活動參考。
 - [#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書](https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama/) (2026-12-09): 石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。
@@ -381,7 +383,7 @@
 
 ## 關於阿凱老師
 
-阿凱老師（cagoooo）是桃園市龍潭區石門國民小學的資訊組長（科任＋行政），自 2024 年起獨立開發教育工具，至今已達成 155 款。技術棧使用 React 18 + TypeScript + Vite + Tailwind CSS + Firebase，主站部署於 GitHub Pages。所有工具開源於 [cagoooo/Akai](https://github.com/cagoooo/Akai)，採 MIT License。
+阿凱老師（cagoooo）是桃園市龍潭區石門國民小學的資訊組長（科任＋行政），自 2024 年起獨立開發教育工具，至今已達成 156 款。技術棧使用 React 18 + TypeScript + Vite + Tailwind CSS + Firebase，主站部署於 GitHub Pages。所有工具開源於 [cagoooo/Akai](https://github.com/cagoooo/Akai)，採 MIT License。
 
 **石門國小（smes = Shih Men）**：「smes」是 Shih Men Elementary School 縮寫，學校全名為「桃園市龍潭區石門國民小學」，校網 https://www.smes.tyc.edu.tw/
 

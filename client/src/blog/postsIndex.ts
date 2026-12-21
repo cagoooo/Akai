@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "gongwen-autofill-156-tw-school-open-source",
+    "title": "#156 把公文自動填入小幫手 MIT 開源：桃園開箱即用，全台各縣市四步改裝",
+    "excerpt": "每天在公文系統重複擬便簽、找檔號、存查歸檔、改無障礙公告貼校網？這套 MIT 開源 Chrome 擴充功能讓桃園各校一鍵開工，更整理了超過 60% 全台通用的核心與外縣市四步改造手冊。",
+    "publishedAt": "2026-12-21",
+    "readingMinutes": 6,
+    "tags": [
+      "公文系統",
+      "Chrome 擴充功能",
+      "行政減量",
+      "無障礙公告",
+      "MIT 開源"
+    ],
+    "toolIds": [
+      156,
+      123,
+      72
+    ],
+    "coverEmoji": "🚀",
+    "coverColor": "green"
+  },
+  {
     "slug": "muse-workshop-155-ai-assistant-for-teachers",
     "title": "#155 讓 AI 助理幫老師跑腿：先把那一句話說清楚",
     "excerpt": "交代 AI 助理做事，差別常在那一句指令。這份 Muse 研習簡報加指令組合器，用目標、範圍、格式、限制四塊積木，陪老師從第一次註冊走到第一件做完的事。",

@@ -786,6 +786,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/156/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1567,6 +1572,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

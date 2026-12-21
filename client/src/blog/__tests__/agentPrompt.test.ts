@@ -16,9 +16,11 @@ const googleSitesTool = {
 };
 
 describe('文章專屬 AI 開發提示詞', () => {
-  it('GitHub Pages 工具對應同名 repo，其他平台沒有獨立 repo', () => {
+  it('GitHub Pages 與 GitHub 公開 repo 工具都能對應到原始碼網址，其他平台沒有獨立 repo', () => {
     expect(toolRepoUrl('https://cagoooo.github.io/iwin-115-survey/')).toBe('https://github.com/cagoooo/iwin-115-survey');
     expect(toolRepoUrl('https://cagoooo.github.io/it-cockpit/#/unit/3')).toBe('https://github.com/cagoooo/it-cockpit');
+    expect(toolRepoUrl('https://github.com/cagoooo/tw-school-gongwen-autofill')).toBe('https://github.com/cagoooo/tw-school-gongwen-autofill');
+    expect(toolRepoUrl('https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/README.md')).toBe('https://github.com/cagoooo/tw-school-gongwen-autofill');
     expect(toolRepoUrl('https://sites.google.com/view/example')).toBeNull();
     expect(toolRepoUrl('/Akai/tool/100')).toBeNull();
   });
@@ -227,5 +229,41 @@ describe('直接建置版提示詞（#117 線上調代課系統）', () => {
     expect(prompt).toContain('https://cagoooo.github.io/Akai/blog/substitute-117/');
     expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/117/');
     expect(prompt).not.toContain('@@');
+  });
+});
+
+describe('外縣市學校改造專用提示詞（#156 公文自動填入小幫手）', () => {
+  const gongwen = {
+    id: 156,
+    title: '公文自動填入小幫手｜學校公文自動化外掛',
+    description: 'MIT 開源 Chrome 擴充功能（桃園市實戰版），附外縣市四步改造手冊。',
+    url: 'https://github.com/cagoooo/tw-school-gongwen-autofill',
+    tags: ['公文系統', 'MIT 開源', 'Chrome 擴充功能'],
+  };
+  const prompt = buildAgentPrompt(
+    { slug: 'gongwen-autofill-156-tw-school-open-source', title: '#156 把公文自動填入小幫手 MIT 開源', toolIds: [156, 123, 72] },
+    [gongwen],
+  );
+
+  it('不從零重寫，直接指向外縣市改造手冊與專屬規格說明檔產出流程', () => {
+    expect(prompt).toContain('不要從零重寫');
+    expect(prompt).toContain('docs/ADAPTATION-GUIDE.md');
+    expect(prompt).toContain('docs/COUNTY-ADAPTATION.md');
+    expect(prompt).toContain('路線 A（最快速 MVP）');
+    expect(prompt).toContain('路線 B（完整流程）');
+    expect(prompt).not.toContain('提出 2～3 個改良方向');
+  });
+
+  it('涵蓋四條安全底線與 DevTools 去識別化採集流程', () => {
+    for (const key of ['100% 本機運行', '自然人憑證 PIN 碼', '絕不自動按儲存發布', '預設全部不勾選', '第 0 步', '第 8 步', 'manifest.json', 'odis.js', 'edms.js']) {
+      expect(prompt).toContain(key);
+    }
+  });
+
+  it('附開源原始碼、教學影片、介紹文章與工具介紹頁', () => {
+    expect(prompt).toContain('https://github.com/cagoooo/tw-school-gongwen-autofill');
+    expect(prompt).toContain('https://youtu.be/HjLUcOu5ylQ');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/156/');
   });
 });

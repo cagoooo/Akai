@@ -6956,5 +6956,55 @@
       }
     },
     "addedAt": "2026-12-15T22:50:51.147Z"
+  },
+  {
+    "id": 156,
+    "title": "公文自動填入小幫手｜學校公文自動化外掛",
+    "description": "MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。",
+    "detailedDescription": "「公文自動填入小幫手」是專為台灣國中小學行政夥伴（各組組長、六處室主任與幹事）打造的開源 Chrome 擴充功能，目前以桃園市公文整合資訊系統（ODIS / EDMS）與各校 XOOPS 校網模組為完整實戰版本，並以 MIT 授權公開原始碼與外縣市改造手冊，讓全台各縣市學校都能自由改裝成自己的版本。\n\n## 核心功能\n\n- **主辦公文一鍵簽辦與受會快速會辦**：內建 5 位組長（資訊、教學、生教、事務、輔導）與 6 位處室主任去識別化範例，支援設定檔匯出匯入與本機關鍵字推薦範本；遇「306 分類號未立案」自動互試案次號 `01 ↔ 1` 並提示一鍵存回設定；受會／會核分頁提供快速會辦選單，核稿預設自動傳送、決行採選配開關、`退回` 永遠禁止自動送出。\n- **決行存查一鍵歸檔與批次核對**：單筆決行存查自動切換藍色「一鍵歸檔」；清單「批次歸檔核對」開窗預設全部不勾選，提供即時搜尋、全選、取消全選、顯示決行時間，逐件送出並在遇憑證視窗時自動暫停。\n- **一鍵送校網與 WCAG 2.2 無障礙轉檔**：免手動下載 PDF，自動解析一般函文、寬字距主旨、開會通知單與附件 QR Code 網址；自動辨識 PDF 附件第 1～2 頁標題避開「附件1／附件2」語意命名；非 XOOPS 校網可直接用「`</>` 複製無障礙 HTML」貼到任意系統，且絕不自動按儲存發布。\n- **純本機轉寄 Email、Google 日曆與小工具**：記憶體直抓附件不塞下載夾、自動略過干擾檔並標示速別、常用轉寄群組（匯出預設去除信箱）、零 API 一鍵加入 Google 日曆、限辦日期紅橘黃到期提醒、窄螢幕精簡模式、純本機本月省時統計，另附選用的 PowerShell + LibreOffice 本機 Office 轉 PDF 元件。\n\n## 快速資源\n\n- [桃園各校直接安裝（Chrome 線上應用程式商店）](https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe)\n- [5 步驟完整使用教學影片（YouTube）](https://youtu.be/HjLUcOu5ylQ)\n- [外縣市公文系統改造實戰手冊（ADAPTATION-GUIDE.md）](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/docs/ADAPTATION-GUIDE.md)\n- [新縣市適配討論與問題回報（GitHub Issues）](https://github.com/cagoooo/tw-school-gongwen-autofill/issues)\n\n## 資安與使用前確認\n\n- **100% 本機運行、不呼叫任何外部 AI 模型**：所有 PDF 解析、關鍵字範本推薦、無障礙 HTML 轉換、Email 草稿與設定都只在自己的 Chrome 瀏覽器內執行，不傳送至任何第三方伺服器。\n- **絕不碰自然人憑證 PIN 碼**：本擴充功能永遠不讀取、不儲存、不代填任何憑證 PIN 碼或登入密碼。\n- **跨縣市說明**：桃園市各校可從 Chrome 商店直接安裝運用；其他縣市行政夥伴可照開源專案內 `docs/ADAPTATION-GUIDE.md` 與文章左下角「複製 AI 開發提示詞」，保留 60% 以上全台通用的 PDF 解析與無障礙引擎，只對接貴縣市的公文網域與表單欄位。",
+    "url": "https://github.com/cagoooo/tw-school-gongwen-autofill",
+    "icon": "Rocket",
+    "category": "utilities",
+    "previewUrl": "/previews/tool_156.webp",
+    "ogPreviewUrl": "/previews/og/tool_156.webp",
+    "tags": [
+      "公文系統",
+      "Chrome 擴充功能",
+      "行政減量",
+      "無障礙公告",
+      "WCAG",
+      "PDF 解析",
+      "MIT 開源",
+      "一鍵簽辦",
+      "批次歸檔",
+      "跨縣市改造",
+      "XOOPS 校網"
+    ],
+    "audienceFit": {
+      "audiences": [
+        "teacher"
+      ],
+      "teacherRoles": [
+        "admin"
+      ],
+      "painPoints": [
+        "administration",
+        "teacher-workload",
+        "accessibility",
+        "it-support",
+        "communication"
+      ],
+      "priority": 84,
+      "reasons": {
+        "teacher": "每天處理研習、競賽與開會通知單來文時，可把擬便簽、決行歸檔、無障礙校網公告與轉寄老師串成一鍵流程，全程在本機瀏覽器運行不外傳公文。",
+        "admin": "內建 5 位組長與 6 位處室主任一鍵範例，從主辦簽辦、受會會辦、決行批次歸檔到送校網與轉寄 Email 全涵蓋；外縣市組長也能直接 Fork 並照改造手冊改裝成在地公文系統版本。",
+        "academic": "教務處教學組與資訊組公文量最大：開會通知單與研習來文免下載即可直轉無障礙校網公告，附檔自動語意命名降低 AA 無障礙退件，也能一鍵加入 Google 日曆。",
+        "student-affairs": "學務處宣導、比賽與活動公文常需同時送校網並轉寄導師，內建生教組長與學務主任範例，加上常用轉寄群組與限辦日期紅黃燈提醒，不怕漏辦。",
+        "general-affairs": "總務處採購、工程與庶務公文多且附件常為 Word／Excel，內建事務組長與總務主任範例，搭配選用本機 LibreOffice 轉 PDF 元件與批次存查歸檔更省工。",
+        "counseling": "輔導室宣導與個案相關行政來文可在不經過外部 AI 與第三方伺服器的前提下，於本機完成擬辦範本套用、決行歸檔與校網宣導貼文整理。",
+        "other": "人事、會計主任與各處室幹事皆內建專屬範例（含會辦與核稿流程、決行選配開關與退回不自動送出防線），也能匯出設定檔分享給同校同事一鍵套用。"
+      }
+    },
+    "addedAt": "2026-12-21T03:49:59.685Z"
   }
 ]

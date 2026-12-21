@@ -16528,7 +16528,79 @@ const POST_155: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_156: BlogPost = {
+  slug: 'gongwen-autofill-156-tw-school-open-source',
+  title: '#156 把公文自動填入小幫手 MIT 開源：桃園開箱即用，全台各縣市四步改裝',
+  excerpt:
+    '每天在公文系統重複擬便簽、找檔號、存查歸檔、改無障礙公告貼校網？這套 MIT 開源 Chrome 擴充功能讓桃園各校一鍵開工，更整理了超過 60% 全台通用的核心與外縣市四步改造手冊。',
+  publishedAt: '2026-12-21',
+  readingMinutes: 6,
+  tags: ['公文系統', 'Chrome 擴充功能', '行政減量', '無障礙公告', 'MIT 開源'],
+  toolIds: [156, 123, 72],
+  coverEmoji: '🚀',
+  coverColor: 'green',
+  body: `## 每天點十幾次的事，其實都在重複同一套動作
+
+早上打開學校公文系統，研習、比賽、開會通知單一字排開。同一份公文，往往要先點開來文看時間地點、開公文製作填檔號與擬辦送陳核、過幾天決行回來再點進去做存查歸檔；遇到要公告給老師或家長的來文，還得下載 PDF 本文和好幾個流水號附件，一段一段貼回校網編輯器，小心翼翼把「附件1、附件2」改成有意義的中文檔名，才不會被無障礙 AA 檢測擋下來。
+
+這些動作本身都不難，但每件都做一遍，一天下來最耗神的往往不是決定怎麼辦，而是把同一批文字和檔案在不同視窗間搬來搬去。
+
+「公文自動填入小幫手」最初是為了處理桃園市公文整合資訊系統（ODIS / EDMS）與校網公告而逐步磨出來的 Chrome 擴充功能，現在已正式整理成乾淨去識別化的 MIT 開源專案，分享給全台灣各縣市的學校行政夥伴一起運用與改裝。
+
+> 60% 以上的核心引擎（台灣公文 PDF 解析、WCAG 2.2 無障礙 HTML 轉換、附件標題辨識、純本機 Email 轉寄與 Google 日曆連結）都依照行政院文書格式撰寫，跨縣市幾乎不用重寫。
+
+## #156 幫行政組長與主任省下哪五件事？
+
+**功能一：主辦公文一鍵簽辦與受會快速會辦** — 設定頁內建 5 位組長（資訊、教學、生教、事務、輔導）與 6 位處室主任一鍵範例，並可依主旨關鍵字在本機自動推薦擬辦範本。進入公文製作後自動填便簽、檔號、決行層級與平行會辦；遇到「306 分類號未立案」會自動互試案次號 \`01\` 與 \`1\`，檔號視窗也附一鍵存入設定按鈕。受會／會核分頁另提供快速會辦選單，核稿預設可自動傳送、決行採選配開關（預設關閉）、\`退回\` 永遠禁止自動送出。
+
+**功能二：決行存查一鍵歸檔＋批次歸檔核對** — 單筆存查公文進入決行模式會自動切換成藍色「一鍵歸檔」；清單上方另提供「批次歸檔核對」視窗，開窗**預設全部不勾選**，可即時搜尋主旨或決行時間，支援「全選（只勾篩選可見列）」「取消全選」與遇憑證視窗自動暫停續送。
+
+**功能三：一鍵送校網＋WCAG 2.2 AA / AAA 無障礙轉檔** — 在公文清單點「送校網」，直接在記憶體讀取本文與附件開啟貴校新增公告頁，免塞滿下載資料夾。可解析寬字距「主　旨：」、開會通知單完整欄位與附件 PDF 裡的報名 QR Code 網址；附件會從公文附件欄與 PDF 第 1～2 頁辨識真實標題，避開「附件1／附件2」語意命名地雷。不是 XOOPS 校網的學校，也能免改程式直接使用「\`</>\` 複製無障礙 HTML」貼到任意校網編輯器，且擴充功能絕不自動按下儲存發布。
+
+**功能四：純本機轉寄 Email、Google 日曆與限辦提醒** — 清單與編輯頁（\`Alt+Shift+E\`）都能在記憶體整理好信件草稿與附件、過濾操作手冊干擾檔並標示速別；支援常用轉寄群組（匯出設定檔時預設自動移除信箱），也能零 API 一鍵把活動時間地點帶入 Google 日曆。清單另會以紅橘黃標示「限辦日期」並避開巢狀表格誤抓「收創日期」，搭配窄螢幕精簡模式、一鍵複製本頁清單與純本機省時統計。
+
+**功能五：選用本機 Office 轉 PDF 元件** — 隨附純 PowerShell 搭配 LibreOffice 的 Native Messaging 元件（\`extension/native/\`），校網拒收 \`.docx\`／\`.xlsx\` 時可在本機自動轉成 PDF 上傳。
+
+## 真實技術棧與資安邊界
+
+- **架構**：Chrome Manifest V3、原生 JavaScript（ISOLATED + MAIN world 雙世界分工）、PDF.js 離線解析、選用 PowerShell + LibreOffice Native Messaging。
+- **100% 本機運行、零外部 AI**：所有解析、關鍵字推薦與轉檔都在自己的瀏覽器本機完成，**不呼叫任何外部 AI 模型，也不將公文上傳至第三方伺服器**。
+- **絕不碰自然人憑證 PIN 碼**：擴充功能永遠不讀取、不儲存、不代填任何憑證 PIN 碼或登入密碼；\`debugger\` 權限僅於送出最後一步對「確定」按鈕送出單次滑鼠點擊（避免瀏覽器擋下 HiPKI 彈窗觸發 P11 錯誤），點完立即中斷附加。
+- **桃園各校直接安裝**：[Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe) ｜ [5 步驟完整教學影片（YouTube）](https://youtu.be/HjLUcOu5ylQ)
+
+## 外縣市行政組長怎麼改裝成自己縣市的版本？
+
+開源專案刻意把「全台通用引擎」與「縣市網頁轉接層」分開，並附上完整的 [外縣市改造實戰手冊（ADAPTATION-GUIDE.md）](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/docs/ADAPTATION-GUIDE.md)：
+
+1. **直接沿用超過 60% 核心**：\`parser.js\`（PDF 與無障礙 HTML）、\`options.html/js\`、\`sign-templates.js\` 與 \`native/\` 幾乎不必重寫。
+2. **只對接 3 個縣市接點**：改 \`manifest.json\` 網域權限、用 F12 查貴縣市公文清單表頭對齊 \`odis.js\`，再視需求決定是否對接公文編輯器 \`edms.js\`。
+3. **直接按左下角「🤖 複製 AI 開發提示詞」**：這篇文章左下角已經內建專屬的「外縣市公文系統改造流程提示詞」，貼給自己的 AI 助手（Claude、ChatGPT、Gemini、Codex 等）並填入貴縣市系統資訊，它就會一步步帶你檢查環境、遮罩取樣、走最小可用版本（MVP）並產出貴縣市專屬的改造紀錄說明檔。
+
+## 跨縣市改裝情境示例（情境示例，非他校實際上線紀錄）
+
+- **情境一：只想先解決無障礙校網公告與轉寄 Email** — 不必一開始就碰公文編輯器與憑證送出。只要換上貴縣市公文網域、讓清單頁抓得到本文與附件 PDF，就能立刻啟用無障礙 HTML 複製、附檔語意命名、純本機轉寄 Email 與 Google 日曆，把最花時間的文書搬運先省下來。
+- **情境二：桃園各校校內跨處室推廣** — 資訊組長先從 Chrome 商店安裝並填好貴校首頁網址與通用範本，匯出設定檔（預設自動去除個人轉寄信箱）傳給教學、生教、事務、輔導組長與各處室主任一鍵匯入，再搭配設定頁紅底「▶ 教學影片」按鈕，不用逐台電腦重頭設定。
+
+## 配對工具推薦
+
+- [#123 校網無障礙 AA 遷移操作平台](https://cagoooo.github.io/school-web-migration-playbook/)：同步檢查全校校網配色、區塊與無障礙送審清單。
+- [#72 動支及黏存單自動產生系統](https://cagoooo.github.io/budget/)：同為 PDF.js 本機解析公文與報價單、自動填入行政表單的省工工具。
+- [#156 公文自動填入小幫手](https://github.com/cagoooo/tw-school-gongwen-autofill)：本篇主角（MIT 開源倉與改造手冊）。
+
+## 適用對象
+
+- 桃園市各級學校資訊組長、教學／生教／事務／輔導組長與六處室主任（Chrome 商店直接安裝）
+- 台北、新北、台中、台南、高雄等其他縣市想自製公文自動化工具的學校資訊組長與行政夥伴（Fork 並搭配左下角 AI 改造提示詞）
+
+## 想試試或改裝成貴縣市版本？
+
+→ [前往 #156 公文自動填入小幫手（GitHub MIT 開源倉）](https://github.com/cagoooo/tw-school-gongwen-autofill)
+
+桃園各校可以直接從專案頁點進 Chrome 商店安裝並看 5 步驟教學影片；外縣市組長歡迎點左下角「🤖 複製 AI 開發提示詞」，把這套工具帶回自己的縣市一起進化，也歡迎到 [GitHub Issues](https://github.com/cagoooo/tw-school-gongwen-autofill/issues) 分享貴縣市公文系統的改裝心得！
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

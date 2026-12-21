@@ -46,6 +46,9 @@ const KEEP_EXTERNAL_PREFIXES = [
   // 剛好學（#11）的擴充套件教學頁與下載檔（v3.6.215）
   'cagoooo.github.io/akailao/extension.html',
   'cagoooo.github.io/akailao/akailao-chrome-extension.zip',
+  // 公文自動填入小幫手（#156）的外縣市改造手冊與 Issues：直接開 GitHub 子頁，不改寫回工具介紹頁
+  'github.com/cagoooo/tw-school-gongwen-autofill/blob',
+  'github.com/cagoooo/tw-school-gongwen-autofill/issues',
 ];
 
 /**
