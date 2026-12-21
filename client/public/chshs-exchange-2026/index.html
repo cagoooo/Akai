@@ -241,7 +241,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-7';
+const APP_VERSION='2026.12.21-8';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
@@ -332,7 +332,7 @@ else{
  R.setClearColor(0x000000,0);R.setPixelRatio(Math.min(devicePixelRatio,2));
  R.outputEncoding=T3.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
  const scene=new T3.Scene();scene.fog=new T3.Fog(0x052224,24,70);
- const cam=new T3.PerspectiveCamera(45,1,.1,100);
+ const cam=new T3.PerspectiveCamera(45,1,.1,260);
  scene.add(new T3.HemisphereLight(0xcff5ee,0x062a2c,.75));
  const sun=new T3.DirectionalLight(0xfff1d6,.9);sun.position.set(8,14,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:50});sun.shadow.bias=-.0005;scene.add(sun);
  const fill=new T3.PointLight(0xb3fff2,.6,40);fill.position.set(-6,9,8);scene.add(fill);
@@ -400,14 +400,17 @@ else{
  }else{fallback()}
  const V=(x,y,z)=>new T3.Vector3(x,y,z);
  const shots=[
-  {p:V(0,6,17),l:V(0,1.5,0)},
+  {fit:V(0,9,17).normalize(),l:V(0,.3,0)},
   {p:V(-1,5.5,10),l:V(-1.5,3,0)},
   {p:V(9,4,9),l:V(5,1.2,0)},
   {p:V(-9,6,9),l:V(-5,.5,0)},
   {p:V(-2,7,10),l:V(-5,0,0)},
-  {p:V(0,9,19),l:V(0,1.5,0)}
+  {fit:V(0,12,15).normalize(),l:V(0,.3,0)}
  ];
- cam.position.copy(shots[0].p);const look=shots[0].l.clone();cam.lookAt(look);
+ // 開場與結尾：依畫面比例自動拉遠，讓整座島（半徑約 13.8）完整入鏡
+ const fitDist=()=>{const hv=T3.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(hv)*cam.aspect);return 13.8/Math.sin(Math.min(hv,hh))};
+ const shotPos=(sh,out)=>sh.fit?out.copy(sh.fit).multiplyScalar(fitDist()).add(sh.l):out.copy(sh.p);
+ const look=shots[0].l.clone();
 
  let spin=0,vel=0,zoom=1,lift=0;
  const ZMIN=.3,ZMAX=2.4,LMAX=6;
@@ -443,7 +446,7 @@ else{
  const tp=new T3.Vector3();
 
  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix()};
- const ro=new ResizeObserver(size);ro.observe(stage);size();
+ const ro=new ResizeObserver(size);ro.observe(stage);size();shotPos(shots[0],cam.position);cam.lookAt(look);
 
  const clock=new T3.Clock();let t=0;
  const loop=()=>{
@@ -451,7 +454,7 @@ else{
   if(!drag){vel*=.92;spin+=vel+(reduce?0:dt*.05)}
   world.rotation.y=spin;
   const k=reduce?1:1-Math.pow(.03,dt);
-  const sh=shots[cur];tp.copy(sh.p).sub(sh.l).multiplyScalar(zoom).add(sh.l);tp.y+=lift*zoom;cam.position.lerp(tp,k);look.lerp(sh.l,k);cam.lookAt(look);
+  const sh=shots[cur];shotPos(sh,tp).sub(sh.l).multiplyScalar(zoom).add(sh.l);if(scene.fog){const d=tp.distanceTo(sh.l);scene.fog.near=Math.max(24,d*.75);scene.fog.far=Math.max(70,d*2.2)}tp.y+=lift*zoom;cam.position.lerp(tp,k);look.lerp(sh.l,k);cam.lookAt(look);
   blocks.forEach(b=>{const u=b.userData,x=u.x;
    const on=hover!=null?hover===x.n:(cur===1&&x.n===117)||(cur===3&&x.g===1)||(cur===4&&x.g===2);
    const ang=u.a+t*(x.g===1?.25:-.15);
