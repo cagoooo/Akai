@@ -47,6 +47,20 @@ a{color:inherit}
 #zc button{width:44px;height:44px;border-radius:50%;border:1px solid #2a6b6b;background:rgba(6,42,44,.85);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 #zc button:focus-visible{outline:3px solid var(--sun)}
 #zc #zr{font-size:13px}
+#zc #zf svg{width:20px;height:20px;display:block;margin:auto}
+#zc #zf[hidden]{display:none}
+.qr{display:flex;gap:16px;align-items:center;margin:20px 0 8px;padding:14px;border-radius:14px;background:#0f4547;max-width:34em}
+.qr svg{width:132px;height:132px;flex:none;border-radius:8px}
+.qr p{margin:0;font-size:15px;color:var(--soft)}
+.qr b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.qr code{font-size:13px;color:var(--teal);overflow-wrap:anywhere}
+body.fs{font-size:20px}
+body.fs h1{font-size:clamp(40px,4.6vw,64px)}
+body.fs h2{font-size:clamp(32px,3.4vw,48px)}
+body.fs .big{font-size:clamp(24px,2.4vw,32px)}
+body.fs a.tool b{font-size:19px}body.fs a.tool span{font-size:16px}
+body.fs ol.q b{font-size:22px}
+body.fs #foot{display:none}
 #cap{position:absolute;left:16px;bottom:14px;right:16px;font-size:14px;color:var(--soft);pointer-events:none}
 #side{grid-column:1;grid-row:1;display:flex;flex-direction:column;height:100%;background:var(--panel);border-right:1px solid var(--line)}
 #deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -145,7 +159,7 @@ nav button:disabled{opacity:.35;cursor:default}
     <div class="b"><b>新北市中和高中</b>詩穎老師</div>
    </div>
    <p class="when">AI 行政減量經驗交流 · 兩小時慢慢聊</p>
-   <p class="hint">用 ← → 鍵、下方按鈕或左右滑動換頁；在 3D 場景上拖曳可以轉動。</p>
+   <p class="hint">用 ← → 鍵、下方按鈕或左右滑動換頁；按 F 全螢幕。在 3D 場景上拖曳可以轉動，點工具方塊會另開那個工具。</p>
   </article>
   <article class="slide">
    <p class="k">起點</p>
@@ -180,6 +194,7 @@ nav button:disabled{opacity:.35;cursor:default}
    <h2>謝謝詩穎老師的分享</h2>
    <p class="big">因為詩穎老師願意<em>公開分享調代課模板</em>，石門國小才能少走很多冤枉路。</p>
    <p>謝謝詩穎老師撥出時間交流，也謝謝中和高中把做法分享出來。期待之後繼續互相學習，讓兩所學校的行政工作都更輕鬆一點。</p>
+   <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="這份簡報網址的 QR code"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM14,2h1v1h-1zM18,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM25,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM14,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM25,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM23,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM23,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM17,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM28,10h1v1h-1zM31,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM25,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM11,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM33,12h1v1h-1zM34,12h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM2,14h1v1h-1zM4,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM34,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM26,15h1v1h-1zM29,15h1v1h-1zM31,15h1v1h-1zM33,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM6,17h1v1h-1zM11,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM5,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM13,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM2,19h1v1h-1zM9,19h1v1h-1zM13,19h1v1h-1zM17,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM33,19h1v1h-1zM34,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM2,21h1v1h-1zM3,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM16,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM33,21h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM21,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM21,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM28,23h1v1h-1zM34,23h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM31,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM6,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM31,25h1v1h-1zM34,25h1v1h-1zM2,26h1v1h-1zM5,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM15,27h1v1h-1zM18,27h1v1h-1zM21,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM15,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM23,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM25,31h1v1h-1zM29,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM24,32h1v1h-1zM26,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM15,33h1v1h-1zM19,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM22,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM34,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM13,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM18,34h1v1h-1zM19,34h1v1h-1zM21,34h1v1h-1zM23,34h1v1h-1zM25,34h1v1h-1zM27,34h1v1h-1zM30,34h1v1h-1zM32,34h1v1h-1z" fill="#062a2c"/></svg><p><b>用手機掃描打開這份簡報</b><code>cagoooo.github.io/Akai/chshs-exchange-2026/</code></p></div>
    <button class="go" id="again" type="button">回到第一頁</button>
   </article>
  </div>
@@ -197,12 +212,12 @@ nav button:disabled{opacity:.35;cursor:default}
 <div id="upd" role="status" aria-live="polite"><span>簡報有新版本了</span><button class="go2" id="updGo">重新整理</button><button class="later" id="updLater">稍後</button></div>
 <section id="stage">
  <canvas id="c" aria-label="3D 場景：石門國小與中和高中兩座塔，中間有一座發光的橋"></canvas>
- <div id="zc"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="縮小">−</button><button id="zr" aria-label="重設視角">重設</button></div>
+ <div id="zc"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="縮小">−</button><button id="zr" aria-label="重設視角">重設</button><button id="zf" aria-label="全螢幕簡報" aria-pressed="false" title="全螢幕（F）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
  <p id="cap">滾輪或雙指縮放 · 拖曳轉動與上下傾斜 · 雙擊重設 · 左：石門國小、石門水庫、活魚 · 右：中和高中、北極星校徽、天文台、游泳池、四十張山</p>
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-5';
+const APP_VERSION='2026.12.21-6';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
@@ -266,6 +281,15 @@ prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);document.getElementById('a
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
 const rs=new ResizeObserver(()=>deck.scrollLeft=cur*deck.clientWidth);rs.observe(deck);
 show(0);
+const fsBtn=document.getElementById('zf');
+const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+if(!fsOK)fsBtn.hidden=true;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const toggleFs=()=>{if(!fsOK)return;try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=document.documentElement;const p=(r.requestFullscreen||r.webkitRequestFullscreen).call(r);p&&p.catch&&p.catch(()=>{})}}catch(e){}};
+const onFs=()=>{const on=!!fsEl();document.body.classList.toggle('fs',on);fsBtn.setAttribute('aria-pressed',on);fsBtn.setAttribute('aria-label',on?'離開全螢幕':'全螢幕簡報');setTimeout(()=>deck.scrollLeft=cur*deck.clientWidth,60)};
+document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+fsBtn.addEventListener('click',toggleFs);
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.closest&&e.target.closest('input,textarea')))toggleFs()});
 
 document.querySelectorAll('a.tool').forEach(a=>{a.addEventListener('mouseenter',()=>hover=+a.dataset.n);a.addEventListener('mouseleave',()=>hover=null);a.addEventListener('focus',()=>hover=+a.dataset.n);a.addEventListener('blur',()=>hover=null)});
 document.querySelectorAll('ol.q li').forEach(li=>{li.addEventListener('mouseenter',()=>hover='q'+li.dataset.q);li.addEventListener('mouseleave',()=>hover=null)});
@@ -338,12 +362,11 @@ else{
    cap.textContent=capText};
   const fail=()=>{fallback();cap.textContent='Blender 模型沒有載入，先顯示簡化版場景。'};
   (async()=>{try{
-   const r=await fetch('scene-glb.txt');if(!r.ok)throw 0;
+   const r=await fetch('scene.glb');if(!r.ok)throw 0;
    const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
-   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;cap.textContent=total?`正在載入 Blender 模型 ${Math.round(got/total*100)}%`:`正在載入 Blender 模型 ${Math.round(got/1024)} KB`}
-   const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer()).trim(),bin=atob(txt),buf=new Uint8Array(bin.length);
-   for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-   new T3.GLTFLoader().parse(buf.buffer,'',onGl,fail)}catch(e){fail()}})()
+   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;cap.textContent=total?`正在載入 Blender 模型 ${Math.min(99,Math.round(got/total*100))}%`:`正在載入 Blender 模型 ${Math.round(got/1024)} KB`}
+   const buf=await new Blob(parts).arrayBuffer();
+   new T3.GLTFLoader().parse(buf,'',onGl,fail)}catch(e){fail()}})()
  }else{fallback()}
  const V=(x,y,z)=>new T3.Vector3(x,y,z);
  const shots=[
@@ -376,9 +399,10 @@ else{
   const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);
   const h=ray.intersectObjects([...blocks,...orbs],false)[0];if(!h)return;
   const bi=blocks.indexOf(h.object);
-  if(bi>=0){const x=T[bi];go(x.g===1?3:4);hover=x.n;document.querySelectorAll('a.tool').forEach(a=>a.classList.toggle('hot',+a.dataset.n===x.n));setTimeout(()=>{const el=document.querySelector(`a.tool[data-n="${x.n}"]`);el&&el.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},reduce?0:450)}
+  if(bi>=0){const x=T[bi];window.open(B+x.s+'/','_blank','noopener');hover=x.n;document.querySelectorAll('a.tool').forEach(a=>a.classList.toggle('hot',+a.dataset.n===x.n))}
   else{const qi=orbs.indexOf(h.object);go(2);hover='q'+qi;document.querySelectorAll('ol.q li').forEach((li,j)=>li.classList.toggle('hot',j===qi))}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||P.size)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects([...blocks,...orbs],false)[0];cv.style.cursor=h?'pointer':''});
  cv.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaMode===1?e.deltaY*16:e.deltaY;setZoom(zoom*Math.exp(d*(e.ctrlKey?.01:.0015)))},{passive:false});
  const reset=()=>{zoom=1;lift=0};
  cv.addEventListener('dblclick',reset);
