@@ -241,7 +241,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-8';
+const APP_VERSION='2026.12.21-9';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
@@ -368,11 +368,13 @@ else{
   world.add(o);return o});
 
  const cap=document.getElementById('cap'),capText=cap.textContent;
- const boxUV=g=>{g=g.index?g.toNonIndexed():g.clone();const P=g.attributes.position,Nn=g.attributes.normal,uv=new Float32Array(P.count*2);
-  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),nx=Nn.getX(i),ny=Nn.getY(i),nz=Nn.getZ(i),ax=Math.abs(nx),ay=Math.abs(ny),az=Math.abs(nz);let u,v;
+ const boxUV=g=>{const P=g.attributes.position,Nn=g.attributes.normal,I=g.index,n=I?I.count:P.count;
+  // 模型的頂點資料是交錯排列（interleaved），three r128 的 toNonIndexed 會讀錯，所以這裡用 getX 逐點展開
+  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);
+  for(let k=0;k<n;k++){const i=I?I.getX(k):k,x=P.getX(i),y=P.getY(i),z=P.getZ(i),nx=Nn.getX(i),ny=Nn.getY(i),nz=Nn.getZ(i),ax=Math.abs(nx),ay=Math.abs(ny),az=Math.abs(nz);let u,v;
    if(ax>=ay&&ax>=az){u=nx>0?-z:z;v=y}else if(ay>=az){u=x;v=ny>0?-z:z}else{u=nz>0?x:-x;v=y}
-   uv[i*2]=u+.5;uv[i*2+1]=v+.5}
-  g.setAttribute('uv',new T3.BufferAttribute(uv,2));return g};
+   pos[k*3]=x;pos[k*3+1]=y;pos[k*3+2]=z;nor[k*3]=nx;nor[k*3+1]=ny;nor[k*3+2]=nz;uv[k*2]=u+.5;uv[k*2+1]=v+.5}
+  const out=new T3.BufferGeometry();out.setAttribute('position',new T3.BufferAttribute(pos,3));out.setAttribute('normal',new T3.BufferAttribute(nor,3));out.setAttribute('uv',new T3.BufferAttribute(uv,2));return out};
  if(T3.GLTFLoader){
   cap.textContent='正在載入 Blender 模型…';
   const onGl=gl=>{
