@@ -2,16 +2,42 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>石門國小 × 中和高中 AI 行政減量交流</title>
 <meta name="claude:search" content="一份 3D 互動簡報：左邊是可左右滑動的投影片，右邊是用 Blender 建模、three.js 即時渲染的 3D 場景，兩座塔之間有發光的橋，周圍環繞著工具方塊和問題光球；一側有水庫大壩、跳躍的魚，另一側有星形校徽、天文台、游泳池和小山。內容是兩所學校之間 AI 行政減量的交流，包含想請教的問題與可分享的教育小工具清單。可用方向鍵切換，拖曳轉動 3D 場景，滾輪或雙指縮放。">
+<meta name="description" content="石門國小阿凱老師與中和高中詩穎老師的 AI 行政減量交流 3D 互動簡報：交流時想一起聊的四件事，加上 12 個可以直接取用的行政減量小工具。">
+<meta name="author" content="阿凱老師（桃園市石門國小）">
+<meta name="theme-color" content="#062a2c">
+<link rel="canonical" href="https://cagoooo.github.io/Akai/chshs-exchange-2026/">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="阿凱老師教育工具集">
+<meta property="og:title" content="石門國小 × 中和高中 AI 行政減量交流｜3D 互動簡報">
+<meta property="og:description" content="把重複的行政流水線交給 AI 和小工具：交流時想一起聊的四件事，加上 12 個行政減量小工具。可以縮放、轉動的 3D 場景。">
+<meta property="og:url" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/">
+<meta property="og:image" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/og-image.png">
+<meta property="og:image:secure_url" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="石門國小與中和高中兩座塔，中間有金色拱橋，旁邊是石門水庫和活魚攤">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="石門國小 × 中和高中 AI 行政減量交流｜3D 互動簡報">
+<meta name="twitter:description" content="交流時想一起聊的四件事，加上 12 個行政減量小工具。">
+<meta name="twitter:image" content="https://cagoooo.github.io/Akai/chshs-exchange-2026/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#062a2c;--panel:#0a3a3c;--ink:#f4f1ea;--soft:#b9d3cf;--teal:#27c2b3;--coral:#ff7a59;--sun:#ffd166;--line:#1d5a5a}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{height:100dvh}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 a{color:inherit}
 #stage{position:relative;grid-column:2;grid-row:1;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#0e4a4b,#041c1e)}
@@ -57,7 +83,18 @@ a.tool i{font-style:normal;font-size:13px;color:var(--teal)}
 .big em{font-style:normal;color:var(--sun)}
 .go{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:999px;background:var(--teal);color:#032224;font-weight:700;text-decoration:none}
 .go:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-nav{display:flex;align-items:center;gap:10px;padding:10px max(16px,4vw);border-top:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:10px;padding:10px max(16px,4vw,env(safe-area-inset-left));border-top:1px solid var(--line)}
+#foot{padding:8px max(16px,4vw,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+#foot p{margin:0;max-width:none}
+#foot a{color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
+#foot a:hover,#foot a:focus-visible{color:var(--ink);border-bottom-color:var(--sun);outline:none}
+#foot .links{display:flex;flex-wrap:wrap;gap:2px 12px}
+#upd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:none;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:14px;background:#0f4547;border:1px solid var(--sun);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:15px;width:max-content;max-width:calc(100vw - 32px)}
+#upd.on{display:flex}
+#upd button{min-height:44px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer}
+#upd .go2{background:var(--sun);color:#062a2c}
+#upd .later{background:transparent;color:var(--soft);padding:0 8px}
+#upd button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0f4547;color:var(--ink);font-size:20px;cursor:pointer}
 nav button:focus-visible{outline:3px solid var(--sun)}
 nav button:disabled{opacity:.35;cursor:default}
@@ -65,11 +102,33 @@ nav button:disabled{opacity:.35;cursor:default}
 #dots button{width:12px;height:12px;padding:0;border:0;border-radius:6px;background:var(--line);transition:width .2s,background .2s}
 #dots button.on{width:28px;background:var(--sun)}
 #num{font-size:14px;color:var(--soft);min-width:3em;text-align:right}
-@media(max-width:760px){
- body{grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr)}
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:40% minmax(0,1fr)}
  #stage{grid-column:1;grid-row:1}
  #side{grid-column:1;grid-row:2;border-right:0;border-top:1px solid var(--line)}
  #cap{display:none}
+ #zc{flex-direction:row;top:10px;right:10px}
+}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+ body{grid-template-rows:44% minmax(0,1fr)}
+ .slide{padding:28px 6vw}
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ body{font-size:16px}
+ .slide{padding:20px 16px}
+ h1{font-size:30px}h2{font-size:24px;margin-bottom:14px}
+ .big{font-size:20px}
+ .who{margin:16px 0}
+ nav{gap:6px}
+ #dots button{width:10px;height:10px}#dots button.on{width:22px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .slide{padding:16px max(16px,3vw)}
+ h1{font-size:30px}h2{font-size:24px;margin-bottom:10px}
+ .who{margin:12px 0}
+ #foot .links{display:none}
+ #zc{flex-direction:row}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#deck{scroll-behavior:auto}}
 </style>
@@ -129,12 +188,38 @@ nav button:disabled{opacity:.35;cursor:default}
   <span id="num">1 / 6</span>
   <button id="next" aria-label="下一頁">›</button>
  </nav>
+ <footer id="foot">
+  <p>© 2026 <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener">阿凱老師教育工具集</a> · <a href="https://www.smes.tyc.edu.tw/" target="_blank" rel="noopener">桃園市石門國小</a> 教育科技創新專區. All rights reserved.</p>
+  <p class="links"><a href="https://www.threads.com/@18888kkkkkk" target="_blank" rel="noopener" aria-label="阿凱老師 Threads（另開新視窗）">阿凱老師 Threads</a><a href="https://github.com/cagoooo/Akai" target="_blank" rel="noopener" aria-label="GitHub 原始碼（另開新視窗）">GitHub 原始碼</a><span>版本 <span id="ver"></span></span></p>
+ </footer>
 </section>
+<div id="upd" role="status" aria-live="polite"><span>簡報有新版本了</span><button class="go2" id="updGo">重新整理</button><button class="later" id="updLater">稍後</button></div>
 <section id="stage">
  <canvas id="c" aria-label="3D 場景：石門國小與中和高中兩座塔，中間有一座發光的橋"></canvas>
  <div id="zc"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="縮小">−</button><button id="zr" aria-label="重設視角">重設</button></div>
  <p id="cap">滾輪或雙指縮放 · 拖曳轉動與上下傾斜 · 雙擊重設 · 左：石門國小、石門水庫、活魚 · 右：中和高中、北極星校徽、天文台、游泳池、四十張山</p>
 </section>
+<script>
+{
+const APP_VERSION='2026.12.21-2';
+document.getElementById('ver').textContent=APP_VERSION;
+const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
+let waiting=null,wantReload=false;
+const offer=w=>{waiting=w;box.classList.add('on')};
+goBtn.addEventListener('click',()=>{wantReload=true;if(waiting)waiting.postMessage({type:'SKIP_WAITING'});else location.reload()});
+later.addEventListener('click',()=>box.classList.remove('on'));
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wantReload){wantReload=false;location.reload()}});
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
+  if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+  const check=()=>reg.update().catch(()=>{});
+  setInterval(check,5*60*1000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+ }).catch(()=>{});
+}
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
