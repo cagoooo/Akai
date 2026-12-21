@@ -1,7 +1,7 @@
 // 中和高中交流簡報的 Service Worker（只管 /Akai/chshs-exchange-2026/ 這個資料夾）。
 // 每次改這個資料夾的檔案，請同時把 VERSION 和 index.html 裡的 APP_VERSION 改成新的版本號，
 // 已開過頁面的人才會看到「簡報有新版本了」的提示。
-const VERSION = '2026.12.21-2';
+const VERSION = '2026.12.21-3';
 const PREFIX = 'chshs-deck-';
 const CACHE = PREFIX + VERSION;
 const CORE = ['./', './index.html', './scene-glb.txt', './favicon-32x32.png', './icon-192.png'];
