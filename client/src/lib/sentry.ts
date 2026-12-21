@@ -157,16 +157,22 @@ export function isRecoverableClientNoise(event: SentryEvent): boolean {
  *   「Error processing response text:」＋AbortError（Firestore 即時連線正常關閉時中止請求）
  * 這兩句不在站方程式、Firebase SDK 與正式站 210 個 JS 檔裡；captureConsole 包住整頁 console 所以被抓到
  * （2026-12-21 JAVASCRIPT-REACT-4G：Windows Chrome 159，部落格文章頁，1 次；同一台也讓 1G 多了幾筆）。
- * 只認「完全相同的開頭字串＋中止／逾時類錯誤」；同樣開頭但是其他錯誤照常回報。
+ * 同一句也會配上純斷線的 TypeError: Failed to fetch（2026-12-21 JAVASCRIPT-REACT-4H：另一台 Windows Chrome 158，
+ * Service Worker 剛換版的同一秒，Firestore 即時連線被切斷）。
+ * 只認「完全相同的開頭字串＋中止／逾時／斷線類錯誤」；同樣開頭但是其他錯誤照常回報。
  */
 const THIRD_PARTY_FETCH_WRAPPER_PREFIXES = new Set(['Fetch request failed:', 'Error processing response text:']);
+const THIRD_PARTY_FETCH_NETWORK_FAILURE = /^(?:Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.)(?: \([^()]*\))?$/;
 
 export function isThirdPartyFetchWrapperLog(event: SentryEvent): boolean {
   if (event.logger !== 'console') return false;
   const args = (event.extra as { arguments?: unknown[] } | undefined)?.arguments;
   if (!Array.isArray(args) || typeof args[0] !== 'string' || !THIRD_PARTY_FETCH_WRAPPER_PREFIXES.has(args[0])) return false;
   const values = event.exception?.values ?? [];
-  return values.length > 0 && values.every((value) => value.type === 'TimeoutError' || value.type === 'AbortError');
+  return values.length > 0 && values.every((value) =>
+    value.type === 'TimeoutError'
+    || value.type === 'AbortError'
+    || (value.type === 'TypeError' && THIRD_PARTY_FETCH_NETWORK_FAILURE.test(value.value ?? '')));
 }
 
 /**
