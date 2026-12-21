@@ -152,7 +152,7 @@ nav button:disabled{opacity:.35;cursor:default}
    <p class="big">石門國小的 <em>#117 線上調代課系統</em>，就是改良自詩穎老師公開分享的模板。</p>
    <p>阿凱老師再依國小情境重做：點課表智慧媒合、一鍵同意、A5 三聯單一鍵列印、鐘點費自動結算。</p>
    <p>系統的 AI 開發提示詞也公開在文章裡，其他學校可以照步驟建出自己的版本。</p>
-   <a class="go" href="https://cagoooo.github.io/Akai/blog/substitute-117-online-class-swap/">看 #117 的介紹文章</a>
+   <a class="go" href="https://cagoooo.github.io/Akai/blog/substitute-117-online-class-swap/" target="_blank" rel="noopener">看 #117 的介紹文章</a>
   </article>
   <article class="slide">
    <p class="k">交流時想一起聊的四件事</p>
@@ -179,7 +179,7 @@ nav button:disabled{opacity:.35;cursor:default}
    <h2>謝謝詩穎老師的分享</h2>
    <p class="big">一校做好的模板，<em>另一校改良，再傳給下一校</em>。</p>
    <p>這次交流聊到的工具，都整理在阿凱老師教育工具集，原始碼公開、歡迎取用改良。</p>
-   <a class="go" href="https://cagoooo.github.io/Akai/">打開阿凱老師教育工具集</a>
+   <a class="go" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener">打開阿凱老師教育工具集</a>
   </article>
  </div>
  <nav>
@@ -201,7 +201,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-2';
+const APP_VERSION='2026.12.21-3';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
@@ -247,7 +247,7 @@ const T=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<li data-q="${i}"><b>${esc(q.b)}</b>${esc(q.t)}${q.s?`<small>${esc(q.s)}</small>`:''}</li>`).join('');
-const card=x=>`<a class="tool" data-n="${x.n}" href="${B+x.s}/"><b><em>#${x.n}</em>${esc(x.t)}</b><span>${esc(x.d)}</span>${x.w?`<i>${x.w}</i>`:''}</a>`;
+const card=x=>`<a class="tool" data-n="${x.n}" href="${B+x.s}/" target="_blank" rel="noopener"><b><em>#${x.n}</em>${esc(x.t)}</b><span>${esc(x.d)}</span>${x.w?`<i>${x.w}</i>`:''}</a>`;
 document.getElementById('t1').innerHTML=T.filter(x=>x.g===1).map(card).join('');
 document.getElementById('t2').innerHTML=T.filter(x=>x.g===2).map(card).join('');
 
