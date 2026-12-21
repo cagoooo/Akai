@@ -104,12 +104,35 @@ nav{display:flex;align-items:center;gap:10px;padding:10px max(16px,4vw,env(safe-
 #foot a{color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
 #foot a:hover,#foot a:focus-visible{color:var(--ink);border-bottom-color:var(--sun);outline:none}
 #foot .links{display:flex;flex-wrap:wrap;gap:2px 12px}
-#upd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:none;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:14px;background:#0f4547;border:1px solid var(--sun);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:15px;width:max-content;max-width:calc(100vw - 32px)}
-#upd.on{display:flex}
-#upd button{min-height:44px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer}
+#upd{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:18px;background:rgba(10,58,60,.96);border:1px solid rgba(255,209,102,.55);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:15px;width:max-content;max-width:calc(100vw - 32px);overflow:hidden;
+ opacity:0;pointer-events:none;transform:translate(-50%,24px) scale(.96);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.25,1.2)}
+#upd.on{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#upd .ic{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,209,102,.16);color:var(--sun)}
+#upd .ic svg{width:20px;height:20px}
+#upd.on .ic svg{animation:spark 2.4s ease-in-out infinite}
+#upd .tx b{display:block;font-size:15px;color:var(--ink)}
+#upd .tx small{display:block;font-size:13px;color:var(--soft)}
+#upd button{min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .2s}
+#upd button:active{transform:scale(.96)}
 #upd .go2{background:var(--sun);color:#062a2c}
-#upd .later{background:transparent;color:var(--soft);padding:0 8px}
+#upd .later{background:transparent;color:var(--soft);padding:0 10px}
 #upd button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#upd .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,209,102,.18);opacity:0;transition:opacity .2s}
+#upd .bar i{position:absolute;top:0;bottom:0;width:40%;background:var(--sun);border-radius:3px;animation:slide 1.1s ease-in-out infinite}
+#upd.busy .bar{opacity:1}
+#upd.busy .later{display:none}
+#upd.busy .go2{pointer-events:none}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(6,42,44,.25);border-top-color:#062a2c;animation:rot .8s linear infinite;display:none}
+#upd.busy .spin{display:inline-block}
+#veil{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(6,42,44,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s ease}
+#veil.on{opacity:1;pointer-events:auto}
+#veil div{display:grid;justify-items:center;gap:14px;text-align:center}
+#veil .ring{width:56px;height:56px;border-radius:50%;border:4px solid rgba(255,209,102,.2);border-top-color:var(--sun);animation:rot .9s linear infinite}
+#veil b{font-size:20px}#veil small{color:var(--soft);font-size:14px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes slide{0%{left:-40%}100%{left:100%}}
+@keyframes spark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#upd,#veil{transition:none}#upd .bar i,.spin,#veil .ring,#upd.on .ic svg{animation:none}}
 nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0f4547;color:var(--ink);font-size:20px;cursor:pointer}
 nav button:focus-visible{outline:3px solid var(--sun)}
 nav button:disabled{opacity:.35;cursor:default}
@@ -209,7 +232,8 @@ nav button:disabled{opacity:.35;cursor:default}
   <p class="links"><a href="https://www.threads.com/@18888kkkkkk" target="_blank" rel="noopener" aria-label="阿凱老師 Threads（另開新視窗）">阿凱老師 Threads</a><a href="https://github.com/cagoooo/Akai" target="_blank" rel="noopener" aria-label="GitHub 原始碼（另開新視窗）">GitHub 原始碼</a><span>版本 <span id="ver"></span></span></p>
  </footer>
 </section>
-<div id="upd" role="status" aria-live="polite"><span>簡報有新版本了</span><button class="go2" id="updGo">重新整理</button><button class="later" id="updLater">稍後</button></div>
+<div id="upd" role="status" aria-live="polite"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="tx"><b id="updT">簡報有新版本了</b><small id="updS">更新只要幾秒，目前的頁數會保留</small></span><button class="go2" id="updGo"><span class="spin" aria-hidden="true"></span><span id="updL">立即更新</span></button><button class="later" id="updLater">稍後</button><span class="bar" aria-hidden="true"><i></i></span></div>
+<div id="veil" aria-hidden="true"><div><span class="ring"></span><b>正在載入新版簡報</b><small>馬上就好</small></div></div>
 <section id="stage">
  <canvas id="c" aria-label="3D 場景：石門國小與中和高中兩座塔，中間有一座發光的橋"></canvas>
  <div id="zc"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="縮小">−</button><button id="zr" aria-label="重設視角">重設</button><button id="zf" aria-label="全螢幕簡報" aria-pressed="false" title="全螢幕（F）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -217,15 +241,20 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-6';
+const APP_VERSION='2026.12.21-7';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;
-const offer=w=>{waiting=w;box.classList.add('on')};
-goBtn.addEventListener('click',()=>{wantReload=true;if(waiting)waiting.postMessage({type:'SKIP_WAITING'});else location.reload()});
+const offer=w=>{waiting=w;requestAnimationFrame(()=>box.classList.add('on'))};
+const veil=document.getElementById('veil');
+const reloadNow=()=>{veil.classList.add('on');veil.setAttribute('aria-hidden','false');setTimeout(()=>location.reload(),reduceM?0:450)};
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+goBtn.addEventListener('click',()=>{if(box.classList.contains('busy'))return;box.classList.add('busy');document.getElementById('updL').textContent='更新中…';document.getElementById('updT').textContent='正在更新簡報';document.getElementById('updS').textContent='下載新版中，請稍候';
+ try{sessionStorage.setItem('deckSlide',String(Math.round(document.getElementById('deck').scrollLeft/Math.max(1,document.getElementById('deck').clientWidth))))}catch(e){}
+ wantReload=true;if(waiting){waiting.postMessage({type:'SKIP_WAITING'});setTimeout(()=>{if(wantReload){wantReload=false;reloadNow()}},4000)}else reloadNow()});
 later.addEventListener('click',()=>box.classList.remove('on'));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wantReload){wantReload=false;location.reload()}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wantReload){wantReload=false;reloadNow()}});
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
   if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
@@ -281,6 +310,7 @@ prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);document.getElementById('a
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
 const rs=new ResizeObserver(()=>deck.scrollLeft=cur*deck.clientWidth);rs.observe(deck);
 show(0);
+try{const k=sessionStorage.getItem('deckSlide');if(k!==null){sessionStorage.removeItem('deckSlide');const i=Math.max(0,Math.min(N-1,+k||0));requestAnimationFrame(()=>{deck.scrollLeft=i*deck.clientWidth;show(i)})}}catch(e){}
 const fsBtn=document.getElementById('zf');
 const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 if(!fsOK)fsBtn.hidden=true;
