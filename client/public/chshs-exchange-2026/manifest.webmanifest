@@ -1,0 +1,14 @@
+{
+  "name": "石門國小 × 中和高中 AI 行政減量交流",
+  "short_name": "交流簡報",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#062a2c",
+  "theme_color": "#062a2c",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
