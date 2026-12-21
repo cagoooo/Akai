@@ -152,6 +152,24 @@ export function isRecoverableClientNoise(event: SentryEvent): boolean {
 }
 
 /**
+ * 訪客瀏覽器上另有程式（擴充功能等）把 window.fetch 包了一層，請求被中止或逾時時自己 console.error：
+ *   「Fetch request failed:」＋TimeoutError（站方地理定位 fetch 的 3 秒逾時，站方已 try 接住）
+ *   「Error processing response text:」＋AbortError（Firestore 即時連線正常關閉時中止請求）
+ * 這兩句不在站方程式、Firebase SDK 與正式站 210 個 JS 檔裡；captureConsole 包住整頁 console 所以被抓到
+ * （2026-12-21 JAVASCRIPT-REACT-4G：Windows Chrome 159，部落格文章頁，1 次；同一台也讓 1G 多了幾筆）。
+ * 只認「完全相同的開頭字串＋中止／逾時類錯誤」；同樣開頭但是其他錯誤照常回報。
+ */
+const THIRD_PARTY_FETCH_WRAPPER_PREFIXES = new Set(['Fetch request failed:', 'Error processing response text:']);
+
+export function isThirdPartyFetchWrapperLog(event: SentryEvent): boolean {
+  if (event.logger !== 'console') return false;
+  const args = (event.extra as { arguments?: unknown[] } | undefined)?.arguments;
+  if (!Array.isArray(args) || typeof args[0] !== 'string' || !THIRD_PARTY_FETCH_WRAPPER_PREFIXES.has(args[0])) return false;
+  const values = event.exception?.values ?? [];
+  return values.length > 0 && values.every((value) => value.type === 'TimeoutError' || value.type === 'AbortError');
+}
+
+/**
  * 自動化瀏覽器（Playwright 截圖、Lighthouse 量測等）會被 reCAPTCHA 判為機器人：
  * App Check 回 403 並鎖 24 小時，接著出現 throttled 與「App Check 尚未通過」改用本機計數。
  * 這是 App Check 正常擋下機器人，只在自動化瀏覽器上略過；真人瀏覽器的 403 代表設定出錯，照常回報。
@@ -640,6 +658,7 @@ export function initSentry() {
           // 移除可能含 PII 的欄位
           if (event.request?.cookies) delete event.request.cookies;
           if (isRecoverableClientNoise(event)) return null;
+          if (isThirdPartyFetchWrapperLog(event)) return null;
           if (isInAppBrowserInjectedError(event)) return null;
           if (isInjectedUserScriptError(hint.originalException)) return null;
           if (isRecaptchaScriptTimeout(hint.originalException)) return null;

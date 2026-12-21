@@ -19,6 +19,7 @@ import {
   isRecaptchaScriptTimeout,
   isInjectedUserScriptError,
   isRecoverableClientNoise,
+  isThirdPartyFetchWrapperLog,
   isUnhandledNetworkRejection,
 } from '../sentry';
 
@@ -616,6 +617,24 @@ describe('錯誤物件被凍結的沙箱瀏覽器（爬蟲）不送進 Sentry', 
 
   it('Firestore 的 iOS 12.2 提醒：2026-11-11 JAVASCRIPT-REACT-23', () => {
     expect(isRecoverableClientNoise(consoleEvent('[2026-11-11T06:50:46.510Z]  @firebase/firestore: Firestore (12.8.0): Firestore persistence suffers from a bug in iOS 12.2 Safari that may cause your app to stop working. See https://stackoverflow.com/q/56496296/110915 for details and a potential workaround.'))).toBe(true);
+  });
+
+  it('訪客瀏覽器另有程式包住 fetch 印的中止／逾時：2026-12-21 JAVASCRIPT-REACT-4G', () => {
+    const wrapped = (prefix: string, type: string, value: string) => ({
+      logger: 'console',
+      level: 'error' as const,
+      extra: { arguments: [prefix, { message: value, name: type }] },
+      exception: { values: [{ type, value }] },
+    });
+    expect(isThirdPartyFetchWrapperLog(wrapped('Fetch request failed:', 'TimeoutError', 'signal timed out'))).toBe(true);
+    expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'AbortError', 'signal is aborted without reason'))).toBe(true);
+    // 同樣開頭但是真的錯誤照常回報
+    expect(isThirdPartyFetchWrapperLog(wrapped('Fetch request failed:', 'TypeError', "Cannot read properties of undefined (reading 'json')"))).toBe(false);
+    // 站方自己的逾時（沒有這兩句開頭）照常走其他規則
+    expect(isThirdPartyFetchWrapperLog(wrapped('[trackPageVisit] 地理定位失敗:', 'TimeoutError', 'signal timed out'))).toBe(false);
+    // 不是 console 來的（例如未處理 Promise）不算
+    expect(isThirdPartyFetchWrapperLog({ ...wrapped('Fetch request failed:', 'TimeoutError', 'signal timed out'), logger: undefined })).toBe(false);
+    expect(isThirdPartyFetchWrapperLog(exceptionEvent('TimeoutError', 'signal timed out'))).toBe(false);
   });
 
   it('MetaMask 擴充功能的警告：2026-11-26 JAVASCRIPT-REACT-3J', () => {
