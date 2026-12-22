@@ -19,6 +19,7 @@ import {
 } from 'firebase/auth';
 import { isBrowserStorageAvailable } from './browserStorage';
 import { getFirestoreCacheMode } from './firestoreCacheLease';
+import { isInAppBrowser } from './browserDetection';
 
 // 從環境變數讀取 Firebase 設定
 const firebaseConfig = {
@@ -77,8 +78,10 @@ if (hasValidConfig) {
     // （2026-11-30 JAVASCRIPT-REACT-3M～3P，iPhone Safari）。
     // 新版分頁先用 Web Locks 協調：只有持鎖分頁啟用 IndexedDB，其餘分頁直接使用記憶體。
     // 不支援 Web Locks 時維持原有 Firebase 單分頁行為，避免清除或接管既有離線資料。
+    // 臉書、LINE 等 App 內建瀏覽器的 IndexedDB 常中途出錯，待送出的寫入紀錄一不見，整個 Firestore 就鎖死
+    // （2026-12-22 JAVASCRIPT-REACT-4V：iPhone 臉書，b7de batchId 1 → b815）；停留時間短，用不到離線快取
     db = initializeFirestore(app, {
-      localCache: storageAvailable && getFirestoreCacheMode() === 'persistent'
+      localCache: storageAvailable && !isInAppBrowser() && getFirestoreCacheMode() === 'persistent'
         ? persistentLocalCache({ tabManager: persistentSingleTabManager({ forceOwnership: false }) })
         : memoryLocalCache(),
     });

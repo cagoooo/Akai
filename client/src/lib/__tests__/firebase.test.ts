@@ -75,6 +75,20 @@ describe('Firebase Firestore 快取初始化（防範多分頁 removeAndCleanupT
     );
   });
 
+  it('App 內建瀏覽器（臉書）：Firestore 改用記憶體快取，登入仍照常保存', async () => {
+    mocks.isBrowserStorageAvailable.mockReturnValue(true);
+    const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 26_6 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 [FBAN/FBIOS;FBAV/591.0.0]',
+    );
+
+    await import('../firebase');
+    ua.mockRestore();
+
+    expect(mocks.persistentLocalCache).not.toHaveBeenCalled();
+    expect(mocks.initializeFirestore).toHaveBeenCalledWith({ name: '[DEFAULT]' }, { localCache: { kind: 'memory' } });
+    expect(mocks.initializeAuth).not.toHaveBeenCalledWith({ name: '[DEFAULT]' }, { persistence: mocks.inMemoryPersistence });
+  });
+
   it('本機儲存被瀏覽器擋掉時：維持改用純記憶體快取與記憶體登入', async () => {
     mocks.isBrowserStorageAvailable.mockReturnValue(false);
 
