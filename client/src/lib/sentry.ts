@@ -557,6 +557,19 @@ const UNHANDLED_REJECTION_MECHANISM = 'auto.browser.global_handlers.onunhandledr
  * 斷線時就變成未處理的 Promise 錯誤。真正載入分塊時若也失敗，由 chunkRecovery 自動重新整理接手，
  * 這筆預先下載的失敗對使用者沒有影響（JAVASCRIPT-REACT-2G）。
  */
+/**
+ * 訪客用的是「把 Chrome 包在 Windows 軟體裡」的 CefSharp（常見於信件連結的安全掃描機器人）：
+ * 軟體的 .NET 物件已經被收掉，它塞進網頁的程式還在呼叫，CefSharp 就用一句純文字拒絕 Promise，沒有堆疊
+ * （2026-12-22 Sentry 7911993489／7911993490：Id:3, MethodName:update, ParamCount:4）。
+ * 站方沒有這種橋接物件，修不到。訊息格式固定，要求整句完全符合，其他錯誤照常回報。
+ */
+export function isCefSharpBridgeRejection(reason: unknown): boolean {
+  const message = typeof reason === 'string' ? reason : (reason as { message?: unknown } | null | undefined)?.message;
+  return typeof message === 'string' && CEFSHARP_BRIDGE_MESSAGE.test(message);
+}
+
+const CEFSHARP_BRIDGE_MESSAGE = /^Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+$/;
+
 export function isUnhandledNetworkRejection(event: SentryEvent, originalException: unknown): boolean {
   const mechanism = event.exception?.values?.[0]?.mechanism?.type;
   return mechanism === UNHANDLED_REJECTION_MECHANISM && isAbortedRequestError(originalException);
@@ -668,6 +681,7 @@ export function initSentry() {
           if (isInAppBrowserInjectedError(event)) return null;
           if (isInjectedUserScriptError(hint.originalException)) return null;
           if (isRecaptchaScriptTimeout(hint.originalException)) return null;
+          if (isCefSharpBridgeRejection(hint.originalException)) return null;
           if (isFrozenErrorSandbox(event)) return null;
           if (isAppCheckShortRetry(event)) return null;
           if (automated && isAppCheckRejection(event)) return null;

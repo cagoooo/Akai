@@ -8,7 +8,7 @@ import "./styles/loading-progress.css";
 import "./styles/sticky-search.css";
 import "./styles/blog-article.css";
 import { registerServiceWorker } from "./serviceWorkerRegistration"; // Added import
-import { initSentry, captureException, isAbortedRequestError, isEmptyRejectionReason, isInjectedUserScriptError, isRecaptchaScriptTimeout } from "./lib/sentry";
+import { initSentry, captureException, isAbortedRequestError, isCefSharpBridgeRejection, isEmptyRejectionReason, isInjectedUserScriptError, isRecaptchaScriptTimeout } from "./lib/sentry";
 import { shouldReportErrorToFirestore } from './lib/errorReporting';
 import { isChunkLoadError } from './lib/chunkRecovery';
 
@@ -44,6 +44,11 @@ window.addEventListener('unhandledrejection', async (event) => {
     // 沒帶任何原因的拒絕（undefined／null）：無從追查，和 Sentry 內建攔截一樣忽略；不送 Sentry、不寫 errorLogs（JAVASCRIPT-REACT-2Y）
     if (isEmptyRejectionReason(event.reason)) {
         console.info('[unhandledrejection] 沒有附帶原因的 Promise 拒絕，已略過');
+        return;
+    }
+    // 包著 Chrome 的 Windows 軟體（CefSharp，多半是信件連結掃描機器人）自己的橋接出錯：站方修不到，不送 Sentry、不寫 errorLogs
+    if (isCefSharpBridgeRejection(event.reason)) {
+        console.info('[cefsharp] 外部軟體的橋接物件已消失，已略過:', event.reason?.message ?? event.reason);
         return;
     }
     console.error('Unhandled promise rejection:', event.reason);

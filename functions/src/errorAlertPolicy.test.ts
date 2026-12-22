@@ -19,6 +19,7 @@ describe("isKnownNoise", () => {
         "Database deleted by request of the user",
         "Object store cannot be found in the database",
         "reCAPTCHA Timeout (b)",
+        "Object Not Found Matching Id:3, MethodName:update, ParamCount:4",
         "Attempt to delete range from database without an in-progress transaction",
         'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"Attempt to delete range from database without an in-progress transaction"}',
         "UnknownError: Internal error opening backing store for indexedDB.open.",

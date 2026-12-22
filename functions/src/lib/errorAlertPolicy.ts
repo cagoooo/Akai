@@ -61,6 +61,8 @@ const NOISE_MESSAGE_PATTERNS: readonly RegExp[] = [
     /Attempt to (?:get (?:a record|records)|delete range) from database without an in-progress transaction/i,
     // Google reCAPTCHA 腳本自己連不上伺服器逾時（2026-12-02 JAVASCRIPT-REACT-3S），站方修不到
     /^reCAPTCHA Timeout(?: \([^()]*\))?$/,
+    // 包著 Chrome 的 Windows 軟體（CefSharp）自己的橋接出錯（2026-12-22 Sentry 7911993490），站方修不到
+    /^Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+$/,
 ];
 
 /** 堆疊或網址出現這些來源＝來自瀏覽器擴充套件，不是站方程式碼 */

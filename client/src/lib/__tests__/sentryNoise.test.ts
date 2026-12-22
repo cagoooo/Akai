@@ -15,6 +15,7 @@ import {
   isInAppBrowserInjectedError,
   isEarlyInAppBrowserInjectedError,
   isBrowserStorageLost,
+  isCefSharpBridgeRejection,
   isEmptyRejectionReason,
   isRecaptchaScriptTimeout,
   isInjectedUserScriptError,
@@ -446,6 +447,22 @@ describe('Google reCAPTCHA 腳本連線逾時（JAVASCRIPT-REACT-3S）', () => {
     expect(isRecaptchaScriptTimeout(withStack('reCAPTCHA error', RECAPTCHA))).toBe(false);
     expect(isRecaptchaScriptTimeout('reCAPTCHA Timeout (b)')).toBe(false);
     expect(isRecaptchaScriptTimeout(null)).toBe(false);
+  });
+});
+
+describe('CefSharp 外部軟體的橋接出錯（2026-12-22 Sentry 7911993489／7911993490）', () => {
+  const message = 'Object Not Found Matching Id:3, MethodName:update, ParamCount:4';
+
+  it('純文字或 Error 物件都略過，編號與方法名不同也算', () => {
+    expect(isCefSharpBridgeRejection(message)).toBe(true);
+    expect(isCefSharpBridgeRejection(new Error(message))).toBe(true);
+    expect(isCefSharpBridgeRejection('Object Not Found Matching Id:12, MethodName:simulateEvent, ParamCount:1')).toBe(true);
+  });
+
+  it('只像一部分、或其他錯誤照常回報', () => {
+    for (const reason of ['Object Not Found', `${message} in saveTool`, new Error('Tool Not Found Matching Id:3'), new TypeError('x.update is not a function'), undefined, null, {}, 0]) {
+      expect(isCefSharpBridgeRejection(reason)).toBe(false);
+    }
   });
 });
 
