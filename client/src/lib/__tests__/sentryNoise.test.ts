@@ -13,6 +13,7 @@ import {
   isAutomatedBrowser,
   isFrozenErrorSandbox,
   isInAppBrowserInjectedError,
+  createFirestoreAssertionClassifier,
   isEarlyInAppBrowserInjectedError,
   isBrowserStorageLost,
   isCefSharpBridgeRejection,
@@ -711,5 +712,34 @@ describe('瀏覽器翻譯造成的 DOM 脫節：確定翻譯過才歸類', () =>
     expect(isPageTranslated(page('<html lang="zh-Hans"><body></body></html>'))).toBe(true);
     expect(isPageTranslated(page('<html lang="zh-TW" class="translated-ltr"><body></body></html>'))).toBe(true);
     expect(isPageTranslated(page('<html lang="zh-TW"><body><p _msttexthash="1">石门</p></body></html>'))).toBe(true);
+  });
+});
+
+// 2026-12-22 JAVASCRIPT-REACT-4V／4T／48／4W：同一次當機開了 4 個 issue、寄了好幾則告警
+describe('Firestore 內部斷言連鎖：一次當機只回報一筆', () => {
+  const nested = 'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b7de) CONTEXT: {\\"batchId\\":1}"}';
+  const root = 'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b7de) CONTEXT: {"batchId":1}';
+  const assertion = (value: string): Parameters<ReturnType<typeof createFirestoreAssertionClassifier>>[0] => ({
+    exception: { values: [{ type: 'Error', value }] },
+  });
+
+  it('同一頁只回報第一筆，依最源頭的斷言編號歸到固定 issue', () => {
+    const classify = createFirestoreAssertionClassifier();
+    expect(classify(assertion(root))?.fingerprint).toEqual(['firestore-assertion', 'b7de']);
+    expect(classify(assertion(nested))).toBeNull();
+    expect(classify({ message: `@firebase/firestore: Firestore (12.8.0): ${nested}` })).toBeNull();
+  });
+
+  it('只看到外層訊息時，仍歸到最源頭的編號', () => {
+    expect(createFirestoreAssertionClassifier()(assertion(nested))?.fingerprint).toEqual(['firestore-assertion', 'b7de']);
+  });
+
+  it('其他錯誤，以及已經歸好類的事件，維持原樣', () => {
+    const classify = createFirestoreAssertionClassifier();
+    const other = assertion('TypeError: Cannot read properties of undefined');
+    expect(classify(other)).toBe(other);
+    expect(other.fingerprint).toBeUndefined();
+    const storage = { ...assertion(nested), fingerprint: ['browser-indexeddb-lost'] };
+    expect(classify(storage)?.fingerprint).toEqual(['browser-indexeddb-lost']);
   });
 });

@@ -339,6 +339,29 @@ export function createBrowserStorageLostClassifier() {
 }
 
 /**
+ * Firestore 內部斷言失敗後整個連線鎖死，之後每個動作都再丟一次 b815（訊息裡一層包一層原本的斷言），
+ * 一次當機就開好幾個 Sentry issue、寄好幾則告警（2026-12-22 JAVASCRIPT-REACT-4V／4T／48／4W）。
+ * 同一頁只回報第一筆，依最源頭（最內層）的斷言編號歸到固定 issue；前面已歸類的事件不動。
+ */
+const FIRESTORE_ASSERTION_ID = /INTERNAL ASSERTION FAILED: Unexpected state \(ID: ([0-9a-f]+)\)/g;
+
+export function createFirestoreAssertionClassifier() {
+  let reported = false;
+  return (event: SentryEvent): SentryEvent | null => {
+    if (event.fingerprint) return event;
+    const rootId = eventTexts(event)
+      .flatMap((text) => Array.from(text.matchAll(FIRESTORE_ASSERTION_ID), (match) => match[1]))
+      .pop();
+    if (!rootId) return event;
+    if (reported) return null;
+    reported = true;
+    event.fingerprint = ['firestore-assertion', rootId];
+    event.tags = { ...event.tags, firestoreAssertion: rootId };
+    return event;
+  };
+}
+
+/**
  * 瀏覽器內建翻譯（Edge、Chrome）會把頁面上的文字節點換掉，React 更新畫面時找不到原本的節點，
  * 丟出 removeChild／insertBefore 錯誤；ErrorBoundary 會自動重新渲染
  * （2026-12-10 JAVASCRIPT-REACT-43／44：Windows Edge 把網站翻成簡體中文，按「最新工具」時出錯）。
@@ -648,6 +671,7 @@ export function initSentry() {
       const classifyFirestoreStreamAbort = createFirestoreStreamAbortClassifier();
       const classifyBrowserStorageLost = createBrowserStorageLostClassifier();
       const classifyTranslatedDomDesync = createTranslatedDomDesyncClassifier();
+      const classifyFirestoreAssertion = createFirestoreAssertionClassifier();
       const automated = isAutomatedBrowser(navigator);
       Sentry.init({
         dsn,
@@ -694,6 +718,7 @@ export function initSentry() {
           if (!classifyFirestoreStreamAbort(lockChecked)) return null;
           if (!classifyBrowserStorageLost(lockChecked)) return null;
           if (!classifyTranslatedDomDesync(lockChecked)) return null;
+          if (!classifyFirestoreAssertion(lockChecked)) return null;
           const skewChecked = classifyFirestoreClockSkew(lockChecked);
           return skewChecked && classifyFirestoreLease(skewChecked);
         },
