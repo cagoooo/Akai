@@ -2,7 +2,7 @@
  * BlogPost — 教學情境部落格內文 (/blog/:slug)
  *
  * 三欄式 magazine layout：左欄 sticky 作者卡 + 中欄文章 + 右欄 sticky TOC。
- * 內文沿用 react-markdown + remark-gfm；callout / stat-grid 用文章 body 內嵌 HTML 即可生效
+ * 內文在 BlogArticleBody（react-markdown + remark-gfm）；callout / stat-grid 用文章 body 內嵌 HTML 即可生效
  * （react-markdown 預設不 sanitize；class 樣式在 styles/blog-article.css）。
  */
 
@@ -10,9 +10,6 @@ import { Link, useParams } from 'wouter';
 import { LoadingProgress } from '@/components/LoadingProgress';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from '@/lib/remarkGfmSafe';
-import rehypeRaw from 'rehype-raw';
 import { HOME_CATALOGUE_QUERY_KEY, fetchHomeCatalogue } from '@/lib/toolCatalogue';
 import type { BlogPost as BlogPostType } from '@/blog/posts';
 import { POSTS_INDEX } from '@/blog/postsIndex';
@@ -33,6 +30,7 @@ import {
   recordBlogView,
   type BlogPostStats,
 } from '@/lib/blogStatsService';
+import { BlogArticleBody } from '@/components/blog/BlogArticleBody';
 import { BlogArticleLayout } from '@/components/blog/BlogArticleLayout';
 import { BlogHero } from '@/components/blog/BlogHero';
 import { BlogLeftRail } from '@/components/blog/BlogLeftRail';
@@ -44,48 +42,11 @@ import { BlogCta } from '@/components/blog/BlogCta';
 import { BlogMobileShare } from '@/components/blog/BlogMobileShare';
 import { BlogPostingSchema } from '@/components/blog/BlogPostingSchema';
 import { BlogPodcast } from '@/components/blog/BlogPodcast';
-import { convertExternalToolLink } from '@/lib/resolveLink';
 import { useReadingProgress } from '@/hooks/useReadingProgress';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { useExtractedSections, slugifyHeading } from '@/hooks/useExtractedSections';
+import { useExtractedSections } from '@/hooks/useExtractedSections';
 
-const HighlightedCode = lazy(() => import('@/components/blog/BlogCodeBlock').then(m => ({ default: m.BlogCodeBlock })));
 const BlogAgentPromptCopier = lazy(() => import('@/components/blog/BlogAgentPromptCopier').then(m => ({ default: m.BlogAgentPromptCopier })));
-function BlogCodeBlock(props: { language?: string; code: string }) {
-  return <Suspense fallback={<pre><code>{props.code}</code></pre>}><HighlightedCode {...props} /></Suspense>;
-}
-
-function flattenText(children: React.ReactNode): string {
-  if (children == null || children === false || children === true) return '';
-  if (typeof children === 'string' || typeof children === 'number') return String(children);
-  if (Array.isArray(children)) return children.map(flattenText).join('');
-  if (typeof children === 'object' && 'props' in (children as object)) {
-    // @ts-expect-error — runtime children traversal
-    return flattenText(children.props?.children);
-  }
-  return '';
-}
-
-/** 章節錨點連結：滑鼠移過 H2/H3 顯示 #，點擊複製對應 URL 到剪貼簿 */
-function HeadingAnchor({ id }: { id: string }) {
-  const handle = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const url = `${window.location.origin}${window.location.pathname}#${id}`;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).catch(() => {});
-    }
-    history.replaceState(null, '', `#${id}`);
-  };
-  return (
-    <a
-      href={`#${id}`}
-      className="bp-heading-anchor"
-      aria-label="複製章節連結"
-      onClick={handle}
-    >#</a>
-  );
-}
-
 export function BlogPost() {
   const params = useParams<{ slug: string }>();
   // 只載入這一篇的正文；結果綁 slug，切換上一篇 / 下一篇時不會短暫顯示舊文章
@@ -364,91 +325,7 @@ export function BlogPost() {
             <BlogPodcast slug={post.slug} />
 
             <div className="bp-article">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw]}
-                components={{
-                  h2: ({ children }) => {
-                    const id = slugifyHeading(flattenText(children));
-                    return (
-                      <h2 id={id}>
-                        {children}
-                        <HeadingAnchor id={id} />
-                      </h2>
-                    );
-                  },
-                  h3: ({ children }) => {
-                    const id = slugifyHeading(flattenText(children));
-                    return (
-                      <h3 id={id}>
-                        {children}
-                        <HeadingAnchor id={id} />
-                      </h3>
-                    );
-                  },
-                  table: ({ children }) => (
-                    <div className="bp-table-wrap">
-                      <table>{children}</table>
-                    </div>
-                  ),
-                  pre: ({ children }) => {
-                    // 抓 fenced code block：<pre><code class="language-xxx">{code}</code></pre>
-                    // react-markdown 把 ``` ``` 包成這個結構
-                    const child = Array.isArray(children) ? children[0] : children;
-                    if (
-                      child &&
-                      typeof child === 'object' &&
-                      'props' in (child as object)
-                    ) {
-                      const props = (child as { props?: { className?: string; children?: React.ReactNode } }).props;
-                      const className = props?.className;
-                      const code = flattenText(props?.children);
-                      const m = /language-(\w+)/.exec(className || '');
-                      return <BlogCodeBlock language={m?.[1]} code={code} />;
-                    }
-                    return <pre>{children}</pre>;
-                  },
-                  a: ({ href, children, ...rest }) => {
-                    if (!href) return <a {...rest}>{children}</a>;
-                    
-                    // 1. 先把自家工具外部連結轉成內部連結，例如：https://cagoooo.github.io/bee/ -> /tool/6
-                    const toolHref = convertExternalToolLink(href);
-
-                    // 2. 如果為站內連結，使用 Wouter 的 Link 元件進行無刷新跳轉
-                    if (toolHref.startsWith('/') && !toolHref.startsWith('//')) {
-                      return <Link href={toolHref}>{children}</Link>;
-                    }
-
-                    if (href.startsWith('#')) {
-                      // 文章內錨點：scrollTo 該 id 並補 24px header offset
-                      return (
-                        <a
-                          href={href}
-                          onClick={(e) => {
-                            const id = href.slice(1);
-                            const el = document.getElementById(id);
-                            if (el) {
-                              e.preventDefault();
-                              const top = el.getBoundingClientRect().top + window.scrollY - 24;
-                              window.scrollTo({ top, behavior: 'smooth' });
-                              history.replaceState(null, '', href);
-                            }
-                          }}
-                        >
-                          {children}
-                        </a>
-                      );
-                    }
-                    return (
-                      <a href={href} target="_blank" rel="noopener noreferrer">
-                        {children}
-                      </a>
-                    );
-                  },
-                }}
-              >
-                {post.body}
-              </ReactMarkdown>
+              <BlogArticleBody body={post.body} />
             </div>
 
             <BlogRelatedTools tools={relatedTools} />

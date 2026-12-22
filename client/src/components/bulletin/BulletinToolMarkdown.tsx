@@ -1,9 +1,11 @@
+import { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from '@/lib/remarkGfmSafe';
 import { resolveInternalLink } from '@/lib/resolveLink';
 import { tokens } from '@/design/tokens';
 
-export default function BulletinToolMarkdown({ description }: { description: string }) {
+// memo：介紹文字沒變就不重畫。components 寫在元件裡，每次重畫都會把所有標題、段落整批拆掉重建（同 BlogArticleBody）
+export default memo(function BulletinToolMarkdown({ description }: { description: string }) {
   return (
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
@@ -158,4 +160,4 @@ export default function BulletinToolMarkdown({ description }: { description: str
                 {description.replace(/\n/g, '\n\n')}
               </ReactMarkdown>
   );
-}
+});
