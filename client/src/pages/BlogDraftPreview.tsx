@@ -5,9 +5,9 @@
  * localStorage 存最近 5 篇草稿，重新開頁不會消失。
  * 非 admin 自動導到首頁。
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from '@/lib/remarkGfmSafe';
 import rehypeRaw from 'rehype-raw';
 import { useAuth } from '@/hooks/useAuth';
@@ -68,6 +68,50 @@ function flattenText(children: React.ReactNode): string {
   }
   return '';
 }
+
+// 標籤畫法與外掛清單放在元件外面、再用 memo 包住：文字沒變就不重畫，不會整批拆掉重建（同 BlogArticleBody）
+const MemoMarkdown = memo(ReactMarkdown);
+const remarkPlugins = [remarkGfm];
+const rehypePlugins = [rehypeRaw];
+const draftMarkdownComponents: Components = {
+  h2: ({ children }) => {
+    const id = slugifyHeading(flattenText(children));
+    return <h2 id={id}>{children}</h2>;
+  },
+  h3: ({ children }) => {
+    const id = slugifyHeading(flattenText(children));
+    return <h3 id={id}>{children}</h3>;
+  },
+  table: ({ children }) => (
+    <div className="bp-table-wrap"><table>{children}</table></div>
+  ),
+  pre: ({ children }) => {
+    const child = Array.isArray(children) ? children[0] : children;
+    if (child && typeof child === 'object' && 'props' in (child as object)) {
+      const props = (child as { props?: { className?: string; children?: React.ReactNode } }).props;
+      const className = props?.className;
+      const code = flattenText(props?.children);
+      const m = /language-(\w+)/.exec(className || '');
+      return <BlogCodeBlock language={m?.[1]} code={code} />;
+    }
+    return <pre>{children}</pre>;
+  },
+  a: ({ href, children, ...rest }) => {
+    if (!href) return <a {...rest}>{children}</a>;
+    const toolHref = convertExternalToolLink(href);
+    if (toolHref.startsWith('/') && !toolHref.startsWith('//')) {
+      return <Link href={toolHref}>{children}</Link>;
+    }
+    if (href.startsWith('#')) {
+      return <a href={href}>{children}</a>;
+    }
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  },
+};
 
 function loadDrafts(): Draft[] {
   try {
@@ -276,51 +320,13 @@ export function BlogDraftPreview() {
               overflowX: 'auto',
             }}
           >
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeRaw]}
-              components={{
-                h2: ({ children }) => {
-                  const id = slugifyHeading(flattenText(children));
-                  return <h2 id={id}>{children}</h2>;
-                },
-                h3: ({ children }) => {
-                  const id = slugifyHeading(flattenText(children));
-                  return <h3 id={id}>{children}</h3>;
-                },
-                table: ({ children }) => (
-                  <div className="bp-table-wrap"><table>{children}</table></div>
-                ),
-                pre: ({ children }) => {
-                  const child = Array.isArray(children) ? children[0] : children;
-                  if (child && typeof child === 'object' && 'props' in (child as object)) {
-                    const props = (child as { props?: { className?: string; children?: React.ReactNode } }).props;
-                    const className = props?.className;
-                    const code = flattenText(props?.children);
-                    const m = /language-(\w+)/.exec(className || '');
-                    return <BlogCodeBlock language={m?.[1]} code={code} />;
-                  }
-                  return <pre>{children}</pre>;
-                },
-                a: ({ href, children, ...rest }) => {
-                  if (!href) return <a {...rest}>{children}</a>;
-                  const toolHref = convertExternalToolLink(href);
-                  if (toolHref.startsWith('/') && !toolHref.startsWith('//')) {
-                    return <Link href={toolHref}>{children}</Link>;
-                  }
-                  if (href.startsWith('#')) {
-                    return <a href={href}>{children}</a>;
-                  }
-                  return (
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      {children}
-                    </a>
-                  );
-                },
-              }}
+            <MemoMarkdown
+              remarkPlugins={remarkPlugins}
+              rehypePlugins={rehypePlugins}
+              components={draftMarkdownComponents}
             >
               {body}
-            </ReactMarkdown>
+            </MemoMarkdown>
           </div>
         </div>
       </div>
