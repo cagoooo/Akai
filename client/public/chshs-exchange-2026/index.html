@@ -228,8 +228,8 @@ nav button:disabled{opacity:.35;cursor:default}
   <button id="next" aria-label="下一頁">›</button>
  </nav>
  <footer id="foot">
-  <p>© 2026 <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener">阿凱老師教育工具集</a> · <a href="https://www.smes.tyc.edu.tw/" target="_blank" rel="noopener">桃園市石門國小</a> 教育科技創新專區. All rights reserved.</p>
-  <p class="links"><a href="https://www.threads.com/@18888kkkkkk" target="_blank" rel="noopener" aria-label="阿凱老師 Threads（另開新視窗）">阿凱老師 Threads</a><a href="https://github.com/cagoooo/Akai" target="_blank" rel="noopener" aria-label="GitHub 原始碼（另開新視窗）">GitHub 原始碼</a><span>版本 <span id="ver"></span></span></p>
+  <p>© 2026 <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener">阿凱老師教育工具集</a> · <a href="https://www.smes.tyc.edu.tw/" target="_blank" rel="noopener">桃園市石門國小</a> 教育科技創新專區 · <a href="https://github.com/cagoooo/Akai/blob/main/LICENSE" target="_blank" rel="noopener">MIT 授權</a></p>
+  <p class="links"><a href="https://www.threads.com/@18888kkkkkk" target="_blank" rel="noopener" aria-label="阿凱老師 Threads（另開新視窗）">阿凱老師 Threads</a><a href="https://github.com/cagoooo/Akai/tree/main/client/public/chshs-exchange-2026" target="_blank" rel="noopener" aria-label="GitHub 原始碼（另開新視窗）">GitHub 原始碼</a><span>版本 <span id="ver"></span></span></p>
  </footer>
 </section>
 <div id="upd" role="status" aria-live="polite"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="tx"><b id="updT">簡報有新版本了</b><small id="updS">更新只要幾秒，目前的頁數會保留</small></span><button class="go2" id="updGo"><span class="spin" aria-hidden="true"></span><span id="updL">立即更新</span></button><button class="later" id="updLater">稍後</button><span class="bar" aria-hidden="true"><i></i></span></div>
@@ -241,7 +241,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 <script>
 {
-const APP_VERSION='2026.12.21-9';
+const APP_VERSION='2026.12.22-1';
 document.getElementById('ver').textContent=APP_VERSION;
 const box=document.getElementById('upd'),goBtn=document.getElementById('updGo'),later=document.getElementById('updLater');
 let waiting=null,wantReload=false;

@@ -153,5 +153,6 @@ export const TOOL_URL_MAP: Record<string, number> = {
   "https://cagoooo.github.io/PaperWorld/": 153,
   "https://cagoooo.github.io/energy-knowledge-king/": 154,
   "https://cagoooo.github.io/muse-workshop/": 155,
-  "https://github.com/cagoooo/tw-school-gongwen-autofill": 156
+  "https://github.com/cagoooo/tw-school-gongwen-autofill": 156,
+  "https://cagoooo.github.io/Akai/chshs-exchange-2026/": 157
 };

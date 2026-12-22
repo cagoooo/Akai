@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 156+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 157+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Mon, 21 Dec 2026 03:49:59 GMT</pubDate>
-    <lastBuildDate>Mon, 21 Dec 2026 03:59:33 GMT</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 06:31:34 GMT</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 06:33:08 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：兩校交流 3D 互動簡報｜AI 行政減量開源範本</title>
+      <link>https://cagoooo.github.io/Akai/tool/157/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/157</guid>
+      <pubDate>Tue, 22 Dec 2026 06:31:34 GMT</pubDate>
+      <description>石門國小與中和高中 AI 行政減量交流用的 3D 簡報：左邊 6 頁投影片，右邊可轉動縮放的兩校場景，點方塊就開工具介紹。MIT 開源，附改造說明與 AI 提示詞，可改成自己學校的版本。</description>
+      <category>3D 簡報</category>
+      <category>互動簡報</category>
+      <category>校際交流</category>
+      <category>AI 行政減量</category>
+      <category>MIT 開源</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#157 兩所學校中間搭一座橋：把交流簡報做成 3D，再開源給大家改</title>
+      <link>https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>一場兩小時的校際交流，簡報能不能不只是一頁頁條列？這份簡報把兩所學校放進同一座 3D 小島，討論問題變成光球，工具變成方塊。現在開源，換成你們學校也可以。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：公文自動填入小幫手｜學校公文自動化外掛</title>
       <link>https://cagoooo.github.io/Akai/tool/156/</link>
@@ -314,24 +335,6 @@
       <category>閱讀素養</category>
       <category>教師研習</category>
       <category>線上研習</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#142 PaGamO 出題效率翻倍：一份讓老師兩小時內從「裝起來」走到「派給學生」的研習簡報</title>
-      <link>https://cagoooo.github.io/Akai/blog/pagamo-ntpc-workshop-142-question-set-efficiency/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/pagamo-ntpc-workshop-142-question-set-efficiency</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>新北市教師線上研習（2026-12-02）的 35 頁互動簡報：從 PIRLS 閱讀題組小幫手出題、PaGamO 教師後台上傳與派發題組，到 Gemini 技能＋題組下載器與 SKILL.md 拆解，附低中高年級練習短文與現場實作。</description>
-      <category>blog</category>
-      <category>教學情境</category>
-    </item>
-    <item>
-      <title>📖 教學情境：#143 字戰星河：當「梟」會拍翅膀、「哀」會低頭，射擊遊戲也能讓孩子多看一眼漢字</title>
-      <link>https://cagoooo.github.io/Akai/blog/zizhan-xinghe-143-hanzi-shooting-game/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/zizhan-xinghe-143-hanzi-shooting-game</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>一款敵機、子彈、爆炸全都是漢字的橫向捲軸射擊遊戲：三架文字戰機、八大星域、「狙」追蹤雷射與「捕」收編副機，圖鑑收錄 78 種敵機字，每個字還會照字義做小動作。免安裝、免帳號，電腦平板手機都能玩。</description>
-      <category>blog</category>
-      <category>教學情境</category>
     </item>
   </channel>
 </rss>

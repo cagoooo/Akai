@@ -16600,7 +16600,100 @@ const POST_156: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_157: BlogPost = {
+  slug: 'school-exchange-3d-deck-157-open-source',
+  title: '#157 兩所學校中間搭一座橋：把交流簡報做成 3D，再開源給大家改',
+  excerpt:
+    '一場兩小時的校際交流，簡報能不能不只是一頁頁條列？這份簡報把兩所學校放進同一座 3D 小島，討論問題變成光球，工具變成方塊。現在開源，換成你們學校也可以。',
+  publishedAt: '2026-12-22',
+  readingMinutes: 5,
+  tags: ['3D 簡報', '校際交流', '行政減量', '開源範本', '教師研習'],
+  toolIds: [157, 117, 156],
+  coverEmoji: '🌉',
+  coverColor: 'green',
+  body: `## 要介紹十幾個工具，條列式會睡著
+
+準備和新北市中和高中線上交流 AI 行政減量時，手上有 13 個想分享的小工具。照平常的做法，就是一頁頁條列：名稱、功能、網址，再下一頁。
+
+可是交流不是產品發表。真正想聊的是「你們怎麼做到的」「同事願意用嗎」「個資怎麼把關」。工具只要擺在旁邊，聊到哪個就點開哪個。
+
+所以這份簡報分成兩半：左邊是投影片，右邊是一座可以轉動的 3D 小島。
+
+## 島上有什麼
+
+**兩座塔和一座橋**：藍綠色的塔是石門國小，紅色的塔是中和高中，中間一座金色的橋。這座橋有來由：石門國小的 [線上調代課系統](/tool/117)，就是改良自中和高中老師公開分享的模板。
+
+**兩邊的在地特色**：石門這邊有水庫和會跳起來的魚，中和這邊有天文台、游泳池和四十張山。
+
+**13 個方塊**：每個方塊是一個工具，寫著編號。點下去會另開介紹文章，簡報停在原本那一頁。
+
+**4 顆橘色光球**：代表想一起聊的四件事。點光球，投影片會跳到討論問題那一頁。
+
+## 換頁時，鏡頭會跟著走
+
+講到調代課系統，#117 的方塊會浮起來發亮；講到討論問題，鏡頭會轉向另一座塔。講者不用一邊說「請看右下角」，畫面自己會帶過去。
+
+操作不多，記這幾個就夠：
+
+- 方向鍵或左右滑動換頁，F 全螢幕。
+- 拖曳轉動，滾輪或雙指縮放，雙擊回到原本的距離。
+- 手機會改成上面場景、下面投影片。
+- 最後一頁有 QR code，聽的人可以帶回去自己點。
+
+## 四個討論題目，可以直接拿去用
+
+就算不改簡報，這四題也適合放進校際交流或行政會議：
+
+1. 鼓勵同仁開發行政減量工具，經費和審核標準怎麼訂？
+2. 一條行政流程要自動化，怎麼串起來，由誰把關？
+3. 要讓同事開始用，研習、示範，還是直接給做好的工具比較有效？
+4. 工具碰到學生和教師資料時，學校怎麼把關？
+
+## 改成你們學校的版本
+
+原始碼放在 [GitHub 的簡報資料夾](https://github.com/cagoooo/Akai/tree/main/client/public/chshs-exchange-2026)，程式碼與 3D 模型採 MIT 授權。它是純靜態網頁，不用安裝套件，也不用架後端。
+
+最省力的做法是點這篇文章的「複製 AI 開發提示詞」，貼給自己的 AI 助手，它會一步步帶你做。順序大致是：
+
+1. **先換文字**：六頁投影片、討論問題和工具清單都在 index.html。
+2. **再換招牌**：3D 場景裡的學校和景點名稱也在同一個檔案。
+3. **最後才動模型**：scene.glb 可以匯入 Blender 修改，不會 Blender 也能先沿用。
+
+有三個地方容易漏：
+
+- 最後一頁的 QR code 是固定的圖形，要用自己的網址重做。
+- 增減頁數時，每頁的鏡頭設定也要跟著增減。
+- 直接點兩下開檔案只會看到簡化版場景，要用本機伺服器預覽。
+
+學校名稱、校徽造型和老師稱呼不在授權範圍內，請換成自己的；要放別人的稱呼，先問過本人。
+
+## 還可以用在哪裡（情境示例，不是已發生的活動紀錄）
+
+- **學年或領域共備**：兩座塔改成兩個學年，方塊放各自的教材連結。
+- **校內研習**：光球放今天要解決的問題，方塊放練習用的網站。
+- **成果分享**：方塊放學生作品，記得先把姓名去識別化。
+
+## 用之前先知道
+
+- 簡報本身不呼叫任何 AI 模型，也沒有登入或填寫資料的地方。
+- three.js 和字型從外部網路載入，現場沒有網路時 3D 場景可能不會出現，投影片文字仍可閱讀。
+- 3D 場景需要瀏覽器支援 WebGL，正式上台前請先用現場的電腦開一次。
+
+## 配對工具推薦
+
+- [#117 石門國小線上調代課系統](/tool/117)：這場交流的起點。
+- [#156 公文自動填入小幫手](/tool/156)：同樣開源，附外縣市改造手冊。
+- [#157 兩校交流 3D 互動簡報](/tool/157)：本篇主角。
+
+## 想試試？
+
+→ [前往 #157 兩校交流 3D 互動簡報](/tool/157)
+
+先轉一轉那座島，再想想：如果橋的另一頭是你們學校，你想放什麼上去？
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_157, POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

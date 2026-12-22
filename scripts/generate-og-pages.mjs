@@ -102,6 +102,9 @@ function escapeHtml(text) {
 
 /** 工具網址對應的 GitHub repo（與 client/src/blog/agentPrompt.ts 的 toolRepoUrl 相同規則）。 */
 function toolRepoUrl(toolUrl) {
+  if (/^https:\/\/cagoooo\.github\.io\/Akai\/chshs-exchange-2026(?:[/?#]|$)/.test(String(toolUrl || ''))) {
+    return 'https://github.com/cagoooo/Akai/tree/main/client/public/chshs-exchange-2026';
+  }
   const match = String(toolUrl || '').match(/^https:\/\/cagoooo\.github\.io\/([A-Za-z0-9._-]+)(?:[/?#]|$)/);
   return match ? `https://github.com/cagoooo/${match[1]}` : null;
 }

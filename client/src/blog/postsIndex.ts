@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "school-exchange-3d-deck-157-open-source",
+    "title": "#157 兩所學校中間搭一座橋：把交流簡報做成 3D，再開源給大家改",
+    "excerpt": "一場兩小時的校際交流，簡報能不能不只是一頁頁條列？這份簡報把兩所學校放進同一座 3D 小島，討論問題變成光球，工具變成方塊。現在開源，換成你們學校也可以。",
+    "publishedAt": "2026-12-22",
+    "readingMinutes": 5,
+    "tags": [
+      "3D 簡報",
+      "校際交流",
+      "行政減量",
+      "開源範本",
+      "教師研習"
+    ],
+    "toolIds": [
+      157,
+      117,
+      156
+    ],
+    "coverEmoji": "🌉",
+    "coverColor": "green"
+  },
+  {
     "slug": "gongwen-autofill-156-tw-school-open-source",
     "title": "#156 把公文自動填入小幫手 MIT 開源：桃園開箱即用，全台各縣市四步改裝",
     "excerpt": "每天在公文系統重複擬便簽、找檔號、存查歸檔、改無障礙公告貼校網？這套 MIT 開源 Chrome 擴充功能讓桃園各校一鍵開工，更整理了超過 60% 全台通用的核心與外縣市四步改造手冊。",

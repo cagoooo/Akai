@@ -267,3 +267,26 @@ describe('外縣市學校改造專用提示詞（#156 公文自動填入小幫�
     expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/156/');
   });
 });
+
+describe('改造專用提示詞（#157 兩校交流 3D 互動簡報）', () => {
+  const deck = {
+    id: 157,
+    title: '兩校交流 3D 互動簡報',
+    description: '左邊投影片、右邊 3D 場景的開源簡報。',
+    url: 'https://cagoooo.github.io/Akai/chshs-exchange-2026/',
+  };
+  const folder = 'https://github.com/cagoooo/Akai/tree/main/client/public/chshs-exchange-2026';
+  const prompt = buildAgentPrompt({ slug: 'exchange-157', title: '#157 T', toolIds: [157, 117] }, [deck]);
+
+  it('原始碼連到簡報資料夾，其他工具不受影響', () => {
+    expect(toolRepoUrl(deck.url)).toBe(folder);
+    expect(toolRepoUrl('https://cagoooo.github.io/Akai/')).toBe('https://github.com/cagoooo/Akai');
+    expect(prompt).toContain(folder);
+  });
+
+  it('只下載子資料夾，並列出一定要換的地方', () => {
+    expect(prompt).toContain('sparse-checkout set client/public/chshs-exchange-2026');
+    for (const key of ['shots', 'APP_VERSION', 'PREFIX', 'QR code', 'og-image.png', 'MIT 授權']) expect(prompt).toContain(key);
+    expect(prompt).not.toContain('提出 2～3 個改良方向');
+  });
+});

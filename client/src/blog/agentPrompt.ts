@@ -26,6 +26,10 @@ export interface PromptTool {
 
 /** 工具網址對應的 GitHub repo；支援 cagoooo.github.io/<repo> 與直接指向 github.com/cagoooo/<repo> 的開源專案。 */
 export function toolRepoUrl(toolUrl: string): string | null {
+  // 放在本站 repo 子資料夾的作品，直接連到該資料夾，不要只連到整個 Akai
+  if (/^https:\/\/cagoooo\.github\.io\/Akai\/chshs-exchange-2026(?:[/?#]|$)/.test(toolUrl)) {
+    return `${AKAI_REPO_URL}/tree/main/client/public/chshs-exchange-2026`;
+  }
   const pagesMatch = toolUrl.match(/^https:\/\/cagoooo\.github\.io\/([A-Za-z0-9._-]+)(?:[/?#]|$)/);
   if (pagesMatch) return `https://github.com/cagoooo/${pagesMatch[1]}`;
   const repoMatch = toolUrl.match(/^https:\/\/github\.com\/cagoooo\/([A-Za-z0-9._-]+)(?:[/?#]|$)/);
@@ -66,6 +70,71 @@ interface DeployContext {
  * 這類工具用通用的「參考後重新開發」提示詞，Agent 會從零重寫、提出改良方向，反而做不出來（2026-11-27 使用者要求檢查 #141）。
  */
 const DEPLOY_GUIDES: Record<number, (ctx: DeployContext) => string> = {
+  // #157 兩校交流 3D 簡報：原始碼是 Akai repo 裡的一個資料夾，通用提示詞會叫 AI 下載整個專區
+  157: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「兩校交流 3D 互動簡報」改成我自己的版本
+
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想把 MIT 開源的「#${tool.id} ${tool.title}」改成我們學校的交流或研習簡報。
+
+**請沿用原本的程式來改，不要從零重寫。先換文字，確認能用，再動 3D 場景。**
+
+## 參考作品
+
+${toolBlock(tool)}
+- 改造說明（請優先閱讀）：${repo}/README.md
+- 介紹文章：${articleUrl}
+
+## 我的簡報資料（請先填好；不確定的留空）
+
+- 主題與場合（例：兩校交流、校內研習、社群分享）：
+- 日期與時間：
+- 兩邊的學校或單位名稱、要顯示的稱呼（公開前先徵得本人同意）：
+- 想討論的問題（原版是 4 個）：
+- 想介紹的工具或成果與連結（原版是 13 個）：
+- 想放進 3D 場景的在地特色：
+- 我的電腦（Windows／Mac）、GitHub 帳號與程式經驗：
+
+## 請你這樣協助我
+
+用白話說明，一次只做一步，下指令前先說用途，我確認後才往下。
+
+### 第 1 步：只下載這個資料夾
+原始碼在 Akai 專案的子資料夾，不要下載整個專案：
+\`git clone --depth 1 --filter=blob:none --sparse ${AKAI_REPO_URL}.git akai-src\`
+\`git -C akai-src sparse-checkout set client/public/chshs-exchange-2026\`
+再把 \`akai-src/client/public/chshs-exchange-2026\` 複製到我的新資料夾，連同 \`akai-src/LICENSE\` 一起，然後重新 \`git init\`。
+
+### 第 2 步：在本機打開
+用本機伺服器預覽（例如 \`python -m http.server\`）。直接點兩下開檔案，3D 模型會載不進來，只看得到簡化版場景。
+
+### 第 3 步：換掉文字與清單（\`index.html\`）
+- 六頁投影片：\`<article class="slide">\`。
+- \`Q\` 是討論問題（橘色光球）、\`T\` 是工具清單（方塊）、\`B\` 是工具連結的共同開頭。
+- 頁數有增減時，\`shots\`（每頁鏡頭）要一樣多，並檢查所有用 \`cur===\` 判斷頁碼的地方，以及點光球會跳到的頁碼。
+
+### 第 4 步：換掉 3D 場景的招牌
+搜尋「石門國小」「中和高中」「石門水庫」「活魚」「天文台」「游泳池」「四十張山」，逐筆換成我們的。
+要改模型本身，再用 Blender 匯入 \`scene.glb\`；\`TPL_block\`、\`TPL_orb\`、\`TPL_fish\`、\`TWB_star\` 這幾個物件名稱程式會用到，不要改名。
+
+### 第 5 步：換掉網址、分享圖與 QR code
+\`<head>\` 的標題、描述、\`canonical\`、\`og:\` 網址，\`manifest.webmanifest\`、\`og-image.png\` 與圖示。
+最後一頁的 QR code 是寫死的圖形，要用我的正式網址重新產生，並請我用手機實際掃一次。
+
+### 第 6 步：版本號
+\`index.html\` 的 \`APP_VERSION\` 和 \`sw.js\` 的 \`VERSION\` 改成同一個值，\`sw.js\` 的 \`PREFIX\` 換成自己的名稱。之後每次更新都要一起改。
+
+### 第 7 步：上線與驗收
+推到我自己的 GitHub repo、開啟 GitHub Pages，請我用電腦和手機各開一次，確認換頁、轉動、縮放、全螢幕、方塊連結和 QR code 都正常。
+最後全資料夾搜尋原學校名稱與老師稱呼，確認沒有留下來。
+
+## 授權與致謝
+
+1. 程式碼與 3D 模型採 **MIT 授權**，請保留 \`LICENSE\` 裡的原作者版權標示。
+2. 學校名稱、校徽造型與老師稱呼不在授權範圍內，一定要換掉。
+3. 歡迎在頁尾註明「參考自 阿凱老師 #${tool.id} ${tool.title}」並附上連結：
+   - 工具介紹頁：${creditUrl}
+   - 原始碼：${repo}
+`,
+
   // #117 線上調代課：通用提示詞會叫 AI 改做純前端小工具，建不出試算表＋Apps Script 後端（2026-12-08）
   117: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「線上調代課系統」建置成我們學校的版本
 

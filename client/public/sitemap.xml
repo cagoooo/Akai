@@ -791,6 +791,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/157/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1577,6 +1582,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
