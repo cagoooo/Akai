@@ -349,7 +349,7 @@ Settings → Pages → Source 選 **GitHub Actions**。接著到 Actions 分頁�
 
 ${toolBlock(tool)}
 - 外縣市改造實戰手冊（**請優先閱讀**）：${repo}/blob/main/docs/ADAPTATION-GUIDE.md
-- 專案總覽 README：${repo}/blob/main/README.md
+- 專案總覽 README（含「各縣市版本」清單）：${repo}/blob/main/README.md
 - 資安與隱私底線：${repo}/blob/main/SECURITY.md
 - 5 步驟桃園實戰教學影片（了解原流程用）：https://youtu.be/HjLUcOu5ylQ
 - 介紹文章：${articleUrl}
@@ -360,7 +360,7 @@ ${toolBlock(tool)}
 - 我的職務與處室（例：資訊組長、教學組長、教務主任）：
 - 我們縣市的公文系統名稱與登入後清單頁網域（例：https://odis.xxx.gov.tw）：
 - 公文製作／簽辦編輯器網域（若跟清單頁不同）：
-- 學校校網系統類型與新增公告網址（例：XOOPS、WordPress、教育局共構平台、或其他 CMS）：
+- 學校校網系統類型與新增公告網址（例：XOOPS、NSS、WordPress、教育局共構平台、或其他 CMS）：
 - 我最想先完成的功能（可複選）：
   - [ ] 路線 A（最快速 MVP）：公文 PDF 解析 → 無障礙校網公告／複製無障礙 HTML ＋ 純本機轉寄 Email ＋ 加入 Google 日曆
   - [ ] 路線 B（完整流程）：加上主辦公文一鍵簽辦、受會會辦、決行一鍵／批次歸檔
@@ -373,7 +373,7 @@ ${toolBlock(tool)}
 
 1. **100% 本機運行、零外部 AI**：所有 PDF 解析、關鍵字範本推薦、無障礙 HTML 與轉寄草稿都在本機瀏覽器執行，不可把公文內容傳送到任何第三方伺服器或外部 AI API。
 2. **絕不碰自然人憑證 PIN 碼**：永遠不可讀取、儲存、傳輸或代填自然人憑證 PIN 碼與任何系統密碼。
-3. **保留人工把關防線**：校網公告填入後**絕不自動按儲存發布**；批次歸檔核對開窗**預設全部不勾選**（提供全選／取消全選）；公文「退回」永遠不可自動送出；簽辦與歸檔工作須做「文號相符＋3 分鐘逾期作廢」檢查。
+3. **保留人工把關防線**：校網公告填入後**絕不自動按儲存發布**；批次歸檔核對開窗**預設全部不勾選**（提供全選／取消全選），收到系統回報歸檔成功才算完成，沒收到結果就列為待確認、不自動重送；公文「退回」永遠不可自動送出；簽辦與歸檔工作須做「文號相符＋3 分鐘逾期作廢」檢查。
 4. **最小權限與去識別化**：不隨意新增 \`manifest.json\` 權限；所有測試、範例與改造文件不可包含任何真實姓名。
 
 ## 請你這樣帶我一步一步改裝
@@ -382,12 +382,13 @@ ${toolBlock(tool)}
 
 ### 第 0 步：先讀完原專案三份說明檔並產出改裝藍圖
 請先讀取 \`README.md\`、\`docs/ADAPTATION-GUIDE.md\` 與 \`SECURITY.md\`（若你的環境無法直接讀網頁或執行指令，請直接告訴我，讓我把檔案內容貼給你，**不要憑空猜測**）。
-讀完後先用 6～10 行白話整理你理解的架構分工，列出「哪些檔案完全不動」「我們縣市需要改哪幾個檔案」，確認路線 A（快速 MVP）或路線 B（完整流程）後再進入下一步。
+**先查 README 的「各縣市版本」**：如果我們縣市已經有人做好，請先告訴我連結與維護者，讓我決定直接用那個版本還是一起改進，不要重做一份。
+沒有現成版本的話，再用 6～10 行白話整理你理解的架構分工，列出「哪些檔案完全不動」「我們縣市需要改哪幾個檔案」，確認路線 A（快速 MVP）或路線 B（完整流程）後再進入下一步。
 
 ### 第 1 步：確認電腦環境與建立我們自己的專案副本
-確認我的電腦已安裝 Git、Node.js 18+（以及選用 Python + Playwright）。
+確認我的電腦已安裝 Git、Node.js 24（或 20.19+、22.13+）與 Python 3.10+（要跑真實瀏覽器測試再加裝 Playwright）。
 把原專案下載到新資料夾（\`git clone --depth 1 ${repo}.git\`），移除原本的 \`.git\` 後重新 \`git init\`（或在我的 GitHub Fork 成我們自己的 repo，**不要修改原作者的 repo**）。
-先執行 \`npm install\` 與既有單元測試（\`node test/unit.js\`、\`node test/peer-features.js\`、\`node test/edition-defaults.js\`），確認原始基線全部通過。
+先執行 \`npm install\`，再用 \`python test/run-all.py\` 一次跑完既有測試（裝了 Playwright 可加 \`--all\`），確認原始基線全部通過；之後每改完一段都再跑一次。
 
 ### 第 2 步：用瀏覽器 DevTools 採集我們縣市系統的「去識別化」結構
 引導我登入我們縣市公文系統後，在公文清單「主旨」文字上按**右鍵 → 檢查（Inspect）**（避開外層 frameset 殼，直接進到內層 iframe），一步步幫我記下：
@@ -402,7 +403,7 @@ ${toolBlock(tool)}
 ### 第 3 步：建立我們縣市專屬的「改造對應規格文件（\`docs/COUNTY-ADAPTATION.md\`）」
 在動手改任何程式碼之前，先幫我在專案裡整理一份 \`docs/COUNTY-ADAPTATION.md\`，清楚記錄：
 - 桃園版原設定 vs 我們縣市／學校新設定的欄位與選擇器對照表
-- 本次預計修改的檔案清單（原則上只動 \`manifest.json\`、\`edition.js\`、清單腳本 \`odis.js\`、視需求動 \`panel.js\` 與 \`edms.js\`／\`edms-main.js\`；\`parser.js\` 與 \`options.*\` 盡量原樣保留）
+- 本次預計修改的檔案清單（原則上只動 \`manifest.json\`、\`edition.js\`、清單腳本 \`odis.js\`、視需求動 \`panel.js\`／\`nss.js\` 與 \`edms.js\`／\`edms-main.js\`；\`parser.js\` 與 \`options.*\` 盡量原樣保留）
 - 預計驗收的測試項目清單
 
 **等我看過這份規格檔並點頭確認後，再開始改程式。**
@@ -413,10 +414,10 @@ ${toolBlock(tool)}
 
 ### 第 5 步：對接我們縣市公文清單頁（\`extension/odis.js\`）
 - 調整分頁偵測（記得監聽 \`class\` 屬性變化）、欄位索引（限定同表格直屬標題列與最內層資料列，防止巢狀表格誤抓日期或把單位／長官誤判為批示）與 PDF 抓取邏輯。
-- 若我們縣市沒有 XOOPS 校網，保留「\`</>\` 複製無障礙 HTML」「📋 複製內文」「✉ 純本機轉寄 Email」「📅 加入 Google 日曆」即可馬上派上用場。
+- 若我們縣市不是 XOOPS 或 NSS 校網，保留「\`</>\` 複製無障礙 HTML」「📋 複製內文」「✉ 純本機轉寄 Email」「📅 加入 Google 日曆」即可馬上派上用場。
 
-### 第 6 步：對接校網表單（\`extension/panel.js\`，選做）
-- 若為同類 XOOPS 模組，檢查欄位與處室自動偵測規則；若為其他校網 CMS，幫我對接標題／內文／附檔 \`DataTransfer\` 注入，並保持**不自動按儲存發布**。
+### 第 6 步：對接校網表單（\`extension/panel.js\`、\`extension/nss.js\`，選做）
+- 若為同類 XOOPS 模組，檢查欄位與處室自動偵測規則；若為 NSS（New SiteServer）校網，沿用 \`nss.js\` 並檢查分類清單與公告頁網址；若為其他校網 CMS，幫我對接標題／內文／附檔 \`DataTransfer\` 注入，並保持**不自動按儲存發布**。
 
 ### 第 7 步：對接公文製作編輯器（\`extension/edms.js\` ＋ \`edms-main.js\`，走路線 B 時再做）
 - 區分隔離世界（\`chrome.*\`）與頁面世界（\`"world": "MAIN"\`，操作 \`$find\`、\`CKEDITOR\` 等網頁物件）。

@@ -8,7 +8,7 @@
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
     <pubDate>Thu, 24 Dec 2026 10:38:26 GMT</pubDate>
-    <lastBuildDate>Thu, 24 Dec 2026 10:45:07 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 11:08:57 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -65,7 +65,7 @@
       <link>https://cagoooo.github.io/Akai/tool/156/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/156</guid>
       <pubDate>Mon, 21 Dec 2026 03:49:59 GMT</pubDate>
-      <description>MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。</description>
+      <description>MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網（XOOPS／NSS）、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。</description>
       <category>公文系統</category>
       <category>Chrome 擴充功能</category>
       <category>行政減量</category>

@@ -6982,8 +6982,8 @@
   {
     "id": 156,
     "title": "公文自動填入小幫手｜學校公文自動化外掛",
-    "description": "MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。",
-    "detailedDescription": "「公文自動填入小幫手」是專為台灣國中小學行政夥伴（各組組長、六處室主任與幹事）打造的開源 Chrome 擴充功能，目前以桃園市公文整合資訊系統（ODIS / EDMS）與各校 XOOPS 校網模組為完整實戰版本，並以 MIT 授權公開原始碼與外縣市改造手冊，讓全台各縣市學校都能自由改裝成自己的版本。\n\n## 核心功能\n\n- **主辦公文一鍵簽辦與受會快速會辦**：內建 5 位組長（資訊、教學、生教、事務、輔導）與 6 位處室主任去識別化範例，支援設定檔匯出匯入與本機關鍵字推薦範本；遇「306 分類號未立案」自動互試案次號 `01 ↔ 1` 並提示一鍵存回設定；受會／會核分頁提供快速會辦選單，核稿預設自動傳送、決行採選配開關、`退回` 永遠禁止自動送出。\n- **決行存查一鍵歸檔與批次核對**：單筆決行存查自動切換藍色「一鍵歸檔」；清單「批次歸檔核對」開窗預設全部不勾選，提供即時搜尋、全選、取消全選、顯示決行時間，逐件送出並在遇憑證視窗時自動暫停。\n- **一鍵送校網與 WCAG 2.2 無障礙轉檔**：免手動下載 PDF，自動解析一般函文、寬字距主旨、開會通知單與附件 QR Code 網址；自動辨識 PDF 附件第 1～2 頁標題避開「附件1／附件2」語意命名；非 XOOPS 校網可直接用「`</>` 複製無障礙 HTML」貼到任意系統，且絕不自動按儲存發布。\n- **純本機轉寄 Email、Google 日曆與小工具**：記憶體直抓附件不塞下載夾、自動略過干擾檔並標示速別、常用轉寄群組（匯出預設去除信箱）、零 API 一鍵加入 Google 日曆、限辦日期紅橘黃到期提醒、窄螢幕精簡模式、純本機本月省時統計，另附選用的 PowerShell + LibreOffice 本機 Office 轉 PDF 元件。\n\n## 快速資源\n\n- [桃園各校直接安裝（Chrome 線上應用程式商店）](https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe)\n- [5 步驟完整使用教學影片（YouTube）](https://youtu.be/HjLUcOu5ylQ)\n- [外縣市公文系統改造實戰手冊（ADAPTATION-GUIDE.md）](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/docs/ADAPTATION-GUIDE.md)\n- [新縣市適配討論與問題回報（GitHub Issues）](https://github.com/cagoooo/tw-school-gongwen-autofill/issues)\n\n## 資安與使用前確認\n\n- **100% 本機運行、不呼叫任何外部 AI 模型**：所有 PDF 解析、關鍵字範本推薦、無障礙 HTML 轉換、Email 草稿與設定都只在自己的 Chrome 瀏覽器內執行，不傳送至任何第三方伺服器。\n- **絕不碰自然人憑證 PIN 碼**：本擴充功能永遠不讀取、不儲存、不代填任何憑證 PIN 碼或登入密碼。\n- **跨縣市說明**：桃園市各校可從 Chrome 商店直接安裝運用；其他縣市行政夥伴可照開源專案內 `docs/ADAPTATION-GUIDE.md` 與文章左下角「複製 AI 開發提示詞」，保留 60% 以上全台通用的 PDF 解析與無障礙引擎，只對接貴縣市的公文網域與表單欄位。",
+    "description": "MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網（XOOPS／NSS）、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。",
+    "detailedDescription": "「公文自動填入小幫手」是專為台灣國中小學行政夥伴（各組組長、六處室主任與幹事）打造的開源 Chrome 擴充功能，目前以桃園市公文整合資訊系統（ODIS / EDMS）與各校 XOOPS、NSS 兩種校網為完整實戰版本，並以 MIT 授權公開原始碼與外縣市改造手冊，讓全台各縣市學校都能自由改裝成自己的版本。\n\n## 核心功能\n\n- **主辦公文一鍵簽辦與受會快速會辦**：內建 5 位組長（資訊、教學、生教、事務、輔導）與 6 位處室主任去識別化範例，支援設定檔匯出匯入與本機關鍵字推薦範本；遇「306 分類號未立案」立即停下、不重複存檔，並提示可能的案次號寫法（`01` 或 `1`）；受會／會核分頁提供快速會辦選單，核稿預設自動傳送、決行採選配開關、`退回` 永遠禁止自動送出。\n- **決行存查一鍵歸檔與批次核對**：單筆決行存查自動切換藍色「一鍵歸檔」；清單「批次歸檔核對」開窗預設全部不勾選，提供即時搜尋、全選、取消全選、顯示決行時間；逐件送出、遇憑證視窗自動暫停，收到歸檔成功才算完成，沒收到結果的列為「待確認」。\n- **一鍵送校網與 WCAG 2.2 無障礙轉檔**：XOOPS 與 NSS 校網都能自動帶入公告表單（NSS 對接感謝桃園市立自強國中資訊組分享），免手動下載 PDF，自動解析一般函文、寬字距主旨、開會通知單與附件 QR Code 網址；自動辨識 PDF 附件第 1～2 頁標題避開「附件1／附件2」語意命名；活動日期已經過了會先提醒；其他校網可直接用「`</>` 複製無障礙 HTML」貼到任意系統，且絕不自動按儲存發布。\n- **純本機轉寄 Email、Google 日曆與小工具**：記憶體直抓附件不塞下載夾、自動略過干擾檔並標示速別、常用轉寄群組（匯出預設去除信箱）、零 API 一鍵加入 Google 日曆、限辦日期紅橘黃到期提醒、窄螢幕精簡模式、純本機本月省時統計，出錯時可一鍵複製不含公文內容與姓名的問題資訊，另附選用的 PowerShell + LibreOffice 本機 Office 轉 PDF 元件。\n\n## 快速資源\n\n- [桃園各校直接安裝（Chrome 線上應用程式商店）](https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe)\n- [5 步驟完整使用教學影片（YouTube）](https://youtu.be/HjLUcOu5ylQ)\n- [外縣市公文系統改造實戰手冊（ADAPTATION-GUIDE.md）](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/docs/ADAPTATION-GUIDE.md)\n- [高雄版（由高雄的夥伴維護）](https://github.com/sj115566/tw-school-gongwen-autofill/tree/feat/kaohsiung)\n- [新縣市適配討論與問題回報（GitHub Issues）](https://github.com/cagoooo/tw-school-gongwen-autofill/issues)\n\n## 資安與使用前確認\n\n- **100% 本機運行、不呼叫任何外部 AI 模型**：所有 PDF 解析、關鍵字範本推薦、無障礙 HTML 轉換、Email 草稿與設定都只在自己的 Chrome 瀏覽器內執行，不傳送至任何第三方伺服器。\n- **絕不碰自然人憑證 PIN 碼**：本擴充功能永遠不讀取、不儲存、不代填任何憑證 PIN 碼或登入密碼。\n- **跨縣市說明**：桃園市各校可從 Chrome 商店直接安裝運用；其他縣市的版本由各縣市夥伴各自維護，本專案沒有實測，還沒有版本的縣市可照開源專案內 `docs/ADAPTATION-GUIDE.md` 與文章左下角「複製 AI 開發提示詞」，保留 60% 以上全台通用的 PDF 解析與無障礙引擎，只對接貴縣市的公文網域與表單欄位。",
     "url": "https://github.com/cagoooo/tw-school-gongwen-autofill",
     "icon": "Rocket",
     "category": "utilities",
@@ -7000,7 +7000,8 @@
       "一鍵簽辦",
       "批次歸檔",
       "跨縣市改造",
-      "XOOPS 校網"
+      "XOOPS 校網",
+      "NSS 校網"
     ],
     "audienceFit": {
       "audiences": [

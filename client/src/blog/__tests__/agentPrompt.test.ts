@@ -251,6 +251,11 @@ describe('外縣市學校改造專用提示詞（#156 公文自動填入小幫�
     expect(prompt).toContain('docs/COUNTY-ADAPTATION.md');
     expect(prompt).toContain('路線 A（最快速 MVP）');
     expect(prompt).toContain('路線 B（完整流程）');
+    // 已有縣市版本就不重做；測試指令、Node 版本與 NSS 對接檔跟著開源倉現況（2026-12-24）
+    expect(prompt).toContain('各縣市版本');
+    expect(prompt).toContain('python test/run-all.py');
+    expect(prompt).toContain('extension/nss.js');
+    expect(prompt).not.toContain('Node.js 18+');
     expect(prompt).not.toContain('提出 2～3 個改良方向');
   });
 
