@@ -24,8 +24,15 @@ export interface PromptTool {
   tags?: string[];
 }
 
+/**
+ * 內含師生照片或影片、不開放下載改作的作品（#158 聖誕節成果網站）：
+ * 不放原始碼連結，也不請讀者的 Agent 下載整包，只參考線上的做法。
+ */
+const MEDIA_PROTECTED = /^https:\/\/cagoooo\.github\.io\/smes-christmas-2026(?:[/?#]|$)/;
+
 /** 工具網址對應的 GitHub repo；支援 cagoooo.github.io/<repo> 與直接指向 github.com/cagoooo/<repo> 的開源專案。 */
 export function toolRepoUrl(toolUrl: string): string | null {
+  if (MEDIA_PROTECTED.test(toolUrl)) return null;
   // 放在本站 repo 子資料夾的作品，直接連到該資料夾，不要只連到整個 Akai
   if (/^https:\/\/cagoooo\.github\.io\/Akai\/chshs-exchange-2026(?:[/?#]|$)/.test(toolUrl)) {
     return `${AKAI_REPO_URL}/tree/main/client/public/chshs-exchange-2026`;
@@ -49,7 +56,9 @@ function toolBlock(tool: PromptTool): string {
     `- 線上試用：${absoluteToolUrl(tool.url)}`,
     repo
       ? `- 原始碼（開源）：${repo}`
-      : '- 原始碼：這個工具沒有獨立的 GitHub repo，請以線上試用畫面推敲功能',
+      : MEDIA_PROTECTED.test(tool.url)
+        ? '- 原始碼：網站裡有師生的照片與影片，不開放下載改作；請只參考線上的功能與版面'
+        : '- 原始碼：這個工具沒有獨立的 GitHub repo，請以線上試用畫面推敲功能',
     `- 工具介紹頁：${SITE_URL}/tool/${tool.id}/`,
     `- 它在做什麼：${tool.description}`,
   ];
@@ -453,6 +462,10 @@ export function buildAgentPrompt(post: PromptPost, tools: readonly PromptTool[])
   const articleUrl = `${SITE_URL}/blog/${post.slug}/`;
   const mainName = main ? `#${main.id} ${main.title}` : `文章介紹的 #${post.toolIds[0] ?? ''} 工具`;
   const mainRepo = main ? toolRepoUrl(main.url) : null;
+  const mediaProtected = !!main && MEDIA_PROTECTED.test(main.url);
+  const readSource = mediaProtected
+    ? '原作品裡有師生的照片與影片，請只看線上畫面推敲功能與版面，不要下載裡面的照片、影片、聲音或原始碼；照片與影片一律換成我自己的素材。請'
+    : `如果你能在我的電腦執行指令，請把原始碼${mainRepo ? `（${mainRepo}）` : ''}下載到一個新的資料夾閱讀（例如 git clone），只讀不改，不要動到原作者的 repo；不能執行指令時再讀網頁上的檔案。${mainRepo ? '先看 README 與主要程式檔，' : '這個工具沒有獨立原始碼，請以線上試用畫面推敲，'}`;
   // 致謝連結指向站內工具介紹頁：別人改造後的作品連回本站，同時能從介紹頁找到線上版與原始碼
   const creditUrl = `${SITE_URL}/tool/${main ? main.id : post.toolIds[0] ?? ''}/`;
 
@@ -460,7 +473,7 @@ export function buildAgentPrompt(post: PromptPost, tools: readonly PromptTool[])
     ? toolBlock(main)
     : `- 工具編號：${post.toolIds.map((id) => `#${id}`).join('、')}（詳細資料請到 ${SITE_URL}/tool/${post.toolIds[0] ?? ''}/ 查看）`;
 
-  return `# 請幫我參考一個開源教育小工具，規劃並開發我自己的版本
+  return `# 請幫我參考一個${mediaProtected ? '' : '開源'}教育小工具，規劃並開發我自己的版本
 
 我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想以文章介紹的「${mainName}」為參考，做一個適合我自己教學或工作情境的小工具。
 這次只以這一個作品為參考，請不要另外去研究其他工具，讓開發方向保持聚焦。
@@ -486,7 +499,7 @@ ${reference}
 問我用的是 Windows、Mac 還是 Chromebook，再檢查需要的工具，例如 Git、GitHub 帳號、可以在本機打開網頁預覽的方法；原作品需要 Node.js 或 Python 才檢查這兩項。缺什麼就一步一步教我安裝，裝好再往下。
 
 2. **讀懂原作品**：
-如果你能在我的電腦執行指令，請把原始碼${mainRepo ? `（${mainRepo}）` : ''}下載到一個新的資料夾閱讀（例如 git clone），只讀不改，不要動到原作者的 repo；不能執行指令時再讀網頁上的檔案。${mainRepo ? '先看 README 與主要程式檔，' : '這個工具沒有獨立原始碼，請以線上試用畫面推敲，'}用白話說明：畫面有哪些功能、資料存在哪裡（只在這台電腦，還是雲端資料庫）、要不要登入、用了哪些外部服務或金鑰。讀不到就直接告訴我，讓我貼上關鍵檔案內容，不要憑空猜測。
+${readSource}用白話說明：畫面有哪些功能、資料存在哪裡（只在這台電腦，還是雲端資料庫）、要不要登入、用了哪些外部服務或金鑰。讀不到就直接告訴我，讓我貼上關鍵檔案內容，不要憑空猜測。
 
 3. **先跟我對齊概念，再談做法**（像面談一樣，問清楚才動手）：
 - 一次只問一題，依我的回答決定下一題；「我的情境」有空白或寫得含糊時，舉例追問，不要自己假設。

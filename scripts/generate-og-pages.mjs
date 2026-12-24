@@ -102,6 +102,8 @@ function escapeHtml(text) {
 
 /** 工具網址對應的 GitHub repo（與 client/src/blog/agentPrompt.ts 的 toolRepoUrl 相同規則）。 */
 function toolRepoUrl(toolUrl) {
+  // 內含師生照片與影片，不開放下載改作（#158）
+  if (/^https:\/\/cagoooo\.github\.io\/smes-christmas-2026(?:[/?#]|$)/.test(String(toolUrl || ''))) return null;
   if (/^https:\/\/cagoooo\.github\.io\/Akai\/chshs-exchange-2026(?:[/?#]|$)/.test(String(toolUrl || ''))) {
     return 'https://github.com/cagoooo/Akai/tree/main/client/public/chshs-exchange-2026';
   }

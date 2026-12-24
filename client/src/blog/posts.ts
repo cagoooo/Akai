@@ -16693,7 +16693,102 @@ const POST_157: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_157, POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_158: BlogPost = {
+  slug: 'christmas-results-site-158-find-my-child',
+  title: '#158 三天的聖誕音樂會，掛在同一棵樹上：先回答「我的孩子在哪裡」',
+  excerpt:
+    '全校分三個早上過聖誕，留下三支四十多分鐘的影片和 83 張照片。家長最想知道的只有一件事：我的孩子在哪裡？這個成果網站，就從這個問題開始設計。',
+  publishedAt: '2026-12-24',
+  readingMinutes: 6,
+  tags: ['活動成果', '校園音樂會', '親師分享', '3D 網頁', '照片隱私'],
+  toolIds: [158, 140, 42],
+  coverEmoji: '🎄',
+  coverColor: 'green',
+  body: `## 活動辦完，影片傳出去，然後呢？
+
+學校辦完大活動，最常見的收尾是把影片連結貼到群組，再放一本相簿。
+
+影片有四十多分鐘，相簿有幾十張照片。家長點開以後，通常只有一個問題：「我的孩子在哪裡？」
+
+石門國小 2026 年的聖誕活動，正好把這個問題放大三倍。12 月 21 日到 23 日，全校分三個早上在禮堂過聖誕，每天的年級不一樣，歌單也有一點不一樣。三支完整版加起來超過兩個小時，沒有人會從頭找到尾。
+
+所以這個網站的第一件事不是展示成果，是帶路。
+
+## 先選年級，再點歌名
+
+網站上有七顆年級按鈕，從幼兒園到六年級。
+
+按下「三年級」，畫面會說：三年級在第三天，12 月 23 日。下面的短片和照片也跟著先放這一天。家裡有兩個孩子，就按兩個年級，兩天會一起留下來。
+
+接著是點歌單。14 首歌和舞，每一首都列出有演出的那幾天各在第幾分鐘。點時間，影片就從那一首開始播，不用拉時間軸猜位置。
+
+旁邊的綠色按鈕，可以把那一首歌直接傳到 LINE。爺爺奶奶點開，看到的就是孫子那一段。
+
+## 一棵樹，當成三天的目錄
+
+首頁是一棵 3D 聖誕樹，掛著三天的照片，標題上還積了雪。往下捲，就像一層一層往上爬：第一天、第二天、第三天，最後爬到樹頂，天亮了。
+
+樹頂留給三天都跳過的那支舞。網站把三天的〈青蘋果樂園〉對齊到同一拍，三個畫面並排，手舉起來的那一刻是同時的。
+
+往下還有這些：
+
+- **9 分鐘大精華**：一排燈泡就是章節，點燈泡跳到那一首。
+- **4 支直式短片**：每支不到一分鐘，手機直著看剛好。
+- **83 張照片**：點開以後，可以跳到影片裡拍照的那一刻。開演前拍的幾張沒有對應的影片。
+
+## 第 24 扇門
+
+倒數日曆的最後一扇門，後面通常是最大的禮物。這扇門後面沒有影片，只有八顆鈴鐺。
+
+按「跟著亮燈敲」，照著亮起來的順序敲，就會聽到〈叮叮噹〉。看完別人表演，換自己和家人敲一首。
+
+## 孩子的照片，要多想一步
+
+成果網站最難的不是動畫，是孩子的照片。這裡的做法可以直接帶走：
+
+1. **不寫姓名**：整個網站只寫老師和同學。
+2. **單張孩子的照片不給分享按鈕**：可以傳某一天、某一首歌，不能一鍵傳某個孩子的臉。
+3. **請搜尋引擎不要收錄**：拿到連結的人照樣看得到，但不希望孩子的照片出現在圖片搜尋裡。
+4. **留下換照片的方法**：頁尾寫明，想換下來就跟學校資訊組說一聲。
+
+這些做法不能保證照片完全不外流，拿到連結的人還是能截圖。所以哪些照片適合公開，上線前仍要先確認過。如果手上的照片需要遮住臉，可以搭配 [兒童臉部隱私保護工具](/tool/42)。
+
+## 下次辦活動，可以這樣整理（情境示例，不是已發生的紀錄）
+
+- **運動會**：年級按鈕換成「你想找哪一班」，點歌單換成賽程，點項目就跳到那一場。
+- **畢業典禮**：章節換成致詞、頒獎、撥穗，傳給家長的連結直接從自己班上台開始。
+- **社團成果展**：一個社團一盞燈，點燈看三分鐘表演。
+
+共通的順序只有一個：先想看的人會問什麼，再決定首頁放什麼。影片可以繼續放在 YouTube，網站只要負責帶路。
+
+## 用之前先知道
+
+- 網站不呼叫任何 AI 模型，不用登入，也沒有填寫資料的地方。選過的年級只記在自己的瀏覽器裡。
+- 三天的完整版會另開 YouTube 播放。
+- 3D 聖誕樹需要瀏覽器支援 WebGL。太舊的裝置可能看不到樹，影片仍然可以到 YouTube 看。
+- 裡面有師生的照片和影片，請不要下載改作或轉貼到其他地方，專案原始碼也不開放套用。想做類似的網站，請參考做法，換成自己學校的素材。
+
+## 配對工具推薦
+
+- [#140 聖誕趴團練歌詞投影](/tool/140)：同一場活動，老師們上台前用的歌本和歌詞投影。
+- [#42 兒童臉部隱私保護工具](/tool/42)：公開活動照片前，先把需要保護的臉遮起來。
+- [#158 三天，一個聖誕](/tool/158)：本篇主角。
+
+## 適用對象
+
+- 石門國小的孩子和家長：選年級，找到那一天。
+- 要整理活動成果的行政老師和導師。
+- 想觀摩 3D 網頁與影片導覽做法的資訊老師。
+
+## 想試試？
+
+→ [前往 #158 三天，一個聖誕](/tool/158)
+
+先不要急著找孩子，把首頁的樹轉一圈。然後打開第 24 扇門，看看你能不能一次敲對〈叮叮噹〉。
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_158, POST_157, POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。

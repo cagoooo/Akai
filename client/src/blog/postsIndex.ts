@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "christmas-results-site-158-find-my-child",
+    "title": "#158 三天的聖誕音樂會，掛在同一棵樹上：先回答「我的孩子在哪裡」",
+    "excerpt": "全校分三個早上過聖誕，留下三支四十多分鐘的影片和 83 張照片。家長最想知道的只有一件事：我的孩子在哪裡？這個成果網站，就從這個問題開始設計。",
+    "publishedAt": "2026-12-24",
+    "readingMinutes": 6,
+    "tags": [
+      "活動成果",
+      "校園音樂會",
+      "親師分享",
+      "3D 網頁",
+      "照片隱私"
+    ],
+    "toolIds": [
+      158,
+      140,
+      42
+    ],
+    "coverEmoji": "🎄",
+    "coverColor": "green"
+  },
+  {
     "slug": "school-exchange-3d-deck-157-open-source",
     "title": "#157 兩所學校中間搭一座橋：把交流簡報做成 3D，再開源給大家改",
     "excerpt": "一場兩小時的校際交流，簡報能不能不只是一頁頁條列？這份簡報把兩所學校放進同一座 3D 小島，討論問題變成光球，工具變成方塊。現在開源，換成你們學校也可以。",

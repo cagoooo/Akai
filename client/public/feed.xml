@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 157+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 158+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Tue, 22 Dec 2026 06:31:34 GMT</pubDate>
-    <lastBuildDate>Tue, 22 Dec 2026 06:33:08 GMT</lastBuildDate>
+    <pubDate>Thu, 24 Dec 2026 10:38:26 GMT</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:45:07 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：三天，一個聖誕｜石門國小 2026 聖誕節成果網站</title>
+      <link>https://cagoooo.github.io/Akai/tool/158/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/158</guid>
+      <pubDate>Thu, 24 Dec 2026 10:38:26 GMT</pubDate>
+      <description>把三個早上的聖誕音樂會收進一棵 3D 聖誕樹：先選年級，就找到孩子上台的那一天；點歌單上的時間，影片從那一首開始播。還有 83 張照片、4 支直式短片，和一扇可以敲〈叮叮噹〉的門。</description>
+      <category>聖誕節</category>
+      <category>活動成果網站</category>
+      <category>校園音樂會</category>
+      <category>影片點歌單</category>
+      <category>依年級找影片</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#158 三天的聖誕音樂會，掛在同一棵樹上：先回答「我的孩子在哪裡」</title>
+      <link>https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>全校分三個早上過聖誕，留下三支四十多分鐘的影片和 83 張照片。家長最想知道的只有一件事：我的孩子在哪裡？這個成果網站，就從這個問題開始設計。</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：兩校交流 3D 互動簡報｜AI 行政減量開源範本</title>
       <link>https://cagoooo.github.io/Akai/tool/157/</link>
@@ -311,30 +332,6 @@
       <description>把校內語文競賽的得獎名單做成牛皮紙書卷風的公告網站：國語文、本土語文、英語文分區排，選班級就看到班上得獎的孩子；學生姓名中間字以「○」表示，部署前自動檢查有沒有漏遮。</description>
       <category>blog</category>
       <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：字戰星河｜全漢字橫向捲軸射擊遊戲</title>
-      <link>https://cagoooo.github.io/Akai/tool/143/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/143</guid>
-      <pubDate>Fri, 27 Nov 2026 10:23:06 GMT</pubDate>
-      <description>敵機、子彈、爆炸全都是漢字的橫向捲軸射擊遊戲：駕駛「勇」「剛」「疾」戰機穿越八大星域，用「狙」追蹤雷射、「捕」收編敵機當副機，圖鑑收錄 78 種敵機字。免安裝，電腦、平板、手機都能玩。</description>
-      <category>漢字</category>
-      <category>射擊遊戲</category>
-      <category>橫向捲軸</category>
-      <category>文字遊戲</category>
-      <category>認字</category>
-    </item>
-    <item>
-      <title>🆕 新工具：PaGamO 出題效率翻倍｜教師研習簡報</title>
-      <link>https://cagoooo.github.io/Akai/tool/142/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/142</guid>
-      <pubDate>Fri, 27 Nov 2026 05:26:41 GMT</pubDate>
-      <description>阿凱老師為新北市教師線上研習（2026-12-02，2 小時）準備的 35 頁互動簡報：介紹 PIRLS 閱讀題組小幫手、PaGamO 教師後台上傳與派發題組、Gemini 技能＋題組下載器，附現場實作的低中高年級練習短文、時程列與班級小管家倒數。</description>
-      <category>PaGamO</category>
-      <category>PIRLS</category>
-      <category>閱讀素養</category>
-      <category>教師研習</category>
-      <category>線上研習</category>
     </item>
   </channel>
 </rss>

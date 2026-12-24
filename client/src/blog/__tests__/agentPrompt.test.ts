@@ -290,3 +290,22 @@ describe('改造專用提示詞（#157 兩校交流 3D 互動簡報）', () => {
     expect(prompt).not.toContain('提出 2～3 個改良方向');
   });
 });
+
+describe('內含師生照片的作品（#158 聖誕節成果網站）', () => {
+  const site = {
+    id: 158,
+    title: '三天，一個聖誕',
+    description: '校園活動成果網站。',
+    url: 'https://cagoooo.github.io/smes-christmas-2026/',
+  };
+  const prompt = buildAgentPrompt({ slug: 'christmas-158', title: '#158 T', toolIds: [158, 140] }, [site]);
+
+  it('不給原始碼連結，也不請 Agent 下載照片、影片或整個專案', () => {
+    expect(toolRepoUrl(site.url)).toBeNull();
+    expect(toolRepoUrl('https://cagoooo.github.io/smes-christmas-2027/')).toBe('https://github.com/cagoooo/smes-christmas-2027');
+    expect(prompt).not.toContain('github.com/cagoooo/smes-christmas-2026');
+    expect(prompt).not.toContain('git clone');
+    expect(prompt).toContain('不開放下載改作');
+    expect(prompt).toContain('照片與影片一律換成我自己的素材');
+  });
+});
