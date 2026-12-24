@@ -160,7 +160,8 @@ describe('AudienceOnboardingWizard', () => {
     const user = userEvent.setup();
     const { onDismiss } = renderWizard();
     const close = screen.getByRole('button', { name: '稍後再說' });
-    close.focus();
+    // 視窗打開後會晚一格才把焦點放到關閉鈕；先等它放好再按鍵，主機慢時才不會被它搶走焦點
+    await waitFor(() => expect(close).toHaveFocus());
     await user.keyboard('{Shift>}{Tab}{/Shift}');
     expect(screen.getByRole('button', { name: /稍後再說，先逛逛/ })).toHaveFocus();
     await user.keyboard('{Escape}');
