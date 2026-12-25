@@ -25,6 +25,7 @@ import { Link } from 'wouter';
 import type { VisitorStats, ToolUsageStat } from '@/types/analytics';
 import { WishingWellAdmin } from '@/components/admin/WishingWellAdmin';
 import { ToolFlowAnalysisPanel } from '@/components/admin/ToolFlowAnalysisPanel';
+import { ByokUsagePanel } from '@/components/admin/ByokUsagePanel';
 import { HealthCheckPanel } from '@/components/admin/HealthCheckPanel';
 import { RecommendationStatsPanel } from '@/components/admin/RecommendationStatsPanel';
 import { ReasonQualityPanel } from '@/components/admin/ReasonQualityPanel';
@@ -1236,6 +1237,8 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
 
             {/* 🆕 v3.6.49 流量解析面板（細粒度 toolClickEvents 切片） */}
             <ToolFlowAnalysisPanel toolTitles={toolTitles} />
+            {/* 老師自備金鑰工具的匿名使用狀況（次數與錯誤代碼） */}
+            <ByokUsagePanel />
           </TabsContent>
 
           <TabsContent value="system" className="space-y-4">
