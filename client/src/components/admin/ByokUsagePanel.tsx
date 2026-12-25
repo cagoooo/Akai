@@ -55,6 +55,9 @@ export function ByokUsagePanel() {
         ['卡住的裝置', String(s.counts.stuck || 0)],
         ['改用複製提示詞', String(s.counts.copyPrompt || 0)],
         ['把網址傳到電腦', String(s.counts.sendPc || 0)],
+        ['打開金鑰引導', String(s.counts.keyGuide || 0)],
+        ['打開金鑰申請頁', String(s.counts.keyPage || 0)],
+        ['金鑰貼錯格式', String(s.counts.keyFormat || 0)],
       ]
     : [];
 

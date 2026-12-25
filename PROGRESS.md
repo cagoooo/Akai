@@ -9,6 +9,10 @@
 - **前一版**: v3.6.71 — 新增 #102 外星人入侵·保衛石門 + 雙 tools.json 對齊
 - **📎 文件補追記**：本檔案從 v3.6.71 停更到 2026-07-04 才補寫。中間 v3.6.72 → v3.6.87 共 16 個版本（主要是新增工具 #103-#114 + 幾個獨立 bug fix，例如 v3.6.80 使用次數本機計數 bug、v3.6.81/b3032b2 許願池通知從 LINE 遷移到 Google Chat）沒有寫進本檔案，細節可查 `git log`（commit 訊息大多含版本號）。工具總數從 102 → 115 就是這段期間累積的，之後有空再補完整段落。
 
+### 2026-12-25 輔導紀錄小幫手每日摘要 v3.6.339
+
+- 卡片內容在 `functions/src/byokDigestPolicy.ts`（純函式＋測試），排程在 `byokDailyDigest.ts`；送過的日期記在 `byokUsage/digest_counseling`。錯誤說明和後台 `byokUsageSummary.ts` 有測試比對，要改兩邊一起改。
+
 ### 2026-12-25 自備金鑰工具錯誤通知 v3.6.338
 
 - 規則在 `functions/src/byokAlertPolicy.ts`（純函式＋測試），用交易內的前後數字判斷有沒有跨過門檻，不會重複通知；沿用 `GOOGLE_CHAT_WEBHOOK_URL`。

@@ -53,6 +53,7 @@ export { akai_syncToolRating } from "./syncToolRating";
 
 // 老師自備金鑰工具（目前：#132 輔導紀錄小幫手）的匿名使用次數與錯誤代碼；不收姓名、內容、金鑰。
 export { recordByokUsage, getByokUsage } from "./recordByokUsage";
+export { byokDailyDigest } from "./byokDailyDigest";
 
 
 /** 取得 Asia/Taipei 當日 YYYY-MM-DD（與 dailySnapshot 一致） */
