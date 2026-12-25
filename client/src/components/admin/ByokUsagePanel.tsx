@@ -54,6 +54,7 @@ export function ByokUsagePanel() {
         ['AI 成功率', s.successRate === null ? '—' : `${s.successRate}%`],
         ['卡住的裝置', String(s.counts.stuck || 0)],
         ['改用複製提示詞', String(s.counts.copyPrompt || 0)],
+        ['把網址傳到電腦', String(s.counts.sendPc || 0)],
       ]
     : [];
 

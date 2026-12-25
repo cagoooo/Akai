@@ -8,9 +8,13 @@
  */
 import { onCall, onRequest, HttpsError } from 'firebase-functions/v2/https';
 import { getFirestore, FieldPath, FieldValue } from 'firebase-admin/firestore';
+import { defineSecret } from 'firebase-functions/params';
 import * as logger from 'firebase-functions/logger';
+import { addTotals, alertsFor, buildByokAlertMessage, toTotals } from './byokAlertPolicy';
+import { pushToGoogleChat } from './lib/googleChatNotify';
 import { BYOK_TOOLS, buildDayIncrements, MemoryRateLimiter, parseByokReport } from './byokUsagePolicy';
 
+const GOOGLE_CHAT_WEBHOOK_URL = defineSecret('GOOGLE_CHAT_WEBHOOK_URL');
 const REGION = 'asia-east1';
 const COLLECTION = 'byokUsage';
 const ALLOWED_ORIGIN = 'https://cagoooo.github.io';
@@ -26,7 +30,7 @@ const increments = (map: Record<string, number>) =>
   Object.fromEntries(Object.entries(map).map(([key, n]) => [key, FieldValue.increment(n)]));
 
 export const recordByokUsage = onRequest(
-  { region: REGION, memory: '256MiB', maxInstances: 5, invoker: 'public', cors: [ALLOWED_ORIGIN] },
+  { region: REGION, memory: '256MiB', maxInstances: 5, invoker: 'public', cors: [ALLOWED_ORIGIN], secrets: [GOOGLE_CHAT_WEBHOOK_URL] },
   async (req, res) => {
     if (req.method !== 'POST') {
       res.status(405).send('POST only');
@@ -48,17 +52,27 @@ export const recordByokUsage = onRequest(
     const date = dateKey();
     const ref = getFirestore().collection(COLLECTION).doc(`${report.tool}_${date}`);
     try {
-      await getFirestore().runTransaction(async (tx) => {
+      const { alerts, codes } = await getFirestore().runTransaction(async (tx) => {
         const cur = (await tx.get(ref)).data();
+        const inc = buildDayIncrements(report, cur);
         tx.set(ref, {
           tool: report.tool,
           date,
           ...Object.fromEntries(
-            Object.entries(buildDayIncrements(report, cur)).map(([key, map]) => [key, increments(map)]),
+            Object.entries(inc).map(([key, map]) => [key, increments(map)]),
           ),
           updatedAt: FieldValue.serverTimestamp(),
         }, { merge: true });
+        // 用交易內的前後數字判斷有沒有跨過門檻，同時多筆回報也只會通知一次
+        const before = toTotals(cur);
+        const after = addTotals(before, inc);
+        return { alerts: alertsFor(before, after), codes: after.codes };
       });
+      if (alerts.length) {
+        const { text, cards } = buildByokAlertMessage(report.tool, alerts, { version: report.version, device: report.device, codes });
+        // 內部會吞掉送出失敗，不影響統計；要等它送完，回應後主機可能就停止執行
+        await pushToGoogleChat(GOOGLE_CHAT_WEBHOOK_URL.value(), text, cards, 'ByokAlert');
+      }
       res.status(204).send();
     } catch (err) {
       logger.error('recordByokUsage failed', err);

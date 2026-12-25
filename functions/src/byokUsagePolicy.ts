@@ -12,7 +12,7 @@ export type ByokTool = (typeof BYOK_TOOLS)[number];
 const COUNT_KEYS = new Set([
   'open', 'dayOpen', 'firstOpen',
   'genOk', 'genFail', 'batchOk', 'batchFail', 'rewriteOk', 'rewriteFail',
-  'keyOk', 'keyFail', 'copyPrompt', 'demo',
+  'keyOk', 'keyFail', 'copyPrompt', 'demo', 'sendPc',
   'stuck', 'nameWarn', 'modelSwitch', 'saveFail', 'jsError',
 ]);
 const DEVICES = new Set(['mobile', 'tablet', 'desktop']);
