@@ -15,7 +15,7 @@
 
 ### 2026-12-25 自備金鑰工具錯誤通知 v3.6.338
 
-- 規則在 `functions/src/byokAlertPolicy.ts`（純函式＋測試），用交易內的前後數字判斷有沒有跨過門檻，不會重複通知；沿用 `GOOGLE_CHAT_WEBHOOK_URL`。
+- 規則在 `functions/src/byokAlertPolicy.ts`（純函式＋測試），用交易內的前後數字判斷有沒有跨過門檻，不會重複通知；通知與每日摘要送到輔導工具專屬的聊天室，用 `COUNSELING_CHAT_WEBHOOK_URL`（其他系統仍用 `GOOGLE_CHAT_WEBHOOK_URL`）。
 
 ### 2026-12-25 自備金鑰工具匿名使用統計 v3.6.337
 

@@ -6,7 +6,7 @@ import * as logger from 'firebase-functions/logger';
 import { buildDigestMessage, toDigestDay } from './byokDigestPolicy';
 import { pushToGoogleChat } from './lib/googleChatNotify';
 
-const GOOGLE_CHAT_WEBHOOK_URL = defineSecret('GOOGLE_CHAT_WEBHOOK_URL');
+const COUNSELING_CHAT_WEBHOOK_URL = defineSecret('COUNSELING_CHAT_WEBHOOK_URL');
 
 const taipeiDate = (offsetDays: number) =>
   new Intl.DateTimeFormat('en-CA', {
@@ -16,7 +16,7 @@ const taipeiDate = (offsetDays: number) =>
 export const byokDailyDigest = onSchedule(
   {
     schedule: '30 7 * * *', timeZone: 'Asia/Taipei', region: 'asia-east1',
-    memory: '256MiB', maxInstances: 1, secrets: [GOOGLE_CHAT_WEBHOOK_URL],
+    memory: '256MiB', maxInstances: 1, secrets: [COUNSELING_CHAT_WEBHOOK_URL],
   },
   async () => {
     const db = getFirestore();
@@ -37,6 +37,6 @@ export const byokDailyDigest = onSchedule(
       [date, taipeiDate(-2)].map(async (key) => toDigestDay((await days.doc(`counseling_${key}`).get()).data())),
     );
     const { text, cards } = buildDigestMessage(date, day, previous);
-    await pushToGoogleChat(GOOGLE_CHAT_WEBHOOK_URL.value(), text, cards, 'ByokDigest');
+    await pushToGoogleChat(COUNSELING_CHAT_WEBHOOK_URL.value(), text, cards, 'ByokDigest');
   },
 );

@@ -14,7 +14,7 @@ import { addTotals, alertsFor, buildByokAlertMessage, toTotals } from './byokAle
 import { pushToGoogleChat } from './lib/googleChatNotify';
 import { BYOK_TOOLS, buildDayIncrements, MemoryRateLimiter, parseByokReport } from './byokUsagePolicy';
 
-const GOOGLE_CHAT_WEBHOOK_URL = defineSecret('GOOGLE_CHAT_WEBHOOK_URL');
+const COUNSELING_CHAT_WEBHOOK_URL = defineSecret('COUNSELING_CHAT_WEBHOOK_URL');
 const REGION = 'asia-east1';
 const COLLECTION = 'byokUsage';
 const ALLOWED_ORIGIN = 'https://cagoooo.github.io';
@@ -30,7 +30,7 @@ const increments = (map: Record<string, number>) =>
   Object.fromEntries(Object.entries(map).map(([key, n]) => [key, FieldValue.increment(n)]));
 
 export const recordByokUsage = onRequest(
-  { region: REGION, memory: '256MiB', maxInstances: 5, invoker: 'public', cors: [ALLOWED_ORIGIN], secrets: [GOOGLE_CHAT_WEBHOOK_URL] },
+  { region: REGION, memory: '256MiB', maxInstances: 5, invoker: 'public', cors: [ALLOWED_ORIGIN], secrets: [COUNSELING_CHAT_WEBHOOK_URL] },
   async (req, res) => {
     if (req.method !== 'POST') {
       res.status(405).send('POST only');
@@ -71,7 +71,7 @@ export const recordByokUsage = onRequest(
       if (alerts.length) {
         const { text, cards } = buildByokAlertMessage(report.tool, alerts, { version: report.version, device: report.device, codes });
         // 內部會吞掉送出失敗，不影響統計；要等它送完，回應後主機可能就停止執行
-        await pushToGoogleChat(GOOGLE_CHAT_WEBHOOK_URL.value(), text, cards, 'ByokAlert');
+        await pushToGoogleChat(COUNSELING_CHAT_WEBHOOK_URL.value(), text, cards, 'ByokAlert');
       }
       res.status(204).send();
     } catch (err) {
