@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capKeys, MAX_DISTINCT_KEYS, MemoryRateLimiter, parseByokReport } from './byokUsagePolicy';
+import { buildDayIncrements, capKeys, MAX_DISTINCT_KEYS, MemoryRateLimiter, parseByokReport } from './byokUsagePolicy';
 
 const base = {
   tool: 'counseling', version: '2026.12.25-1', device: 'mobile', source: 'threads',
@@ -44,6 +44,15 @@ describe('自備金鑰工具匿名統計', () => {
     const existing = Object.fromEntries(Array.from({ length: MAX_DISTINCT_KEYS }, (_, i) => [`k${i}`, 1]));
     expect(capKeys({ k0: 2, new1: 1, new2: 3 }, existing)).toEqual({ k0: 2, other: 4 });
     expect(capKeys({ a: 1 }, undefined)).toEqual({ a: 1 });
+  });
+
+  it('沒有錯誤或不是開啟的回報，要省略空欄位，避免清掉當天已累積的內容', () => {
+    const report = parseByokReport({ ...base, counts: { genOk: 1 }, codes: {} });
+    expect(report && buildDayIncrements(report, { codes: { network: 3 } })).toEqual({
+      counts: { genOk: 1 }, versions: { '2026.12.25-1': 1 },
+    });
+    const opened = parseByokReport(base);
+    expect(opened && Object.keys(buildDayIncrements(opened, undefined)).sort()).toEqual(['codes', 'counts', 'devices', 'sources', 'versions']);
   });
 
   it('同一來源超過每分鐘上限就擋，過了一分鐘恢復', () => {

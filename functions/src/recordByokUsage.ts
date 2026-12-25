@@ -9,7 +9,7 @@
 import { onCall, onRequest, HttpsError } from 'firebase-functions/v2/https';
 import { getFirestore, FieldPath, FieldValue } from 'firebase-admin/firestore';
 import * as logger from 'firebase-functions/logger';
-import { BYOK_TOOLS, capKeys, MemoryRateLimiter, parseByokReport } from './byokUsagePolicy';
+import { BYOK_TOOLS, buildDayIncrements, MemoryRateLimiter, parseByokReport } from './byokUsagePolicy';
 
 const REGION = 'asia-east1';
 const COLLECTION = 'byokUsage';
@@ -50,15 +50,12 @@ export const recordByokUsage = onRequest(
     try {
       await getFirestore().runTransaction(async (tx) => {
         const cur = (await tx.get(ref)).data();
-        const opens = report.counts.open || 0;
         tx.set(ref, {
           tool: report.tool,
           date,
-          counts: increments(report.counts),
-          codes: increments(capKeys(report.codes, cur?.codes)),
-          versions: increments(capKeys({ [report.version]: 1 }, cur?.versions)),
-          // 裝置與來源只在「開啟」時計一次，避免同一個人操作越多次占比越高
-          ...(opens ? { devices: increments({ [report.device]: opens }), sources: increments({ [report.source]: opens }) } : {}),
+          ...Object.fromEntries(
+            Object.entries(buildDayIncrements(report, cur)).map(([key, map]) => [key, increments(map)]),
+          ),
           updatedAt: FieldValue.serverTimestamp(),
         }, { merge: true });
       });

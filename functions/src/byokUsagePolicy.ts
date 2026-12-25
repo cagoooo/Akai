@@ -94,6 +94,30 @@ export function capKeys(
 }
 
 /**
+ * 這筆回報要累加到當日文件的哪些欄位。
+ * 空的欄位一定要省略：Firestore 用 merge 寫入空的 map，會把當天已累積的內容清空。
+ */
+export function buildDayIncrements(
+  report: ByokReport,
+  existing: Record<string, unknown> | undefined,
+): Record<string, Record<string, number>> {
+  const map = (key: string) => {
+    const value = existing?.[key];
+    return isRecord(value) ? value : undefined;
+  };
+  // 裝置與來源只在「開啟」時計一次，避免同一個人操作越多次占比越高
+  const opens = report.counts.open || 0;
+  const all = {
+    counts: report.counts,
+    codes: capKeys(report.codes, map('codes')),
+    versions: capKeys({ [report.version]: 1 }, map('versions')),
+    devices: opens ? { [report.device]: opens } : {},
+    sources: opens ? { [report.source]: opens } : {},
+  };
+  return Object.fromEntries(Object.entries(all).filter(([, value]) => Object.keys(value).length > 0));
+}
+
+/**
  * 每個來源 IP 每分鐘的上限。只放在記憶體，不寫進資料庫；
  * 全校常共用同一個對外 IP，所以額度放寬。
  */
