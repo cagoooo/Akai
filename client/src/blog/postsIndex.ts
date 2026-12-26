@@ -16,8 +16,8 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "christmas-results-site-158-find-my-child",
-    "title": "#158 三天的聖誕音樂會，掛在同一棵樹上：先回答「我的孩子在哪裡」",
-    "excerpt": "全校分三個早上過聖誕，留下三支四十多分鐘的影片和 83 張照片。家長最想知道的只有一件事：我的孩子在哪裡？這個成果網站，就從這個問題開始設計。",
+    "title": "#158 三天，一個聖誕｜石門國小 2026 聖誕音樂會，家長按年級找影片",
+    "excerpt": "石門國小 2026 聖誕音樂會分三天演出，家長可先選年級，再點歌單時間跳到表演片段。文內列出各年級演出日期，也分享學校整理活動影片與保護孩子照片的做法",
     "publishedAt": "2026-12-24",
     "readingMinutes": 6,
     "tags": [
@@ -37,8 +37,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "school-exchange-3d-deck-157-open-source",
-    "title": "#157 兩所學校中間搭一座橋：把交流簡報做成 3D，再開源給大家改",
-    "excerpt": "一場兩小時的校際交流，簡報能不能不只是一頁頁條列？這份簡報把兩所學校放進同一座 3D 小島，討論問題變成光球，工具變成方塊。現在開源，換成你們學校也可以。",
+    "title": "#157 兩校交流 3D 互動簡報｜教師研習怎麼用 AI 行政減量開源範本？",
+    "excerpt": "石門國小與中和高中的校際交流簡報，把 13 個行政減量工具放進 3D 場景。老師可沿用研習討論題，也能下載 MIT 開源範本，替換投影片、校名與 QR Code",
     "publishedAt": "2026-12-22",
     "readingMinutes": 5,
     "tags": [
@@ -58,8 +58,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "gongwen-autofill-156-tw-school-open-source",
-    "title": "#156 把公文自動填入小幫手 MIT 開源：桃園開箱即用，全台各縣市四步改裝",
-    "excerpt": "每天在公文系統重複擬便簽、找檔號、存查歸檔、改無障礙公告貼校網？這套 MIT 開源 Chrome 擴充功能讓桃園各校一鍵開工，更整理了超過 60% 全台通用的核心與外縣市四步改造手冊。",
+    "title": "#156 公文自動填入小幫手｜桃園學校公文系統 Chrome 外掛與外縣市改裝教學",
+    "excerpt": "桃園市學校行政人員可用公文自動填入小幫手處理一鍵簽辦、批次歸檔與校網公告。文內附 Chrome 擴充功能安裝影片、MIT 開源專案和外縣市改造手冊",
     "publishedAt": "2026-12-21",
     "readingMinutes": 6,
     "tags": [
@@ -79,16 +79,18 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "muse-workshop-155-ai-assistant-for-teachers",
-    "title": "#155 讓 AI 助理幫老師跑腿：先把那一句話說清楚",
-    "excerpt": "交代 AI 助理做事，差別常在那一句指令。這份 Muse 研習簡報加指令組合器，用目標、範圍、格式、限制四塊積木，陪老師從第一次註冊走到第一件做完的事。",
+    "title": "#155 Meta Muse AI 教學｜教師研習簡報、80 個提示詞情境與免費指令組合器",
+    "excerpt": "第一次用 Muse 備課，怎麼讓 AI 找到適合孩子的文章，還附上能核對的來源？用三個國小實例練習下指令，再跟著石門國小研習影片，試做家長通知單與公文摘要",
     "publishedAt": "2026-12-16",
     "readingMinutes": 5,
     "tags": [
-      "AI 助理",
+      "Meta Muse",
+      "Muse AI 教學",
       "教師研習",
-      "提示詞",
-      "行政減量",
-      "個資安全"
+      "提示詞範例",
+      "指令組合器",
+      "備課",
+      "行政減量"
     ],
     "toolIds": [
       155,
@@ -100,8 +102,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "energy-knowledge-king-154-reading-comprehension",
-    "title": "#154 能源知識王：把闖關題庫讀成一個故事",
-    "excerpt": "能源教育不只選答案：把題庫知識改寫成小安和阿公的能源偵探故事，可投影、列印、下載學習單，並保留能源競賽活動頁供辦理活動參考。",
+    "title": "#154 能源知識王｜國小六年級能源教育閱讀理解，附 Word 學習單與解答",
+    "excerpt": "用「能源知識王」的故事帶六年級學生讀懂節能減碳和再生能源，老師可以投影、列印或下載 Word 學習單，另有附解答的題庫完整版與課堂提問示例",
     "publishedAt": "2026-12-10",
     "readingMinutes": 4,
     "tags": [
@@ -121,8 +123,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "paperworld-153-walk-fish-town-paper-diorama",
-    "title": "#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書",
-    "excerpt": "石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。",
+    "title": "#153 走讀魚鄉｜國小石門水庫校外教學，六條 3D 紙雕路線與閱讀闖關",
+    "excerpt": "出發去桃園龍潭石門水庫前，老師可用「走讀魚鄉」帶學生看 33 個景點，依年級選路線、讀短文、集章闖關，低年級可搭配注音和題目朗讀",
     "publishedAt": "2026-12-09",
     "readingMinutes": 5,
     "tags": [
@@ -142,8 +144,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "math-fish-152-night-market-mental-math",
-    "title": "#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡",
-    "excerpt": "把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。",
+    "title": "#152 數學 × 活魚大作戰｜國小九九乘法心算遊戲，老師用 QR Code 派題",
+    "excerpt": "想讓全班只練九九乘法的 7 和 8？數學 × 活魚大作戰可以指定乘法段數，學生掃 QR Code 開始撈金魚，單人練習或雙人搶答，玩完再看錯題",
     "publishedAt": "2026-12-08",
     "readingMinutes": 4,
     "tags": [
@@ -163,8 +165,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "domain-meeting-go-gemini-skill-151-meeting-report",
-    "title": "#151 每天 3 份會議摘要不夠用？把「領域共備GO」裝進自己的 Gemini，社群紀錄照樣一鍵匯出 Word／PDF",
-    "excerpt": "「領域共備GO」每個帳號每天 3 份會議摘要，學期末社群成果一多就不夠用。#151 把照片描述與會議總結的整套流程改寫成 Gemini 技能，再附一個免費排版工具，匯出的 Word／PDF 和原網站同款。",
+    "title": "#151 領域共備GO｜老師用 Gemini 整理社群會議紀錄，匯出 Word 與 PDF",
+    "excerpt": "教師社群的備課、觀課與議課紀錄怎麼寫？領域共備GO 用 Gemini 整理會議照片和討論摘要，再用排版工具製作含簽到表的 Word 或 PDF 報告",
     "publishedAt": "2026-12-04",
     "readingMinutes": 5,
     "tags": [
@@ -184,8 +186,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "lesson-plan-gemini-skill-150",
-    "title": "#150 把備課流程帶進 AI 助手：教師備課技能包",
-    "excerpt": "下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。",
+    "title": "#150 教師備課技能包｜國小老師用 Gemini 設計 40 分鐘教案的指令範例",
+    "excerpt": "用教師備課技能包規劃一堂 40 分鐘的課，從年級、科目和單元開始，請 Gemini 安排教學活動、差異化練習與評量，附技能檔安裝方法及教案檢查重點",
     "publishedAt": "2026-12-04",
     "readingMinutes": 4,
     "tags": [
@@ -205,8 +207,8 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "message-gemini-skill-149-parent-reply",
-    "title": "#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫",
-    "excerpt": "「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。",
+    "title": "#149 教師回覆小幫手｜導師如何用 Gemini 回覆家長 LINE 訊息？",
+    "excerpt": "家長問補交作業，導師怎麼回得親切又清楚？用教師回覆小幫手草擬親師訊息，從遮蔽個資、設定語氣到調整 LINE 回覆，附 Gemini 技能安裝步驟與免安裝用法",
     "publishedAt": "2026-12-04",
     "readingMinutes": 5,
     "tags": [

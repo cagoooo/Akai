@@ -8,7 +8,7 @@
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
     <pubDate>Thu, 24 Dec 2026 10:38:26 GMT</pubDate>
-    <lastBuildDate>Sat, 26 Dec 2026 07:11:40 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 13:24:25 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -23,7 +23,7 @@
       <link>https://cagoooo.github.io/Akai/tool/158/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/158</guid>
       <pubDate>Thu, 24 Dec 2026 10:38:26 GMT</pubDate>
-      <description>把三個早上的聖誕音樂會收進一棵 3D 聖誕樹：先選年級，就找到孩子上台的那一天；點歌單上的時間，影片從那一首開始播。還有 83 張照片、4 支直式短片，和一扇可以敲〈叮叮噹〉的門。</description>
+      <description>「三天，一個聖誕」是石門國小 2026 聖誕音樂會成果網站。家長先選年級找到演出日期，再從 14 首歌舞的點歌單選擇播放時間，也能在 3D 聖誕樹上找照片與短片</description>
       <category>聖誕節</category>
       <category>活動成果網站</category>
       <category>校園音樂會</category>
@@ -31,11 +31,11 @@
       <category>依年級找影片</category>
     </item>
     <item>
-      <title>📖 教學情境：#158 三天的聖誕音樂會，掛在同一棵樹上：先回答「我的孩子在哪裡」</title>
+      <title>📖 教學情境：#158 三天，一個聖誕｜石門國小 2026 聖誕音樂會，家長按年級找影片</title>
       <link>https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child</guid>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-      <description>全校分三個早上過聖誕，留下三支四十多分鐘的影片和 83 張照片。家長最想知道的只有一件事：我的孩子在哪裡？這個成果網站，就從這個問題開始設計。</description>
+      <description>石門國小 2026 聖誕音樂會分三天演出，家長可先選年級，再點歌單時間跳到表演片段。文內列出各年級演出日期，也分享學校整理活動影片與保護孩子照片的做法</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -44,7 +44,7 @@
       <link>https://cagoooo.github.io/Akai/tool/157/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/157</guid>
       <pubDate>Tue, 22 Dec 2026 06:31:34 GMT</pubDate>
-      <description>石門國小與中和高中 AI 行政減量交流用的 3D 簡報：左邊 6 頁投影片，右邊可轉動縮放的兩校場景，點方塊就開工具介紹。MIT 開源，附改造說明與 AI 提示詞，可改成自己學校的版本。</description>
+      <description>石門國小與中和高中校際交流用的 3D 互動簡報，含 6 頁投影片、13 個 AI 行政減量工具連結與 4 個討論題。提供 MIT 開源範本和改造指引，可用於教師研習或校務成果分享</description>
       <category>3D 簡報</category>
       <category>互動簡報</category>
       <category>校際交流</category>
@@ -52,11 +52,11 @@
       <category>MIT 開源</category>
     </item>
     <item>
-      <title>📖 教學情境：#157 兩所學校中間搭一座橋：把交流簡報做成 3D，再開源給大家改</title>
+      <title>📖 教學情境：#157 兩校交流 3D 互動簡報｜教師研習怎麼用 AI 行政減量開源範本？</title>
       <link>https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-      <description>一場兩小時的校際交流，簡報能不能不只是一頁頁條列？這份簡報把兩所學校放進同一座 3D 小島，討論問題變成光球，工具變成方塊。現在開源，換成你們學校也可以。</description>
+      <description>石門國小與中和高中的校際交流簡報，把 13 個行政減量工具放進 3D 場景。老師可沿用研習討論題，也能下載 MIT 開源範本，替換投影片、校名與 QR Code</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -65,7 +65,7 @@
       <link>https://cagoooo.github.io/Akai/tool/156/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/156</guid>
       <pubDate>Mon, 21 Dec 2026 03:49:59 GMT</pubDate>
-      <description>MIT 開源 Chrome 擴充功能（桃園市實戰版）：一鍵簽辦、受會會核、決行批次歸檔、無障礙送校網（XOOPS／NSS）、純本機轉寄 Email 與加入日曆；附外縣市四步改造手冊。</description>
+      <description>給桃園市學校行政人員的 MIT 開源 Chrome 擴充功能，支援公文簽辦、受會、批次歸檔及 XOOPS、NSS 校網無障礙公告。附安裝影片與外縣市公文系統改造手冊</description>
       <category>公文系統</category>
       <category>Chrome 擴充功能</category>
       <category>行政減量</category>
@@ -73,41 +73,41 @@
       <category>WCAG</category>
     </item>
     <item>
-      <title>📖 教學情境：#156 把公文自動填入小幫手 MIT 開源：桃園開箱即用，全台各縣市四步改裝</title>
+      <title>📖 教學情境：#156 公文自動填入小幫手｜桃園學校公文系統 Chrome 外掛與外縣市改裝教學</title>
       <link>https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-      <description>每天在公文系統重複擬便簽、找檔號、存查歸檔、改無障礙公告貼校網？這套 MIT 開源 Chrome 擴充功能讓桃園各校一鍵開工，更整理了超過 60% 全台通用的核心與外縣市四步改造手冊。</description>
+      <description>桃園市學校行政人員可用公文自動填入小幫手處理一鍵簽辦、批次歸檔與校網公告。文內附 Chrome 擴充功能安裝影片、MIT 開源專案和外縣市改造手冊</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
     <item>
-      <title>📖 教學情境：#155 讓 AI 助理幫老師跑腿：先把那一句話說清楚</title>
+      <title>📖 教學情境：#155 Meta Muse AI 教學｜教師研習簡報、80 個提示詞情境與免費指令組合器</title>
       <link>https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-      <description>交代 AI 助理做事，差別常在那一句指令。這份 Muse 研習簡報加指令組合器，用目標、範圍、格式、限制四塊積木，陪老師從第一次註冊走到第一件做完的事。</description>
+      <description>第一次用 Muse 備課，怎麼讓 AI 找到適合孩子的文章，還附上能核對的來源？用三個國小實例練習下指令，再跟著石門國小研習影片，試做家長通知單與公文摘要</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
     <item>
-      <title>🆕 新工具：Muse 研習簡報｜讓 AI 助理幫老師跑腿</title>
+      <title>🆕 新工具：Meta Muse AI 教師研習簡報｜80 個情境的免費指令組合器</title>
       <link>https://cagoooo.github.io/Akai/tool/155/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/155</guid>
       <pubDate>Tue, 15 Dec 2026 22:50:51 GMT</pubDate>
-      <description>給老師的 Muse 入門研習簡報：註冊步驟、目標／範圍／格式／限制指令公式、日常情境與安全界線。另附指令組合器，選身分、挑情境就能拼出一句指令並複製。</description>
+      <description>老師第一次用 Muse，從一張家長通知單開始！跟著石門國小研習影片學備課、寫通知和整理公文，從 80 個情境挑選提示詞範例，改好就能複製</description>
+      <category>Meta Muse</category>
+      <category>Muse AI 教學</category>
+      <category>提示詞範例</category>
+      <category>教師備課</category>
       <category>Muse</category>
-      <category>AI 助理</category>
-      <category>AI Agent</category>
-      <category>教師研習</category>
-      <category>研習簡報</category>
     </item>
     <item>
       <title>🆕 新工具：能源知識王｜能源競賽活動網站＋閱讀理解</title>
       <link>https://cagoooo.github.io/Akai/tool/154/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/154</guid>
       <pubDate>Thu, 10 Dec 2026 00:07:22 GMT</pubDate>
-      <description>把能源教育競賽做成一個網站：過關步驟、上傳準備清單、QR Code 與活動海報一頁看完，另有六年級能源閱讀理解文章，可線上閱讀、放大字體、列印或下載 Word 學習單。</description>
+      <description>國小六年級能源教育教材，含《給發燙地球的退燒處方》閱讀理解文章、可列印的 Word 學習單和附解答的 106 題完整版。能源知識王競賽已結束，活動頁保留供老師參考</description>
       <category>能源教育</category>
       <category>節能減碳</category>
       <category>閱讀理解</category>
@@ -115,11 +115,11 @@
       <category>再生能源</category>
     </item>
     <item>
-      <title>📖 教學情境：#154 能源知識王：把闖關題庫讀成一個故事</title>
+      <title>📖 教學情境：#154 能源知識王｜國小六年級能源教育閱讀理解，附 Word 學習單與解答</title>
       <link>https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>能源教育不只選答案：把題庫知識改寫成小安和阿公的能源偵探故事，可投影、列印、下載學習單，並保留能源競賽活動頁供辦理活動參考。</description>
+      <description>用「能源知識王」的故事帶六年級學生讀懂節能減碳和再生能源，老師可以投影、列印或下載 Word 學習單，另有附解答的題庫完整版與課堂提問示例</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -128,7 +128,7 @@
       <link>https://cagoooo.github.io/Akai/tool/153/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/153</guid>
       <pubDate>Wed, 09 Dec 2026 13:50:09 GMT</pubDate>
-      <description>把桃園龍潭石門水庫周邊做成一座立體紙雕繪本：跟著黃帽小同學走六條年級路線、33 個景點立牌讀介紹，走到水邊還會搭上小船或 SUP。再用「閱讀闖關」找文章證據，一、二年級有注音。免安裝、免登入。</description>
+      <description>石門國小「水與文化」線上走讀課程，帶學生認識桃園龍潭的石門水庫、活魚街與三坑老街。依年級選 3D 紙雕路線，讀景點短文再集章闖關，一、二年級有注音和題目朗讀</description>
       <category>走讀課程</category>
       <category>在地文化</category>
       <category>石門水庫</category>
@@ -136,11 +136,11 @@
       <category>閱讀闖關</category>
     </item>
     <item>
-      <title>📖 教學情境：#153 走讀魚鄉：把家鄉折成一本會立起來的紙雕立體書</title>
+      <title>📖 教學情境：#153 走讀魚鄉｜國小石門水庫校外教學，六條 3D 紙雕路線與閱讀闖關</title>
       <link>https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>石門國小「水與文化」走讀課程的線上版：跟著黃帽小同學走六條年級路線，33 個景點像立體書一樣立起來，水邊還會搭小船或 SUP；讀完再用閱讀闖關練習找文章證據。免安裝、免登入，一、二年級有注音。</description>
+      <description>出發去桃園龍潭石門水庫前，老師可用「走讀魚鄉」帶學生看 33 個景點，依年級選路線、讀短文、集章闖關，低年級可搭配注音和題目朗讀</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -149,7 +149,7 @@
       <link>https://cagoooo.github.io/Akai/tool/152/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/152</guid>
       <pubDate>Tue, 08 Dec 2026 04:32:17 GMT</pubDate>
-      <description>看到算式，撈起寫著正確答案的那條魚！夜市撈金魚版的 3D 心算遊戲：低中高年級題型自由勾選，可單人挑戰電腦對手或雙人雙池對戰，老師能用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。</description>
+      <description>國小學生看算式、撈答案，用 3D 撈金魚遊戲練九九乘法和加減乘除。可單人挑戰電腦或雙人同題搶答，老師能指定乘法段數、用 QR Code 派題，結束後可複習錯題，免登入</description>
       <category>心算</category>
       <category>九九乘法</category>
       <category>四則運算</category>
@@ -157,11 +157,11 @@
       <category>撈金魚</category>
     </item>
     <item>
-      <title>📖 教學情境：#152 數學 × 活魚大作戰：算式寫在招牌上，答案游在魚池裡</title>
+      <title>📖 教學情境：#152 數學 × 活魚大作戰｜國小九九乘法心算遊戲，老師用 QR Code 派題</title>
       <link>https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>把夜市撈金魚做成 3D 心算遊戲：看算式撈正確答案的魚，單人挑戰電腦或雙人雙池對戰，老師用 QR Code 派題，賽後列出本局錯題。免安裝、免登入。</description>
+      <description>想讓全班只練九九乘法的 7 和 8？數學 × 活魚大作戰可以指定乘法段數，學生掃 QR Code 開始撈金魚，單人練習或雙人搶答，玩完再看錯題</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -170,7 +170,7 @@
       <link>https://cagoooo.github.io/Akai/tool/151/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/151</guid>
       <pubDate>Fri, 04 Dec 2026 05:29:29 GMT</pubDate>
-      <description>下載「領域共備GO」的 Gemini 技能檔，上傳會議照片就能寫照片描述與 600～1000 字會議總結；再用免費排版工具匯出和原網站同款的 Word／PDF 報告。</description>
+      <description>老師用「領域共備GO」Gemini 技能整理備課、觀課與議課的照片描述和會議摘要，核對內容後貼到免費排版工具，匯出含簽到表的 Word 或 PDF 社群紀錄</description>
       <category>Gemini 技能</category>
       <category>SKILLS</category>
       <category>SKILL.md</category>
@@ -182,7 +182,7 @@
       <link>https://cagoooo.github.io/Akai/tool/150/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/150</guid>
       <pubDate>Fri, 04 Dec 2026 04:08:50 GMT</pubDate>
-      <description>下載教師備課 SKILL.md，開啟 Gemini 技能頁，讓 AI 助手依科目、年級與單元協助規劃十二項教案內容，並提供使用步驟與範例指令。</description>
+      <description>教師備課技能包提供 SKILL.md 下載與範例指令，老師可用 Gemini 規劃十二項教案內容，包含三階段教學活動、時間分配、差異化教學及課堂評量</description>
       <category>教師備課</category>
       <category>教案設計</category>
       <category>Gemini 技能</category>
@@ -194,7 +194,7 @@
       <link>https://cagoooo.github.io/Akai/tool/149/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/149</guid>
       <pubDate>Fri, 04 Dec 2026 03:34:00 GMT</pubDate>
-      <description>下載「教師回覆小幫手」的 Gemini 技能檔並自動跳轉安裝頁，用自己 Gemini 免費額度草擬親師回覆；完整保留 12 種情境、5 級語氣、3 種長度、LINE 截圖與 4 鍵微調，另附含個資遮蔽的免額度指令組裝器。</description>
+      <description>導師可以用「教師回覆小幫手」草擬家長 LINE 回覆，先選情境、語氣與長度，再請 Gemini 修改文字。支援 12 種親師溝通情境與截圖辨識，另附不用安裝技能的指令組裝器</description>
       <category>Gemini 技能</category>
       <category>SKILLS</category>
       <category>SKILL.md</category>
@@ -223,29 +223,29 @@
       <category>教學情境</category>
     </item>
     <item>
-      <title>📖 教學情境：#149 每天 3 次不夠回？把「教師回覆小幫手」裝進自己的 Gemini，親師訊息與 LINE 截圖繼續寫</title>
+      <title>📖 教學情境：#149 教師回覆小幫手｜導師如何用 Gemini 回覆家長 LINE 訊息？</title>
       <link>https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>「教師回覆小幫手 Pro版」每人每天限 3 次，遇到多則家長訊息再加微調很快就會用完。#149 把整套親師溝通流程改寫成 Gemini 技能檔，下載同時自動跳轉安裝頁，並內建含個資遮蔽的免額度指令組裝器。</description>
+      <description>家長問補交作業，導師怎麼回得親切又清楚？用教師回覆小幫手草擬親師訊息，從遮蔽個資、設定語氣到調整 LINE 回覆，附 Gemini 技能安裝步驟與免安裝用法</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
     <item>
-      <title>📖 教學情境：#150 把備課流程帶進 AI 助手：教師備課技能包</title>
+      <title>📖 教學情境：#150 教師備課技能包｜國小老師用 Gemini 設計 40 分鐘教案的指令範例</title>
       <link>https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>下載備課技能檔，讓 Gemini 或支援技能的 AI 助手依科目、年級與單元協助規劃十二項教案內容；提供安裝步驟與範例指令。</description>
+      <description>用教師備課技能包規劃一堂 40 分鐘的課，從年級、科目和單元開始，請 Gemini 安排教學活動、差異化練習與評量，附技能檔安裝方法及教案檢查重點</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
     <item>
-      <title>📖 教學情境：#151 每天 3 份會議摘要不夠用？把「領域共備GO」裝進自己的 Gemini，社群紀錄照樣一鍵匯出 Word／PDF</title>
+      <title>📖 教學情境：#151 領域共備GO｜老師用 Gemini 整理社群會議紀錄，匯出 Word 與 PDF</title>
       <link>https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>「領域共備GO」每個帳號每天 3 份會議摘要，學期末社群成果一多就不夠用。#151 把照片描述與會議總結的整套流程改寫成 Gemini 技能，再附一個免費排版工具，匯出的 Word／PDF 和原網站同款。</description>
+      <description>教師社群的備課、觀課與議課紀錄怎麼寫？領域共備GO 用 Gemini 整理會議照片和討論摘要，再用排版工具製作含簽到表的 Word 或 PDF 報告</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>

@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { convertExternalToolLink, resolveInternalLink } from '../resolveLink';
 
 describe('convertExternalToolLink', () => {
+  it('Muse 教材的投影與實作入口不繞回介紹頁', () => {
+    for (const path of ['', 'builder/']) {
+      const url = 'https://cagoooo.github.io/muse-workshop/' + path;
+      expect(convertExternalToolLink(url)).toBe(url);
+      expect(resolveInternalLink(url)).toBe(url);
+    }
+  });
+
   it('自家工具網址改寫成工具介紹頁', () => {
     expect(convertExternalToolLink('https://cagoooo.github.io/pirls-questioncraft/')).toBe('/tool/87');
   });

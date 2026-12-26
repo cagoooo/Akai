@@ -173,7 +173,7 @@ function main() {
   out += `> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 ${tools.length} 款教學與校務工具及 ${posts.length} 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。\n\n`;
 
   out += `**站點**：${SITE}/  \n`;
-  out += `**作者**：黃凱揚（阿凱老師）／GitHub: cagoooo<br>\n`;
+  out += `**作者**：阿凱老師／GitHub: cagoooo<br>\n`;
   out += `**學校**：桃園市龍潭區石門國民小學（Shih Men Elementary School，校網域 smes.tyc.edu.tw）  \n`;
   out += `**入口網站授權**：MIT License；個別工具請查閱各自授權<br>\n`;
   out += `**GitHub Repo**：https://github.com/cagoooo/Akai  \n`;
@@ -256,7 +256,7 @@ function main() {
   full += `> 本檔案是 llms.txt 的擴展版，包含每個工具的完整 detailedDescription 與每篇部落格的完整內文。適合需要深度 ingest 全站知識的 AI 助手（如 OpenAI custom GPT、Claude Project、Perplexity Spaces）使用。\n\n`;
   full += `**簡短版索引**：[llms.txt](${SITE}/llms.txt)  \n`;
   full += `**站點**：${SITE}/  \n`;
-  full += `**作者**：黃凱揚（阿凱老師）／GitHub: cagoooo<br>\n`;
+  full += `**作者**：阿凱老師／GitHub: cagoooo<br>\n`;
   full += `**學校**：桃園市龍潭區石門國民小學（smes.tyc.edu.tw）  \n`;
   full += `**入口網站授權**：MIT License；個別工具請查閱各自授權<br>\n`;
   full += `**公共程式平台收錄**：https://code.gov.tw/publicCodes/codeDetail?id=202610081419205601&lang=zh-TW（提供部門：桃園市龍潭區石門國民小學）<br>\n\n`;

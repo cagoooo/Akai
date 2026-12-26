@@ -2,6 +2,11 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.343] - 2026-12-26
+
+- #155 Meta Muse 教師研習串連簡報、指令組合器和示範影片，補上備課、親師溝通及行政提示詞範例
+- #149～158 更新搜尋摘要、文章與常見問答，建置時檢查新工具與文章的內容及實作入口
+
 ## [3.6.342] - 2026-12-26
 
 - 外來 fetch 包裝層的中止／逾時過濾（`isThirdPartyFetchWrapperLog`）補認沒有 `stack` 屬性的 `DOMException`：Sentry SDK 會把它記成 `type: "Error"`、`value: "AbortError: ..."`（或 `"TimeoutError: ..."`），修正 `JAVASCRIPT-REACT-54` 漏網告警；其他 `Error` 仍照常回報。

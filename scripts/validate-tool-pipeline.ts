@@ -9,6 +9,7 @@
  *   2. 每個工具都有合法的 addedAt
  *   3. 每個工具都有對應的手寫長文 POST_N（toolIds[0] === 工具 id），或列入豁免清單
  *   4. 全 repo 不得把學校名寫成「\u65b0\u660e」（正確是石門國小／桃園市龍潭區石門國民小學）
+ *   5. #149 起檢查工具與文章的搜尋摘要、實用內容及入口，文案用語另列編輯提醒
  *
  * 「能不能被推薦引擎撈到」由 validate-audience-fit.ts 負責，兩支都掛在 prebuild。
  */
@@ -102,6 +103,66 @@ function checkHandwrittenBlog(tools: readonly EducationalTool[]): void {
   }
 }
 
+// 只比對文案，忽略全半形、大小寫與排版符號
+const compact = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const audienceHint = /老師|教師|行政|教務|親師|學校|國小|國中|高中|年級|學生|學童|家長|孩子|親子|同學|導師|承辦人/;
+const usageHint = /協助|整理|製作|產生|規劃|下載|回覆|備課|撰寫|匯出|紀錄|練習|派題|閱讀|闖關|學習|研習|教學|填入|簽辦|改造|分享|查找|找到|觀看|搜尋|查詢|播放|列印|建立|改成/;
+
+function checkSearchContent(tools: readonly EducationalTool[]): void {
+  const warnings: string[] = [];
+  const recent = tools.filter(tool => !tool.isInternal && tool.id >= 149);
+  for (const tool of recent) {
+    const post = POSTS.find(p => p.toolIds[0] === tool.id);
+    if (!post) continue; // 缺文已由 checkHandwrittenBlog 處理
+    const label = `#${tool.id} ${tool.title}`;
+    const cardTitle = tool.seoTitle || tool.title;
+    const fields = {
+      工具名稱: tool.title, 搜尋標題: cardTitle, 卡片摘要: tool.description,
+      工具說明: tool.detailedDescription, 文章標題: post.title, 文章摘要: post.excerpt, 正文: post.body,
+    };
+    const missing = Object.entries(fields).filter(([, text]) => !text?.trim()).map(([key]) => key);
+    if (missing.length) {
+      errors.push(`${label} 缺少${missing.join('、')}`);
+      continue;
+    }
+    // 接受直達工具或站內卡片，避免把相似編號、圖片和純文字網址誤當入口
+    const links = [...post.body.matchAll(/(?<!!)\[[^\]]+\]\(([^\s)]+)\)/g)].map(m => m[1].replace(/\/$/, ''));
+    const card = `/tool/${tool.id}`;
+    const url = tool.url?.trim().replace(/\/$/, '');
+    if (!url || ![url, card, '/Akai' + card, 'https://cagoooo.github.io/Akai' + card].some(href => links.includes(href))) {
+      errors.push(`${label} 請確認工具網址並在文內連到工具或 ${card}/`);
+    }
+    if (tool.id === 155) {
+      if (![cardTitle, post.title].every(title => /\bMuse\b/i.test(title))) {
+        errors.push('#155 卡片搜尋標題與文章標題都要保留 Muse');
+      }
+      if (!links.includes(url) || !links.includes(url + '/builder') ||
+          !links.some(href => /^https:\/\/(?:www\.youtube\.com\/watch\?v=|youtu\.be\/)BM9z1edWZiE(?:[?&#]|$)/.test(href))) {
+        errors.push('#155 文章需連到研習簡報、指令組合器與研習影片');
+      }
+    }
+
+    // 工具可能有簡稱，語意線索也不一定使用固定詞彙，只列出需人工確認的項目
+    const name = tool.id === 155 ? 'Muse' : tool.title.match(/「([^」]+)」/)?.[1] || tool.title.split(/[｜|]/)[0];
+    const terms = (tool.tags ?? []).map(compact).filter(term => term.length >= 2 && term !== compact(name));
+    const hints: string[] = [];
+    for (const [source, title, summary] of [
+      ['卡片', cardTitle, tool.description], ['文章', post.title, post.excerpt],
+    ]) {
+      const text = title + ' ' + summary;
+      if (tool.id !== 155 && !compact(title).includes(compact(name))) hints.push(`${source}標題核對工具名「${name}」`);
+      if (!audienceHint.test(text)) hints.push(`${source}說明適用對象`);
+      if (!usageHint.test(summary)) hints.push(`${source}摘要交代具體用途`);
+      const normalized = compact(text);
+      if (!terms.some(term => normalized.includes(term))) hints.push(`${source}標題或摘要核對工具標籤中的搜尋詞`);
+    }
+    if (!/範例|舉例|例如|實例|實作|步驟|怎麼|如何|？/.test(post.body)) hints.push('文章補上實例、步驟或常見問答');
+    if (hints.length) warnings.push(`${label} → ${hints.join('、')}`);
+  }
+  console.log(`SEO／GEO 內容檢查涵蓋 ${recent.length} 張新工具卡及配套文章`);
+  if (warnings.length) console.warn('請人工確認搜尋文案（不阻擋建置）\n' + warnings.join('\n'));
+}
+
 function* walkFiles(dir: string): Generator<string> {
   let entries: string[];
   try {
@@ -153,6 +214,7 @@ function run(): void {
   checkPreviewAssets(tools);
   checkAddedAt(tools);
   checkHandwrittenBlog(tools);
+  checkSearchContent(tools);
   checkSchoolName();
 
   if (errors.length > 0) {

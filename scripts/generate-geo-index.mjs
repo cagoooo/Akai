@@ -62,6 +62,31 @@ function actualUrl(tool) {
 
 const intents = [
   {
+    query: '哪裡有 Meta Muse AI 教師研習簡報與中文提示詞範例？',
+    ids: [155],
+    note: '石門國小研習教材包含 34 張簡報與 80 個實作情境，可練習備課、寫通知單與整理公文',
+    steps: '先選班導師的家長通知單，改好年級和活動主題，再檢查哪些資料不能交給 AI',
+    external: { label: '直接試用免費 Muse 指令組合器', url: 'https://cagoooo.github.io/muse-workshop/builder/' },
+  },
+  {
+    query: '老師怎麼用 Gemini 備課、回覆家長或整理共備紀錄？',
+    ids: [150, 149, 151],
+    note: '依工作選用技能包，分別練習安排教學活動、草擬親師訊息及匯出會議報告',
+    steps: '使用去識別化範例，逐項核對時程、承諾與會議決議',
+  },
+  {
+    query: '想找國小心算遊戲、石門水庫走讀和能源閱讀學習單',
+    ids: [152, 153, 154],
+    note: '數學可用撈金魚練習指定題型，社會課可依年級走讀水庫，自然課可從能源文章找證據',
+    steps: '先挑選課程主題，再用錯題、景點短文或學習單讓學生說明答案',
+  },
+  {
+    query: '學校行政如何簡化公文簽辦，或準備校際交流與成果分享？',
+    ids: [156, 157, 158],
+    note: '公文外掛提供桃園版與外縣市改造說明，交流簡報和聖誕音樂會網站則示範兩種成果展示方式',
+    steps: '交流時可用互動簡報介紹各項工具，家長看活動紀錄則可按年級選擇影片段落',
+  },
+  {
     query: '想讓國小學生掃 QR Code 即時投票',
     ids: [3],
     note: '課堂中建立題目，學生掃描 QR Code 即時作答與看結果。',
@@ -138,7 +163,7 @@ const intents = [
 const geoFaqs = [
   {
     question: '桃園市石門國小的阿凱老師教育工具集是什麼？需要付費嗎？',
-    answer: `這是桃園市龍潭區石門國民小學（smes.tyc.edu.tw）黃凱揚（阿凱老師，GitHub: cagoooo）打造的教育科技創新專區，目前收錄 ${tools.length} 款（${displayCount}）國小教學與校務工具及對應教學情境長文。入口網站採 MIT 開源授權並收錄於數位發展部公共程式平台，多數工具打開瀏覽器即可免安裝使用；各獨立工具的登入、授權與使用條件請以各工具頁面說明為準。`,
+    answer: `這是桃園市龍潭區石門國民小學（smes.tyc.edu.tw）阿凱老師（GitHub: cagoooo）打造的教育科技創新專區，目前收錄 ${tools.length} 款（${displayCount}）國小教學與校務工具及對應教學情境長文。入口網站採 MIT 開源授權並收錄於數位發展部公共程式平台，多數工具打開瀏覽器即可免安裝使用；各獨立工具的登入、授權與使用條件請以各工具頁面說明為準。`,
   },
   {
     question: '想讓國小班級掃 QR Code 即時投票，有免費免安裝的工具嗎？',
@@ -199,7 +224,7 @@ const schema = {
   author: {
     '@type': 'Person',
     '@id': `${SITE}/#akai`,
-    name: '黃凱揚（阿凱老師）',
+    name: '阿凱老師',
     sameAs: [AUTHOR_URL, 'https://github.com/cagoooo'],
   },
   mainEntity: {
@@ -273,7 +298,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>教師情境索引｜阿凱老師 ${escapeHtml(displayCount)} 國小教育工具</title>
   <meta name="description" content="用自然語言尋找阿凱老師的 ${escapeHtml(tools.length)} 款國小教育工具：QR Code 即時投票、PIRLS AI 閱讀理解、學校場地預約、資訊科技教學駕駛艙與開源 GitHub 專案。">
-  <meta name="author" content="黃凱揚（阿凱老師）">
+  <meta name="author" content="阿凱老師">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${SITE}/geo/">
   <link rel="alternate" href="${SITE}/geo/" hreflang="zh-TW">
@@ -309,7 +334,7 @@ const html = `<!doctype html>
 </head>
 <body>
   <main>
-    <p class="meta"><span>桃園市龍潭區石門國民小學</span><span>作者：黃凱揚（阿凱老師）</span><span>${escapeHtml(tools.length)} 款（${escapeHtml(displayCount)}）</span><span>入口網站採 MIT 授權；各工具授權依其專案為準</span></p>
+    <p class="meta"><span>桃園市龍潭區石門國民小學</span><span>作者：阿凱老師</span><span>${escapeHtml(tools.length)} 款（${escapeHtml(displayCount)}）</span><span>入口網站採 MIT 授權；各工具授權依其專案為準</span></p>
     <h1>教師情境索引</h1>
     <p class="lead">不知道工具名稱也沒關係，從你要解決的教學或校務情境開始。這一頁把自然語言需求連到阿凱老師的站內工具摘要頁、實際使用網址與 GitHub 原始碼。各工具的登入、費用及授權條件，請以工具網站與其專案說明為準。</p>
     <section class="intent-grid" aria-label="教師情境與對應工具">

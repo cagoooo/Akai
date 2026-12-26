@@ -25,7 +25,7 @@ const TOOL_FAQS = toolFaqsRaw as Record<string, Array<{ question: string; answer
 
 const SITE_URL = 'https://cagoooo.github.io/Akai';
 const DEFAULT_OG_FALLBACK = '/og-preview-a0377e8c789ac873.png'; // 由 sync-meta-from-stats.mjs 自動同步
-const AUTHOR_NAME = '黃凱揚（阿凱老師）';
+const AUTHOR_NAME = '阿凱老師';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 
 const CATEGORY_LABELS: Record<string, string> = {
