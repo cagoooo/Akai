@@ -1,6 +1,6 @@
 # 阿凱老師 · 科技教育創新專區
 
-> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 158 款教學與校務工具及 159 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。
+> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 159 款教學與校務工具及 160 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。
 
 **站點**：https://cagoooo.github.io/Akai/  
 **作者**：阿凱老師／GitHub: cagoooo<br>
@@ -12,15 +12,15 @@
 
 ## 主要頁面
 
-- [首頁工具集](https://cagoooo.github.io/Akai/): 互動公佈欄首頁，呈現全部 158 款工具的拍立得拼貼 + 分類篩選 + 許願池
-- [部落格](https://cagoooo.github.io/Akai/blog/): 159 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題
+- [首頁工具集](https://cagoooo.github.io/Akai/): 互動公佈欄首頁，呈現全部 159 款工具的拍立得拼貼 + 分類篩選 + 許願池
+- [部落格](https://cagoooo.github.io/Akai/blog/): 160 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題
 - [100 工具達成宣傳影片](https://cagoooo.github.io/Akai/share/100.html): 5:32 宣傳影片（含旁白與同步字幕）
 - [許願池](https://cagoooo.github.io/Akai/wish/): 蒐集老師、家長、學生對下一個工具的需求
 - [GitHub Repository](https://github.com/cagoooo/Akai): 完整原始碼，可自由 fork 自架
 
 ## 教師情境快速索引
 
-以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 158 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
+以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 159 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
 
 - **想讓國小學生掃 QR Code 即時投票**：[#3 學生即時投票系統](https://cagoooo.github.io/Akai/tool/3/)；實際工具：https://cagoooo.github.io/vote/。
 - **想用 AI 產生 PIRLS 閱讀理解題目**：[#4 PIRLS閱讀理解生成](https://cagoooo.github.io/Akai/tool/4/) 或 [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/)；兩者都對應 PIRLS 四層次閱讀評量。
@@ -38,7 +38,7 @@
 
 完整版約 500-800 KB，適合 OpenAI custom GPT / Claude Project / Perplexity Spaces 等需要深度 ingest 的場景。
 
-## 工具集（158 款，按分類）
+## 工具集（159 款，按分類）
 
 每款工具都是阿凱老師親手打造的單一用途網頁，可在瀏覽器直接開啟，無需安裝。
 
@@ -158,7 +158,7 @@
 - [#143 字戰星河｜全漢字橫向捲軸射擊遊戲](https://cagoooo.github.io/Akai/tool/143/): 敵機、子彈、爆炸全都是漢字的橫向捲軸射擊遊戲：駕駛「勇」「剛」「疾」戰機穿越八大星域，用「狙」追蹤雷射、「捕」收編敵機當副機，圖鑑收錄 78 種敵機字。免安裝，電腦、平板、手機都能玩。 標籤：漢字、射擊遊戲、橫向捲軸、文字遊戲、認字、捕獲圖鑑。 實際工具：https://cagoooo.github.io/zizhan-xinghe/。教學情境文章：https://cagoooo.github.io/Akai/blog/zizhan-xinghe-143-hanzi-shooting-game/
 - [#152 數學 × 活魚大作戰｜夜市撈金魚 3D 心算遊戲](https://cagoooo.github.io/Akai/tool/152/): 國小學生看算式、撈答案，用 3D 撈金魚遊戲練九九乘法和加減乘除。可單人挑戰電腦或雙人同題搶答，老師能指定乘法段數、用 QR Code 派題，結束後可複習錯題，免登入 標籤：心算、九九乘法、四則運算、數學遊戲、撈金魚、雙人對戰。 實際工具：https://cagoooo.github.io/math-fish/。教學情境文章：https://cagoooo.github.io/Akai/blog/math-fish-152-night-market-mental-math/
 
-### 語言學習（17 款）
+### 語言學習（18 款）
 
 - [#20 英打練習](https://cagoooo.github.io/Akai/tool/20/): 免費線上英打練習與英文字母打字訓練工具，免安裝打開瀏覽器即可練習英文鍵盤輸入，幫助國小學生與初學者穩定提升打字速度與準確度。 標籤：打字、英文、練習、鍵盤、速度。 實際工具：https://web.smes.tyc.edu.tw/smes_html/typeEN.html。教學情境文章：https://cagoooo.github.io/Akai/blog/typing-20-english-letters-falling/
 - [#21 中打練習](https://cagoooo.github.io/Akai/tool/21/): 免費線上國小中打練習與中文注音打字遊戲！內建完整 ㄅㄆㄇ 鍵盤鍵位對照與 180 秒倒數下落挑戰，打開瀏覽器免安裝就能練習中文輸入速度。 標籤：打字、中文、練習、注音、輸入法。 實際工具：https://web.smes.tyc.edu.tw/smes_html/typeCC.html。教學情境文章：https://cagoooo.github.io/Akai/blog/typing-21-zhuyin-keymap/
@@ -177,6 +177,7 @@
 - [#146 AI 作文批閱助教（試用版）｜手寫直書作文拍照批改](https://cagoooo.github.io/Akai/tool/146/): 阿凱老師個人製作的試用版小工具：拍照上傳學生的手寫直書作文，AI 先逐格照抄、再只看文字批改，每一處修正都框出原稿位置，由老師決定採用或略過。用老師自己的免費 Gemini 金鑰，試試 AI 批改的品質。 標籤：作文批改、手寫辨識、直書作文、錯別字、會考寫作級分、評語。 實際工具：https://cagoooo.github.io/ai-essay-grader/。教學情境文章：https://cagoooo.github.io/Akai/blog/ai-essay-grader-146-copy-first-then-grade/
 - [#147 生字學習站｜筆順動畫＋描寫偵測＋田字格練習卷](https://cagoooo.github.io/Akai/tool/147/): 老師貼上這一課的生字，就有筆順動畫、用手指描寫的筆順偵測，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。 標籤：生字、筆順、筆順動畫、描紅、田字格、練習卷。 實際工具：https://cagoooo.github.io/hanzi-practice/。教學情境文章：https://cagoooo.github.io/Akai/blog/hanzi-practice-147-stroke-order-worksheet/
 - [#148 把「點亮詩意」SKILLS 技能包裝進 Gemini｜照片寫詩・早安長輩圖](https://cagoooo.github.io/Akai/tool/148/): 下載「點亮詩意」的 Gemini 技能檔，上傳到自己的 Gemini，丟一張照片就能寫詩、做早安長輩圖；另附免費圖卡排版工具，7 種版型和原網站一樣。 標籤：Gemini 技能、SKILLS、SKILL.md、點亮詩意、早安長輩圖、照片寫詩。 實際工具：https://cagoooo.github.io/photopoet-skill/。教學情境文章：https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card/
+- [#159 國小國語字音字形訓練平台](https://cagoooo.github.io/Akai/tool/159/): 「千載難逢」和「載歌載舞」的「載」怎麼念？國小高年級學生可以把破音字成對練習，在九宮格寫字後疊上紅字比對，老師也能印出 200 題模擬卷和解答 標籤：字音字形、國小國語、語文競賽、高年級、破音字、注音聲調。 實際工具：https://cagoooo.github.io/Phonics/。教學情境文章：https://cagoooo.github.io/Akai/blog/phonics-159-practice/
 
 ### 即時互動（19 款）
 
@@ -221,10 +222,11 @@
 - [#137 PaGamO題組SKILLS技能下載器](https://cagoooo.github.io/Akai/tool/137/): 把 Gemini 技能產出的 PIRLS 閱讀題組資料貼上，一鍵下載 PaGamO 官方題組範本格式的 Excel，下載後自動打開 PaGamO 批量上傳頁；首頁就有 pagamo-reading-set 技能檔下載與圖文安裝教學的入口。 標籤：PaGamO、PIRLS、閱讀素養、Gemini 技能、SKILLS、閱讀題組。 實際工具：https://cagoooo.github.io/pagamo-gemini/。教學情境文章：https://cagoooo.github.io/Akai/blog/pagamo-gemini-skill-137-question-set-downloader/
 - [#154 能源知識王｜能源競賽活動網站＋閱讀理解](https://cagoooo.github.io/Akai/tool/154/): 國小六年級能源教育教材，含《給發燙地球的退燒處方》閱讀理解文章、可列印的 Word 學習單和附解答的 106 題完整版。能源知識王競賽已結束，活動頁保留供老師參考 標籤：能源教育、節能減碳、閱讀理解、學習單、再生能源、競賽活動網站。 實際工具：https://cagoooo.github.io/energy-knowledge-king/。教學情境文章：https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/
 
-## 教學情境深度長文（159 篇）
+## 教學情境深度長文（160 篇）
 
 每篇文章 5-10 分鐘閱讀，包含真實教學現場數據、學生回饋、實作思路、與其他工具的搭配建議。
 
+- [#159 國小國語字音字形訓練平台｜從兩個「載」開始，練到能在紙上寫出來](https://cagoooo.github.io/Akai/blog/phonics-159-practice/) (2026-12-27): 「千載難逢」和「載歌載舞」差在哪裡？用一組破音字示範國小高年級的課堂練習，再帶指導老師從 10 題短測、九宮格手寫，一路排到 200 題紙本模擬考
 - [#158 三天，一個聖誕｜石門國小 2026 聖誕音樂會，家長按年級找影片](https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child/) (2026-12-24): 石門國小 2026 聖誕音樂會分三天演出，家長可先選年級，再點歌單時間跳到表演片段。文內列出各年級演出日期，也分享學校整理活動影片與保護孩子照片的做法
 - [#157 兩校交流 3D 互動簡報｜教師研習怎麼用 AI 行政減量開源範本？](https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source/) (2026-12-22): 石門國小與中和高中的校際交流簡報，把 13 個行政減量工具放進 3D 場景。老師可沿用研習討論題，也能下載 MIT 開源範本，替換投影片、校名與 QR Code
 - [#156 公文自動填入小幫手｜桃園學校公文系統 Chrome 外掛與外縣市改裝教學](https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/) (2026-12-21): 桃園市學校行政人員可用公文自動填入小幫手處理一鍵簽辦、批次歸檔與校網公告。文內附 Chrome 擴充功能安裝影片、MIT 開源專案和外縣市改造手冊
@@ -387,7 +389,7 @@
 
 ## 關於阿凱老師
 
-阿凱老師（cagoooo）是桃園市龍潭區石門國民小學的資訊組長（科任＋行政），自 2024 年起獨立開發教育工具，至今已達成 158 款。技術棧使用 React 18 + TypeScript + Vite + Tailwind CSS + Firebase，主站部署於 GitHub Pages。所有工具開源於 [cagoooo/Akai](https://github.com/cagoooo/Akai)，採 MIT License。
+阿凱老師（cagoooo）是桃園市龍潭區石門國民小學的資訊組長（科任＋行政），自 2024 年起獨立開發教育工具，至今已達成 159 款。技術棧使用 React 18 + TypeScript + Vite + Tailwind CSS + Firebase，主站部署於 GitHub Pages。所有工具開源於 [cagoooo/Akai](https://github.com/cagoooo/Akai)，採 MIT License。
 
 **石門國小（smes = Shih Men）**：「smes」是 Shih Men Elementary School 縮寫，學校全名為「桃園市龍潭區石門國民小學」，校網 https://www.smes.tyc.edu.tw/
 

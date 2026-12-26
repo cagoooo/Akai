@@ -801,6 +801,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/159/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1597,6 +1602,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/phonics-159-practice/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

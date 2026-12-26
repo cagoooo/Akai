@@ -15,6 +15,25 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "phonics-159-practice",
+    "title": "#159 國小國語字音字形訓練平台｜從兩個「載」開始，練到能在紙上寫出來",
+    "excerpt": "「千載難逢」和「載歌載舞」差在哪裡？用一組破音字示範國小高年級的課堂練習，再帶指導老師從 10 題短測、九宮格手寫，一路排到 200 題紙本模擬考",
+    "publishedAt": "2026-12-27",
+    "readingMinutes": 4,
+    "tags": [
+      "字音字形",
+      "國小國語",
+      "語文競賽",
+      "破音字",
+      "紙本模擬卷"
+    ],
+    "toolIds": [
+      159
+    ],
+    "coverEmoji": "✍️",
+    "coverColor": "green"
+  },
+  {
     "slug": "christmas-results-site-158-find-my-child",
     "title": "#158 三天，一個聖誕｜石門國小 2026 聖誕音樂會，家長按年級找影片",
     "excerpt": "石門國小 2026 聖誕音樂會分三天演出，家長可先選年級，再點歌單時間跳到表演片段。文內列出各年級演出日期，也分享學校整理活動影片與保護孩子照片的做法",

@@ -95,7 +95,7 @@ const CATEGORY_EMOJI = {
 
 // ── 小工具 ────────────────────────────────────
 // 個人製作的試用小工具，不是學校的正式做法：OG 圖署名列不寫學校名稱，避免讓人誤以為全校都這樣做
-const NO_SCHOOL_TOOL_IDS = new Set([146]);
+const NO_SCHOOL_TOOL_IDS = new Set([146, 159]);
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -379,14 +379,14 @@ async function generateOG(tool, faviconImg) {
   ctx.font = '900 13px "NotoSansTC"';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(cat.label, textX + 47, 70);
+  ctx.fillText(tool.id === 159 ? "語言學習" : cat.label, textX + 47, 70);
   ctx.textBaseline = 'alphabetic';
 
   // 主標題
   ctx.fillStyle = C.ink;
   ctx.font = '900 48px "NotoSansTC"';
   ctx.textAlign = 'left';
-  drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, textMaxW, 60, 2);
+  drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, tool.id === 159 ? ctx.measureText("國小國語字音字形").width + 1 : textMaxW, 60, 2);
 
   // 描述（最多 3 行）
   ctx.fillStyle = C.inkMuted;
