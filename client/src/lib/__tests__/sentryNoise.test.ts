@@ -649,9 +649,17 @@ describe('錯誤物件被凍結的沙箱瀏覽器（爬蟲）不送進 Sentry', 
     // 2026-12-21 JAVASCRIPT-REACT-4H：同一句配上純斷線
     expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'TypeError', 'Failed to fetch'))).toBe(true);
     expect(isThirdPartyFetchWrapperLog(wrapped('Fetch request failed:', 'TypeError', 'Load failed (cagoooo.github.io)'))).toBe(true);
+    // 2026-12-26 JAVASCRIPT-REACT-54：Chrome 150 的 DOMException 沒有 stack 屬性，
+    // Sentry SDK 會把 type 設成 "Error"、把原本名稱拼進 value（"AbortError: ..."／"TimeoutError: ..."）
+    expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'Error', 'AbortError: The user aborted a request.'))).toBe(true);
+    expect(isThirdPartyFetchWrapperLog(wrapped('Fetch request failed:', 'Error', 'TimeoutError: signal timed out'))).toBe(true);
+    expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'Error', 'AbortError'))).toBe(true);
     // 同樣開頭但是真的錯誤照常回報
     expect(isThirdPartyFetchWrapperLog(wrapped('Fetch request failed:', 'TypeError', "Cannot read properties of undefined (reading 'json')"))).toBe(false);
     expect(isThirdPartyFetchWrapperLog(wrapped('Fetch request failed:', 'TypeError', 'Failed to fetch dynamically imported module: x.js'))).toBe(false);
+    expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'Error', 'SecurityError: The operation is insecure.'))).toBe(false);
+    expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'Error', 'AbortErrorCustom: unexpected failure'))).toBe(false);
+    expect(isThirdPartyFetchWrapperLog(wrapped('Error processing response text:', 'Error', 'Unexpected token < in JSON'))).toBe(false);
     // 站方自己的逾時（沒有這兩句開頭）照常走其他規則
     expect(isThirdPartyFetchWrapperLog(wrapped('[trackPageVisit] 地理定位失敗:', 'TimeoutError', 'signal timed out'))).toBe(false);
     // 不是 console 來的（例如未處理 Promise）不算

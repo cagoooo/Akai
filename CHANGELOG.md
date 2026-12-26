@@ -2,6 +2,10 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.342] - 2026-12-26
+
+- 外來 fetch 包裝層的中止／逾時過濾（`isThirdPartyFetchWrapperLog`）補認沒有 `stack` 屬性的 `DOMException`：Sentry SDK 會把它記成 `type: "Error"`、`value: "AbortError: ..."`（或 `"TimeoutError: ..."`），修正 `JAVASCRIPT-REACT-54` 漏網告警；其他 `Error` 仍照常回報。
+
 ## [3.6.341] - 2026-12-26 — #128 石門・心晴校園卡片與文章補上 0.36.6～0.36.7
 
 - **卡片介紹**（`server/data/tools.json` id 128）：最近改版清單補上「對話移到畫面下方」、校園積雪、聖誕開關只記到這一季、出發停頓縮短。

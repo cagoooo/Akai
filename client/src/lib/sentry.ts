@@ -159,10 +159,14 @@ export function isRecoverableClientNoise(event: SentryEvent): boolean {
  * （2026-12-21 JAVASCRIPT-REACT-4G：Windows Chrome 159，部落格文章頁，1 次；同一台也讓 1G 多了幾筆）。
  * 同一句也會配上純斷線的 TypeError: Failed to fetch（2026-12-21 JAVASCRIPT-REACT-4H：另一台 Windows Chrome 158，
  * Service Worker 剛換版的同一秒，Firestore 即時連線被切斷）。
+ * 當瀏覽器丟出的 DOMException 沒有 stack 屬性時（2026-12-26 JAVASCRIPT-REACT-54：Windows Chrome 150，首頁，
+ * 「Error processing response text:」＋AbortError），Sentry SDK 會把 type 填成通用的 "Error"、
+ * 把錯誤名稱拼到 value 開頭（"AbortError: The user aborted a request."），因此也一併比對該格式。
  * 只認「完全相同的開頭字串＋中止／逾時／斷線類錯誤」；同樣開頭但是其他錯誤照常回報。
  */
 const THIRD_PARTY_FETCH_WRAPPER_PREFIXES = new Set(['Fetch request failed:', 'Error processing response text:']);
 const THIRD_PARTY_FETCH_NETWORK_FAILURE = /^(?:Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.)(?: \([^()]*\))?$/;
+const THIRD_PARTY_FETCH_WRAPPED_DOM_ABORT = /^(?:AbortError|TimeoutError)(?:: |$)/;
 
 export function isThirdPartyFetchWrapperLog(event: SentryEvent): boolean {
   if (event.logger !== 'console') return false;
@@ -172,6 +176,7 @@ export function isThirdPartyFetchWrapperLog(event: SentryEvent): boolean {
   return values.length > 0 && values.every((value) =>
     value.type === 'TimeoutError'
     || value.type === 'AbortError'
+    || (value.type === 'Error' && THIRD_PARTY_FETCH_WRAPPED_DOM_ABORT.test(value.value ?? ''))
     || (value.type === 'TypeError' && THIRD_PARTY_FETCH_NETWORK_FAILURE.test(value.value ?? '')));
 }
 
