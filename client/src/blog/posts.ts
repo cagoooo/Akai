@@ -2405,7 +2405,9 @@ const POST_89: BlogPost = {
 → [前往 #89 教師回覆小幫手 Pro](/tool/89)
 
 把今天還沒回的家長訊息貼進去 → 1 分鐘給你 3 個版本 → **挑一個改一改送出就行**。
-`,
+
+
+[教師期末工作工具箱｜親師溝通檢查表](https://cagoooo.github.io/Akai/term-end/#family)`,
 };
 
 const POST_83: BlogPost = {
@@ -10366,7 +10368,9 @@ const POST_23: BlogPost = {
 
 請依校方規定使用 AI，先移除可辨識個人的資訊，不要把家庭狀況、健康資料或輔導紀錄整段交給模型
 
-本文介紹的是網頁版，如需 LINE 操作情境可另看 [#7 評語工具介紹](/blog/comment-7-ai-positive-language/)`,
+本文介紹的是網頁版，如需 LINE 操作情境可另看 [#7 評語工具介紹](/blog/comment-7-ai-positive-language/)
+
+[教師期末工作工具箱｜成績單評語檢查表](https://cagoooo.github.io/Akai/term-end/#comments)`,
 };
 
 const POST_42: BlogPost = {
@@ -13356,7 +13360,9 @@ const POST_116: BlogPost = {
 
 先確認學校、班級和科別，再逐題看圖片、注音、公式與表格，最後核對題號、正確答案及總分，工具負責版面調整，命題內容仍要靠老師確認
 
-如果下載連結在通訊軟體內打不開，改用瀏覽器開啟工具，重新選取檔案再操作`,
+如果下載連結在通訊軟體內打不開，改用瀏覽器開啟工具，重新選取檔案再操作
+
+[教師期末工作工具箱｜考卷排版檢查表](https://cagoooo.github.io/Akai/term-end/#paper)`,
 };
 
 const POST_115: BlogPost = {
@@ -14756,7 +14762,9 @@ const POST_132: BlogPost = {
 
 ## 今天處理完，今天就寫
 
-下一次處理完一件事，趁記憶還清楚，打開 [輔導紀錄小幫手](https://cagoooo.github.io/counseling/)，點兩個狀況標籤、用說的補上經過，就有一份可以核對的草稿，期末不必再對著空白欄位回想。`,
+下一次處理完一件事，趁記憶還清楚，打開 [輔導紀錄小幫手](https://cagoooo.github.io/counseling/)，點兩個狀況標籤、用說的補上經過，就有一份可以核對的草稿，期末不必再對著空白欄位回想。
+
+[教師期末工作工具箱｜輔導紀錄檢查表](https://cagoooo.github.io/Akai/term-end/#record)`,
 };
 
 const POST_133: BlogPost = {

@@ -77,6 +77,17 @@ export function BulletinQuickNav({ onFindTools }: { onFindTools?: () => void } =
           </span>
         )}
 
+        <a
+          href={`${import.meta.env.BASE_URL}term-end/`}
+          style={{
+            background: tokens.note.yellow, color: tokens.ink, fontFamily: tokens.font.tc,
+            fontWeight: 800, fontSize: isMobile ? 14 : 15, padding: '9px 14px',
+            borderRadius: 10, boxShadow: '2px 3px 0 rgba(0,0,0,.14)',
+          }}
+        >
+          📋 期末工作工具箱
+        </a>
+
         {onFindTools && (
           <button
             type="button"

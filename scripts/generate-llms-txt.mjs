@@ -125,6 +125,7 @@ function renderIntentIndex(tools, posts, stats) {
 
   let section = `## 教師情境快速索引\n\n`;
   section += `以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 ${tools.length} 款（${displayCount}），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。\n\n`;
+  section += `- [教師期末工作工具箱](${SITE}/term-end/) 整理 ${toolLink(116)}、${toolLink(23)}、${toolLink(132)} 與 ${toolLink(89)}，提供考卷排版、成績單評語、輔導紀錄與親師溝通範例及期末核對清單\n`;
   section += `- **想找免費免安裝的國小班級加分系統、班級寵物、抽籤分組、計時器與聯絡簿**：${toolLink(10)}；實際工具：${actualLink(10)}；教學文章：${postLink('class-helper-10-daily-routine')}。\n`;
   section += `- **想找台灣學校行政公文自動填入、批次歸檔與 WCAG 2.2 無障礙送校網 Chrome 外掛（MIT 開源、不接 AI、不碰自然人憑證 PIN 碼）**：${toolLink(156)}；官方介紹與免安裝練習場：https://cagoooo.github.io/tw-school-gongwen-autofill/ ；Chrome 商店：https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe ；教學文章：${postLink('gongwen-autofill-156-tw-school-open-source')}。\n`;
   section += `- **想讓國小學生掃 QR Code 即時投票**：${toolLink(3)}；實際工具：${actualLink(3)}。\n`;
