@@ -144,7 +144,7 @@ export function OrganizationSchema() {
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon-512.png`,
     image: `${SITE_URL}/og-preview-a0377e8c789ac873.png`,
-    description: `${SCHOOL_NAME}${AUTHOR_NAME}建立的科技教育工具與教學情境長文專區，提供免費、免註冊、可直接用於國小教學現場的工具。`,
+    description: `${SCHOOL_NAME}${AUTHOR_NAME}建立的科技教育工具與教學情境長文專區，收錄國小教學、班級經營與校務工具，各項服務的使用條件請見說明`,
     sameAs: [
       AUTHOR_URL,
       'https://github.com/cagoooo',

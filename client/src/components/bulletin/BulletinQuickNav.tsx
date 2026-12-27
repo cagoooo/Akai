@@ -88,6 +88,9 @@ export function BulletinQuickNav({ onFindTools }: { onFindTools?: () => void } =
           📋 期末工作工具箱
         </a>
 
+        <a href={`${import.meta.env.BASE_URL}year/`} style={{ color: tokens.ink, fontWeight: 800, padding: '9px 10px' }}>
+          教師全年工具箱
+        </a>
         {onFindTools && (
           <button
             type="button"

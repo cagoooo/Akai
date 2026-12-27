@@ -12,8 +12,8 @@ interface SEOHeadProps {
     modifiedTime?: string;
 }
 
-const DEFAULT_TITLE = '科技教育創新專區 · 阿凱老師｜150+ 款國小教育工具';
-const DEFAULT_DESCRIPTION = '阿凱老師（桃園市石門國小）親手打造的 150+ 款國小教育科技工具：課堂互動、AI 教案、閱讀評量、語文寫作、教育遊戲一站搞定，100% 免費無廣告，免註冊一鍵分享給學生。';
+const DEFAULT_TITLE = '阿凱老師教育科技創新專區｜150+ 款國小教育工具';
+const DEFAULT_DESCRIPTION = '阿凱老師整理的台灣國小教師工具與教學文章，從開學班級經營、AI 備課到 Word 考卷排版、成績單評語、輔導紀錄及親師溝通，另有 Meta Muse 研習簡報與指令組合器';
 const DEFAULT_KEYWORDS = [
     '教育科技',
     '教學工具',

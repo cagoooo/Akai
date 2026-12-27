@@ -51,7 +51,7 @@ const blogPostCount = countBlogPosts();
 const ogImageAbsolute = stats.ogImageAbsolute;
 
 const organizationDescription = `桃園市龍潭區石門國民小學阿凱老師打造的教育工具專區，目前收錄 ${toolCount} 款（${displayCount}）國小教育科技工具，涵蓋課堂互動、AI 教案、閱讀評量、語文寫作、教育遊戲與校務行政。入口網站採 MIT 授權；各工具授權及使用條件依其說明為準。`;
-const personDescription = `桃園市龍潭區石門國民小學資訊組長黃凱揚（阿凱老師），開發並整理 ${toolCount} 款（${displayCount}）國小教育工具${blogPostCount ? `，並撰寫 ${blogPostCount} 篇教學情境文章` : ''}。各工具的授權與使用條件依各專案說明為準。`;
+const personDescription = `桃園市龍潭區石門國民小學的阿凱老師，開發並整理 ${toolCount} 款（${displayCount}）國小教育工具${blogPostCount ? `，並撰寫 ${blogPostCount} 篇教學情境文章` : ''}。各工具的授權與使用條件依各專案說明為準。`;
 const websiteDescription = `${toolCount} 款（${displayCount}）國小教育工具 · ${blogPostCount || '100+'} 篇教學情境文章 · 入口網站採 MIT 授權`;
 
 console.log(`📊 工具數：${toolCount} → 顯示「${displayCount}」`);
@@ -103,11 +103,11 @@ syncFile('client/index.html', [
   },
   // 靜態 JSON-LD 的 Organization / Person / WebSite 描述，避免首頁 meta 與結構化資料各說各話
   {
-    pattern: /"description": "桃園市龍潭區石門國民小學[^\"]+"/,
+    pattern: /"description": "桃園市龍潭區石門國民小學阿凱老師打造的教育工具專區[^\"]+"/,
     replacement: `"description": ${JSON.stringify(organizationDescription)}`,
   },
   {
-    pattern: /"description": "桃園市龍潭區石門國民小學資訊組長[^\"]+"/,
+    pattern: /"description": "桃園市龍潭區石門國民小學的阿凱老師[^\"]+"/,
     replacement: `"description": ${JSON.stringify(personDescription)}`,
   },
   {

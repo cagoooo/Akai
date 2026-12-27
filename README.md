@@ -1,17 +1,43 @@
-# 科技教育創新專區 · 阿凱老師
+# 阿凱老師教育科技創新專區
 
-![Version](https://img.shields.io/badge/version-3.6.348-brightgreen.svg)
-![Tools](https://img.shields.io/badge/tools-150%2B-orange.svg)
+![Version](https://img.shields.io/badge/version-3.6.349-brightgreen.svg)
+![Tools](https://img.shields.io/badge/tools-159-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-green.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6.3-blue.svg)
 ![React](https://img.shields.io/badge/React-18.3-61dafb.svg)
 
-> 阿凱老師（桃園市石門國小）親手打造的 150+ 款國小教育科技工具：課堂互動、AI 教案、閱讀評量、語文寫作、教育遊戲一站搞定，100% 免費無廣告，免註冊一鍵分享給學生。
->
-> 🌐 線上 Demo：https://cagoooo.github.io/Akai/
+[開啟教育科技創新專區](https://cagoooo.github.io/Akai/)　·　[教師全年工具箱](https://cagoooo.github.io/Akai/year/)　·　[期末工作檢查表](https://cagoooo.github.io/Akai/term-end/)　·　[教學文章](https://cagoooo.github.io/Akai/blog/)
 
-作者：黃凱揚（阿凱老師）｜任教於桃園市龍潭區石門國民小學｜GitHub：[@cagoooo](https://github.com/cagoooo)
+由桃園市龍潭區石門國民小學的阿凱老師開發整理，這一版收錄 159 筆工具與資源，包含網頁工具、研習簡報、遊戲與可下載的技能包
+
+想先試用可以從下表挑一件手邊的工作，範例使用虛構情境，請勿將學生姓名、成績明細、輔導原文或校內機密貼進公開服務或 GitHub Issue
+
+## 期末工作與研習資源
+
+| 今天要做的事 | 可以先看 | 開啟工具 |
+| --- | --- | --- |
+| 寫成績單評語 | [18 主題共 300 則評語](https://cagoooo.github.io/comments/examples/) · [比較三種寫法](https://cagoooo.github.io/comments/examples/#practice) | [點石成金蜂](https://cagoooo.github.io/comments/) |
+| 整理 Word 考卷 | [五份 Word 與 PDF 樣張](https://cagoooo.github.io/exam-format-app/resources/) · [七篇圖文教學](https://cagoooo.github.io/exam-format-app/resources/#lessons) | [考卷格式自動校正](https://cagoooo.github.io/exam-format-app/) |
+| 核對輔導紀錄 | [六則虛構案例](https://cagoooo.github.io/counseling/examples/) · [期末補登清單](https://cagoooo.github.io/counseling/term-end/) | [輔導紀錄小幫手](https://cagoooo.github.io/counseling/) |
+| 準備親師溝通 | [家長訊息回覆示例](https://cagoooo.github.io/Akai/term-end/#family) | [教師回覆小幫手](https://cagoooo.github.io/Akai/tool/89/) |
+| 帶領 Meta Muse 研習 | [教師研習簡報](https://cagoooo.github.io/muse-workshop/) | [80 個情境指令組合器](https://cagoooo.github.io/muse-workshop/builder/) |
+
+評語比較練習可在本機使用，考卷校正會上傳檔案到轉檔服務，請用自製範卷試做，部分 AI 功能需要帳號或自備金鑰，費用和授權依個別服務說明
+
+## 近期新增作品
+
+- [#159 國小國語字音字形訓練平台](https://cagoooo.github.io/Akai/tool/159/)
+- [#158 三天，一個聖誕｜石門國小 2026 聖誕節成果網站](https://cagoooo.github.io/Akai/tool/158/)
+- [#157 兩校交流 3D 互動簡報｜AI 行政減量開源範本](https://cagoooo.github.io/Akai/tool/157/)
+- [#156 公文自動填入小幫手｜學校公文自動化外掛](https://cagoooo.github.io/Akai/tool/156/)
+- [#155 Meta Muse AI 教師研習簡報｜80 個情境的免費指令組合器](https://cagoooo.github.io/Akai/tool/155/)
+- [#154 能源知識王｜能源競賽活動網站＋閱讀理解](https://cagoooo.github.io/Akai/tool/154/)
+- [#153 走讀魚鄉｜水與文化的 3D 紙雕走讀世界](https://cagoooo.github.io/Akai/tool/153/)
+- [#152 數學 × 活魚大作戰｜夜市撈金魚 3D 心算遊戲](https://cagoooo.github.io/Akai/tool/152/)
+- [#151 把「領域共備GO」SKILLS 技能包裝進 Gemini｜社群會議紀錄・Word／PDF 報告](https://cagoooo.github.io/Akai/tool/151/)
+- [#150 教師備課技能包｜把教案規劃流程帶進 Gemini](https://cagoooo.github.io/Akai/tool/150/)
+- [#149 把「教師回覆小幫手」SKILLS 技能包裝進 Gemini｜親師溝通・家長回覆](https://cagoooo.github.io/Akai/tool/149/)
 
 ## 🧭 教師情境快速索引
 
@@ -43,17 +69,9 @@
 
 ## 🎯 專案簡介
 
-「教育科技創新專區」是一個整合多種教育工具的平台，由阿凱老師開發維護。平台提供多種實用的教育資源，包括：
+專區把工具介紹、教學文章與實際操作入口串在一起，老師可以從[全年工作情境](https://cagoooo.github.io/Akai/year/)找資源，開發者可從 [工具資料](server/data/tools.json)、[文章來源](client/src/blog/posts.ts) 與 [網站地圖產生器](scripts/generate-sitemap.mjs) 查看資料如何發布
 
-| 工具 | 說明 |
-|------|------|
-| [🗨️ 線上即時客服](https://document-ai-companion-ipad4.replit.app/shared/A4uyH5OdHI) | 提供即時的線上教育支援和諮詢服務 |
-| [🗳️ 學生即時投票系統](https://cagoooo.github.io/vote/) | 即時收集學生意見的投票平台 |
-| [📖 PIRLS閱讀理解生成](https://pirlss.smes.tyc.edu.tw/) | 專業的閱讀理解評估工具 |
-| [🎮 蜂類配對消消樂](https://cagoooo.github.io/bee/) | 寓教於樂的教育遊戲 |
-| [✍️ 點「石」成金🐝(評語優化)](https://line.me/R/ti/p/@733oiboa?oat_content=url&ts=05120012) | 學生評語優化工具 |
-| [📊 國小期中考成績篩選工具](https://cagoooo.github.io/filter/) | 協助教師快速分析與篩選期中考成績 |
-| [🗺️ 2026 親職日場地配置圖](https://sites.google.com/mail2.smes.tyc.edu.tw/academic/2026%E8%A6%AA%E8%81%B7%E6%97%A5%E5%A0%B4%E5%9C%B0%E9%85%8D%E7%BD%AE) | 提供親職日完整場地配置與動線規劃 |
+入口網站採 MIT 授權，個別工具、外部服務和教材請另查各自的使用條件
 
 ---
 
@@ -411,9 +429,9 @@ CMD ["npm", "run", "start"]
 
 ## 👨‍🏫 作者
 
-**阿凱老師** - 教育科技創新者
+[阿凱老師｜作者與作品目錄](https://cagoooo.github.io/Akai/year/#author)
 
-- 🏫 桃園市石門國小
+- 🏫 桃園市龍潭區石門國民小學
 - 🌐 [smes.tyc.edu.tw](https://smes.tyc.edu.tw)
 
 ---

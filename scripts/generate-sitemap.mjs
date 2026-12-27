@@ -29,6 +29,7 @@ urls.push({
     priority: '0.9',
 });
 
+urls.push({ loc: `${SITE_URL}/year/`, changefreq: 'monthly', priority: '0.9' });
 urls.push({ loc: `${SITE_URL}/term-end/`, changefreq: 'monthly', priority: '0.9' });
 
 // ⚠️ 不列入 sitemap 的頁面（與 generate-og-pages.mjs 的 noindex 決策對齊）：

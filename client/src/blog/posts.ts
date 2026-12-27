@@ -10370,6 +10370,8 @@ const POST_23: BlogPost = {
 
 本文介紹的是網頁版，如需 LINE 操作情境可另看 [#7 評語工具介紹](/blog/comment-7-ai-positive-language/)
 
+[300 則成績單評語範例](https://cagoooo.github.io/comments/examples/)涵蓋 18 個主題，可先用[免登入改寫比較](https://cagoooo.github.io/comments/examples/#practice)看同一件事如何寫給孩子、成績單和家長，這項練習在瀏覽器以規則組句，與 AI 產生器分開
+
 [教師期末工作工具箱｜成績單評語檢查表](https://cagoooo.github.io/Akai/term-end/#comments)`,
 };
 
@@ -13362,6 +13364,8 @@ const POST_116: BlogPost = {
 
 如果下載連結在通訊軟體內打不開，改用瀏覽器開啟工具，重新選取檔案再操作
 
+試卷多一頁時，先看[排版前後圖解](https://cagoooo.github.io/exam-format-app/resources/extra-page/)，再用[五組 Word 與 PDF 範本](https://cagoooo.github.io/exam-format-app/resources/)對照紙張、欄寬與題型
+
 [教師期末工作工具箱｜考卷排版檢查表](https://cagoooo.github.io/Akai/term-end/#paper)`,
 };
 
@@ -14763,6 +14767,8 @@ const POST_132: BlogPost = {
 ## 今天處理完，今天就寫
 
 下一次處理完一件事，趁記憶還清楚，打開 [輔導紀錄小幫手](https://cagoooo.github.io/counseling/)，點兩個狀況標籤、用說的補上經過，就有一份可以核對的草稿，期末不必再對著空白欄位回想。
+
+先用[六則虛構輔導範例](https://cagoooo.github.io/counseling/examples/)分辨觀察、轉述與推論，再依[期末補登清單](https://cagoooo.github.io/counseling/term-end/)核對聯繫和追蹤事項
 
 [教師期末工作工具箱｜輔導紀錄檢查表](https://cagoooo.github.io/Akai/term-end/#record)`,
 };
