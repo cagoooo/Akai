@@ -921,16 +921,17 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "exam-format-116-auto-proofreading",
-    "title": "#116 考卷格式自動校正系統：出題完成後，老師最需要的其實是「列印前最後一雙眼睛」",
-    "excerpt": "考卷題目寫完，不代表可以安心列印。題號跳號、選項沒對齊、答案區太擠、版面斷在奇怪的位置，常常都是印出來才發現。#116 考卷格式自動校正系統，就是把這些列印前的格式健檢自動化，讓老師不用再靠肉眼一頁一頁巡。",
+    "title": "#116 考卷格式自動校正系統｜Word 試卷怎麼排成 B4 雙欄？從選版到 PDF 試印",
+    "excerpt": "Word 考卷轉成 B4 雙欄後，表格太寬或題組跨頁怎麼辦？用考卷格式自動校正系統選擇紙張方向、欄數和目標頁數，再用 PDF 核對列印結果",
     "publishedAt": "2026-07-09",
-    "readingMinutes": 5,
+    "readingMinutes": 3,
     "tags": [
       "考卷格式",
-      "自動校正",
       "試卷排版",
-      "教師工具",
-      "文件處理"
+      "Word 考卷",
+      "B4 雙欄",
+      "B4 直式單欄",
+      "PDF"
     ],
     "toolIds": [
       116,
@@ -3131,16 +3132,18 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "comments-23-web-version",
-    "title": "#23 點石成金蜂 v2.9.1 網頁版：跟 #7 LINE Bot 是雙形式 — React 18 + Gemini 2.5 Flash + 多元風格 + 成語庫帳號隔離",
-    "excerpt": "#23「點石成金蜂🐝 - AI 評語產生器」是 [#7 LINE Bot 版](/blog/comment-7-ai-positive-language) 的**網頁版同源工具**！v2.9.1 + React 18.3 + Firebase 12.7 + Gemini 2.5 Flash。多元風格（質性描述 / 量化分析 / 鼓勵激勵）+ 字數與語氣調整 + 豐富成語庫（資賦/學業/品德/人際/服務）+ 帳號隔離儲存。",
+    "title": "#23 點石成金蜂｜期末成績單評語怎麼寫？從兩個課堂觀察練習正向評語改寫",
+    "excerpt": "想用 AI 寫成績單評語，先整理一個看得見的行為，再寫下一步建議，本文用兩個國小導師評語範例，示範點石成金蜂網頁版的成語標籤、風格設定與批次校對",
     "publishedAt": "2026-05-21",
-    "readingMinutes": 5,
+    "readingMinutes": 3,
     "tags": [
-      "評語優化",
       "點石成金蜂",
-      "Gemini 2.5 Flash",
-      "React 18",
-      "同源雙形式"
+      "成績單評語",
+      "期末評語",
+      "AI 評語產生器",
+      "導師評語",
+      "學生評語範例",
+      "正向評語"
     ],
     "toolIds": [
       23,

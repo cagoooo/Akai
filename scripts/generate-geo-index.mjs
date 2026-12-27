@@ -69,6 +69,20 @@ const intents = [
     external: { label: '直接試用免費 Muse 指令組合器', url: 'https://cagoooo.github.io/muse-workshop/builder/' },
   },
   {
+    query: '期末成績單評語怎麼寫？有適合國小導師的 AI 評語產生器嗎？',
+    ids: [23],
+    note: '阿凱老師的點石成金蜂是給國中小導師的 AI 成績單評語產生器，可用成語標籤整理學生特質，設定寫作風格與字數，批次產生期末評語草稿',
+    steps: '先用一筆虛構資料試寫，再逐筆核對事實，加入能讓學生知道怎麼做的建議',
+    external: { label: '閱讀正向評語範例與批次校對教學', url: SITE + '/blog/comments-23-web-version/' },
+  },
+  {
+    query: 'Word 考卷怎麼自動排成 B4 雙欄並轉成 PDF？',
+    ids: [116],
+    note: '阿凱老師的考卷格式自動校正系統可上傳 Word 試卷，套用 A3、A4、B4 排版，支援 B4 直式單欄與橫式雙欄，輸出 Word 和 PDF 供印前核對',
+    steps: '先用非機密的練習卷分析原始檔，再選紙張方向與欄數，輸出後檢查分頁',
+    external: { label: '閱讀考卷排版與試印教學', url: SITE + '/blog/exam-format-116-auto-proofreading/' },
+  },
+  {
     query: '老師怎麼用 Gemini 備課、回覆家長或整理共備紀錄？',
     ids: [150, 149, 151],
     note: '依工作選用技能包，分別練習安排教學活動、草擬親師訊息及匯出會議報告',
