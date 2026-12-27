@@ -436,6 +436,83 @@ ${toolBlock(tool)}
    - 原版開源程式碼：${repo}
    - 歡迎把我們縣市的改裝心得（去識別化後）回饋到原專案 [GitHub Issues](${repo}/issues)
 `,
+  // #159 國語字音字形訓練平台（國小・國中語文競賽）：支援多組別題庫、教育部辭典自動驗證與 GAS 試算表後端改造（2026-12-27）
+  159: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「國語字音字形訓練平台」改造成我們學校或特定語別／組別的版本
+
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想以「#${tool.id} ${tool.title}」的開源架構為基礎，改造成適合我們學校或特定競賽組別的版本（例如：自建本校校本題庫、擴充高中組／社會組、或改造成客語／台語字音字形訓練平台）。
+
+**請沿用原本的架構來改，不要從零重寫。先看懂現有的雙組別（國小組 796 題＋國中組 400 題）與教育部辭典自動把關測試，再決定要擴充哪一塊。**
+
+## 參考作品
+
+${toolBlock(tool)}
+- 國中組直達入口：https://cagoooo.github.io/Phonics/?level=junior
+- 介紹文章：${articleUrl}
+
+## 我的需求與情境（請先填好；不確定的留空，AI 會再問）
+
+- 我的身分與對象（例：國小高年級指導老師、國中語文競賽老師、客語／台語指導老師、高中語文老師）：
+- 我想改造的方向（可複選）：
+  - [ ] 路線 A（純前端先上線）：換成我們學校名稱與專屬題庫（或新增高中組／特定年段／校本考古題），不接雲端試算表，學生本機直接練＋印 200 題模擬卷
+  - [ ] 路線 B（含免費雲端同步與教師戰情室）：另建我們自己的 Google 試算表＋Apps Script 後端（\`gas/Code.gs\`），支援班級連結、選手跨裝置同步與全隊共同錯字 Top 20
+  - [ ] 路線 C（跨語別改裝）：改為臺灣客語（註明腔調，如四縣／海陸）或臺灣台語字音字形（15 分鐘 200 題、拼音與漢字對照）
+- 學校簡稱與全名（要放進紙本考卷抬頭與頁尾）：
+- 我手邊有沒有現成的歷屆題庫、詞表或 CSV（沒有就寫「沒有，請依官方辭典整理」）：
+- 我的電腦（Windows／Mac）與 GitHub 帳號：
+
+⚠️ 密碼、Gemini API 金鑰、GAS 部署網址、真實學生全名都不要貼進對話裡；公開榮譽牆一律使用去識別暱稱（例：王O明）。
+
+## 四條不可妥協的品質與安全紅線（請你全程遵守）
+
+1. **每題必查官方辭典，禁止 AI 憑記憶亂編讀音或字形**：
+   - 國語版沿用 \`src/data/moeEvidence.ts\` 與 \`src/lib/__tests__/moeAlignment.test.ts\`：每一題都必須核對教育部《國語辭典簡編本》《重編國語辭典修訂本》《成語典》與《國語一字多音審訂表》，避開兩部辭典讀音不一致的爭議詞，字形題的干擾選項不可剛好是教育部辭典也收錄的寫法，也不可出現題幹直接洩漏答案字的疊字題。
+   - 若改裝成客語或台語版，改以教育部《臺灣客語辭典》或《臺灣台語常用詞辭典》官方資料逐詞核對。
+2. **絕不沿用原作者的後端與試算表**：
+   - 不可把學生資料送到原作者的 \`VITE_GAS_URL\`；要雲端同步時，必須在我們自己的 Google 帳號新建試算表與 Apps Script 部署，並把自己的 \`VITE_GAS_URL\` 放進 GitHub Repository Variables。
+3. **保留原生紙本列印排版（\`window.print()\` + \`@media print\`）**：
+   - 200 題橫書／直書正式模擬卷與解答卷（\`src/components/PrintableReport.tsx\`）使用瀏覽器原生列印＋標楷體，請不要換成容易切字跑版的 \`html2canvas\` 或 \`jsPDF\`。
+4. **題號規則與無個資設計**：
+   - 新增題庫時，字音題編號維持 \`S\` 開頭（例：國小 \`S001\`、國中 \`SJ001\`、高中可用 \`SH001\`），字形題維持 \`F\` 開頭（例：\`F001\`、\`FJ001\`、\`FH001\`），才能與既有統計與後端自動相容；公開榮譽榜只存去識別暱稱。
+
+## 請你這樣帶我一步一步做
+
+我可能是第一次用 AI 助手改造開源專案，請用白話說明每一步，下指令前先說用途，**一次只做一步，我確認後才往下**。
+
+### 第 0 步：先讀懂原專案架構與確認需求
+先讀 \`README.md\`、\`src/types/index.ts\`、\`src/lib/level.ts\`、\`src/data/questions.ts\`、\`src/lib/__tests__/moeAlignment.test.ts\` 與 \`gas/Code.gs\`（讀不到就請我貼給你，不要猜）。
+用 6～8 行白話整理你理解的結構，並確認我走路線 A、B 還是 C，以及是否需要保留既有國小組 796 題與國中組 400 題。
+
+### 第 1 步：建立我們自己的專案與跑通基線測試
+把原始碼下載到新資料夾（\`git clone --depth 1 ${repo}.git\`），刪掉原本的 \`.git\` 後重新 \`git init\`（**不要修改原作者的 repo**）。
+確認電腦已裝 Node.js（建議 20+/24）與 Git，執行 \`npm install\`、\`npm test\`、\`npm run check\` 與 \`npm run build\`，確認原始測試全數綠燈後再開始改動。
+
+### 第 2 步：換掉學校名稱、網域與分享圖
+全專案搜尋 \`石門\`、\`cagoooo.github.io/Phonics\`，將 \`index.html\`、\`public/manifest.webmanifest\`、\`src/components/PrintableReport.tsx\`、\`src/components/SiteFooter.tsx\`、\`scripts/generate_assets.py\` 換成我們學校／團隊名稱與網址（頁尾保留致謝連結）；若不需要學校固定後端，將 \`VITE_GAS_URL\` 留空即可先純本機使用。
+
+### 第 3 步：整理並用官方辭典驗證我們的新題庫
+- **擴充組別或題庫**：比照 \`src/data/juniorSoundQuestions.ts\`、\`src/data/juniorShapeQuestions.ts\`、\`src/data/juniorPolyphonePairs.ts\` 的格式新增題目，並在 \`src/lib/level.ts\` 與 \`src/components/LevelSwitcher.tsx\` 加入新組別切換與 \`?level=...\` 網址參數。
+- **同步補齊辭典佐證**：每一題都對照官方辭典補上 \`src/data/moeEvidence.ts\`，並跑 \`npm test\` 確認 \`moeAlignment.test.ts\` 與 \`juniorLevel.test.ts\` 全數通過；有調整時間或題數規則（例如客語／台語改 15 分鐘）時，同步調整 \`MOCK_LIMIT_SEC\` 與對應測試。
+
+### 第 4 步：（路線 B 才做）建置我們自己的 Google 試算表與 GAS 後端
+在我們自己的 Google 帳號新建一份試算表，透過 \`clasp\`（或 Apps Script 編輯器）把 \`gas/Code.gs\` 貼進去並發布為網頁應用程式（執行身分「我」、存取權「所有人」），把產生的 \`/exec\` 網址存進我們 GitHub repo 的 Actions Variables（\`VITE_GAS_URL\`），絕不把管理密碼寫進程式碼。
+
+### 第 5 步：重新產圖、跑測試與推上 GitHub Pages
+執行 \`npm run gen:assets\` 更新社群分享圖與雜湊，再跑 \`npm test\`、\`npm run check\`、\`npm run build\` 全部通過；推到我自己的 GitHub repo，Settings → Pages → Source 選 **GitHub Actions**（沿用 \`.github/workflows/deploy.yml\`）。
+
+### 第 6 步：線上實測驗收
+上線後帶我實際打開正式網址逐項確認：
+1. \`version.json\` 版本號正確，無主控台錯誤或資源 404
+2. 頁內組別切換、\`?level=...\` 直達連結、自由短測、破音雙胞胎與九宮格疊紅字正常
+3. 「紙本模擬卷」橫書／直書列印預覽字體清楚不切字，學生卷與紅字解答卷題號完全對應
+4. 若有啟用雲端試算表，用測試座號確認登入、同步與教師戰情室正常，且正式名單無外洩個資
+
+## 授權與致謝
+
+1. 先確認原專案 \`LICENSE\` 或 \`README.md\` 的授權條款，並保留原作者版權標示。
+2. 歡迎在頁尾註明「參考自 阿凱老師 #${tool.id} ${tool.title}」並附上連結，讓開源教學工具持續擴散：
+   - 工具介紹頁：${creditUrl}
+   - 原始碼：${repo}
+`,
 };
 
 /** 這篇文章的主角工具若有「直接套用」的專屬提示詞，回傳它；沒有就回傳 null。 */

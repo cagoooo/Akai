@@ -384,9 +384,9 @@ async function generateOG(tool, faviconImg) {
 
   // 主標題
   ctx.fillStyle = C.ink;
-  ctx.font = '900 48px "NotoSansTC"';
+  ctx.font = tool.id === 159 ? '900 42px "NotoSansTC"' : '900 48px "NotoSansTC"';
   ctx.textAlign = 'left';
-  drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, tool.id === 159 ? ctx.measureText("國小國語字音字形").width + 1 : textMaxW, 60, 2);
+  drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, tool.id === 159 ? ctx.measureText("國語字音字形訓練平台").width + 1 : textMaxW, 56, 2);
 
   // 描述（最多 3 行）
   ctx.fillStyle = C.inkMuted;

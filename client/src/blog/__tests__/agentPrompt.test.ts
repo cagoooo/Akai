@@ -314,3 +314,42 @@ describe('內含師生照片的作品（#158 聖誕節成果網站）', () => {
     expect(prompt).toContain('照片與影片一律換成我自己的素材');
   });
 });
+
+describe('改造與擴充專用提示詞（#159 國語字音字形訓練平台）', () => {
+  const phonics = {
+    id: 159,
+    title: '國語字音字形訓練平台（國小・國中語文競賽）',
+    description: '內建國小組 796 題與國中組 400 題教育部審訂題庫。',
+    url: 'https://cagoooo.github.io/Phonics/',
+    tags: ['字音字形', '國小國語', '國中組', '語文競賽'],
+  };
+  const prompt = buildAgentPrompt(
+    {
+      slug: 'phonics-159-practice',
+      title: '#159 國語字音字形訓練平台（國小・國中語文競賽）｜從兩個「載」開始，練到能在紙上寫出來',
+      toolIds: [159],
+    },
+    [phonics],
+  );
+
+  it('沿用雙組別架構與教育部辭典自動驗證，不從零重寫', () => {
+    expect(prompt).toContain('不要從零重寫');
+    expect(prompt).toContain('國小組 796 題＋國中組 400 題');
+    expect(prompt).toContain('https://cagoooo.github.io/Phonics/?level=junior');
+    expect(prompt).toContain('src/data/moeEvidence.ts');
+    expect(prompt).toContain('moeAlignment.test.ts');
+    expect(prompt).not.toContain('提出 2～3 個改良方向');
+  });
+
+  it('涵蓋三條改造路線、去識別化、後端隔離與原生列印守則', () => {
+    for (const key of ['路線 A', '路線 B', '路線 C', 'VITE_GAS_URL', 'window.print()', '客語', '台語', '去識別暱稱', 'SJ001', 'FJ001']) {
+      expect(prompt).toContain(key);
+    }
+  });
+
+  it('附開源原始碼、文章網址與工具介紹頁', () => {
+    expect(prompt).toContain('https://github.com/cagoooo/Phonics');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/blog/phonics-159-practice/');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/159/');
+  });
+});

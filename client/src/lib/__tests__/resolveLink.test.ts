@@ -54,6 +54,13 @@ describe('convertExternalToolLink', () => {
     }
   });
 
+  it('國語字音字形訓練平台的國中組直達連結保留原網址，主首頁仍改寫成工具頁', () => {
+    const juniorUrl = 'https://cagoooo.github.io/Phonics/?level=junior';
+    expect(convertExternalToolLink(juniorUrl)).toBe(juniorUrl);
+    expect(resolveInternalLink(juniorUrl)).toBe(juniorUrl);
+    expect(convertExternalToolLink('https://cagoooo.github.io/Phonics/')).toBe('/tool/159');
+  });
+
   it('外部網址不改寫', () => {
     expect(convertExternalToolLink('https://aistudio.google.com/apikey')).toBe('https://aistudio.google.com/apikey');
   });
