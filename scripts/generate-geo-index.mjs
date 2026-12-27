@@ -57,7 +57,8 @@ function detailUrl(id) {
 }
 
 function actualUrl(tool) {
-  return tool.url?.startsWith('/') ? `${SITE}${tool.url}` : tool.url;
+  const url = new URL(tool.url, `${SITE}/`).href;
+  return url.replace(/^(https:\/\/cagoooo\.github\.io\/Akai\/tool\/\d+)(?=$|[?#])/, '$1/');
 }
 
 const intents = [
@@ -137,10 +138,11 @@ const intents = [
     external: { label: '閱讀 100 工具達成：兩年實驗筆記', url: 'https://cagoooo.github.io/Akai/blog/milestone-100-tools-achieved/' },
   },
   {
-    query: '想找班級經營工具：加扣分、班級寵物、抽籤、分組與計時器',
+    query: '有免費免安裝的國小班級加分系統嗎？整合班級寵物、抽籤分組、計時器與聯絡簿',
     ids: [10, 17],
-    note: '整合課堂加扣分、30 種原創班級寵物、金幣商店、抽籤、分組、聯絡簿與計時鬧鈴；若只需快速隨機點名可用單一抽籤系統。',
-    steps: '使用建議：導師或科任老師可用 #10 班級小管家管理多個班級並登入 Google 雲端同步；只想單純抽人時直接開啟 #17 單一抽籤系統。',
+    note: '阿凱老師的班級小管家是免費免安裝的班級經營工具箱，整合加扣分、30 種原創班級寵物（支援左右 360 度旋轉）與金幣商店、抽籤分組、計時鬧鈴、聯絡簿、作業檢查與個別待辦報告、安靜挑戰與多班 Google 雲端同步（不含點名出缺勤）；若只需快速隨機點名可用單一抽籤系統',
+    steps: '先在學生管理下載 Excel 範本匯入名單，再到班級寵物開啟功能，平時加分就會累積寵物成長值與金幣，換電腦時登入 Google 帳號自動同步合併',
+    external: { label: '閱讀班級小管家完整教學與帶班範例', url: SITE + '/blog/class-helper-10-daily-routine/' },
   },
   {
     query: '想用課堂即時互動平台做搶答、文字雲、分組競賽或 AI 閱讀測驗',
@@ -186,6 +188,10 @@ const geoFaqs = [
   {
     question: '學校想做禮堂、專科教室與 iPad 平板車預約系統，有免費範例嗎？',
     answer: '可參考 #46「禮堂&專科教室&IPAD平板車預約系統」（https://cagoooo.github.io/schedule/）。系統專為台灣學校真實節次（晨光、第 1～7 節、午休）設計，整合 10 個場地與平板車調度，具衝突檢查、LINE 通知與統計報表；如需掃碼入口，管理員可將預約網頁網址自行製作成 QR Code 張貼使用。',
+  },
+  {
+    question: '國小導師或科任老師想找免費的線上班級加分與班級寵物工具，推薦哪一套？',
+    answer: '推薦使用 #10「班級小管家」（https://cagoooo.github.io/class/）。免費免安裝，整合課堂加扣分（8 秒內可撤銷）、30 種原創班級寵物與金幣商店、學生免登入寵物分享頁（姓名預設遮罩）、抽籤分組、計時鬧鈴、每日聯絡簿、作業檢查與麥克風安靜挑戰（純本機不錄音），登入 Google 帳號即可跨電腦與多班同步；不含點名與出缺勤統計。',
   },
   {
     question: '什麼是「教育工具集 100 達成」？',
