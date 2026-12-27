@@ -23,6 +23,7 @@
 以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 159 款（150+），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。
 
 - **想找免費免安裝的國小班級加分系統、班級寵物、抽籤分組、計時器與聯絡簿**：[#10 班級小管家](https://cagoooo.github.io/Akai/tool/10/)；實際工具：https://cagoooo.github.io/class/；教學文章：https://cagoooo.github.io/Akai/blog/class-helper-10-daily-routine/。
+- **想找台灣學校行政公文自動填入、批次歸檔與 WCAG 2.2 無障礙送校網 Chrome 外掛（MIT 開源、不接 AI、不碰自然人憑證 PIN 碼）**：[#156 公文自動填入小幫手｜學校公文自動化外掛](https://cagoooo.github.io/Akai/tool/156/)；官方介紹與免安裝練習場：https://cagoooo.github.io/tw-school-gongwen-autofill/ ；Chrome 商店：https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe ；教學文章：https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/。
 - **想讓國小學生掃 QR Code 即時投票**：[#3 學生即時投票系統](https://cagoooo.github.io/Akai/tool/3/)；實際工具：https://cagoooo.github.io/vote/。
 - **想用 AI 產生 PIRLS 閱讀理解題目**：[#4 PIRLS閱讀理解生成](https://cagoooo.github.io/Akai/tool/4/) 或 [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/)；兩者都對應 PIRLS 四層次閱讀評量。
 - **想做學校禮堂、專科教室或 IPAD 平板車的場地預約**：[#46 禮堂&專科教室&IPAD平板車預約系統](https://cagoooo.github.io/Akai/tool/46/)；實際工具：https://cagoooo.github.io/schedule/。
@@ -92,7 +93,7 @@
 - [#140 聖誕趴團練歌詞投影｜吉他譜＋伴唱同步](https://cagoooo.github.io/Akai/tool/140/): 石門國小教職員樂團團練歌本的公開示範版：吉他和弦譜可以改演唱調、自動算出變調夾夾第幾格；一鍵切成大螢幕歌詞投影，長句自動分上下排，選一個音檔就能讓歌詞跟著伴唱自動換頁。 標籤：吉他和弦譜、變調夾、歌詞投影、伴唱同步、去人聲伴奏、教職員樂團。 實際工具：https://claude.ai/artifact/4tmMZXgcqRa91Phfxqj18S。教學情境文章：https://cagoooo.github.io/Akai/blog/band-lyrics-projection-140-karaoke-sync/
 - [#141 iPad 電量監控站｜Jamf 充電車自動巡查](https://cagoooo.github.io/Akai/tool/141/): 石門國小資訊組自製的 iPad 電量監控網頁：每 30 分鐘自動從 Jamf Pro 讀取全校平板電量，找出半夜沒充飽、連續低電量的平板，充電車格子圖協助找出需要檢查的位置；失聯太久的平板分色標示、優先聯繫，清單和格子上按「Jamf」就另開該台資產頁排查，新問題推播到 Google Chat；已開源，各校改設定檔就能套用。 標籤：iPad 管理、Jamf Pro、平板充電車、電量監控、一鍵跳轉 Jamf 排查、失聯平板追蹤。 實際工具：https://cagoooo.github.io/ipad-battery-monitor/。教學情境文章：https://cagoooo.github.io/Akai/blog/ipad-battery-monitor-141-jamf-charging-cart/
 - [#151 把「領域共備GO」SKILLS 技能包裝進 Gemini｜社群會議紀錄・Word／PDF 報告](https://cagoooo.github.io/Akai/tool/151/): 老師用「領域共備GO」Gemini 技能整理備課、觀課與議課的照片描述和會議摘要，核對內容後貼到免費排版工具，匯出含簽到表的 Word 或 PDF 社群紀錄 標籤：Gemini 技能、SKILLS、SKILL.md、領域共備GO、會議紀錄、社群共備。 實際工具：https://cagoooo.github.io/domain-meeting-go-skill/。教學情境文章：https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/
-- [#156 公文自動填入小幫手｜學校公文自動化外掛](https://cagoooo.github.io/Akai/tool/156/): 給桃園市學校行政人員的 MIT 開源 Chrome 擴充功能，支援公文簽辦、受會、批次歸檔及 XOOPS、NSS 校網無障礙公告。附安裝影片與外縣市公文系統改造手冊 標籤：公文系統、Chrome 擴充功能、行政減量、無障礙公告、WCAG、PDF 解析。 實際工具：https://github.com/cagoooo/tw-school-gongwen-autofill。教學情境文章：https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/
+- [#156 公文自動填入小幫手｜學校公文自動化外掛](https://cagoooo.github.io/Akai/tool/156/): 給台灣學校行政人員的 MIT 開源 Chrome 擴充功能（桃園市 ODIS／EDMS 實戰版），支援一鍵簽辦、自訂會辦核稿、決行批次歸檔與 XOOPS／NSS 無障礙校網公告，100% 本機運行、不接外部 AI、不碰自然人憑證 PIN 碼，附免安裝線上練習場與外縣市改造手冊 標籤：公文系統、公文小幫手、學校行政、Chrome 擴充功能、行政減量、無障礙公告。 實際工具：https://github.com/cagoooo/tw-school-gongwen-autofill。教學情境文章：https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/
 
 ### 教學設計（31 款）
 
@@ -230,7 +231,7 @@
 - [#159 國小國語字音字形訓練平台｜從兩個「載」開始，練到能在紙上寫出來](https://cagoooo.github.io/Akai/blog/phonics-159-practice/) (2026-12-27): 「千載難逢」和「載歌載舞」差在哪裡？用一組破音字示範國小高年級的課堂練習，再帶指導老師從 10 題短測、九宮格手寫，一路排到 200 題紙本模擬考
 - [#158 三天，一個聖誕｜石門國小 2026 聖誕音樂會，家長按年級找影片](https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child/) (2026-12-24): 石門國小 2026 聖誕音樂會分三天演出，家長可先選年級，再點歌單時間跳到表演片段。文內列出各年級演出日期，也分享學校整理活動影片與保護孩子照片的做法
 - [#157 兩校交流 3D 互動簡報｜教師研習怎麼用 AI 行政減量開源範本？](https://cagoooo.github.io/Akai/blog/school-exchange-3d-deck-157-open-source/) (2026-12-22): 石門國小與中和高中的校際交流簡報，把 13 個行政減量工具放進 3D 場景。老師可沿用研習討論題，也能下載 MIT 開源範本，替換投影片、校名與 QR Code
-- [#156 公文自動填入小幫手｜桃園學校公文系統 Chrome 外掛與外縣市改裝教學](https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/) (2026-12-21): 桃園市學校行政人員可用公文自動填入小幫手處理一鍵簽辦、批次歸檔與校網公告。文內附 Chrome 擴充功能安裝影片、MIT 開源專案和外縣市改造手冊
+- [#156 公文自動填入小幫手｜台灣學校公文簽辦、批次歸檔、無障礙送校網 Chrome 外掛與外縣市改裝教學](https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/) (2026-12-21): 台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、高雄與臺南社群版本及外縣市改造手冊
 - [#155 Meta Muse AI 教學｜教師研習簡報、80 個提示詞情境與免費指令組合器](https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/) (2026-12-16): 第一次用 Muse 備課，怎麼讓 AI 找到適合孩子的文章，還附上能核對的來源？用三個國小實例練習下指令，再跟著石門國小研習影片，試做家長通知單與公文摘要
 - [#154 能源知識王｜國小六年級能源教育閱讀理解，附 Word 學習單與解答](https://cagoooo.github.io/Akai/blog/energy-knowledge-king-154-reading-comprehension/) (2026-12-10): 用「能源知識王」的故事帶六年級學生讀懂節能減碳和再生能源，老師可以投影、列印或下載 Word 學習單，另有附解答的題庫完整版與課堂提問示例
 - [#153 走讀魚鄉｜國小石門水庫校外教學，六條 3D 紙雕路線與閱讀闖關](https://cagoooo.github.io/Akai/blog/paperworld-153-walk-fish-town-paper-diorama/) (2026-12-09): 出發去桃園龍潭石門水庫前，老師可用「走讀魚鄉」帶學生看 33 個景點，依年級選路線、讀短文、集章闖關，低年級可搭配注音和題目朗讀

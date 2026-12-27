@@ -42,6 +42,18 @@ describe('convertExternalToolLink', () => {
     expect(convertExternalToolLink('https://cagoooo.github.io/pirls-questioncraft/extensions-old/')).toBe('/tool/87');
   });
 
+  it('公文自動填入小幫手的官網、練習場與 GitHub 討論頁保留原網址', () => {
+    const urls = [
+      'https://cagoooo.github.io/tw-school-gongwen-autofill/',
+      'https://cagoooo.github.io/tw-school-gongwen-autofill/simulator/',
+      'https://github.com/cagoooo/tw-school-gongwen-autofill/discussions',
+    ];
+    for (const url of urls) {
+      expect(convertExternalToolLink(url)).toBe(url);
+      expect(resolveInternalLink(url)).toBe(url);
+    }
+  });
+
   it('外部網址不改寫', () => {
     expect(convertExternalToolLink('https://aistudio.google.com/apikey')).toBe('https://aistudio.google.com/apikey');
   });
