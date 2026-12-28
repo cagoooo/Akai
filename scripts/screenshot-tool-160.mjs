@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 
-const URL = 'https://cagoooo.github.io/chrome-webstore-publish-skill/';
+const URL = `https://cagoooo.github.io/chrome-webstore-publish-skill/?v=${Date.now()}`;
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({

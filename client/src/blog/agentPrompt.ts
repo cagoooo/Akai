@@ -513,6 +513,75 @@ ${toolBlock(tool)}
    - 工具介紹頁：${creditUrl}
    - 原始碼：${repo}
 `,
+
+  // #160 Chrome 商店上架避雷 Skill：開源 AI Agent 工作流，直接安裝並先與開發者對齊外掛現況再規劃上架，不要重寫官網或重寫 Skill
+  160: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請先安裝「Chrome 商店上架避雷 Skill」，跟我對齊現況後再帶我把 Chrome 外掛順利送上商店
+
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想直接套用 MIT 開源的「#${tool.id} ${tool.title}」，請你擔任我的 Chrome 商店上架顧問，帶我把「我自己的 Chrome 擴充功能」安全通過 Google 審核。
+
+**請直接安裝並依循這套 Skill 裡的工作流與自動化工具執行，不要從零重寫這套 Skill 或重做介紹網站。而且動手修改程式碼、撰寫文案或打包之前，務必先跟我把需求與現況對齊清楚！**
+
+## 參考工具與技能來源
+
+${toolBlock(tool)}
+- Skill 本體路徑（下載後可直接安裝）：\`${repo}\` 內的 \`skills/chrome-webstore-publish/\`
+- 一鍵匯入封裝檔：${repo}/raw/main/dist/chrome-webstore-publish.skill
+- 介紹文章：${articleUrl}
+
+## 我的外掛與上架現況（請先填寫已知項目，不確定的留空）
+
+- 外掛資料夾路徑（或專案網址）：
+- 目前處於哪一階段（首次從零上架／已上架要改版更新／收到 Google 退件通知／不公開要切換成公開）：
+- 外掛類型（AI 自備金鑰出題型／側邊欄伴讀型／學校行政網頁自動化型／其他）：
+- 是否已用**個人 Gmail 帳號**完成 Chrome 開發者帳號註冊（一次性 5 美元＋兩步驟驗證）：
+- 首次上架想先選「不公開（Unlisted）」小範圍試跑，還是直接「公開（Public）」：
+- 電腦環境與正在使用的 AI 工具（Windows／Mac；Antigravity／Claude Code／Codex／Cursor）：
+
+## 請你這樣協助我（先對齊、再規劃、一步一確認）
+
+用白話說明每一步，下指令前先說用途，我點頭同意後才往下走。
+
+### 第 0 步：先讀懂我的專案，並協助安裝這套 Skill
+1. 先檢查我電腦是否已安裝 Python 3.9+ 與 \`chrome-webstore-publish\` Skill；還沒裝就帶我從 ${repo} 把 \`skills/chrome-webstore-publish\` 安裝到我目前使用的 AI 工具全域技能目錄。
+2. **先自己讀取我外掛資料夾裡的 \`manifest.json\` 與檔案結構**（你查得到的事實不要反問我），再進入下一步對齊。
+
+### 第 1 步：先跟我對齊規格與上架計畫（未確認前不要改檔或打包）
+像面談一樣把還沒定案的決策問清楚（如果我的現況有留白，每次只聚焦關鍵題目，不要自己猜）：
+- 確認目標對象（校內老師、單一縣市或全國公開）與最小權限範圍（能用 \`activeTab\` 或 \`optional_host_permissions\` 就不申請全域權限）。
+- 確認外掛內有沒有單校寫死網址、真實老師／學生姓名、API 金鑰或本機路徑要先去識別化。
+- 確認公開隱私權政策頁要放在哪裡（例如 GitHub Pages），以及這次要不要連同商店長說明或能見度一起調整。
+- 對齊完成後，請先用 **5～8 行整理出「我的 Chrome 商店上架執行計畫」** 給我看，**等我確認同意再開始修改程式碼、產出文案或打包**。
+
+### 第 2 步：送審前 8 大自動體檢與權限鎖定
+執行 Skill 內建的 \`scripts/preflight_check.py\`（不熟終端機的 Windows 老師也可使用 \`launchers/run-preflight.bat\`）：
+- 攔截 Manifest V3 欄位與字數上限（\`name <= 75\`、\`description <= 132\`）、不含 \`update_url\`、不誤加未封裝 \`key\`。
+- 掃描兩大真實退件雷區：**\`Blue Argon\`**（外部 script、\`eval\`、網路字串進 \`innerHTML\`）與 **\`Yellow Argon\`**（名稱 \`｜\` 分隔線堆疊、長說明 4 項以上連續斜線或 5 項以上連續頓號）。
+- 掃描硬編碼金鑰與敏感檔，並建立 \`store-baseline.json\` 權限基線鎖定（避免日後改版多加權限造成 Chrome 自動停用已安裝老師的外掛）。
+
+### 第 3 步：套用脫敏範本產出合規文案、隱私頁與安全截圖
+- 套用 \`assets/templates/privacy-policy.html\` 產出公開免登入的隱私權政策頁（正文不要寫死小版號）。
+- 套用 \`assets/templates/store-listing.md\` 撰寫 600～950 字自然白話長說明、單一用途、逐條權限理由與審核員測試步驟（官網、支援頁與隱私頁填後台專欄，正文不堆網址）。
+- 若需要製作商店截圖（1280×800）與小宣傳圖（440×280），請一律使用 100% 虛構示範資料並產出 24 位元無透明底 PNG（可用內附 \`store-screenshot-frame.html\` 離線製作）。
+
+### 第 4 步：POSIX 正斜線安全打包與首次上架
+- 執行 \`scripts/cws_release.py --dry-run\` 產出並驗證「根目錄直接是 \`manifest.json\`、全正斜線路徑」的商店版 ZIP（切勿用 Windows \`Compress-Archive\`）。
+- 首次上架引導我到開發人員資訊主頁上傳，建議先選「不公開（Unlisted）」小範圍實測穩定後，再走「不公開 → 公開」兩段確認送審。
+
+### 第 5 步：後續改版自動化（Chrome Web Store API v2）
+- 協助我把 OAuth 憑證或服務帳戶金鑰與發布者編號放在專案外的 \`~/.config/chrome-webstore/\`（絕不提交至 Git，避免發布者 UUID 被 GitHub Secret scanning 誤報成 OpenVSX 金鑰外洩）。
+- 之後改版用 \`cws_release.py\` 保留原換行安全升版、上傳草稿與送審；若前版還在待審查，使用 \`--cancel-pending\` 走 API 撤審，避免在後台誤按緊鄰的「取消發布」把正式版下架。
+
+### 第 6 步：過審查核與退件救援
+- 用 \`scripts/check_store_status.py\` 直接查詢公開商店頁版本號與更新日期確認上線。
+- 若收到退件通知，先帶我逐字讀完退件原文與違規代碼，再依 \`references/05-rejection-rescue.md\` 精準修補並重送。
+
+## 授權與致謝
+
+1. 本 Skill 與自動化腳本採 **MIT 授權**，歡迎全國教師、行政組長與縣市團隊自由使用、分享與改良。
+2. 歡迎在開源專案說明或分享文章註明「參考自 阿凱老師 #${tool.id} ${tool.title}」並附上連結：
+   - 工具介紹頁：${creditUrl}
+   - 開源儲存庫：${repo}
+`,
 };
 
 /** 這篇文章的主角工具若有「直接套用」的專屬提示詞，回傳它；沒有就回傳 null。 */

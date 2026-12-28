@@ -353,3 +353,54 @@ describe('改造與擴充專用提示詞（#159 國語字音字形訓練平台�
     expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/159/');
   });
 });
+
+describe('直接使用開源 Skill 專用提示詞（#160 Chrome 商店上架避雷 Skill）', () => {
+  const skillTool = {
+    id: 160,
+    title: 'Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審',
+    description: 'MIT 開源 Chrome 擴充功能上架與過審避雷 Skill。',
+    url: 'https://cagoooo.github.io/chrome-webstore-publish-skill/',
+    tags: ['Chrome 商店', 'SKILLS', 'AI Agent'],
+  };
+  const prompt = buildAgentPrompt(
+    {
+      slug: 'chrome-webstore-publish-skill-160-guide',
+      title: '#160 Chrome 商店上架避雷 Skill：把三次過審與兩次退件經驗，做成讓 AI Agent 帶老師走的開源工作流',
+      toolIds: [160, 156, 87, 11],
+    },
+    [skillTool],
+  );
+
+  it('要求直接套用開源 Skill、不從零重寫，且動手前先與開發者對齊規格與計畫', () => {
+    expect(prompt).toContain('不要從零重寫這套 Skill');
+    expect(prompt).toContain('先跟我對齊規格與上架計畫');
+    expect(prompt).toContain('等我確認同意再開始修改程式碼');
+    expect(prompt).not.toContain('提出 2～3 個改良方向');
+  });
+
+  it('涵蓋完整 6 步工作流、體檢腳本、退件防線與憑證安全守則', () => {
+    for (const key of [
+      '第 0 步',
+      '第 1 步',
+      '第 6 步',
+      'preflight_check.py',
+      'cws_release.py',
+      'check_store_status.py',
+      'Blue Argon',
+      'Yellow Argon',
+      'store-baseline.json',
+      '--cancel-pending',
+      '個人 Gmail 帳號',
+      '不公開（Unlisted）',
+    ]) {
+      expect(prompt).toContain(key);
+    }
+  });
+
+  it('附開源儲存庫、.skill 下載檔、文章網址與工具介紹頁', () => {
+    expect(prompt).toContain('https://github.com/cagoooo/chrome-webstore-publish-skill');
+    expect(prompt).toContain('chrome-webstore-publish.skill');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/blog/chrome-webstore-publish-skill-160-guide/');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/160/');
+  });
+});
