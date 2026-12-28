@@ -44,4 +44,13 @@ const indexPath = resolve(out, 'index.html');
 const html = readFileSync(indexPath, 'utf8');
 // Keep the charset declaration ahead of the generated map (HTML encoding must be identified early).
 writeFileSync(indexPath, html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n${script}`));
+// 管理入口沿用公開的應用程式殼層，權限仍由 Firebase 驗證，HTML 不包含營運資料
+const adminHtml = readFileSync(indexPath, 'utf8')
+  .replace(/<title>[^<]*<\/title>/, '<title>網站營運管理中心｜阿凱老師</title>')
+  .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
+  .replace(/<link rel="canonical"[^>]*>/, '')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+if (!adminHtml.includes('content="noindex, nofollow"')) throw Error('管理入口缺少 noindex');
+mkdirSync(resolve(out, 'admin'), {recursive:true});
+writeFileSync(resolve(out, 'admin/index.html'), adminHtml);
 console.log(`Route loading prepared: ${tools.length} single-tool files, ${Object.keys(bodies).length} article bodies.`);

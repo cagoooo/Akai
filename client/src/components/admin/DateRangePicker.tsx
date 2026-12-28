@@ -6,6 +6,7 @@ export type DatePreset =
   | 'last7'
   | 'last14'
   | 'last30'
+  | 'last90'
   | 'thisMonth'
   | 'lastMonth'
   | 'custom';
@@ -59,6 +60,11 @@ export function presetToRange(preset: DatePreset): DateRange {
       from.setDate(from.getDate() - 13);
       return { preset, from, to: endOfDay(now), label: '最近 14 天' };
     }
+    case 'last90': {
+      const from = new Date(today);
+      from.setDate(from.getDate() - 89);
+      return { preset, from, to: endOfDay(now), label: '最近 90 天' };
+    }
     case 'last30': {
       const from = new Date(today);
       from.setDate(from.getDate() - 29);
@@ -97,6 +103,7 @@ const PRESET_OPTIONS: Array<{ key: DatePreset; label: string }> = [
   { key: 'last7', label: '最近 7 天' },
   { key: 'last14', label: '最近 14 天' },
   { key: 'last30', label: '最近 30 天' },
+  { key: 'last90', label: '最近 90 天' },
   { key: 'thisMonth', label: '本月' },
   { key: 'lastMonth', label: '上月' },
 ];
@@ -125,8 +132,8 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
   }, [open]);
 
   const applyCustom = () => {
-    const from = new Date(customFrom);
-    const to = new Date(customTo);
+    const from = new Date(customFrom + "T00:00:00");
+    const to = new Date(customTo + "T00:00:00");
     if (isNaN(from.getTime()) || isNaN(to.getTime()) || from > to) return;
     onChange({
       preset: 'custom',

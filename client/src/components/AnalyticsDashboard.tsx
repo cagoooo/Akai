@@ -42,6 +42,10 @@ import {
   type DateRange,
 } from '@/components/admin/DateRangePicker';
 
+import { MaintenanceRangeContext } from '@/components/admin/MaintenanceRange';
+import { OperationsSignals, SearchHealthPanel } from '@/components/admin/SearchHealthPanel';
+const OperationsCenter = lazy(() => import('@/components/admin/OperationsCenter').then(m => ({ default: m.OperationsCenter })));
+
 const AnalyticsBehaviorTabs = lazy(() =>
   import('@/components/admin/AnalyticsBehaviorTabs').then((module) => ({
     default: module.AnalyticsBehaviorTabs,
@@ -66,7 +70,7 @@ interface AnalyticsDashboardProps {
 }
 
 export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsDashboardProps = {}) {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState('operations');
   // 日期範圍篩選（預設「最近 30 天」）
   const [dateRange, setDateRange] = useState<DateRange>(() => presetToRange('last30'));
 
@@ -298,7 +302,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
     };
     const prevTotal = filterDailyVisits(dailyVisits, prevRange).reduce((sum, [, n]) => sum + n, 0);
     const deltaPct =
-      prevTotal === 0 ? (total > 0 ? 100 : 0) : ((total - prevTotal) / prevTotal) * 100;
+      prevTotal === 0 ? 0 : ((total - prevTotal) / prevTotal) * 100;
     return { total, avg, peak, days, prevTotal, deltaPct };
   }, [visitorStats?.dailyVisits, dateRange]);
 
@@ -426,7 +430,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
                     padding: '0 4px',
                   }}
                 >
-                  分析儀表板
+                  網站營運管理中心
                 </span>
                 {isRealtime && (
                   <span
@@ -715,7 +719,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
             label={`期間流量（${dateRange.label}）`}
             value={rangeStats.total.toLocaleString()}
             icon={<TrendingUp className="h-6 w-6 sm:h-7 sm:w-7" />}
-            delta={`${rangeStats.deltaPct >= 0 ? '+' : ''}${rangeStats.deltaPct.toFixed(1)}% 比前一段`}
+            delta={rangeStats.prevTotal === 0 ? "前期無可比較流量" : `${rangeStats.deltaPct >= 0 ? '+' : ''}${rangeStats.deltaPct.toFixed(1)}% 比前一段`}
             deltaColor={rangeStats.deltaPct >= 0 ? '#16a34a' : '#dc2626'}
           />
           <StickyStatCard
@@ -742,7 +746,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList
-            className="grid grid-cols-4 sm:grid-cols-8 mb-4 w-full h-auto gap-1.5 sm:gap-2"
+            className="grid grid-cols-5 lg:grid-cols-10 mb-4 w-full h-auto gap-1.5 sm:gap-2"
             style={{
               background: 'rgba(255,255,255,.55)',
               padding: 6,
@@ -752,6 +756,8 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
             }}
           >
             {[
+              { value: 'operations', icon: <Activity size={16} />, label: '營運' },
+              { value: 'search', icon: <Target size={16} />, label: '搜尋' },
               {
                 value: 'overview',
                 icon: <Activity className="h-3.5 w-3.5 sm:h-4 sm:w-4" />,
@@ -789,7 +795,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="text-[11px] sm:text-sm px-2 sm:px-3 py-2 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 font-bold text-slate-700 rounded-lg border-2 border-transparent transition-all data-[state=active]:bg-[#7a8c3a] data-[state=active]:text-white data-[state=active]:border-[#1a1a1a] data-[state=active]:shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
+                className="text-xs sm:text-sm min-w-0 px-0.5 sm:px-1 py-2 flex flex-col lg:flex-row items-center gap-0.5 sm:gap-1 font-bold text-slate-700 rounded-lg border-2 border-transparent transition-all data-[state=active]:bg-[#7a8c3a] data-[state=active]:text-white data-[state=active]:border-[#1a1a1a] data-[state=active]:shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
                 style={{ fontFamily: "'Noto Sans TC', sans-serif" }}
               >
                 {tab.icon}
@@ -798,6 +804,14 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
             ))}
           </TabsList>
 
+          <TabsContent value="operations" className="space-y-4">
+            <OperationsSignals />
+            <Suspense fallback={<p role="status">讀取每日來源與工具排行…</p>}>
+              <OperationsCenter dateRange={dateRange} toolDailyClicks={toolDailyClicks} toolTitles={toolTitles}
+                toolStatsError={toolStatsError} toolStatsLoading={toolStatsLoading} />
+            </Suspense>
+          </TabsContent>
+          <TabsContent value="search"><SearchHealthPanel dateRange={dateRange} toolTitles={toolTitles} /></TabsContent>
           <TabsContent value="overview" className="space-y-4">
             <Card>
               <CardHeader>
@@ -831,7 +845,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
               <Card>
                 <CardHeader>
                   <CardTitle>工具使用分布</CardTitle>
-                  <CardDescription>最常使用的工具統計</CardDescription>
+                  <CardDescription>所選期間點擊次數前十名</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {toolChartData.labels.length > 0 && (
@@ -852,7 +866,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
               <Card>
                 <CardHeader>
                   <CardTitle>訪問來源</CardTitle>
-                  <CardDescription>用戶來源渠道分析（真實數據）</CardDescription>
+                  <CardDescription>歷史累計，不受日期篩選影響 · {Object.values(safeCountRecord(serverContext.referrerStats)).some(n => n > 0) ? '全站' : '本機備援，非全站'}，期間來源請看營運頁</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {(() => {
@@ -861,8 +875,8 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
                       const sv = safeCountRecord(serverContext.referrerStats);
                       const hasServer = Object.values(sv).some((v) => (v as number) > 0);
                       if (hasServer)
-                        return { direct: 0, search: 0, social: 0, email: 0, external: 0, ...sv };
-                      return { direct: 0, search: 0, social: 0, email: 0, external: 0,
+                        return { direct: 0, ai: 0, search: 0, social: 0, email: 0, external: 0, ...sv };
+                      return { direct: 0, ai: 0, search: 0, social: 0, email: 0, external: 0,
                         ...safeCountRecord(readDashboardStorage('visitorReferrerStats')) };
                     };
 
@@ -881,7 +895,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
                       },
                       {
                         key: 'search',
-                        label: '搜索引擎',
+                        label: '搜尋引擎',
                         count: stats.search || 0,
                         color: 'bg-red-400',
                       },
@@ -896,6 +910,9 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
                         label: '郵件推廣',
                         count: stats.email || 0,
                         color: 'bg-teal-400',
+                      },
+                      {
+                        key: 'ai', label: 'AI 服務', count: stats.ai || 0, color: 'bg-indigo-500',
                       },
                       {
                         key: 'external',
@@ -961,7 +978,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
             <Card>
               <CardHeader>
                 <CardTitle>訪問者詳細分析</CardTitle>
-                <CardDescription>使用者行為與瀏覽模式</CardDescription>
+                <CardDescription>地區與裝置為全期累計，期間裝置請看營運頁</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-8">
@@ -1245,10 +1262,12 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
             {/* 一次性回填本地歷史到 Firestore（只有這台瀏覽器還有舊資料時才會出現） */}
             <BackfillLocalAnalyticsBar />
             {/* 📦 每日快照備份管理 */}
+            <MaintenanceRangeContext.Provider value={dateRange}>
             <SnapshotManagementPanel />
             {/* 🛡️ Schema 健檢（手動觸發 healthCheckToolUsageStats callable） */}
             <HealthCheckPanel />
             {maintenanceExtra}
+            </MaintenanceRangeContext.Provider>
           </TabsContent>
 
           {(activeTab === 'heatmap' || activeTab === 'calendar') && (
@@ -1257,7 +1276,7 @@ export function AnalyticsDashboard({ accountSlot, maintenanceExtra }: AnalyticsD
                 <div className="py-16 text-center text-muted-foreground">載入行為分析中…</div>
               }
             >
-              <AnalyticsBehaviorTabs visitorStats={visitorStats} />
+              <AnalyticsBehaviorTabs dateRange={dateRange} visitorStats={visitorStats} />
             </Suspense>
           )}
         </Tabs>

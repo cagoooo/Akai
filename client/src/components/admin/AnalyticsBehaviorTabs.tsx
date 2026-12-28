@@ -1,14 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TabsContent } from "@/components/ui/tabs";
-import { toDateStr } from "@/components/admin/DateRangePicker";
+import { type DateRange, toDateStr } from "@/components/admin/DateRangePicker";
 import type { VisitorStats } from "@/types/analytics";
 
 interface AnalyticsBehaviorTabsProps {
   visitorStats: VisitorStats;
+  dateRange: DateRange;
 }
 
-export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsProps) {
+export function AnalyticsBehaviorTabs({ visitorStats, dateRange }: AnalyticsBehaviorTabsProps) {
   return (
     <>
           <TabsContent value="heatmap">
@@ -188,7 +189,7 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
                     <CardTitle className="text-lg sm:text-xl">📅 日曆視圖</CardTitle>
-                    <CardDescription className="text-xs sm:text-sm">按日期查看訪問數據</CardDescription>
+                    <CardDescription className="text-xs sm:text-sm">{dateRange.label} · 缺少記錄的日期按 0 顯示</CardDescription>
                   </div>
                 </div>
               </CardHeader>
@@ -196,11 +197,12 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                 {(() => {
                   // 獲取訪問數據
                   const dailyVisits = visitorStats?.dailyVisits as Record<string, number> || {};
-                  const today = new Date();
+                  const today = new Date(dateRange.to);
+                  const days = Math.round((Date.parse(toDateStr(dateRange.to))-Date.parse(toDateStr(dateRange.from)))/86400000)+1;
 
                   // 週視圖：顯示最近7天
                   const weekDays: { date: string; dayName: string; day: number; month: string; visits: number; isToday: boolean }[] = [];
-                  for (let i = 6; i >= 0; i--) {
+                  for (let i = Math.min(days,7)-1; i >= 0; i--) {
                     const date = new Date(today);
                     date.setDate(date.getDate() - i);
                     const dateStr = toDateStr(date);
@@ -211,13 +213,13 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                       day: date.getDate(),
                       month: `${date.getMonth() + 1}月`,
                       visits: dailyVisits[dateStr] || 0,
-                      isToday: i === 0
+                      isToday: dateStr === toDateStr(new Date())
                     });
                   }
 
                   // 月視圖：顯示最近30天
                   const monthDays: { date: string; day: number; visits: number; isToday: boolean }[] = [];
-                  for (let i = 29; i >= 0; i--) {
+                  for (let i = days-1; i >= 0; i--) {
                     const date = new Date(today);
                     date.setDate(date.getDate() - i);
                     const dateStr = toDateStr(date);
@@ -225,7 +227,7 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                       date: dateStr,
                       day: date.getDate(),
                       visits: dailyVisits[dateStr] || 0,
-                      isToday: i === 0
+                      isToday: dateStr === toDateStr(new Date())
                     });
                   }
 
@@ -233,7 +235,7 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                   const maxMonthVisits = Math.max(...monthDays.map(d => d.visits), 1);
                   const totalVisits = monthDays.reduce((sum, day) => sum + day.visits, 0);
                   const weekTotal = weekDays.reduce((a, b) => a + b.visits, 0);
-                  const weekAvg = (weekTotal / 7).toFixed(1);
+                  const weekAvg = (weekTotal / weekDays.length).toFixed(1);
 
                   return (
                     <div className="space-y-6">
@@ -241,7 +243,7 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <h4 className="text-sm font-semibold flex items-center gap-2">
-                            <span className="text-indigo-600">📊</span> 本週詳細數據
+                            <span className="text-indigo-600">📊</span> 期間最後 {weekDays.length} 天
                           </h4>
                           <div className="text-xs text-muted-foreground">
                             平均: <span className="font-medium text-indigo-600">{weekAvg}</span>/天
@@ -324,7 +326,7 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <h4 className="text-sm font-semibold flex items-center gap-2">
-                            <span className="text-purple-600">🗓️</span> 月度熱力圖
+                            <span className="text-purple-600">🗓️</span> {dateRange.label} 訪問分布
                           </h4>
                           <div className="text-xs text-muted-foreground">
                             圖中日期總計: <span className="font-medium text-purple-600">{totalVisits}</span> 次
@@ -342,6 +344,7 @@ export function AnalyticsBehaviorTabs({ visitorStats }: AnalyticsBehaviorTabsPro
 
                         {/* 月視圖格子 - 響應式大小 */}
                         <div className="grid grid-cols-7 gap-1">
+                          {Array.from({length: dateRange.from.getDay()}, (_, i) => <span key={'space'+i} aria-hidden="true" />)}
                           {monthDays.map((item, i) => {
                             const intensity = maxMonthVisits > 0 ? item.visits / maxMonthVisits : 0;
                             const bgColor = item.visits > 0

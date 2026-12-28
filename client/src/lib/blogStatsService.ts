@@ -6,6 +6,7 @@
  *         由後端 Admin SDK 驗證 slug、限流、去重並原子遞增。
  */
 import { invokePublicAnalytics, TOKEN_UNAVAILABLE_CODE } from '@/lib/publicAnalyticsService';
+import { taipeiDay } from './visitAttribution';
 
 export interface BlogPostStats {
   views: number;
@@ -18,6 +19,8 @@ export const blogPostStatsQueryKey = (slug: string) => ['blog-stats', slug] as c
 
 const VIEW_DEDUP_PREFIX = 'akai_blog_view_v1:';
 const PROMPT_COPY_DEDUP_PREFIX = 'akai_blog_prompt_copy_v1:';
+const TOOL_CLICK_DEDUP_PREFIX = 'akai_blog_tool_click_v1:';
+const pending = new Map<string, Promise<boolean>>();
 
 function toNonNegativeInt(value: unknown): number {
   const num = Number(value);
@@ -85,14 +88,11 @@ export async function fetchAllBlogStats(): Promise<Record<string, BlogPostStats>
   }
 }
 
-async function recordBlogEngagement(
+async function sendEngagement(
   slug: string,
-  action: 'view' | 'prompt_copy',
-  dedupPrefix: string,
+  action: 'view' | 'prompt_copy' | 'tool_click',
+  dedupKey: string,
 ): Promise<boolean> {
-  if (!slug) return false;
-  const dedupKey = `${dedupPrefix}${slug}`;
-  if (hasSessionMarker(dedupKey)) return false;
   try {
     const recorded = await invokePublicAnalytics({
       kind: 'blogEngagement',
@@ -111,8 +111,35 @@ async function recordBlogEngagement(
   }
 }
 
+async function recordBlogEngagement(
+  slug: string,
+  action: 'view' | 'prompt_copy' | 'tool_click',
+  prefix: string,
+): Promise<boolean> {
+  const key = prefix + slug;
+  if (!slug || hasSessionMarker(key) || pending.has(key)) return false;
+  const request = sendEngagement(slug, action, key);
+  pending.set(key, request);
+  try {
+    return await request;
+  } finally {
+    pending.delete(key);
+  }
+}
+
 export function recordBlogView(slug: string): Promise<boolean> {
-  return recordBlogEngagement(slug, 'view', VIEW_DEDUP_PREFIX);
+  return recordBlogEngagement(slug, 'view', VIEW_DEDUP_PREFIX + taipeiDay() + ':');
+}
+
+/** 同一分頁同日每篇最多計一次導流，快速點擊先等既有瀏覽成功 */
+export async function recordBlogToolClick(slug: string): Promise<boolean> {
+  const day = taipeiDay() + ':';
+  const view = VIEW_DEDUP_PREFIX + day + slug;
+  if (!hasSessionMarker(view)) {
+    const ok = await (pending.get(view) ?? recordBlogView(slug));
+    if (!ok) return false;
+  }
+  return recordBlogEngagement(slug, 'tool_click', TOOL_CLICK_DEDUP_PREFIX + day);
 }
 
 export function recordBlogPromptCopy(slug: string): Promise<boolean> {

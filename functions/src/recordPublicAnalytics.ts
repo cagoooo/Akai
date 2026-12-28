@@ -8,6 +8,7 @@ import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { getFirestore, FieldValue, Timestamp, DocumentReference } from 'firebase-admin/firestore';
 import * as logger from 'firebase-functions/logger';
 import { createHash } from 'node:crypto';
+import { normalizeVisit, publishedSlug } from './operationsPolicy';
 import {
   analyticsRateLimitBuckets,
   appCheckDecision,
@@ -257,19 +258,38 @@ async function claimEvent(
   return { duplicate, ref };
 }
 
-async function recordVisitorCount(): Promise<void> {
+async function recordVisitorCount(data: Record<string, unknown>, claim: DocumentReference | null): Promise<void> {
+  const context = normalizeVisit(data.attribution);
+  if (data.attribution !== undefined && !context) {
+    throw new HttpsError('invalid-argument', 'invalid visit attribution');
+  }
   const today = todayInTaipei();
-  await getFirestore()
-    .collection('visitorStats')
-    .doc('global')
-    .set(
-      {
-        totalVisits: FieldValue.increment(1),
-        dailyVisits: { [today]: FieldValue.increment(1) },
-        lastVisitAt: FieldValue.serverTimestamp(),
-      },
-      { merge: true },
-    );
+  const db = getFirestore();
+  const batch = db.batch();
+  const one = FieldValue.increment(1);
+  const now = FieldValue.serverTimestamp();
+  batch.set(db.doc('visitorStats/global'), {
+    totalVisits: one,
+    dailyVisits: { [today]: one },
+    lastVisitAt: now,
+  }, { merge: true });
+  // 舊頁面另呼叫 visitorContext，不能再重複計入來源與裝置
+  if (context) {
+    batch.set(db.doc('analytics/visitorContext'), {
+      referrerStats: { [context.group]: one },
+      deviceStats: { [context.device]: one },
+      lastUpdatedAt: now,
+    }, { merge: true });
+  }
+  batch.set(db.doc(`analytics/operations/daily/${today}`), {
+    visits: one,
+    sources: { [context?.source ?? 'unknown']: one },
+    devices: { [context?.device ?? 'unknown']: one },
+    landings: { [context?.landing ?? 'other']: one },
+    updatedAt: now,
+  }, { merge: true });
+  if (claim) batch.update(claim, { status: 'completed', completedAt: now });
+  await batch.commit();
 }
 
 async function recordVisitorContext(
@@ -465,28 +485,34 @@ async function recordWebVital(data: Record<string, unknown>): Promise<void> {
     });
 }
 
-async function recordBlogEngagement(data: Record<string, unknown>): Promise<void> {
+async function recordBlogEngagement(data: Record<string, unknown>, claim: DocumentReference | null): Promise<void> {
   let slug: string;
   try {
     slug = validateBlogSlug(data.slug);
   } catch {
     throw new HttpsError('invalid-argument', 'invalid blog slug');
   }
-  const action = enumValue(data.action, new Set(['view', 'prompt_copy']), 'blog action');
-  const field = action === 'view' ? 'views' : 'promptCopies';
-  const timeField = action === 'view' ? 'lastViewedAt' : 'lastPromptCopiedAt';
-  await getFirestore()
-    .collection('blogStats')
-    .doc(slug)
-    .set(
-      {
-        slug,
-        [field]: FieldValue.increment(1),
-        [timeField]: FieldValue.serverTimestamp(),
-        updatedAt: FieldValue.serverTimestamp(),
-      },
-      { merge: true },
-    );
+  const action = enumValue(data.action, new Set(['view', 'prompt_copy', 'tool_click']), 'blog action');
+  const db = getFirestore();
+  const batch = db.batch();
+  const one = FieldValue.increment(1);
+  const now = FieldValue.serverTimestamp();
+  if (action !== 'tool_click') {
+    const field = action === 'view' ? 'views' : 'promptCopies';
+    const timeField = action === 'view' ? 'lastViewedAt' : 'lastPromptCopiedAt';
+    batch.set(db.doc(`blogStats/${slug}`), {
+      slug, [field]: one, [timeField]: now, updatedAt: now,
+    }, { merge: true });
+  }
+  if (action !== 'prompt_copy') {
+    const field = action === 'view' ? 'blogViews' : 'blogToolClicks';
+    batch.set(db.doc(`analytics/operations/daily/${todayInTaipei()}`), {
+      [field]: { [publishedSlug(slug)]: one },
+      updatedAt: now,
+    }, { merge: true });
+  }
+  if (claim) batch.update(claim, { status: 'completed', completedAt: now });
+  await batch.commit();
 }
 
 export const recordPublicAnalytics = onCall(
@@ -535,7 +561,7 @@ export const recordPublicAnalytics = onCall(
     try {
       switch (kind) {
         case 'visitorCount':
-          await recordVisitorCount();
+          await recordVisitorCount(data, claim.ref);
           break;
         case 'visitorContext':
           await recordVisitorContext(data, isAdmin);
@@ -550,10 +576,11 @@ export const recordPublicAnalytics = onCall(
           await recordWebVital(data);
           break;
         case 'blogEngagement':
-          await recordBlogEngagement(data);
+          await recordBlogEngagement(data, claim.ref);
           break;
       }
-      if (claim.ref) {
+      // 造訪與文章連同冪等標記在同一批次完成
+      if (claim.ref && kind !== 'visitorCount' && kind !== 'blogEngagement') {
         await claim.ref.set(
           {
             status: 'completed',

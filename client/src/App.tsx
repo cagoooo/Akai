@@ -1,7 +1,7 @@
 import { safeDiagnostic } from '@/lib/safeDiagnostic';
 import { Suspense, lazy, useEffect } from "react";
 import { Router, Switch, Route, useLocation } from "wouter";
-import { HelmetProvider } from "react-helmet-async";
+import { Helmet, HelmetProvider } from "react-helmet-async";
 import { SEOHead } from "@/components/SEOHead";
 import { LazyMotion } from "framer-motion";
 
@@ -49,15 +49,20 @@ import { userInteractionReady } from '@/lib/userInteraction';
 const basePath = import.meta.env.BASE_URL || '/';
 
 // 首次操作後進行：匿名身份建立 + 增加訪客數 + 累計 analytics（地理/裝置/來源）
-// 不論落地頁是 BulletinHome / /admin / /tool/:id / /wish 都會被記到，
+// 排除管理頁，從後台回到公開頁後才計數
 // 不再依賴 BulletinVisitorCounter 元件是否渲染。
 // 動態 import 避免影響首屏載入。
-if (typeof window !== 'undefined') {
-  void userInteractionReady.then(() => {
-    import('@/lib/visitorTracker').then(({ trackPageVisit }) => {
-      trackPageVisit().catch((err) => safeDiagnostic('[App] trackPageVisit 失敗:', err, 'warn'));
-    });
-  }); // 首次操作後才啟動統計，不讓第三方驗證搶首屏資源。
+function VisitTracker() {
+  const [route] = useLocation();
+  useEffect(() => {
+    if (/^\/admin(?:\/|$)/.test(route)) return;
+    let live = true;
+    void userInteractionReady.then(async () => {
+      if (live) await (await import('@/lib/visitorTracker')).trackPageVisit();
+    }).catch(err => safeDiagnostic('[App] trackPageVisit 失敗:', err, 'warn'));
+    return () => { live = false; };
+  }, [route]);
+  return null;
 }
 
 /**
@@ -219,6 +224,7 @@ function App() {
           <TooltipProvider>
             <TourProvider>
               <Router base={base}>
+                <VisitTracker />
                 <div className="min-h-screen flex flex-col">
                   <PageTransition>
                     <Suspense fallback={<PageLoading />}>
@@ -240,6 +246,10 @@ function App() {
                           <ClassicToolDetail />
                         </Route>
                         <Route path="/admin">
+                          <Helmet>
+                            <title>網站營運管理中心｜阿凱老師</title>
+                            <meta name="robots" content="noindex, nofollow" />
+                          </Helmet>
                           <AdminAuth />
                         </Route>
                         {/* Blog 教學情境長文 */}

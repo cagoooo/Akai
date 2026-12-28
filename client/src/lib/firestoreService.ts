@@ -1,3 +1,4 @@
+import type { VisitAttribution } from './visitAttribution';
 // Firestore 資料庫服務層
 import { createSecureRandomId } from './randomId';
 import { db, isFirebaseAvailable, waitForAppCheck } from './firebase';
@@ -83,7 +84,7 @@ export async function getVisitorStats(): Promise<VisitorStats> {
 /**
  * 增加訪客計數
  */
-export async function incrementVisitorCount(): Promise<VisitorStats> {
+export async function incrementVisitorCount(attribution?: VisitAttribution): Promise<VisitorStats> {
     // 如果 Firebase 不可用，使用本地計數
     if (!isFirebaseAvailable() || !db) {
         const localCount = parseInt(localStorage.getItem('localVisitorCount') || '0') + 1;
@@ -97,7 +98,7 @@ export async function incrementVisitorCount(): Promise<VisitorStats> {
 
     try {
         const { invokePublicAnalytics } = await import('@/lib/publicAnalyticsService');
-        if (!await invokePublicAnalytics({ kind: 'visitorCount' })) return getVisitorStats();
+        if (!await invokePublicAnalytics({ kind: 'visitorCount', ...(attribution && { attribution }) })) return getVisitorStats();
 
         // 回傳樂觀值（呼叫端顯示一律走 onSnapshot，此值僅供 fallback）
         return {

@@ -136,25 +136,7 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
         const { db, isFirebaseAvailable } = await import('@/lib/firebase');
         const { doc, onSnapshot } = await import('firebase/firestore');
 
-        // 1. 先處理計數逻辑 (與原本一致，避免重複計算)
-        const sessionVisited = sessionStorage.getItem('sessionVisited');
-        const lastVisitTime = parseInt(localStorage.getItem('lastVisitTimestamp') || '0');
-        const today = new Date().toISOString().split("T")[0];
-        const lastVisitDate = localStorage.getItem('lastVisitDate') || '';
-        const currentTime = Date.now();
-        const MIN_VISIT_INTERVAL = 30 * 60 * 1000;
-
-        const shouldIncrement = !sessionVisited || (currentTime - lastVisitTime > MIN_VISIT_INTERVAL) || (lastVisitDate !== today);
-        sessionStorage.setItem('sessionVisited', 'true');
-
-        if (shouldIncrement) {
-          localStorage.setItem('lastVisitTimestamp', currentTime.toString());
-          localStorage.setItem('lastVisitDate', today);
-          const { incrementVisitorCount } = await import('@/lib/firestoreService');
-          await incrementVisitorCount();
-        }
-
-        // 2. 啟動 Firebase 即時監聽
+        // App 的 visitorTracker 統一負責計數，本元件只監聽以避免重複寫入
         if (isFirebaseAvailable() && db) {
           unsubscribe = onSnapshot(
             doc(db, 'visitorStats', 'global'),
@@ -180,66 +162,12 @@ export function VisitorCounter({ onWishClick }: { onWishClick?: () => void } = {
           setStats(currentStats);
         }
 
-        // 3. 異步執行 IP 定位追蹤 (僅在應增加計數時執行一次)
-        if (shouldIncrement) {
-          trackContext();
-        }
-
       } catch (error) {
         console.error('訪客計數初始化失敗:', error);
         setStats(prev => ({ ...prev, totalVisits: parseInt(localStorage.getItem('totalVisits') || '0') }));
       } finally {
         setLoading(false);
       }
-    };
-
-    // 分離追蹤邏輯以保持程式碼整潔
-    const trackContext = async () => {
-      try {
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        const isTablet = /iPad|Android/i.test(navigator.userAgent) && !/Mobile/i.test(navigator.userAgent);
-
-        const deviceStats = JSON.parse(localStorage.getItem('visitorDeviceStats') || '{"desktop":0,"mobile":0,"tablet":0}');
-        if (isTablet) deviceStats.tablet = (deviceStats.tablet || 0) + 1;
-        else if (isMobile) deviceStats.mobile = (deviceStats.mobile || 0) + 1;
-        else deviceStats.desktop = (deviceStats.desktop || 0) + 1;
-        localStorage.setItem('visitorDeviceStats', JSON.stringify(deviceStats));
-
-        // 安全 HTTPS IP 地理定位
-        try {
-          const geoResponse = await fetch('https://ipinfo.io/json');
-          if (geoResponse.ok) {
-            const geoData = await geoResponse.json();
-            const geoStats = JSON.parse(localStorage.getItem('visitorGeoStats') || '{}');
-            let location = geoData.city || geoData.region || geoData.country || '其他';
-
-            // 台灣地區中文轉換
-            const taiwanCityMap: Record<string, string> = {
-              'Taipei': '台北市', 'New Taipei': '新北市', 'Taichung': '台中市',
-              'Kaohsiung': '高雄市', 'Taoyuan': '桃園市', 'Tainan': '台南市',
-              'TW': '台灣', 'Taiwan': '台灣'
-            };
-            if (taiwanCityMap[location]) location = taiwanCityMap[location];
-
-            geoStats[location] = (geoStats[location] || 0) + 1;
-            localStorage.setItem('visitorGeoStats', JSON.stringify(geoStats));
-            console.log('📍 IP 地理定位成功 (HTTPS):', location);
-          }
-        } catch (e) { console.warn('IP 定位失敗:', e); }
-
-        // 追蹤來源 (Referrer)
-        const referrer = document.referrer;
-        if (referrer) {
-          const referrerStats = JSON.parse(localStorage.getItem('visitorReferrerStats') || '{"direct":0,"search":0,"social":0,"email":0,"external":0}');
-          const hostname = new URL(referrer).hostname.toLowerCase();
-          let source = 'external';
-          if (['google', 'bing', 'yahoo', 'baidu'].some(s => hostname.includes(s))) source = 'search';
-          else if (['facebook', 'twitter', 'instagram', 'line.me'].some(s => hostname.includes(s))) source = 'social';
-          else if (hostname === window.location.hostname) source = 'direct';
-          referrerStats[source] = (referrerStats[source] || 0) + 1;
-          localStorage.setItem('visitorReferrerStats', JSON.stringify(referrerStats));
-        }
-      } catch (e) { console.error('Context track error:', e); }
     };
 
     initStats();

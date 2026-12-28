@@ -28,8 +28,10 @@ import {
   EMPTY_BLOG_POST_STATS,
   fetchBlogPostStats,
   recordBlogView,
+  recordBlogToolClick,
   type BlogPostStats,
 } from '@/lib/blogStatsService';
+import { matchesRelatedTool } from '@/lib/blogToolAttribution';
 import { BlogArticleBody } from '@/components/blog/BlogArticleBody';
 import { BlogArticleLayout } from '@/components/blog/BlogArticleLayout';
 import { BlogHero } from '@/components/blog/BlogHero';
@@ -211,6 +213,13 @@ export function BlogPost() {
   }
 
   const relatedTools = (tools || []).filter((t) => post.toolIds.includes(t.id));
+  const trackArticleLink = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.button > 1 || !(event.target instanceof Element)) return;
+    const anchor = event.target.closest('a');
+    if (anchor && matchesRelatedTool(anchor.href, location.origin, post.toolIds, relatedTools)) {
+      void recordBlogToolClick(post.slug);
+    }
+  };
 
   // Prev / Next：只在手寫長文內提供，mini blog 不顯示
   const currentIdx = POSTS_INDEX.findIndex((p) => p.slug === post.slug);
@@ -324,11 +333,11 @@ export function BlogPost() {
             {/* AI 生成 podcast 播放器（檔案存在時才渲染）*/}
             <BlogPodcast slug={post.slug} />
 
-            <div className="bp-article">
+            <div className="bp-article" onClickCapture={trackArticleLink} onAuxClickCapture={trackArticleLink}>
               <BlogArticleBody body={post.body} />
             </div>
 
-            <BlogRelatedTools tools={relatedTools} />
+            <BlogRelatedTools tools={relatedTools} onToolClick={() => void recordBlogToolClick(post.slug)} />
 
             <BlogMobileShare shareTitle={post.title} />
 

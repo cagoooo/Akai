@@ -35,7 +35,7 @@ export function BulletinAdminEntry() {
   }, []);
 
   return (
-    <Link href="/admin">
+    <Link href="/admin/">
       <a
         className="bulletin-admin-entry"
         data-moving={moving ? '1' : undefined}

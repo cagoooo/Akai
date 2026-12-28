@@ -11,6 +11,7 @@ import {
   normalizeBlogPostStats,
   recordBlogPromptCopy,
   recordBlogView,
+  recordBlogToolClick,
 } from '@/lib/blogStatsService';
 
 describe('blogStatsService', () => {
@@ -59,5 +60,28 @@ describe('blogStatsService', () => {
 
     invokeMock.mockResolvedValueOnce(true);
     expect(await recordBlogView('essay-146-grader')).toBe(true);
+  });
+
+  it('快速重複點擊只計一次瀏覽和一次導流，隔日可再計', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-12-27T15:55:00Z'));
+      const slug = 'hanzi-147-practice';
+      invokeMock.mockResolvedValue(true);
+      await Promise.all([recordBlogView(slug), recordBlogToolClick(slug), recordBlogToolClick(slug)]);
+      expect(invokeMock.mock.calls.map(([p]) => p.action)).toEqual(['view', 'tool_click']);
+      expect(await recordBlogToolClick(slug)).toBe(false);
+      vi.setSystemTime(new Date('2026-12-27T16:01:00Z'));
+      expect(await recordBlogToolClick(slug)).toBe(true);
+      expect(invokeMock.mock.calls.map(([p]) => p.action)).toEqual(['view', 'tool_click', 'view', 'tool_click']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('未確認瀏覽成功時不獨立上報導流', async () => {
+    invokeMock.mockResolvedValue(false);
+    expect(await recordBlogToolClick('hanzi-147-practice')).toBe(false);
+    expect(invokeMock).toHaveBeenCalledTimes(1);
   });
 });

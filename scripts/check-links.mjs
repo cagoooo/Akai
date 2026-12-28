@@ -10,7 +10,7 @@
  * No npm dependencies required (Node 18+ native fetch).
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,6 +76,7 @@ async function tryFetch(url, method) {
       signal: controller.signal,
       redirect: 'follow',
     });
+    await res.body?.cancel();
     return res;
   } finally {
     clearTimeout(timer);
@@ -90,7 +91,7 @@ async function checkUrl(url) {
 
     // 某些網站（如 Claude.ai、部分 CDN）不支援 HEAD 或回傳 403/405，
     // fallback 到 GET 再確認一次避免誤判
-    if (res.status === 403 || res.status === 405 || res.status === 400) {
+    if (res.status >= 400 && res.status !== 429) {
       res = await tryFetch(url, 'GET');
     }
 
@@ -124,7 +125,7 @@ async function main() {
 
   const results = [];
 
-  for (const tool of tools) {
+  async function check(tool) {
     const result = await checkUrl(normalizeUrl(tool.url));
     results.push({
       toolId: tool.id,
@@ -137,6 +138,21 @@ async function main() {
       result.status === 'ok' ? 'OK' : result.status === 'skipped' ? 'SKIP' : 'FAIL';
     const extra = result.status === 'skipped' ? ' (反爬蟲網站，需人工確認)' : '';
     console.log(`  [${icon}] #${tool.id} ${tool.title} — ${result.statusCode ?? result.status} (${result.responseTime}ms)${extra}`);
+  }
+
+  const remaining = [...tools];
+  await Promise.all(Array.from({length: 4}, async () => {
+    while (remaining.length) await check(remaining.shift());
+  }));
+  results.sort((a,b) => a.toolId - b.toolId);
+  const report = process.argv.indexOf('--report');
+  if (report > 0) {
+    writeFileSync(process.argv[report+1], JSON.stringify({
+      checkedAt: new Date().toISOString(),
+      rows: results.map(({toolId,status,statusCode,responseTime}) => ({
+        toolId,status,statusCode:statusCode ?? null,responseTime
+      }))
+    }));
   }
 
   // ── summary table ────────────────────────────────────────

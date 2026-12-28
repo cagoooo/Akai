@@ -2,7 +2,7 @@
  * 🛡️ HealthCheckPanel — admin only
  *
  * 主動觸發 `healthCheckToolUsageStats` Cloud Function，
- * 顯示 schema 健檢結果（總 doc 數、純數字 doc、異常清單）。
+ * 顯示 schema 健檢結果（總文件數、純數字編號、異常清單）。
  *
  * 為什麼存在：
  *   v3.6.69 雙寫 doc 漂移事件後（學生點 90 次系統只收到 5 次），
@@ -11,6 +11,9 @@
  */
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useMaintenanceRange, shiftDate } from './MaintenanceRange';
+import { collectPages } from './vitalStats';
+import type { QueryDocumentSnapshot } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 
 interface HealthCheckIssue {
@@ -46,49 +49,58 @@ export function HealthCheckPanel() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<HealthCheckRun[]>([]);
+  const { from, to } = useMaintenanceRange(30);
+  const [historyState, setHistoryState] = useState<'loading' | 'failed' | 'ready'>('loading');
   const [historyVersion, setHistoryVersion] = useState(0); // 跑完後 +1 觸發 re-fetch
 
-  // v3.6.71：載入過去 30 筆健檢歷史（給趨勢圖用）
   useEffect(() => {
     let cancelled = false;
+    setHistoryState('loading');
+    setHistory([]);
     (async () => {
       try {
         const { db, isFirebaseAvailable } = await import('@/lib/firebase');
-        if (!isFirebaseAvailable() || !db) return;
-        const { collection, query, orderBy, limit, getDocs } = await import('firebase/firestore');
-        const q = query(
-          collection(db, 'healthCheckRuns'),
-          orderBy('checkedAtTimestamp', 'desc'),
-          limit(30)
-        );
-        const snap = await getDocs(q);
+        if (!isFirebaseAvailable() || !db) throw new Error('資料庫未連線');
+        const { collection, query, orderBy, limit, getDocsFromServer, startAfter, where } = await import('firebase/firestore');
         if (cancelled) return;
+        const ref = collection(db, 'healthCheckRuns');
         const runs: HealthCheckRun[] = [];
-        snap.forEach((d) => {
+        await collectPages<QueryDocumentSnapshot>(async (cursor, size) => {
+          const q = query(ref,
+            where('checkedAtTimestamp', '>=', new Date(from + 'T00:00:00+08:00')),
+            where('checkedAtTimestamp', '<', new Date(shiftDate(to, 1) + 'T00:00:00+08:00')),
+            orderBy('checkedAtTimestamp', 'desc'),
+            ...(cursor ? [startAfter(cursor)] : []), limit(size));
+          return (await getDocsFromServer(q)).docs;
+        }, d => {
           const data = d.data();
+          if (![data.errorCount, data.warnCount, data.totalDocs].every(n => Number.isSafeInteger(n) && n >= 0)) {
+            throw new Error('健檢欄位不完整');
+          }
           runs.push({
             id: d.id,
-            errorCount: Number(data.errorCount) || 0,
-            warnCount: Number(data.warnCount) || 0,
-            totalDocs: Number(data.totalDocs) || 0,
-            checkedAt: data.checkedAt || '',
-            triggeredBy: data.triggeredBy || 'unknown',
+            errorCount: data.errorCount,
+            warnCount: data.warnCount,
+            totalDocs: data.totalDocs,
+            checkedAt: data.checkedAtTimestamp.toDate().toISOString(),
+            triggeredBy: data.triggeredBy === 'daily-cron' ? '每日排程' : '手動或其他',
           });
-        });
-        // reverse 成由舊到新（適合 line chart 左→右）
-        setHistory(runs.reverse());
-      } catch (e) {
-        console.warn('[HealthCheckPanel] history fetch failed', e);
+        }, () => cancelled);
+        if (!cancelled) {
+          setHistory(runs.reverse());
+          setHistoryState('ready');
+        }
+      } catch {
+        if (!cancelled) setHistoryState('failed');
       }
     })();
-    return () => {
-      cancelled = true;
-    };
-  }, [historyVersion]);
+    return () => { cancelled = true; };
+  }, [historyVersion, from, to]);
 
   const run = async () => {
     setLoading(true);
     setError(null);
+    setResult(null);
     try {
       const { httpsCallable, getFunctions } = await import('firebase/functions');
       const fn = httpsCallable(getFunctions(undefined, 'asia-east1'), 'healthCheckToolUsageStats');
@@ -102,13 +114,14 @@ export function HealthCheckPanel() {
     }
   };
 
-  const allGreen = result && result.summary.issueCount === 0;
+  const allGreen = result && result.summary.totalDocs > 0 && result.summary.issueCount === 0;
+  const last = history[history.length - 1];
 
   return (
     <Card className="mb-4">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          🛡️ Schema 健檢
+          🛡️ 工具統計健檢
           {result && (
             <span
               style={{
@@ -120,13 +133,12 @@ export function HealthCheckPanel() {
                 background: allGreen ? '#16a34a' : '#dc2626',
               }}
             >
-              {allGreen ? '✅ 健康' : `⚠️ ${result.summary.issueCount} 個問題`}
+              {!result.summary.totalDocs ? '沒有工具資料' : allGreen ? '✅ 健康' : `⚠️ ${result.summary.issueCount} 個問題`}
             </span>
           )}
         </CardTitle>
         <CardDescription>
-          主動掃 toolUsageStats 偵測 schema 漂移、totalClicks 異常、dailyClicks 格式錯誤。
-          配合 monitorToolStatsSchema 被動 LINE 告警形成主被動雙保險。
+          檢查工具編號、總點擊數和每日統計格式，手動健檢會檢查目前全部資料並留下紀錄
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -135,11 +147,19 @@ export function HealthCheckPanel() {
             {loading ? '🔍 檢查中...' : result ? '🔄 重新檢查' : '▶️ 跑健檢'}
           </Button>
           <span style={{ fontSize: 11, color: '#6b7280' }}>
-            💡 每天 02:00 (Asia/Taipei) 自動跑一次 · errorCount &gt; 0 即時推 LINE 告警
+            每天 02:00（台灣時間）自動檢查，發現錯誤時發出通知
           </span>
         </div>
 
-        {/* v3.6.71 歷史趨勢 mini chart：最近 30 次健檢的 error/warn 走勢 */}
+        <p className="mt-3 text-sm font-bold">健檢歷史 · {from} 至 {to}</p>
+        {historyState === 'loading' && <p role="status">正在讀取健檢歷史…</p>}
+        {historyState === 'failed' && <p role="alert" className="text-red-800">
+          健檢歷史讀取失敗或欄位不完整
+          <button type="button" className="ml-3 underline" onClick={() => setHistoryVersion(v => v + 1)}>重新讀取</button>
+        </p>}
+        {historyState === 'ready' && (!last
+          ? <p className="text-sm">所選期間沒有健檢紀錄</p>
+          : <p className="text-sm">期間最後一次檢查 {new Date(last.checkedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' })} · {last.triggeredBy} · {last.totalDocs} 筆工具統計 · {last.errorCount} 個錯誤 · {last.warnCount} 個警告</p>)}
         {history.length >= 2 && <HistoryChart runs={history} />}
 
         {error && (
@@ -162,7 +182,7 @@ export function HealthCheckPanel() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
                 gap: 8,
                 marginBottom: 12,
               }}
@@ -171,12 +191,12 @@ export function HealthCheckPanel() {
               <StatBox label="純數字 docId" value={result.summary.numericDocCount} />
               <StatBox label="總 clicks" value={result.summary.totalClicks.toLocaleString()} />
               <StatBox
-                label="❌ errors"
+                label="❌ 錯誤"
                 value={result.summary.errorCount}
                 accent={result.summary.errorCount > 0 ? '#dc2626' : '#16a34a'}
               />
               <StatBox
-                label="⚠️ warns"
+                label="⚠️ 警告"
                 value={result.summary.warnCount}
                 accent={result.summary.warnCount > 0 ? '#f59e0b' : '#16a34a'}
               />
@@ -193,7 +213,7 @@ export function HealthCheckPanel() {
                   textAlign: 'center',
                 }}
               >
-                ✅ 一切正常！沒有任何 schema 漂移或異常值。
+                {result.summary.totalDocs ? '✅ 工具統計格式正常' : '沒有工具統計可檢查'}
               </div>
             ) : (
               <div
@@ -243,7 +263,7 @@ export function HealthCheckPanel() {
   );
 }
 
-// v3.6.71 HistoryChart：最近 30 次健檢 errorCount / warnCount 走勢（inline SVG）
+// v3.6.71 HistoryChart：所選期間健檢 errorCount / warnCount 走勢（inline SVG）
 function HistoryChart({ runs }: { runs: HealthCheckRun[] }) {
   const W = 360;
   const H = 90;
@@ -272,12 +292,12 @@ function HistoryChart({ runs }: { runs: HealthCheckRun[] }) {
         borderRadius: 6,
       }}
     >
-      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 6, display: 'flex', gap: 12 }}>
-        <span>📈 最近 {runs.length} 次健檢趨勢</span>
-        <span style={{ color: '#dc2626' }}>━ errors</span>
-        <span style={{ color: '#f59e0b' }}>━ warns</span>
+      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 6, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+        <span>📈 期間共 {runs.length} 次健檢趨勢</span>
+        <span style={{ color: '#dc2626' }}>━ 錯誤</span>
+        <span style={{ color: '#f59e0b' }}>━ 警告</span>
       </div>
-      <svg width={W} height={H} style={{ display: 'block' }}>
+      <svg viewBox="0 0 360 90" width="100%" height={H} style={{ display: 'block' }}>
         {/* 0 線 */}
         <line
           x1={P}
@@ -311,7 +331,7 @@ function HistoryChart({ runs }: { runs: HealthCheckRun[] }) {
               fill={r.errorCount > 0 ? '#dc2626' : '#16a34a'}
             >
               <title>
-                {r.checkedAt.slice(0, 19).replace('T', ' ')} · errors={r.errorCount} · warns={r.warnCount} · {r.triggeredBy}
+                {new Date(r.checkedAt).toLocaleString('zh-TW', {timeZone:'Asia/Taipei'})} · 錯誤 {r.errorCount} · 警告 {r.warnCount} · {r.triggeredBy}
               </title>
             </circle>
           );
@@ -325,7 +345,7 @@ function HistoryChart({ runs }: { runs: HealthCheckRun[] }) {
         </text>
       </svg>
       <div style={{ fontSize: 10, color: '#9ca3af', marginTop: 4, textAlign: 'right' }}>
-        hover 圓點看詳情
+        將游標移到圓點查看詳情
       </div>
     </div>
   );

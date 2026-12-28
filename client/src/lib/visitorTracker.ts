@@ -14,6 +14,7 @@
  */
 
 import { isAbortedRequestError } from '@/lib/sentry';
+import { isPrivateEntry, legacyCategory, taipeiDay, visitAttribution } from './visitAttribution';
 
 const MIN_VISIT_INTERVAL = 30 * 60 * 1000; // 30 分鐘
 
@@ -27,6 +28,7 @@ let alreadyRanThisLoad = false;
  * - 同步累計 analytics/visitorContext（地理 / 裝置 / 來源）
  */
 export async function trackPageVisit(): Promise<void> {
+  if (isPrivateEntry(new URL(window.location.href))) return;
   if (alreadyRanThisLoad) return; // 同一個 SPA load 內不重複
   alreadyRanThisLoad = true;
   if (inFlight) return inFlight;
@@ -34,22 +36,16 @@ export async function trackPageVisit(): Promise<void> {
   inFlight = (async () => {
     try {
       // 1. 計算是否需要 increment（30min throttle + 跨日重計）
-      const sessionVisited = sessionStorage.getItem('sessionVisited');
-      const lastVisitTime = parseInt(localStorage.getItem('lastVisitTimestamp') || '0');
-      const today = new Date().toISOString().split('T')[0];
-      const lastVisitDate = localStorage.getItem('lastVisitDate') || '';
+      const today = taipeiDay();
       const currentTime = Date.now();
-
-      const shouldIncrement =
-        !sessionVisited ||
-        currentTime - lastVisitTime > MIN_VISIT_INTERVAL ||
-        lastVisitDate !== today;
-
-      sessionStorage.setItem('sessionVisited', 'true');
-      if (!shouldIncrement) return;
-
-      localStorage.setItem('lastVisitTimestamp', currentTime.toString());
-      localStorage.setItem('lastVisitDate', today);
+      try {
+        const previous = Number(sessionStorage.getItem('akaiVisitAt'));
+        if (previous > 0 && currentTime >= previous && currentTime - previous < MIN_VISIT_INTERVAL &&
+            sessionStorage.getItem('akaiVisitDay') === today) return;
+        sessionStorage.setItem('akaiVisitAt', String(currentTime));
+        sessionStorage.setItem('akaiVisitDay', today);
+      } catch { /* 封鎖儲存時仍可依本次頁面去重 */ }
+      const attribution = await visitAttribution();
 
       // 2. 確保有身份（未登入自動匿名）
       try {
@@ -62,14 +58,16 @@ export async function trackPageVisit(): Promise<void> {
       // 3. 增加 totalVisits（Firestore visitorStats/global）
       try {
         const { incrementVisitorCount } = await import('@/lib/firestoreService');
-        await incrementVisitorCount();
+        await incrementVisitorCount(attribution);
       } catch (err) {
         console.warn('[trackPageVisit] incrementVisitorCount 失敗:', err);
       }
 
-      // 4. 累計 context（地理 / 裝置 / 來源）
+      // 4. 裝置、來源已隨造訪同批寫入，全站只另送地區
+      incrementLocal('visitorDeviceStats', attribution.device);
+      incrementLocal('visitorReferrerStats', legacyCategory(attribution.source));
       try {
-        await trackVisitorContext();
+        await trackVisitorGeo();
       } catch (err) {
         console.warn('[trackPageVisit] trackVisitorContext 失敗:', err);
       }
@@ -211,45 +209,15 @@ export async function backfillLocalAnalytics(opts?: { force?: boolean }): Promis
   return { ok: true, ...result };
 }
 
-async function trackVisitorContext(): Promise<void> {
-  // 1. 裝置類型
-  let deviceKey = 'desktop';
+function incrementLocal(storageKey: string, key: string) {
   try {
-    const ua = navigator.userAgent;
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-    const isTablet = /iPad|Android/i.test(ua) && !/Mobile/i.test(ua);
-    deviceKey = isTablet ? 'tablet' : isMobile ? 'mobile' : 'desktop';
-    const stats = JSON.parse(
-      localStorage.getItem('visitorDeviceStats') || '{"desktop":0,"mobile":0,"tablet":0}'
-    );
-    stats[deviceKey] = (stats[deviceKey] || 0) + 1;
-    localStorage.setItem('visitorDeviceStats', JSON.stringify(stats));
+    const stats = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    stats[key] = (Number(stats[key]) || 0) + 1;
+    localStorage.setItem(storageKey, JSON.stringify(stats));
   } catch { /* ignore */ }
-  await incrementServerStat('device', deviceKey);
+}
 
-  // 2. 來源 Referrer
-  let referrerKey = 'direct';
-  try {
-    const referrer = document.referrer;
-    if (referrer) {
-      const hostname = new URL(referrer).hostname.toLowerCase();
-      if (['google', 'bing', 'yahoo', 'baidu', 'duckduckgo'].some((s) => hostname.includes(s)))
-        referrerKey = 'search';
-      else if (['facebook', 'twitter', 'instagram', 'line.me', 't.co'].some((s) => hostname.includes(s)))
-        referrerKey = 'social';
-      else if (['mail.', 'gmail.'].some((s) => hostname.includes(s))) referrerKey = 'email';
-      else if (hostname === window.location.hostname) referrerKey = 'direct';
-      else referrerKey = 'external';
-    }
-    const stats = JSON.parse(
-      localStorage.getItem('visitorReferrerStats') ||
-        '{"direct":0,"search":0,"social":0,"email":0,"external":0}'
-    );
-    stats[referrerKey] = (stats[referrerKey] || 0) + 1;
-    localStorage.setItem('visitorReferrerStats', JSON.stringify(stats));
-  } catch { /* ignore */ }
-  await incrementServerStat('referrer', referrerKey);
-
+async function trackVisitorGeo(): Promise<void> {
   // 3. 地理定位（HTTPS）
   // 主：ipapi.co (1k/天免費，無需 token)
   // 備：ipinfo.io (50k/月免費，無需 token)

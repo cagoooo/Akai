@@ -4,9 +4,10 @@ import { getCategoryLabel } from '@/components/bulletin/toolAdapter';
 
 interface BlogRelatedToolsProps {
   tools: EducationalTool[];
+  onToolClick?: () => void;
 }
 
-export function BlogRelatedTools({ tools }: BlogRelatedToolsProps) {
+export function BlogRelatedTools({ tools, onToolClick }: BlogRelatedToolsProps) {
   if (!tools.length) return null;
   return (
     <section className="bp-related" aria-label="文章提到的工具">
@@ -17,6 +18,8 @@ export function BlogRelatedTools({ tools }: BlogRelatedToolsProps) {
             key={tool.id}
             href={`/tool/${tool.id}`}
             className="bp-related-card"
+            onClick={onToolClick}
+            onAuxClick={(event) => { if (event.button === 1) onToolClick?.(); }}
           >
             <span className="bp-related-card__num">#{tool.id}</span>
             <span className="bp-related-card__title">{tool.title}</span>

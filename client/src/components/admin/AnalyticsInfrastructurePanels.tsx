@@ -1,3 +1,4 @@
+import { datesBetween, previewDiff, shiftDate, snapshotPage, snapshotWindow, taipeiDate, useMaintenanceRange, type RestoreCounts } from './MaintenanceRange';
 import { useEffect, useMemo, useState } from "react";
 
 // ────────────────────────────────────────────────────────────
@@ -132,207 +133,198 @@ export function BackfillLocalAnalyticsBar() {
 // 📦 核心頂層資料快照／合併還原面板（admin 才看得到）
 // 由 dailySnapshot Cloud Function 每天 03:00 自動建立
 // ────────────────────────────────────────────────────────────
+type SnapshotRow = {
+  id: string;
+  sizes: Record<string, number>;
+  capturedAt: string;
+};
+const labels = {
+  visitorStats: '訪客', analytics: '分析', toolUsageStats: '工具', toolRatings: '評分',
+};
+const collections = Object.keys(labels) as (keyof typeof labels)[];
+interface RestoreReport {
+  ok: boolean;
+  date: string;
+  dryRun: boolean;
+  restored: Record<keyof typeof labels, RestoreCounts>;
+}
+type Preview = { date: string; rows: { name:string; created:number; overwritten:number; kept:number }[] };
+
 export function SnapshotManagementPanel() {
-  const [snapshots, setSnapshots] = useState<Array<{
-    id: string;
-    sizes: Record<string, number>;
-    capturedAt: string | null;
-  }>>([]);
-  const [loading, setLoading] = useState(true);
+  const { from, to } = useMaintenanceRange(30);
+  return <SnapshotBrowser key={from + to} from={from} to={to} />;
+}
+
+function SnapshotBrowser({ from, to }: { from:string; to:string }) {
+  const [single, setSingle] = useState('');
+  const [all, setAll] = useState(false);
+  const [page, setPage] = useState(0);
+  const [retry, setRetry] = useState(0);
+  const [view, setView] = useState<{
+    snapshots: Map<string, SnapshotRow>;
+    total: number;
+    count: number;
+    missing: number;
+  }>();
+  const [failed, setFailed] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [preview, setPreview] = useState<Preview>();
+  const { earliest, latest } = snapshotWindow();
+  const today = taipeiDate();
+  const start = single || (all ? earliest : from);
+  const end = single || (all ? today : to);
+  const pages = Math.ceil(datesBetween(start, end).length / 7);
+  const dates = useMemo(() => snapshotPage(start, end, page), [start, end, page]);
 
-  // 訂閱 analyticsSnapshots 集合（admin 才有讀取權限）
   useEffect(() => {
-    let unsub: (() => void) | undefined;
     let cancelled = false;
+    let stop: (() => void) | undefined;
+    let sequence = 0;
+    setView(undefined);
+    setMessage(null);
+    setFailed(false);
+    setPreview(undefined);
     (async () => {
-      try {
-        const { db, isFirebaseAvailable } = await import('@/lib/firebase');
-        if (!isFirebaseAvailable() || !db) {
-          setLoading(false);
+      const { db, isFirebaseAvailable } = await import('@/lib/firebase');
+      if (!isFirebaseAvailable() || !db || !dates.length) throw new Error('查詢範圍無效');
+      const { collection, query, documentId, where, onSnapshot, getCountFromServer, limit } = await import('firebase/firestore');
+      if (cancelled) return;
+      const ref = collection(db, 'analyticsSnapshots');
+      const period = (a:string,b:string) => query(ref, where(documentId(), '>=', a), where(documentId(), '<=', b));
+      const first = dates[dates.length-1];
+      const last = dates[0];
+      // 只接收本頁的七天與前一天，利用伺服器計數核對整段期間
+      const slice = query(ref, where(documentId(), 'in', [...dates, shiftDate(first,-1)]), limit(8));
+      stop = onSnapshot(slice, { includeMetadataChanges: true }, snap => {
+        if(cancelled) return;
+        const id = ++sequence;
+        if (snap.metadata.fromCache || snap.metadata.hasPendingWrites) {
+          setView(undefined);
+          setPreview(undefined);
+          setFailed(!navigator.onLine);
           return;
         }
-        const { collection, onSnapshot, query, orderBy, limit } = await import('firebase/firestore');
-        unsub = onSnapshot(
-          query(collection(db, 'analyticsSnapshots'), orderBy('__name__', 'desc'), limit(30)),
-          (snap) => {
-            if (cancelled) return;
-            const arr: typeof snapshots = [];
-            snap.forEach((doc) => {
-              const d = doc.data() as any;
-              arr.push({
-                id: doc.id,
-                sizes: d.sizes || {},
-                capturedAt: d.capturedAt?.toDate?.()?.toLocaleString('zh-TW') || null,
-              });
-            });
-            setSnapshots(arr);
-            setLoading(false);
-          },
-          (err) => {
-            console.warn('[SnapshotPanel] 讀取失敗（可能你不是 admin）:', err);
-            setLoading(false);
-          }
-        );
-      } catch (err) {
-        console.warn('[SnapshotPanel] 初始化失敗:', err);
-        setLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-      if (unsub) unsub();
-    };
-  }, []);
+        const snapshots = new Map<string,SnapshotRow>();
+        snap.forEach(d => {
+          const value = d.data();
+          snapshots.set(d.id, {
+            id:d.id, sizes:value.sizes || {},
+            capturedAt: value.capturedAt?.toDate?.()?.toLocaleString('zh-TW',{ timeZone:'Asia/Taipei' }) || '時間待確認',
+          });
+        });
+        const expectedStart = start < earliest ? earliest : start;
+        const expectedEnd = end > latest ? latest : end;
+        const expected = datesBetween(expectedStart, expectedEnd).length;
+        const countRange = async (a:string,b:string) => {
+          if (a > b) return 0;
+          if (a >= first && b <= last) return dates.filter(day=>day >= a && day <= b && snapshots.has(day)).length;
+          return (await getCountFromServer(period(a,b))).data().count;
+        };
+        const count = countRange(start,end);
+        Promise.all([getCountFromServer(ref),count,
+          expectedStart === start && expectedEnd === end ? count : countRange(expectedStart,expectedEnd)
+        ]).then(([total, periodCount, completed])=>{
+          if (cancelled || sequence!==id) return;
+          setFailed(false);
+          setView({snapshots, total:total.data().count, count:periodCount, missing:Math.max(0,expected-completed)});
+        }).catch(()=>{ if (!cancelled && sequence===id) setFailed(true); });
+      }, () => {
+        sequence++;
+        if(!cancelled) setFailed(true);
+      });
+    })().catch(()=>{if(!cancelled) setFailed(true)});
+    return () => { cancelled = true; stop?.(); };
+  }, [dates,start,end,earliest,latest,retry]);
 
-  const handleRestore = async (date: string, dryRun: boolean) => {
-    if (restoring) return;
-    if (!dryRun && !confirm(
-      `⚠️ 確定要從 ${date} 快照做「合併還原」嗎？\n\n` +
-      `這會覆寫／建立快照內的 visitorStats / analytics / toolUsageStats / toolRatings 頂層文件。\n` +
-      `快照以外的文件不會刪除，Web Vitals 等子集合也不在還原範圍。\n\n` +
-      `若只是要預演，請按取消，改按「🧪 預演」。`
-    )) {
-      return;
-    }
+  const handleRestore = async (date:string,dryRun:boolean) => {
+    if (restoring || failed || !view?.snapshots.has(date)) return;
+    if (!dryRun && (preview?.date !== date || !confirm(
+      '確定從 ' + date + ' 合併還原？將覆寫相同編號並新增缺少的頂層文件，保留快照以外的文件與子集合，預演後若有異動，實際筆數可能不同'
+    ))) return;
     setRestoring(true);
     setMessage(null);
+    setPreview(undefined);
     try {
       const { httpsCallable, getFunctions } = await import('firebase/functions');
-      const firebaseApp = (await import('@/lib/firebase')).default;
-      if (!firebaseApp) throw new Error('Firebase app 未初始化');
-      const functions = getFunctions(firebaseApp);
-      const fn = httpsCallable(functions, 'restoreFromSnapshot');
-      const res: any = await fn({ date, dryRun });
-      setMessage(`${dryRun ? '🧪 預演' : '✅ 還原'}成功：${res.data?.message || ''}`);
-    } catch (err: any) {
-      setMessage(`❌ 失敗：${err.message || String(err)}`);
+      const app = (await import('@/lib/firebase')).default;
+      if (!app) throw new Error('資料服務尚未啟動');
+      const fn = httpsCallable<{date:string;dryRun:boolean},RestoreReport>(getFunctions(app),'restoreFromSnapshot');
+      const {data} = await fn({date,dryRun});
+      if (!data?.ok || data.date !== date || data.dryRun !== dryRun) throw new Error('回應無法核對');
+      if (dryRun) {
+        const rows = collections.map(k => ({name:labels[k], ...previewDiff(data.restored[k])}));
+        setPreview({date,rows});
+      } else {
+        setMessage('已從 ' + date + ' 合併還原，請再次核對資料');
+      }
+    } catch {
+      setMessage(dryRun ? '預演失敗或資料不完整，請重試' : '無法確認還原結果，請先檢查現有資料，避免重複操作');
     } finally {
       setRestoring(false);
     }
   };
 
-  // 不是 admin 時不顯示（snapshots 永遠空陣列、且 loading 完）
-  if (!loading && snapshots.length === 0 && !message) return null;
-
   return (
-    <div
-      style={{
-        background: 'rgba(255,255,255,.85)',
-        border: '2px solid #1a1a1a',
-        borderRadius: 10,
-        padding: '14px 16px',
-        boxShadow: '3px 3px 0 rgba(0,0,0,.18)',
-        fontFamily: "'Noto Sans TC', sans-serif",
-      }}
-    >
-      <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-        <div className="flex items-center gap-2">
-        <span style={{ fontSize: 14, fontWeight: 800 }}>📦 核心資料每日快照</span>
-          <span style={{
-            fontSize: 11,
-            color: '#7a8c3a',
-            background: '#f5f0d4',
-            padding: '2px 8px',
-            borderRadius: 10,
-            border: '1.5px solid #7a8c3a',
-            fontWeight: 700,
-          }}>
-            {snapshots.length} 份（最多保留 90 天）
-          </span>
-        </div>
-        <span style={{ fontSize: 11, color: '#666' }}>
-          每天 03:00 自動備份頂層文件｜提供合併還原，非完整時間點回滾
-        </span>
-      </div>
-
-      {loading ? (
-        <div style={{ fontSize: 12, color: '#666' }}>載入中…</div>
-      ) : snapshots.length === 0 ? (
-        <div style={{ fontSize: 12, color: '#666' }}>
-          暫無快照（部署後第一份會在隔天 03:00 建立；不含子集合）
-        </div>
-      ) : (
-        <div style={{ maxHeight: 260, overflow: 'auto' }}>
-          <table style={{ width: '100%', minWidth: 420, fontSize: 12, borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ borderBottom: '1.5px dashed #1a1a1a' }}>
-                <th style={{ textAlign: 'left', padding: '4px 6px' }}>日期</th>
-                <th style={{ textAlign: 'right', padding: '4px 6px' }} title="visitorStats">訪客</th>
-                <th style={{ textAlign: 'right', padding: '4px 6px' }} title="analytics">分析</th>
-                <th style={{ textAlign: 'right', padding: '4px 6px' }} title="toolUsageStats">工具</th>
-                <th style={{ textAlign: 'right', padding: '4px 6px' }} title="toolRatings">評分</th>
-                <th style={{ textAlign: 'center', padding: '4px 6px' }}>操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              {snapshots.map((s) => (
-                <tr key={s.id} style={{ borderBottom: '1px dotted #ccc' }}>
-                  <td style={{ padding: '4px 6px', fontWeight: 700, whiteSpace: 'nowrap' }}>{s.id}</td>
-                  <td style={{ padding: '4px 6px', textAlign: 'right' }}>{s.sizes.visitorStats ?? '-'}</td>
-                  <td style={{ padding: '4px 6px', textAlign: 'right' }}>{s.sizes.analytics ?? '-'}</td>
-                  <td style={{ padding: '4px 6px', textAlign: 'right' }}>{s.sizes.toolUsageStats ?? '-'}</td>
-                  <td style={{ padding: '4px 6px', textAlign: 'right' }}>{s.sizes.toolRatings ?? '-'}</td>
-                  <td style={{ padding: '4px 6px', textAlign: 'center' }}>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'nowrap' }}>
-                    <button
-                      onClick={() => handleRestore(s.id, true)}
-                      disabled={restoring}
-                      style={{
-                        padding: '6px 8px',
-                        fontSize: 11,
-                        minHeight: 32,
-                        whiteSpace: 'nowrap',
-                        border: '1px solid #1a1a1a',
-                        borderRadius: 4,
-                        background: '#fff',
-                        cursor: restoring ? 'wait' : 'pointer',
-                      }}
-                    >
-                      🧪 預演
-                    </button>
-                    <button
-                      onClick={() => handleRestore(s.id, false)}
-                      disabled={restoring}
-                      style={{
-                        padding: '6px 8px',
-                        fontSize: 11,
-                        minHeight: 32,
-                        whiteSpace: 'nowrap',
-                        border: '1px solid #c7302a',
-                        borderRadius: 4,
-                        background: '#fff',
-                        color: '#c7302a',
-                        fontWeight: 700,
-                        cursor: restoring ? 'wait' : 'pointer',
-                      }}
-                    >
-                      ↩ 合併還原
-                    </button>
-                    </div>
-                  </td>
+    <section className="rounded-xl border-2 border-slate-900 bg-white p-4 text-sm min-w-0">
+      <h2 className="font-bold text-base mb-1">核心資料每日快照</h2>
+      <p>每天 03:00（台灣時間）備份四個集合的頂層文件，保留當日和前 90 天</p>
+      <p className="text-xs mt-1 text-slate-600">還原會覆寫同編號的頂層文件，保留其他文件，效能樣本等子集合不在備份範圍</p>
+      <fieldset disabled={restoring} className="flex flex-wrap gap-2 my-3 items-center min-w-0">
+        <label>查詢日期 <input type="date" value={single} max={today} className="border rounded p-1" onChange={e=>{setSingle(e.target.value);setPage(0)}} /></label>
+        <button type="button" className="underline p-1" onClick={()=>{setSingle('');setAll(false);setPage(0)}}>套用上方期間</button>
+        <button type="button" className="underline p-1" onClick={()=>{setSingle('');setAll(true);setPage(0)}}>全部保留日期</button>
+        <button type="button" className="underline p-1" onClick={()=>setRetry(n=>n+1)}>重新讀取</button>
+      </fieldset>
+      {failed ? <p role="alert" className="text-red-800">快照讀取失敗，請檢查連線及管理員權限，再重新讀取</p>
+        : !view ? <p role="status">讀取每日快照中…</p>
+        : <>
+          <p className="font-semibold">現存 {view.total} 份 · {start} 至 {end} 有 {view.count} 份</p>
+          {start < earliest && <p>早於 {earliest} 的日期超出保留期限，不計入缺漏</p>}
+          {view.missing > 0 && <p className="text-amber-900 font-bold">期間內有 {view.missing} 天未見快照，請核對排程或備份啟用日</p>}
+          <div className="overflow-auto mt-3">
+            <table className="w-full text-right text-sm whitespace-nowrap">
+              <thead><tr><th className="text-left p-1">日期</th>
+              {collections.map(k=><th key={k} className="px-2">{labels[k]}</th>)}
+              <th className="text-center">操作</th></tr></thead>
+              <tbody>{dates.map(date=>{
+                const row = view.snapshots.get(date);
+                const previous = view.snapshots.get(shiftDate(date,-1));
+                return <tr key={date} className="border-t">
+                  <th scope="row" className="text-left p-1" title={row?.capturedAt}>{date}</th>
+                  {!row ? <td colSpan={5} className="text-left py-2 px-4">{date < earliest ? '超出保留期限' : date > latest ? '今日排程待確認' : '未見快照'}</td>
+                    : <>
+                      {collections.map(k=>{
+                        const value=row.sizes[k], old=previous?.sizes[k];
+                        const delta=Number.isFinite(old) && Number.isFinite(value) ? value-(old as number) : null;
+                        return <td key={k} className="p-2">{value ?? '—'}{delta!==null && delta!==0 && <small className="ml-1 text-slate-600">({delta>0?'+':''}{delta})</small>}</td>;
+                      })}
+                      <td className="text-center">
+                        <button type="button" disabled={restoring} className="border rounded px-2 py-1 font-bold" onClick={()=>handleRestore(date,true)}>預演差異</button>
+                      </td>
+                    </>}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {message && (
-        <div
-          style={{
-            marginTop: 8,
-            fontSize: 12,
-            padding: '6px 10px',
-            background: message.startsWith('❌') ? '#ffe4e4' : '#d4f4c7',
-            border: '1px solid #1a1a1a',
-            borderRadius: 6,
-          }}
-        >
-          {message}
-        </div>
-      )}
-    </div>
+              })}</tbody>
+            </table>
+          </div>
+          <p className="text-xs text-slate-600 mt-2">括號是與前一天相比的文件增減，無變化或缺少對照日則不顯示</p>
+          {pages > 1 && <div className="flex flex-wrap gap-3 items-center justify-center mt-3">
+            <button type="button" disabled={restoring || page===0} className="disabled:opacity-40 underline p-1" onClick={()=>setPage(n=>n-1)}>較新日期</button>
+            <span>第 {page+1} / {pages} 頁</span>
+            <button type="button" disabled={restoring || page+1>=pages} className="disabled:opacity-40 underline p-1" onClick={()=>setPage(n=>n+1)}>較早日期</button>
+          </div>}
+          {preview && <div className="rounded-lg border p-3 mt-3 bg-amber-50">
+            <p className="font-semibold">{preview.date} 合併還原預演 · 未寫入資料</p>
+            <p className="text-xs">比對文件編號，同編號即使內容相同也列入覆寫</p>
+            <table className="mt-2 w-full text-right">
+              <thead><tr><th className="text-left">資料</th><th>新增</th><th>覆寫</th><th>保留</th></tr></thead>
+              <tbody>{preview.rows.map(row=><tr key={row.name}><th scope="row" className="text-left">{row.name}</th><td>{row.created}</td><td>{row.overwritten}</td><td>{row.kept}</td></tr>)}</tbody>
+            </table>
+            <button type="button" disabled={restoring} className="mt-3 rounded border border-red-700 text-red-800 px-3 py-2 font-bold" onClick={()=>handleRestore(preview.date,false)}>合併還原 {preview.date}</button>
+          </div>}
+        </>}
+      {restoring && <p role="status">正在核對快照，請稍候…</p>}
+      {message && <p role="status" className="font-semibold mt-3">{message}</p>}
+    </section>
   );
 }

@@ -68,6 +68,11 @@ export const HANDWRITTEN_TOOL_IDS: ReadonlySet<number> = new Set(
 `;
 
 const next = header + JSON.stringify(entries, null, 2) + footer;
+// 限制單日報表的可寫欄位數，避免將任意網址或自由文字當成鍵
+const slugFile = resolve(ROOT, 'functions', 'src', 'operationsSlugs.ts');
+const slugs = '// scripts/gen-posts-index.ts 自動產生，請勿手改\n' +
+  'export const OPERATIONS_SLUGS: ReadonlySet<string> = new Set(' +
+  JSON.stringify(entries.map(({ slug }) => slug).sort(), null, 2) + ');\n';
 
 // 每篇正文一個模組，檔名即 slug
 const bodyFiles = new Map(
@@ -82,6 +87,10 @@ const staleBodyFiles = (existsSync(BODIES_DIR) ? readdirSync(BODIES_DIR) : []).f
 );
 
 if (CHECK_ONLY) {
+  if (!existsSync(slugFile) || readFileSync(slugFile, 'utf8').replace(/\r\n/g, '\n') !== slugs) {
+    console.error('營運統計文章清單不同步，請執行 npm run gen:posts-index');
+    process.exit(1);
+  }
   let current = '';
   try {
     current = readFileSync(OUT, 'utf8');
@@ -109,6 +118,7 @@ if (CHECK_ONLY) {
 }
 
 writeFileSync(OUT, next, 'utf8');
+writeFileSync(slugFile, slugs, 'utf8');
 mkdirSync(BODIES_DIR, { recursive: true });
 for (const [file, content] of bodyFiles) {
   const path = resolve(BODIES_DIR, file);
