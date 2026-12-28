@@ -1,9 +1,9 @@
 {
-  "toolCount": 159,
-  "displayCount": "150+",
+  "toolCount": 160,
+  "displayCount": "160+",
   "categoryCounts": {
     "communication": 10,
-    "utilities": 48,
+    "utilities": 49,
     "interactive": 19,
     "reading": 5,
     "games": 28,
@@ -14,13 +14,13 @@
     "tool100": "2026-05-24T06:08:04.057Z",
     "tool150": "2026-12-04T04:09:43.328Z"
   },
-  "ogImage": "/og-preview-a0377e8c789ac873.png",
-  "ogImageAbsolute": "https://cagoooo.github.io/Akai/og-preview-a0377e8c789ac873.png",
-  "generatedAt": "2026-12-27T13:19:07.714Z",
-  "ogImageHeatmap": "/og-preview-heatmap-fe377d387366053c.png",
-  "ogImageHeatmapAbsolute": "https://cagoooo.github.io/Akai/og-preview-heatmap-fe377d387366053c.png",
+  "ogImage": "/og-preview-d5f2ab4d4bbc572f.png",
+  "ogImageAbsolute": "https://cagoooo.github.io/Akai/og-preview-d5f2ab4d4bbc572f.png",
+  "generatedAt": "2026-12-28T02:14:03.364Z",
+  "ogImageHeatmap": "/og-preview-heatmap-1f78dad0e428483c.png",
+  "ogImageHeatmapAbsolute": "https://cagoooo.github.io/Akai/og-preview-heatmap-1f78dad0e428483c.png",
   "ogImageCelebration": "/og-preview-celebration-100-31af5b0a4b3a6232.png",
   "ogImageCelebrationAbsolute": "https://cagoooo.github.io/Akai/og-preview-celebration-100-31af5b0a4b3a6232.png",
-  "ogImageCelebration20000": "/og-preview-celebration-20000-5feb6a4005903189.png",
-  "ogImageCelebration20000Absolute": "https://cagoooo.github.io/Akai/og-preview-celebration-20000-5feb6a4005903189.png"
+  "ogImageCelebration20000": "/og-preview-celebration-20000-0d23df8551253920.png",
+  "ogImageCelebration20000Absolute": "https://cagoooo.github.io/Akai/og-preview-celebration-20000-0d23df8551253920.png"
 }

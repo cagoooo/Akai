@@ -24,7 +24,7 @@ import toolFaqsRaw from '@/data/toolFaqs.json';
 const TOOL_FAQS = toolFaqsRaw as Record<string, Array<{ question: string; answer: string }>>;
 
 const SITE_URL = 'https://cagoooo.github.io/Akai';
-const DEFAULT_OG_FALLBACK = '/og-preview-a0377e8c789ac873.png'; // 由 sync-meta-from-stats.mjs 自動同步
+const DEFAULT_OG_FALLBACK = '/og-preview-d5f2ab4d4bbc572f.png'; // 由 sync-meta-from-stats.mjs 自動同步
 const AUTHOR_NAME = '阿凱老師';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 
@@ -47,7 +47,7 @@ interface BaseProps {
 
 interface HomeProps extends BaseProps {
   mode: 'home';
-  /** 從 useSiteStats 拿到的 ogImageAbsolute，沒拿到時 fallback 到 SITE_URL/og-preview-a0377e8c789ac873.png */
+  /** 從 useSiteStats 拿到的 ogImageAbsolute，沒拿到時 fallback 到 SITE_URL/og-preview-d5f2ab4d4bbc572f.png */
   ogImage?: string;
   toolCount?: number;
 }

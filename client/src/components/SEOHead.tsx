@@ -12,7 +12,7 @@ interface SEOHeadProps {
     modifiedTime?: string;
 }
 
-const DEFAULT_TITLE = '阿凱老師教育科技創新專區｜150+ 款國小教育工具';
+const DEFAULT_TITLE = '阿凱老師教育科技創新專區｜160+ 款國小教育工具';
 const DEFAULT_DESCRIPTION = '阿凱老師整理的台灣國小教師工具與教學文章，從開學班級經營、AI 備課到 Word 考卷排版、成績單評語、輔導紀錄及親師溝通，另有 Meta Muse 研習簡報與指令組合器';
 const DEFAULT_KEYWORDS = [
     '教育科技',
@@ -30,7 +30,7 @@ const DEFAULT_KEYWORDS = [
 ];
 const SITE_URL = 'https://cagoooo.github.io/Akai';
 const DEFAULT_CANONICAL_URL = `${SITE_URL}/`;
-const DEFAULT_IMAGE = `${SITE_URL}/og-preview-a0377e8c789ac873.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-preview-d5f2ab4d4bbc572f.png`;
 
 /**
  * SEO Head 元件

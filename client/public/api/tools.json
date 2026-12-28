@@ -7209,5 +7209,61 @@
       }
     },
     "addedAt": "2026-12-26T23:26:46.214Z"
+  },
+  {
+    "id": 160,
+    "title": "Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審",
+    "seoTitle": "Chrome 商店上架避雷 Skill｜從零上架 Chrome 擴充功能與退件救援開源工作流",
+    "description": "協助教師與學校行政組長把自製 Chrome 擴充功能安全送上商店的 MIT 開源 Skill，內建跨平台自動體檢、防 Blue／Yellow Argon 退件、安全打包與 API v2 自動送審。",
+    "detailedDescription": "這套 MIT 開源的「Chrome 商店上架避雷 Skill」（`chrome-webstore-publish`），把三款實際通過 Chrome 線上應用程式商店審核並持續改版的教學與行政外掛經驗完整去識別化後，做成一套讓 Claude Code、Codex、Antigravity（Gemini）與 Cursor 都能直接照著走的 6 階段標準化工作流。\n\n## 核心內容\n\n- **6 階段標準工作流與 6 份避雷手冊**：從個人 Gmail 開發者帳號準備、最小權限與 `optional_host_permissions` 規劃、隱私權政策與單一用途撰寫、先不公開試跑再切公開兩段送審，到 `Blue Argon`（遠端代管程式碼）與 `Yellow Argon`（關鍵字堆疊）兩大真實退件的完整修法一次收齊。\n- **3 支跨平台純 Python 3.9+ 工具（零外部套件）**：\n  - `preflight_check.py`：送審前 8 大自動體檢，攔截 MV3 欄位上限、遠端 script 與 `eval`、動態 `innerHTML` 提醒、名稱與說明關鍵字堆疊、權限基線擴張（避免升級時 Chrome 自動停用老師外掛）以及金鑰／敏感檔殘留。\n  - `cws_release.py`：保留原始換行的安全升版、強制 POSIX 正斜線 ZIP 打包（避開 Windows `Compress-Archive` 反斜線地雷），並支援 Chrome Web Store API v2 自動上傳草稿、輪詢 `IN_PROGRESS`／`SUCCEEDED`、送審與 `--cancel-pending` 撤回待審。\n  - `check_store_status.py`：免開商店網頁直接查詢目前正式上架版本號與更新日期。\n- **即套即用脫敏範本與 3 類過審範例**：內附淺色優先 RWD 隱私權政策頁、合規自然語氣商店說明草稿、免開開發人員模式的 Chrome 原生一鍵更新程式碼、純本機 1280×800 截圖與 440×280 無透明底宣傳圖產生器，以及「AI 自備金鑰型」「側邊欄伴讀型」「學校行政自動化型」三套脫敏實戰範例。\n- **Windows 雙擊啟動器與互動式介紹官網**：官網提供三步驟安裝切換、4 組一鍵複製給 AI Agent 的啟動咒語與 8 項送審前互動檢查清單；不熟終端機的 Windows 老師也可雙擊 `launchers/run-preflight.bat` 拖曳資料夾跑中文體檢報告。\n\n## 相關資源\n\n- [中文介紹官網與互動檢查清單](https://cagoooo.github.io/chrome-webstore-publish-skill/)\n- [GitHub 開源原始碼（MIT 授權）](https://github.com/cagoooo/chrome-webstore-publish-skill)\n- [下載 .skill 一鍵封裝檔](https://github.com/cagoooo/chrome-webstore-publish-skill/raw/main/dist/chrome-webstore-publish.skill)\n\n## 使用前提醒\n\n- 介紹官網與 Skill 檔案本身**不呼叫任何 AI 模型**，也不收集個人資料；需要搭配使用者自己的 AI Agent（如 Antigravity、Claude Code、Codex 或 Cursor）使用。\n- 首次註冊 Chrome Web Store 開發者帳號須自行以個人 Gmail 繳交一次性 5 美元費用並開啟兩步驟驗證；所有 API 憑證與發布者編號一律放專案外，不可提交進公開儲存庫。\n- 全專案 16 項自動化單元測試與去識別化守門掃描已通過，並已實測三款已上架外掛體檢與公開商店查版；尚未於實機 macOS 環境測試，也未以本範本對真實商店發送線上實單上傳。",
+    "url": "https://cagoooo.github.io/chrome-webstore-publish-skill/",
+    "icon": "Rocket",
+    "category": "utilities",
+    "previewUrl": "/previews/tool_160.webp",
+    "ogPreviewUrl": "/previews/og/tool_160.webp",
+    "tags": [
+      "Chrome 商店",
+      "Chrome 擴充功能",
+      "SKILLS",
+      "AI Agent",
+      "過審避雷",
+      "Blue Argon",
+      "Yellow Argon",
+      "隱私權政策",
+      "自動化打包",
+      "學校行政",
+      "教師開發",
+      "MIT 開源"
+    ],
+    "audienceFit": {
+      "audiences": [
+        "teacher"
+      ],
+      "teacherRoles": [
+        "homeroom",
+        "subject",
+        "admin"
+      ],
+      "painPoints": [
+        "it-support",
+        "administration",
+        "teacher-workload",
+        "professional-learning",
+        "digital-literacy"
+      ],
+      "priority": 82,
+      "reasons": {
+        "teacher": "寫好專屬教學或行政 Chrome 擴充功能後，把這套開源 Skill 裝進自己的 AI Agent，就能一步步完成送審前體檢、隱私權頁、安全打包與退件排查，免去反覆摸索 Google 審查規則。",
+        "homeroom": "導師與學年團隊若用 AI 做出了課堂小外掛，想安全分享給同校或全國老師一鍵安裝、免去「載入未封裝項目」的麻煩，照 6 階段流程先不公開試跑再切公開就能穩穩上架。",
+        "subject": "資訊科技或各領域科任老師帶社群共備或製作側邊欄、出題輔助外掛時，可直接套用內附的 AI 自備金鑰型與側邊欄型脫敏範例，避開遠端程式碼退件與權限過大問題。",
+        "admin": "學校行政組長把公文、校網或報表外掛開放給跨校使用前，可用內建的權限基線鎖定與 Yellow Argon 關鍵字檢查把關，改版不會害同事外掛被 Chrome 自動停用。",
+        "academic": "教務處資訊組與教學組最常維護校內外掛工具，內附跨平台 API v2 自動升版送審與撤回待審指令，省去重複手動打包與誤點取消發布的風險。",
+        "student-affairs": "學務處同仁若自製活動報名、宣導公告或表單整理外掛，可直接套用去識別化隱私權政策範本與虛構資料截圖產生器，避免截圖露出個資被退件。",
+        "general-affairs": "總務處開發採購、財產或表單自動化外掛給同仁使用時，能用內建 8 大體檢掃描憑證與私鑰外洩風險，並依單一用途與權限理由範本一次寫齊審核表單。",
+        "counseling": "輔導室與特教團隊若製作閱讀輔助或紀錄整理小工具，隱私權範本已內建不傳開發者伺服器與兒童學生個資保護提醒，協助安心合規送審。",
+        "other": "人事、會計與各處室幹事想把現有開源外掛改裝成自家縣市版本並上架商店時，可搭配公文小幫手改造手冊與本 Skill 的 8 項檢查清單快速過審。"
+      }
+    },
+    "addedAt": "2026-12-28T02:12:44.498Z"
   }
 ]

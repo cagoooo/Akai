@@ -15,6 +15,28 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "chrome-webstore-publish-skill-160-guide",
+    "title": "#160 Chrome 商店上架避雷 Skill：把三次過審與兩次退件經驗，做成讓 AI Agent 帶老師走的開源工作流",
+    "excerpt": "自己用 AI 寫好 Chrome 擴充功能，卻卡在 Google 審核、隱私權政策與退件代碼嗎？這套 MIT 開源 Skill 整合三款已上架教學與行政外掛的實戰經驗，協助全國老師與行政組長請 AI Agent 完成體檢、打包與過審。",
+    "publishedAt": "2026-12-28",
+    "readingMinutes": 6,
+    "tags": [
+      "Chrome 商店",
+      "Chrome 擴充功能",
+      "SKILLS",
+      "AI Agent",
+      "過審避雷"
+    ],
+    "toolIds": [
+      160,
+      156,
+      87,
+      11
+    ],
+    "coverEmoji": "🚀",
+    "coverColor": "green"
+  },
+  {
     "slug": "phonics-159-practice",
     "title": "#159 國語字音字形訓練平台（國小・國中語文競賽）｜從兩個「載」開始，練到能在紙上寫出來",
     "excerpt": "「千載難逢」和「載歌載舞」差在哪裡？平台現已升級為國小組 796 題＋國中組 400 題雙組別題庫與 52 組破音雙胞胎，帶指導老師從 10 題短測、九宮格疊紅字攻克魔鬼字形，一路排到 200 題紙本模擬考",
