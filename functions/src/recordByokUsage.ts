@@ -17,7 +17,7 @@ import { BYOK_TOOLS, buildDayIncrements, MemoryRateLimiter, parseByokReport } fr
 const COUNSELING_CHAT_WEBHOOK_URL = defineSecret('COUNSELING_CHAT_WEBHOOK_URL');
 const REGION = 'asia-east1';
 const COLLECTION = 'byokUsage';
-const ALLOWED_ORIGIN = 'https://cagoooo.github.io';
+const ALLOWED_ORIGINS = ['https://cagoooo.github.io', 'https://photopoet-ha364.web.app'];
 const limiter = new MemoryRateLimiter();
 
 function dateKey(offsetDays = 0): string {
@@ -30,13 +30,14 @@ const increments = (map: Record<string, number>) =>
   Object.fromEntries(Object.entries(map).map(([key, n]) => [key, FieldValue.increment(n)]));
 
 export const recordByokUsage = onRequest(
-  { region: REGION, memory: '256MiB', maxInstances: 5, invoker: 'public', cors: [ALLOWED_ORIGIN], secrets: [COUNSELING_CHAT_WEBHOOK_URL] },
+  { region: REGION, memory: '256MiB', maxInstances: 5, invoker: 'public', cors: ALLOWED_ORIGINS, secrets: [COUNSELING_CHAT_WEBHOOK_URL] },
   async (req, res) => {
     if (req.method !== 'POST') {
       res.status(405).send('POST only');
       return;
     }
-    if (req.get('origin') !== ALLOWED_ORIGIN) {
+    const origin = req.get('origin') || '';
+    if (!ALLOWED_ORIGINS.includes(origin)) {
       res.status(403).send('origin not allowed');
       return;
     }

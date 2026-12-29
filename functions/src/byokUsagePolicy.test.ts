@@ -78,4 +78,23 @@ describe('自備金鑰工具匿名統計', () => {
       codes: { 'file-unsupported': 1, 'billing-depleted': 1, 'quota-daily': 1 },
     });
   });
+
+  it('接受點亮詩意 Pro（photopoet）流程次數與錯誤短碼', () => {
+    const r = parseByokReport({
+      tool: 'photopoet',
+      version: 'v1.1.0',
+      device: 'mobile',
+      source: 'line',
+      counts: { open: 1, dayOpen: 1, loginOk: 1, photoAdd: 1, poemOk: 2, poemRegen: 1, downloadImg: 1, publishWall: 1 },
+      codes: { turnstile: 1, 'download-fail': 1, 'save-fail': 1 },
+    });
+    expect(r).toEqual({
+      tool: 'photopoet',
+      version: 'v1.1.0',
+      device: 'mobile',
+      source: 'line',
+      counts: { open: 1, dayOpen: 1, loginOk: 1, photoAdd: 1, poemOk: 2, poemRegen: 1, downloadImg: 1, publishWall: 1 },
+      codes: { turnstile: 1, 'download-fail': 1, 'save-fail': 1 },
+    });
+  });
 });

@@ -18,7 +18,7 @@ const num = { ...cell, textAlign: 'right', fontVariantNumeric: 'tabular-nums' } 
 const share = (rows: [string, number][], labels: Record<string, string>) =>
   rows.map(([key, n]) => `${labels[key] || key} ${n}`).join('、') || '還沒有資料';
 
-type PanelTool = 'counseling' | 'report';
+type PanelTool = 'counseling' | 'report' | 'photopoet';
 
 const PANEL_TOOLS: { id: PanelTool; label: string; title: string; desc: string }[] = [
   {
@@ -32,6 +32,12 @@ const PANEL_TOOLS: { id: PanelTool; label: string; title: string; desc: string }
     label: '📰 領域共備GO',
     title: '📰 領域共備GO：老師使用狀況（匿名）',
     desc: '只收集匿名次數、漏斗步驟與錯誤代碼，看不到老師姓名、Email、照片或會議內容。「卡住」是當天失敗 3 次以上、一次都還沒成功。2026-12-26 起（v0.9.0）開始累積，關閉統計的裝置不會列入。',
+  },
+  {
+    id: 'photopoet',
+    label: '🌙 點亮詩意 Pro',
+    title: '🌙 點亮詩意 Pro：老師使用狀況（匿名）',
+    desc: '只收集匿名次數、選圖與產出流程漏斗與錯誤代碼，看不到老師姓名、Email、照片或詩句內容。「卡住」是當天失敗 3 次以上、一次都還沒成功。2026-12-29 起（v1.1.0）開始累積，關閉統計的裝置不會列入。',
   },
 ];
 
@@ -79,6 +85,19 @@ export function ByokUsagePanel() {
           ['額度用完／點技能版', `${s.counts.quotaOut || 0} ／ ${s.counts.skillClick || 0}`],
           ['上傳被擋（HEIC／大檔）', String(s.counts.photoReject || 0)],
         ]
+      : tool === 'photopoet'
+        ? [
+            ['使用裝置（每日合計）', String(s.counts.dayOpen || 0)],
+            ['第一次來的裝置', String(s.counts.firstOpen || 0)],
+            ['登入成功', String(s.counts.loginOk || 0)],
+            ['選擇／載入照片', String((s.counts.photoAdd || 0) + (s.counts.urlFetchOk || 0))],
+            ['賦詩成功（含重寫）', `${s.counts.poemOk || 0}（重寫 ${s.counts.poemRegen || 0}）`],
+            ['AI 成功率', s.successRate === null ? '—' : `${s.successRate}%`],
+            ['下載圖卡／複製詩句', `${s.counts.downloadImg || 0} ／ ${s.counts.copyPoem || 0}`],
+            ['列印／分享／公開詩牆', `${s.counts.printPoem || 0} ／ ${s.counts.sharePoem || 0} ／ ${s.counts.publishWall || 0}`],
+            ['額度用完／點技能版', `${s.counts.quotaOut || 0} ／ ${s.counts.skillClick || 0}`],
+            ['卡住的裝置', String(s.counts.stuck || 0)],
+          ]
       : [
           ['使用裝置（每日合計）', String(s.counts.dayOpen || 0)],
           ['第一次來的裝置', String(s.counts.firstOpen || 0)],

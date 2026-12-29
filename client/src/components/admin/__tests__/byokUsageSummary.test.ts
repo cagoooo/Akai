@@ -40,4 +40,12 @@ describe('自備金鑰工具使用狀況彙整', () => {
     });
     expect([s.ok, s.fail, s.successRate]).toEqual([10, 0, 100]);
   });
+
+  it('點亮詩意 Pro 的賦詩成功與失敗計入 AI 成功率', () => {
+    const s = summarizeByok({
+      tool: 'photopoet', from: '2026-12-29', to: '2026-12-29',
+      days: [day('2026-12-29', { counts: { dayOpen: 5, poemOk: 8, poemFail: 2 } })],
+    });
+    expect([s.ok, s.fail, s.successRate]).toEqual([8, 2, 80]);
+  });
 });

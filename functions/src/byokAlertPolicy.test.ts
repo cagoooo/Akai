@@ -59,4 +59,14 @@ describe('自備金鑰工具錯誤通知', () => {
     expect(text).toContain('【領域共備GO】');
     expect(JSON.stringify(cards)).toContain('https://cagoooo.github.io/domain-meeting-go/');
   });
+
+  it('點亮詩意 Pro 卡片連回 PhotoPoet；下載失敗與人機驗證失敗要即時通知', () => {
+    const ppAlerts = alertsFor(day(), day({ poemFail: 1 }, { 'download-fail': 1, turnstile: 1 }));
+    expect(ppAlerts.map((a) => a.key).sort()).toEqual(['download-fail', 'turnstile']);
+    const { text, cards } = buildByokAlertMessage('photopoet', ppAlerts, {
+      version: 'v1.1.0', device: 'mobile', codes: { 'download-fail': 1, turnstile: 1 },
+    });
+    expect(text).toContain('【點亮詩意 Pro】');
+    expect(JSON.stringify(cards)).toContain('https://cagoooo.github.io/PhotoPoet/');
+  });
 });

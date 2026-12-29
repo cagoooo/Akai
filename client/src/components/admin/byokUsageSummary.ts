@@ -45,6 +45,7 @@ export function describeCode(code: string): { text: string; who: '老師' | '我
     nomodel: { text: '這把金鑰沒有可用的模型', who: '老師' },
     unauthenticated: { text: '尚未登入或登入已過期', who: '老師' },
     appcheck: { text: '人機驗證或憑證簽發失敗', who: '我們' },
+    turnstile: { text: '人機驗證（Turnstile）載入或驗證失敗', who: '我們' },
     'quota-daily': { text: '今日使用次數已達上限', who: '等一下' },
     'quota-hourly': { text: '每小時使用次數已達上限', who: '等一下' },
     'billing-depleted': { text: 'Gemini API 預付額度已耗盡', who: '我們' },
@@ -54,6 +55,12 @@ export function describeCode(code: string): { text: string; who: '老師' | '我
     'popup-blocked': { text: '瀏覽器擋下 Google 登入視窗', who: '老師' },
     'file-unsupported': { text: '上傳了不支援的照片格式（如 HEIC）', who: '老師' },
     'file-too-large': { text: '照片檔案超過 20MB 上限', who: '老師' },
+    'url-fetch-fail': { text: '從網址讀取圖片失敗', who: '老師' },
+    'image-compress-fail': { text: '照片壓縮或讀取失敗', who: '老師' },
+    'download-fail': { text: '長輩圖／詩卡下載失敗', who: '我們' },
+    'share-fail': { text: '手機原生分享圖片失敗', who: '老師' },
+    'save-fail': { text: '儲存或公開詩作失敗', who: '我們' },
+    'auth-fail': { text: 'Google 登入流程異常', who: '老師' },
   };
   return plain[code] || { text: '其他錯誤', who: '我們' };
 }
@@ -68,8 +75,8 @@ const ranked = (map: Record<string, number>) => Object.entries(map).sort((a, b) 
 export function summarizeByok(usage: ByokUsage) {
   const counts = sumMaps(usage.days.map((d) => d.counts));
   const c = (key: string) => counts[key] || 0;
-  const ok = c('genOk') + c('batchOk') + c('rewriteOk') + c('photoOk') + c('summaryOk');
-  const fail = c('genFail') + c('batchFail') + c('rewriteFail') + c('photoFail') + c('summaryFail');
+  const ok = c('genOk') + c('batchOk') + c('rewriteOk') + c('photoOk') + c('summaryOk') + c('poemOk');
+  const fail = c('genFail') + c('batchFail') + c('rewriteFail') + c('photoFail') + c('summaryFail') + c('poemFail');
   return {
     counts,
     ok,
@@ -82,8 +89,8 @@ export function summarizeByok(usage: ByokUsage) {
       date: d.date,
       devices: d.counts.dayOpen || 0,
       first: d.counts.firstOpen || 0,
-      ok: (d.counts.genOk || 0) + (d.counts.batchOk || 0) + (d.counts.rewriteOk || 0) + (d.counts.photoOk || 0) + (d.counts.summaryOk || 0),
-      fail: (d.counts.genFail || 0) + (d.counts.batchFail || 0) + (d.counts.rewriteFail || 0) + (d.counts.photoFail || 0) + (d.counts.summaryFail || 0),
+      ok: (d.counts.genOk || 0) + (d.counts.batchOk || 0) + (d.counts.rewriteOk || 0) + (d.counts.photoOk || 0) + (d.counts.summaryOk || 0) + (d.counts.poemOk || 0),
+      fail: (d.counts.genFail || 0) + (d.counts.batchFail || 0) + (d.counts.rewriteFail || 0) + (d.counts.photoFail || 0) + (d.counts.summaryFail || 0) + (d.counts.poemFail || 0),
       stuck: d.counts.stuck || 0,
     })),
   };

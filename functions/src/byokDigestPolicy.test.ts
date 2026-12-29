@@ -27,7 +27,7 @@ describe('自備金鑰工具每日摘要', () => {
 
   it('日期星期正確；錯誤說明和後台面板一致', () => {
     expect(dayLabel('2026-12-26')).toBe('12/26（六）');
-    for (const code of ['js:TypeError:app:12', '400:API_KEY_INVALID', '403:API_KEY_HTTP_REFERRER_BLOCKED', '403:SERVICE_DISABLED', '400:FAILED_PRECONDITION', '429:DAILY', '429:RESOURCE_EXHAUSTED', '403:PERMISSION_DENIED', '403:KEY_LEAKED', '403:PROJECT_DENIED', '404:NOT_FOUND', '400:INVALID_ARGUMENT', '503:UNAVAILABLE', 'network', 'timeout', 'incomplete', 'blocked', 'nomodel', 'unauthenticated', 'appcheck', 'quota-daily', 'quota-hourly', 'billing-depleted', 'safety-blocked', 'empty-output', 'internal', 'popup-blocked', 'file-unsupported', 'file-too-large', 'other']) {
+    for (const code of ['js:TypeError:app:12', '400:API_KEY_INVALID', '403:API_KEY_HTTP_REFERRER_BLOCKED', '403:SERVICE_DISABLED', '400:FAILED_PRECONDITION', '429:DAILY', '429:RESOURCE_EXHAUSTED', '403:PERMISSION_DENIED', '403:KEY_LEAKED', '403:PROJECT_DENIED', '404:NOT_FOUND', '400:INVALID_ARGUMENT', '503:UNAVAILABLE', 'network', 'timeout', 'incomplete', 'blocked', 'nomodel', 'unauthenticated', 'appcheck', 'turnstile', 'quota-daily', 'quota-hourly', 'billing-depleted', 'safety-blocked', 'empty-output', 'internal', 'popup-blocked', 'file-unsupported', 'file-too-large', 'url-fetch-fail', 'image-compress-fail', 'download-fail', 'share-fail', 'save-fail', 'auth-fail', 'other']) {
       expect(codeText(code)).toBe(describeCode(code).text);
     }
   });
@@ -40,18 +40,27 @@ describe('自備金鑰工具每日摘要', () => {
       devices: { desktop: 6 },
       sources: { akai: 5 },
     });
+    const photopoet = toDigestDay({
+      counts: { dayOpen: 5, loginOk: 4, photoAdd: 6, poemOk: 9, poemRegen: 2, downloadImg: 5, copyPoem: 2, publishWall: 1 },
+      devices: { mobile: 4, desktop: 1 },
+      sources: { line: 3, akai: 2 },
+    });
     const { text, cards } = buildCombinedDigestMessage('2026-12-26', [
       { tool: 'counseling', day: counseling, previous: empty },
       { tool: 'report', day: report, previous: empty },
+      { tool: 'photopoet', day: photopoet, previous: empty },
     ]);
     expect(text).toContain('【小工具每日摘要】');
     expect(text).toContain('輔導紀錄小幫手 10 台');
     expect(text).toContain('領域共備GO 6 台（摘要 2、匯出 3、失敗 0）');
+    expect(text).toContain('點亮詩意 Pro 5 台（賦詩 9、下載／分享 7、失敗 0）');
     expect(cards).toHaveLength(1);
     const json = JSON.stringify(cards);
     expect(json).toContain('登入成功 3 次 → 傳照片 8 張 → 照片描述 8 次 → 會議摘要 2 份');
+    expect(json).toContain('登入成功 4 次 → 選照片 6 次 → 賦詩 9 首（再寫 2 次）');
     expect(json).toContain('上傳了不支援的照片格式（如 HEIC） 1 次');
     expect(json).toContain('https://cagoooo.github.io/domain-meeting-go/');
+    expect(json).toContain('https://cagoooo.github.io/PhotoPoet/');
   });
 
   it('純文字摘要寫得出失敗原因與卡住台數（2026-12-28 實際數字）', () => {

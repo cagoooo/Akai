@@ -42,6 +42,7 @@ export function codeText(code: string): string {
     nomodel: '這把金鑰沒有可用的模型',
     unauthenticated: '尚未登入或登入已過期',
     appcheck: '人機驗證或憑證簽發失敗',
+    turnstile: '人機驗證（Turnstile）載入或驗證失敗',
     'quota-daily': '今日使用次數已達上限',
     'quota-hourly': '每小時使用次數已達上限',
     'billing-depleted': 'Gemini API 預付額度已耗盡',
@@ -51,6 +52,12 @@ export function codeText(code: string): string {
     'popup-blocked': '瀏覽器擋下 Google 登入視窗',
     'file-unsupported': '上傳了不支援的照片格式（如 HEIC）',
     'file-too-large': '照片檔案超過 20MB 上限',
+    'url-fetch-fail': '從網址讀取圖片失敗',
+    'image-compress-fail': '照片壓縮或讀取失敗',
+    'download-fail': '長輩圖／詩卡下載失敗',
+    'share-fail': '手機原生分享圖片失敗',
+    'save-fail': '儲存或公開詩作失敗',
+    'auth-fail': 'Google 登入流程異常',
   };
   return plain[code] || '其他錯誤';
 }
@@ -86,7 +93,7 @@ export function dayLabel(date: string): string {
 }
 
 export type DigestEntry = {
-  tool: 'counseling' | 'report';
+  tool: 'counseling' | 'report' | 'photopoet';
   day: DigestDay;
   previous: DigestDay;
 };
@@ -94,6 +101,7 @@ export type DigestEntry = {
 const TOOL_META: Record<DigestEntry['tool'], { icon: string; name: string; url: string }> = {
   counseling: { icon: '📒', name: '輔導紀錄小幫手', url: 'https://cagoooo.github.io/counseling/' },
   report: { icon: '📰', name: '領域共備GO', url: 'https://cagoooo.github.io/domain-meeting-go/' },
+  photopoet: { icon: '🌙', name: '點亮詩意 Pro', url: 'https://cagoooo.github.io/PhotoPoet/' },
 };
 
 function toolMetrics(tool: DigestEntry['tool'], d: DigestDay) {
@@ -102,6 +110,9 @@ function toolMetrics(tool: DigestEntry['tool'], d: DigestDay) {
     const ok = c('photoOk') + c('summaryOk');
     const fail = c('photoFail') + c('summaryFail');
     return { used: c('dayOpen'), ok, fail };
+  }
+  if (tool === 'photopoet') {
+    return { used: c('dayOpen'), ok: c('poemOk'), fail: c('poemFail') };
   }
   const ok = c('genOk') + c('batchOk') + c('rewriteOk');
   const fail = c('genFail') + c('batchFail') + c('rewriteFail');
@@ -134,6 +145,27 @@ function buildToolSection(entry: DigestEntry): { summary: string; section: objec
         row('用什麼開', top(day.devices, (key) => DEVICE[key] || key, '次') || '沒有資料'),
         row('從哪裡來', top(day.sources, (key) => SOURCE[key] || key, '次') || '沒有資料'),
         ...(c('photoReject') ? [row('上傳被擋（HEIC／大檔）', `${c('photoReject')} 次`)] : []),
+        ...(c('stuck') ? [row('一直失敗的裝置', `${c('stuck')} 台`)] : []),
+      ]
+      : [row('使用狀況', '沒有人打開，或老師關閉了匿名統計')];
+    return { summary, section: { header: `${meta.icon} ${meta.name}`, widgets } };
+  }
+
+  if (tool === 'photopoet') {
+    const outputTotal = c('downloadImg') + c('copyPoem') + c('printPoem') + c('sharePoem');
+    const summary = cur.used
+      ? `${meta.name} ${cur.used} 台（賦詩 ${c('poemOk')}、下載／分享 ${outputTotal}、${failText(day, cur.fail)}）`
+      : `${meta.name} 沒有紀錄`;
+    const widgets: object[] = cur.used
+      ? [
+        row('打開過的裝置', `${cur.used} 台${diff}`),
+        row('使用流程', `登入成功 ${c('loginOk')} 次 → 選照片 ${c('photoAdd') + c('urlFetchOk')} 次 → 賦詩 ${c('poemOk')} 首（再寫 ${c('poemRegen')} 次）`),
+        row('產出互動', `下載圖卡 ${c('downloadImg')}、複製 ${c('copyPoem')}、列印 ${c('printPoem')}、分享 ${c('sharePoem')}、公開詩牆 ${c('publishWall')}${c('quotaOut') || c('skillClick') ? `（額度用完 ${c('quotaOut')}、點技能版 ${c('skillClick')}）` : ''}`),
+        row('AI 成功／失敗', `成功 ${cur.ok} 次、失敗 ${cur.fail} 次${cur.ok + cur.fail ? `，成功率 ${Math.round((cur.ok / (cur.ok + cur.fail)) * 100)}%` : ''}`),
+        row('錯誤前三名', top(day.codes, codeText, '次') || '沒有錯誤 🎉'),
+        row('用什麼開', top(day.devices, (key) => DEVICE[key] || key, '次') || '沒有資料'),
+        row('從哪裡來', top(day.sources, (key) => SOURCE[key] || key, '次') || '沒有資料'),
+        ...(c('photoReject') ? [row('照片讀取失敗（HEIC／壞檔）', `${c('photoReject')} 次`)] : []),
         ...(c('stuck') ? [row('一直失敗的裝置', `${c('stuck')} 台`)] : []),
       ]
       : [row('使用狀況', '沒有人打開，或老師關閉了匿名統計')];
@@ -184,6 +216,7 @@ export function buildCombinedDigestMessage(
                 { text: '看後台詳細狀況', onClick: { openLink: { url: ADMIN_URL } } },
                 { text: '輔導紀錄小幫手', onClick: { openLink: { url: TOOL_META.counseling.url } } },
                 { text: '領域共備GO', onClick: { openLink: { url: TOOL_META.report.url } } },
+                { text: '點亮詩意 Pro', onClick: { openLink: { url: TOOL_META.photopoet.url } } },
               ] } },
             ],
           },

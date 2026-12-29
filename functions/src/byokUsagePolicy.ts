@@ -6,10 +6,10 @@
  */
 
 // selftest：部署後驗證用，不會混進正式工具的數字
-export const BYOK_TOOLS = ['counseling', 'report', 'selftest'] as const;
+export const BYOK_TOOLS = ['counseling', 'report', 'photopoet', 'selftest'] as const;
 export type ByokTool = (typeof BYOK_TOOLS)[number];
 /** 納入每日合併摘要與後台切換的正式工具清單 */
-export const DIGEST_TOOLS = ['counseling', 'report'] as const;
+export const DIGEST_TOOLS = ['counseling', 'report', 'photopoet'] as const;
 
 const COUNT_KEYS = new Set([
   'open', 'dayOpen', 'firstOpen',
@@ -22,13 +22,18 @@ const COUNT_KEYS = new Set([
   'photoAdd', 'photoReject', 'photoOk', 'photoFail',
   'summaryOk', 'summaryFail',
   'exportWord', 'exportPdf', 'quotaOut', 'skillClick',
+  // 點亮詩意 Pro（流程漏斗與產出互動）
+  'urlFetchOk', 'urlFetchFail',
+  'poemOk', 'poemFail', 'poemRegen', 'publishWall',
+  'downloadImg', 'copyPoem', 'printPoem', 'sharePoem', 'ttsPlay',
+  'turnstileFail',
 ]);
 const DEVICES = new Set(['mobile', 'tablet', 'desktop']);
 const SOURCES = new Set([
   'direct', 'akai', 'threads', 'facebook', 'instagram', 'line', 'google', 'school', 'other',
 ]);
 const CODE_RX =
-  /^(?:[45]\d{2}(?::[A-Z_]{1,40})?|network|timeout|incomplete|blocked|nomodel|other|unauthenticated|appcheck|quota-daily|quota-hourly|billing-depleted|safety-blocked|empty-output|internal|popup-blocked|file-unsupported|file-too-large|js:(?:TypeError|ReferenceError|RangeError|SyntaxError|QuotaExceededError|InvalidStateError|NotAllowedError|Error):(?:app|sw-register):\d{1,5})$/;
+  /^(?:[45]\d{2}(?::[A-Z_]{1,40})?|network|timeout|incomplete|blocked|nomodel|other|unauthenticated|appcheck|turnstile|quota-daily|quota-hourly|billing-depleted|safety-blocked|empty-output|internal|popup-blocked|file-unsupported|file-too-large|url-fetch-fail|image-compress-fail|download-fail|share-fail|save-fail|auth-fail|js:(?:TypeError|ReferenceError|RangeError|SyntaxError|QuotaExceededError|InvalidStateError|NotAllowedError|Error):(?:app|sw-register):\d{1,5})$/;
 const VERSION_RX = /^(?:\d{4}\.\d{2}\.\d{2}-\d{1,3}|v?\d+\.\d+\.\d+)$/;
 
 const MAX_COUNT_PER_KEY = 50;

@@ -28,6 +28,9 @@ export function ourProblem(code: string): { detail: string; todo: string } | nul
   if (code === 'blocked') return { detail: 'AI 拒絕產生內容', todo: '檢查提示詞是否誤觸安全過濾' };
   if (code === 'billing-depleted') return { detail: 'Gemini API 預付額度已耗盡', todo: '請至 Google AI Studio 檢查專案帳務' };
   if (code === 'appcheck') return { detail: '人機驗證或 App Check 憑證簽發失敗', todo: '檢查 Cloudflare Turnstile 與 issueAppCheckToken' };
+  if (code === 'turnstile') return { detail: '人機驗證（Turnstile）載入或驗證失敗', todo: '檢查 Cloudflare Turnstile 網域設定與前端驗證元件' };
+  if (code === 'download-fail') return { detail: '長輩圖／詩卡產出或下載失敗', todo: '檢查瀏覽器 Canvas 匯出流程與字型載入' };
+  if (code === 'save-fail') return { detail: '雲端儲存或公開詩作失敗', todo: '查閱 Cloud Functions 錯誤日誌與 Firestore 寫入狀態' };
   if (code === 'internal') return { detail: '後端 AI 服務發生內部錯誤', todo: '查閱 Cloud Functions 錯誤日誌' };
   if (code === 'empty-output') return { detail: 'AI 回傳空白內容', todo: '檢查提示詞與安全設定' };
   if (code === 'other') return { detail: '沒有歸類的錯誤', todo: '檢查是哪一種新錯誤，補進分類' };
@@ -58,8 +61,8 @@ const crossed = (before = 0, after = 0, first = 1) =>
 
 const sum = (counts: Record<string, number>, keys: string[]) => keys.reduce((n, key) => n + (counts[key] || 0), 0);
 const failRate = ({ counts }: DayTotals) => {
-  const fail = sum(counts, ['genFail', 'batchFail', 'rewriteFail', 'photoFail', 'summaryFail']);
-  const ok = sum(counts, ['genOk', 'batchOk', 'rewriteOk', 'photoOk', 'summaryOk']);
+  const fail = sum(counts, ['genFail', 'batchFail', 'rewriteFail', 'photoFail', 'summaryFail', 'poemFail']);
+  const ok = sum(counts, ['genOk', 'batchOk', 'rewriteOk', 'photoOk', 'summaryOk', 'poemOk']);
   return { fail, ok, mass: fail >= MASS_FAIL_MIN && fail > ok };
 };
 
@@ -101,11 +104,13 @@ export function alertsFor(before: DayTotals, after: DayTotals): ByokAlert[] {
 const TOOL_NAME: Record<string, string> = {
   counseling: '輔導紀錄小幫手',
   report: '領域共備GO',
+  photopoet: '點亮詩意 Pro',
   selftest: '小工具匿名統計・測試',
 };
 const TOOL_URL: Record<string, string> = {
   counseling: 'https://cagoooo.github.io/counseling/',
   report: 'https://cagoooo.github.io/domain-meeting-go/',
+  photopoet: 'https://cagoooo.github.io/PhotoPoet/',
   selftest: 'https://cagoooo.github.io/counseling/',
 };
 const ADMIN_URL = 'https://cagoooo.github.io/Akai/admin';
