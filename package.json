@@ -190,6 +190,9 @@
     "@grpc/grpc-js": "^1.14.5",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.6"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.0"
     }
   }
 }
