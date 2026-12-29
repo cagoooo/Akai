@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createAppCheckReadiness } from '../appCheckReadiness';
+import { createAppCheckReadiness, INITIALIZATION_RETRY_MS } from '../appCheckReadiness';
 
 afterEach(() => vi.useRealTimers());
 describe('App Check 就緒條件', () => {
@@ -34,5 +34,30 @@ describe('App Check 就緒條件', () => {
     const immediate = createAppCheckReadiness(async () => async () => 'valid', Promise.resolve());
     expect(await immediate()).toBe(true);
     expect(vi.getTimerCount()).toBe(0);
+  });
+  it('初始化失敗不永久沿用：退避期間不重試，之後可恢復且不重複初始化', async () => {
+    vi.useFakeTimers();
+    const bootstrap = vi.fn<() => Promise<() => Promise<string>>>()
+      .mockRejectedValueOnce(new Error('暫時斷線')).mockResolvedValue(async () => 'valid');
+    const ready = createAppCheckReadiness(bootstrap, Promise.resolve());
+    expect(await Promise.all([ready(), ready()])).toEqual([false, false]);
+    expect(await ready()).toBe(false);
+    await vi.advanceTimersByTimeAsync(INITIALIZATION_RETRY_MS - 1);
+    expect(await ready()).toBe(false);
+    expect(bootstrap).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await Promise.all([ready(), ready()])).toEqual([true, true]);
+    expect(await ready()).toBe(true);
+    expect(bootstrap).toHaveBeenCalledTimes(2);
+  });
+  it('已初始化後被拒或節流：交給 SDK 退避，不重新初始化', async () => {
+    const token = vi.fn().mockRejectedValue(new Error('appCheck/throttled'));
+    const bootstrap = vi.fn().mockResolvedValue(token);
+    const ready = createAppCheckReadiness(bootstrap, Promise.resolve());
+    expect(await ready()).toBe(false);
+    expect(await ready()).toBe(false);
+    token.mockResolvedValue('valid');
+    expect(await ready()).toBe(true);
+    expect(bootstrap).toHaveBeenCalledTimes(1);
   });
 });
