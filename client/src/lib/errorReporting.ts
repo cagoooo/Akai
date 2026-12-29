@@ -37,3 +37,24 @@ export function shouldReportErrorToFirestore(): boolean {
   if (import.meta.env.DEV) return false;
   return !isLocalHost(window.location.hostname);
 }
+
+/** errorLogs 寫入失敗後，同一頁至少隔這麼久才再試 */
+export const ERROR_LOG_RETRY_MS = 60_000;
+
+/**
+ * errorLogs 也要經過瀏覽器的本機資料庫才送得出去。資料庫壞掉時（例如重建一直被中止），
+ * 每次寫入失敗又會讓 Firestore SDK 丟出新的未處理錯誤，錯誤攔截再寫一次，就變成停不下來的迴圈
+ * （2026-12-29 以合成環境重現：每秒約 200 筆）。寫入失敗後先暫停，之後的錯誤再恢復寫入；
+ * 只影響 errorLogs 這條備援，console 與 Sentry 照常回報。
+ */
+export function createErrorLogWriter() {
+  let retryAt = 0;
+  return async (write: () => Promise<unknown>): Promise<void> => {
+    if (Date.now() < retryAt) return;
+    try {
+      await write();
+    } catch {
+      retryAt = Date.now() + ERROR_LOG_RETRY_MS;
+    }
+  };
+}

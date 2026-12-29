@@ -9,7 +9,7 @@ import "./styles/sticky-search.css";
 import "./styles/blog-article.css";
 import { registerServiceWorker } from "./serviceWorkerRegistration"; // Added import
 import { initSentry, captureException, isAbortedRequestError, isCefSharpBridgeRejection, isEmptyRejectionReason, isInjectedUserScriptError, isRecaptchaScriptTimeout } from "./lib/sentry";
-import { shouldReportErrorToFirestore } from './lib/errorReporting';
+import { createErrorLogWriter, shouldReportErrorToFirestore } from './lib/errorReporting';
 import { isChunkLoadError } from './lib/chunkRecovery';
 
 // 最早初始化 Sentry（必須在 createRoot 前）
@@ -20,6 +20,8 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+const writeErrorLog = createErrorLogWriter();
 
 // 全域非同步錯誤攔截（Sentry 已自動接 + Firestore 記錄保留作為備援）
 window.addEventListener('unhandledrejection', async (event) => {
@@ -59,7 +61,8 @@ window.addEventListener('unhandledrejection', async (event) => {
     // 請求被中止（例如 Firestore 即時連線被關閉）：後端告警本來就當雜訊不推播，
     // 連線一直被切斷時每次重連都會再來一筆，不寫進 errorLogs 以免灌爆寫入量
     if (event.reason?.name === 'AbortError') return;
-    try {
+    // 寫入失敗會自動暫停一段時間，避免儲存壞掉時「寫入失敗 → 新錯誤 → 再寫入」的迴圈
+    await writeErrorLog(async () => {
         const { db, isFirebaseAvailable } = await import('./lib/firebase');
         if (!isFirebaseAvailable() || !db) return;
         const { ensureSignedIn } = await import('./lib/authService');
@@ -76,7 +79,7 @@ window.addEventListener('unhandledrejection', async (event) => {
             // P1-4：告警卡片要顯示「這是哪一版壞的」；走既有的 metadata 欄位，不必動 firestore.rules
             metadata: { appVersion: import.meta.env.VITE_APP_VERSION ?? 'unknown' },
         });
-    } catch { /* silently fail */ }
+    });
 });
 
 // 延遲 Service Worker 註冊，確保不影響首屏 TBT
