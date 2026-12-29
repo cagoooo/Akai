@@ -1,6 +1,7 @@
 // Firebase 初始化設定
 import { initializeApp, FirebaseApp } from 'firebase/app';
 import { createAppCheckReadiness } from './appCheckReadiness';
+import { waitForRecaptcha } from './recaptchaLoader';
 import { userInteractionReady } from './userInteraction';
 import {
   initializeFirestore,
@@ -56,6 +57,8 @@ if (hasValidConfig) {
       const firebaseApp = app;
       checkAppCheckReadiness = createAppCheckReadiness(async () => {
         const { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } = await import('firebase/app-check');
+        // reCAPTCHA 不可用時不啟用 App Check，否則 Auth 與 Firestore 會跟著無限期等待（見 recaptchaLoader.ts）
+        await waitForRecaptcha();
         const appCheck = initializeAppCheck(firebaseApp, {
           provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
           isTokenAutoRefreshEnabled: true,
