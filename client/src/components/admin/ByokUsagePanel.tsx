@@ -18,13 +18,31 @@ const num = { ...cell, textAlign: 'right', fontVariantNumeric: 'tabular-nums' } 
 const share = (rows: [string, number][], labels: Record<string, string>) =>
   rows.map(([key, n]) => `${labels[key] || key} ${n}`).join('、') || '還沒有資料';
 
+type PanelTool = 'counseling' | 'report';
+
+const PANEL_TOOLS: { id: PanelTool; label: string; title: string; desc: string }[] = [
+  {
+    id: 'counseling',
+    label: '🔑 輔導紀錄小幫手',
+    title: '🔑 輔導紀錄小幫手：老師使用狀況（匿名）',
+    desc: '老師用自己的金鑰，這裡只收得到次數與錯誤代碼，看不到是誰、也看不到輔導內容。「卡住」是當天失敗 3 次以上、一次都還沒成功。2026-12-25 起開始累積，還沒更新網頁的老師不會列入。',
+  },
+  {
+    id: 'report',
+    label: '📰 領域共備GO',
+    title: '📰 領域共備GO：老師使用狀況（匿名）',
+    desc: '只收集匿名次數、漏斗步驟與錯誤代碼，看不到老師姓名、Email、照片或會議內容。「卡住」是當天失敗 3 次以上、一次都還沒成功。2026-12-26 起（v0.9.0）開始累積，關閉統計的裝置不會列入。',
+  },
+];
+
 export function ByokUsagePanel() {
+  const [tool, setTool] = useState<PanelTool>('counseling');
   const [days, setDays] = useState(14);
   const [data, setData] = useState<ByokUsage | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const load = useCallback(async (range: number) => {
+  const load = useCallback(async (targetTool: PanelTool, range: number) => {
     setLoading(true);
     setError('');
     try {
@@ -33,7 +51,7 @@ export function ByokUsagePanel() {
         getFunctions(undefined, 'asia-east1'),
         'getByokUsage',
       );
-      setData((await call({ tool: 'counseling', days: range })).data);
+      setData((await call({ tool: targetTool, days: range })).data);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -42,33 +60,51 @@ export function ByokUsagePanel() {
   }, []);
 
   useEffect(() => {
-    void load(days);
-  }, [days, load]);
+    void load(tool, days);
+  }, [tool, days, load]);
 
+  const currentMeta = PANEL_TOOLS.find((t) => t.id === tool) || PANEL_TOOLS[0];
   const s = useMemo(() => (data ? summarizeByok(data) : null), [data]);
   const tiles: [string, string][] = s
-    ? [
-        ['使用裝置（每日合計）', String(s.counts.dayOpen || 0)],
-        ['第一次來的裝置', String(s.counts.firstOpen || 0)],
-        ['AI 成功次數', String(s.ok)],
-        ['AI 成功率', s.successRate === null ? '—' : `${s.successRate}%`],
-        ['卡住的裝置', String(s.counts.stuck || 0)],
-        ['改用複製提示詞', String(s.counts.copyPrompt || 0)],
-        ['把網址傳到電腦', String(s.counts.sendPc || 0)],
-        ['打開金鑰引導', String(s.counts.keyGuide || 0)],
-        ['打開金鑰申請頁', String(s.counts.keyPage || 0)],
-        ['金鑰貼錯格式', String(s.counts.keyFormat || 0)],
-      ]
+    ? tool === 'report'
+      ? [
+          ['使用裝置（每日合計）', String(s.counts.dayOpen || 0)],
+          ['第一次來的裝置', String(s.counts.firstOpen || 0)],
+          ['登入成功', String(s.counts.loginOk || 0)],
+          ['範例體驗', String(s.counts.demo || 0)],
+          ['照片描述成功', String(s.counts.photoOk || 0)],
+          ['會議摘要成功', String(s.counts.summaryOk || 0)],
+          ['AI 成功率', s.successRate === null ? '—' : `${s.successRate}%`],
+          ['匯出 Word／PDF', `${s.counts.exportWord || 0} ／ ${s.counts.exportPdf || 0}`],
+          ['額度用完／點技能版', `${s.counts.quotaOut || 0} ／ ${s.counts.skillClick || 0}`],
+          ['上傳被擋（HEIC／大檔）', String(s.counts.photoReject || 0)],
+        ]
+      : [
+          ['使用裝置（每日合計）', String(s.counts.dayOpen || 0)],
+          ['第一次來的裝置', String(s.counts.firstOpen || 0)],
+          ['AI 成功次數', String(s.ok)],
+          ['AI 成功率', s.successRate === null ? '—' : `${s.successRate}%`],
+          ['卡住的裝置', String(s.counts.stuck || 0)],
+          ['改用複製提示詞', String(s.counts.copyPrompt || 0)],
+          ['把網址傳到電腦', String(s.counts.sendPc || 0)],
+          ['打開金鑰引導', String(s.counts.keyGuide || 0)],
+          ['打開金鑰申請頁', String(s.counts.keyPage || 0)],
+          ['金鑰貼錯格式', String(s.counts.keyFormat || 0)],
+        ]
     : [];
 
   return (
     <Card style={{ marginTop: 16 }}>
       <CardHeader>
-        <CardTitle>🔑 輔導紀錄小幫手：老師使用狀況（匿名）</CardTitle>
-        <CardDescription>
-          老師用自己的金鑰，這裡只收得到次數與錯誤代碼，看不到是誰、也看不到輔導內容。「卡住」是當天失敗
-          3 次以上、一次都還沒成功。2026-12-25 起開始累積，還沒更新網頁的老師不會列入。
-        </CardDescription>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+          {PANEL_TOOLS.map((t) => (
+            <Button key={t.id} size="sm" variant={t.id === tool ? 'default' : 'outline'} onClick={() => setTool(t.id)}>
+              {t.label}
+            </Button>
+          ))}
+        </div>
+        <CardTitle>{currentMeta.title}</CardTitle>
+        <CardDescription>{currentMeta.desc}</CardDescription>
       </CardHeader>
       <CardContent>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
@@ -77,7 +113,7 @@ export function ByokUsagePanel() {
               最近 {n} 天
             </Button>
           ))}
-          <Button size="sm" variant="outline" disabled={loading} onClick={() => void load(days)}>
+          <Button size="sm" variant="outline" disabled={loading} onClick={() => void load(tool, days)}>
             {loading ? '讀取中…' : '重新整理'}
           </Button>
         </div>

@@ -26,6 +26,10 @@ export function ourProblem(code: string): { detail: string; todo: string } | nul
   if (/^400(:INVALID_ARGUMENT)?$/.test(code)) return { detail: '送給 Google 的內容格式有問題', todo: '檢查送出的格式' };
   if (code === 'incomplete') return { detail: 'AI 連續兩次回覆不完整', todo: '檢查提示詞或輸出長度' };
   if (code === 'blocked') return { detail: 'AI 拒絕產生內容', todo: '檢查提示詞是否誤觸安全過濾' };
+  if (code === 'billing-depleted') return { detail: 'Gemini API 預付額度已耗盡', todo: '請至 Google AI Studio 檢查專案帳務' };
+  if (code === 'appcheck') return { detail: '人機驗證或 App Check 憑證簽發失敗', todo: '檢查 Cloudflare Turnstile 與 issueAppCheckToken' };
+  if (code === 'internal') return { detail: '後端 AI 服務發生內部錯誤', todo: '查閱 Cloud Functions 錯誤日誌' };
+  if (code === 'empty-output') return { detail: 'AI 回傳空白內容', todo: '檢查提示詞與安全設定' };
   if (code === 'other') return { detail: '沒有歸類的錯誤', todo: '檢查是哪一種新錯誤，補進分類' };
   return null;
 }
@@ -54,8 +58,8 @@ const crossed = (before = 0, after = 0, first = 1) =>
 
 const sum = (counts: Record<string, number>, keys: string[]) => keys.reduce((n, key) => n + (counts[key] || 0), 0);
 const failRate = ({ counts }: DayTotals) => {
-  const fail = sum(counts, ['genFail', 'batchFail', 'rewriteFail']);
-  const ok = sum(counts, ['genOk', 'batchOk', 'rewriteOk']);
+  const fail = sum(counts, ['genFail', 'batchFail', 'rewriteFail', 'photoFail', 'summaryFail']);
+  const ok = sum(counts, ['genOk', 'batchOk', 'rewriteOk', 'photoOk', 'summaryOk']);
   return { fail, ok, mass: fail >= MASS_FAIL_MIN && fail > ok };
 };
 
@@ -94,8 +98,16 @@ export function alertsFor(before: DayTotals, after: DayTotals): ByokAlert[] {
   return alerts;
 }
 
-const TOOL_NAME: Record<string, string> = { counseling: '輔導紀錄小幫手', selftest: '輔導紀錄小幫手・測試' };
-const TOOL_URL = 'https://cagoooo.github.io/counseling/';
+const TOOL_NAME: Record<string, string> = {
+  counseling: '輔導紀錄小幫手',
+  report: '領域共備GO',
+  selftest: '小工具匿名統計・測試',
+};
+const TOOL_URL: Record<string, string> = {
+  counseling: 'https://cagoooo.github.io/counseling/',
+  report: 'https://cagoooo.github.io/domain-meeting-go/',
+  selftest: 'https://cagoooo.github.io/counseling/',
+};
 const ADMIN_URL = 'https://cagoooo.github.io/Akai/admin';
 
 export function buildByokAlertMessage(
@@ -104,6 +116,7 @@ export function buildByokAlertMessage(
   info: { version: string; device: string; codes: Record<string, number> },
 ): { text: string; cards: object[] } {
   const name = TOOL_NAME[tool] || tool;
+  const toolUrl = TOOL_URL[tool] || ADMIN_URL;
   const device = { mobile: '手機', tablet: '平板', desktop: '電腦' }[info.device] || '不明';
   const top = Object.entries(info.codes).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([code, n]) => `${code}（${n}）`).join('、');
   const row = (topLabel: string, text: string) => ({ decoratedText: { topLabel, text: escapeChatCardText(text), wrapText: true } });
@@ -120,10 +133,10 @@ export function buildByokAlertMessage(
           {
             widgets: [
               row('今天錯誤排行', top || '沒有其他錯誤'),
-              row('通知頻率', '每種錯誤每天第 1 次、之後每滿 10 次通知；不含姓名與輔導內容'),
+              row('通知頻率', '每種錯誤每天第 1 次、之後每滿 10 次通知；不含姓名與內容'),
               { buttonList: { buttons: [
                 { text: '看使用狀況', onClick: { openLink: { url: ADMIN_URL } } },
-                { text: '開啟工具', onClick: { openLink: { url: TOOL_URL } } },
+                { text: '開啟工具', onClick: { openLink: { url: toolUrl } } },
               ] } },
             ],
           },

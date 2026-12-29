@@ -29,5 +29,15 @@ describe('自備金鑰工具使用狀況彙整', () => {
     expect(describeCode('js:TypeError:app:120')).toEqual({ text: '網站程式出錯：app.js 第 120 行（TypeError）', who: '我們' });
     expect(describeCode('503:UNAVAILABLE').who).toBe('等一下');
     expect(describeCode('404:NOT_FOUND').who).toBe('我們');
+    expect(describeCode('billing-depleted').who).toBe('我們');
+    expect(describeCode('file-unsupported').who).toBe('老師');
+  });
+
+  it('領域共備GO 的照片描述與會議摘要計入 AI 成功率', () => {
+    const s = summarizeByok({
+      tool: 'report', from: '2026-12-26', to: '2026-12-26',
+      days: [day('2026-12-26', { counts: { dayOpen: 4, photoOk: 8, summaryOk: 2, photoFail: 0, summaryFail: 0 } })],
+    });
+    expect([s.ok, s.fail, s.successRate]).toEqual([10, 0, 100]);
   });
 });

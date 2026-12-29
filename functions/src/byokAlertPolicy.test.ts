@@ -48,4 +48,15 @@ describe('自備金鑰工具錯誤通知', () => {
     expect(text).toBe('🚨 【輔導紀錄小幫手】有錯誤要修：網站程式出錯：app.js 第 12 行（TypeError）（今天第 1 次）');
     expect(JSON.stringify(cards)).toContain('版本 2026.12.25-3・手機');
   });
+
+  it('領域共備GO 卡片連回 domain-meeting-go；預付額度耗盡要即時通知、不支援檔案格式不逐筆推', () => {
+    expect(keys(day(), day({ photoReject: 1 }, { 'file-unsupported': 1, 'quota-daily': 1 }))).toEqual([]);
+    const repAlerts = alertsFor(day(), day({ photoFail: 1 }, { 'billing-depleted': 1 }));
+    expect(repAlerts.map((a) => a.key)).toEqual(['billing-depleted']);
+    const { text, cards } = buildByokAlertMessage('report', repAlerts, {
+      version: 'v0.9.0', device: 'desktop', codes: { 'billing-depleted': 1 },
+    });
+    expect(text).toContain('【領域共備GO】');
+    expect(JSON.stringify(cards)).toContain('https://cagoooo.github.io/domain-meeting-go/');
+  });
 });

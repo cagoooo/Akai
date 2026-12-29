@@ -26,6 +26,8 @@ export function codeText(code: string): string {
   if (/REFERRER_BLOCKED/.test(code)) return '金鑰設了網域限制';
   if (/SERVICE_BLOCKED|SERVICE_DISABLED/.test(code)) return '金鑰的專案沒有開啟 Gemini';
   if (/FAILED_PRECONDITION/.test(code)) return '帳號或地區不能用免費額度';
+  if (/KEY_LEAKED/.test(code)) return '金鑰曾外流，被 Google 停用';
+  if (/PROJECT_DENIED/.test(code)) return 'Google 不讓這個帳號的專案使用 Gemini';
   if (code === '429:DAILY') return '今天的免費額度用完了';
   if (code.startsWith('429')) return '每分鐘額度用完，用得太密集';
   if (code.startsWith('401') || code.startsWith('403')) return '金鑰沒有權限或已停用';
@@ -38,6 +40,17 @@ export function codeText(code: string): string {
     incomplete: 'AI 回覆不完整',
     blocked: 'AI 拒絕產生內容',
     nomodel: '這把金鑰沒有可用的模型',
+    unauthenticated: '尚未登入或登入已過期',
+    appcheck: '人機驗證或憑證簽發失敗',
+    'quota-daily': '今日使用次數已達上限',
+    'quota-hourly': '每小時使用次數已達上限',
+    'billing-depleted': 'Gemini API 預付額度已耗盡',
+    'safety-blocked': '照片觸發隱私或安全機制',
+    'empty-output': 'AI 回傳空白內容',
+    internal: '後端 AI 處理失敗',
+    'popup-blocked': '瀏覽器擋下 Google 登入視窗',
+    'file-unsupported': '上傳了不支援的照片格式（如 HEIC）',
+    'file-too-large': '照片檔案超過 20MB 上限',
   };
   return plain[code] || '其他錯誤';
 }
@@ -59,10 +72,125 @@ export function toDigestDay(data: Record<string, unknown> | undefined): DigestDa
 const top = (map: Record<string, number>, label: (key: string) => string, unit: string) =>
   Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([key, n]) => `${label(key)} ${n} ${unit}`).join('、');
 
+/** 純文字摘要也要看得出為什麼失敗：卡片送不出去時，只剩這一行 */
+function failText(day: DigestDay, fail: number): string {
+  const [first] = Object.entries(day.codes).sort((a, b) => b[1] - a[1]);
+  const stuck = day.counts.stuck || 0;
+  return `失敗 ${fail}${fail && first ? `，主要是「${codeText(first[0])}」${first[1]} 次` : ''}${stuck ? `，${stuck} 台一直沒成功` : ''}`;
+}
+
 /** YYYY-MM-DD → 12/25（五） */
 export function dayLabel(date: string): string {
   const [y, m, d] = date.split('-').map(Number);
   return `${m}/${d}（${'日一二三四五六'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）`;
+}
+
+export type DigestEntry = {
+  tool: 'counseling' | 'report';
+  day: DigestDay;
+  previous: DigestDay;
+};
+
+const TOOL_META: Record<DigestEntry['tool'], { icon: string; name: string; url: string }> = {
+  counseling: { icon: '📒', name: '輔導紀錄小幫手', url: 'https://cagoooo.github.io/counseling/' },
+  report: { icon: '📰', name: '領域共備GO', url: 'https://cagoooo.github.io/domain-meeting-go/' },
+};
+
+function toolMetrics(tool: DigestEntry['tool'], d: DigestDay) {
+  const c = (key: string) => d.counts[key] || 0;
+  if (tool === 'report') {
+    const ok = c('photoOk') + c('summaryOk');
+    const fail = c('photoFail') + c('summaryFail');
+    return { used: c('dayOpen'), ok, fail };
+  }
+  const ok = c('genOk') + c('batchOk') + c('rewriteOk');
+  const fail = c('genFail') + c('batchFail') + c('rewriteFail');
+  return { used: c('dayOpen'), ok, fail };
+}
+
+function buildToolSection(entry: DigestEntry): { summary: string; section: object } {
+  const { tool, day, previous } = entry;
+  const meta = TOOL_META[tool];
+  const c = (key: string, from = day) => from.counts[key] || 0;
+  const cur = toolMetrics(tool, day);
+  const prev = toolMetrics(tool, previous);
+  const row = (topLabel: string, value: string) => ({
+    decoratedText: { topLabel, text: escapeChatCardText(value), wrapText: true },
+  });
+  const diff = prev.used ? `（前一天 ${prev.used} 台、成功 ${prev.ok} 次）` : '';
+
+  if (tool === 'report') {
+    const expTotal = c('exportWord') + c('exportPdf');
+    const summary = cur.used
+      ? `${meta.name} ${cur.used} 台（摘要 ${c('summaryOk')}、匯出 ${expTotal}、${failText(day, cur.fail)}）`
+      : `${meta.name} 沒有紀錄`;
+    const widgets: object[] = cur.used
+      ? [
+        row('打開過的裝置', `${cur.used} 台${diff}`),
+        row('使用流程', `登入成功 ${c('loginOk')} 次 → 傳照片 ${c('photoAdd')} 張 → 照片描述 ${c('photoOk')} 次 → 會議摘要 ${c('summaryOk')} 份`),
+        row('匯出與體驗', `Word ${c('exportWord')} 次、PDF ${c('exportPdf')} 次、範例體驗 ${c('demo')} 次${c('quotaOut') || c('skillClick') ? `（額度用完 ${c('quotaOut')}、點技能版 ${c('skillClick')}）` : ''}`),
+        row('AI 成功／失敗', `成功 ${cur.ok} 次、失敗 ${cur.fail} 次${cur.ok + cur.fail ? `，成功率 ${Math.round((cur.ok / (cur.ok + cur.fail)) * 100)}%` : ''}`),
+        row('錯誤前三名', top(day.codes, codeText, '次') || '沒有錯誤 🎉'),
+        row('用什麼開', top(day.devices, (key) => DEVICE[key] || key, '次') || '沒有資料'),
+        row('從哪裡來', top(day.sources, (key) => SOURCE[key] || key, '次') || '沒有資料'),
+        ...(c('photoReject') ? [row('上傳被擋（HEIC／大檔）', `${c('photoReject')} 次`)] : []),
+        ...(c('stuck') ? [row('一直失敗的裝置', `${c('stuck')} 台`)] : []),
+      ]
+      : [row('使用狀況', '沒有人打開，或老師關閉了匿名統計')];
+    return { summary, section: { header: `${meta.icon} ${meta.name}`, widgets } };
+  }
+
+  const summary = cur.used
+    ? `${meta.name} ${cur.used} 台（成功 ${cur.ok}、${failText(day, cur.fail)}）`
+    : `${meta.name} 沒有紀錄`;
+  const widgets: object[] = cur.used
+    ? [
+      row('打開過的裝置', `${cur.used} 台${diff}`),
+      row('AI 產生', `成功 ${cur.ok} 次、失敗 ${cur.fail} 次${cur.ok + cur.fail ? `，成功率 ${Math.round((cur.ok / (cur.ok + cur.fail)) * 100)}%` : ''}`),
+      row('金鑰設定', `打開引導 ${c('keyGuide')} 次 → 打開申請頁 ${c('keyPage')} 次 → 設定成功 ${c('keyOk')} 次（貼錯格式 ${c('keyFormat')} 次、Google 不接受 ${c('keyFail')} 次）`),
+      row('錯誤前三名', top(day.codes, codeText, '次') || '沒有錯誤 🎉'),
+      row('用什麼開', top(day.devices, (key) => DEVICE[key] || key, '次') || '沒有資料'),
+      row('從哪裡來', top(day.sources, (key) => SOURCE[key] || key, '次') || '沒有資料'),
+      ...(c('stuck') ? [row('一直失敗的裝置', `${c('stuck')} 台`)] : []),
+      ...(c('saveFail') ? [row('存不進紀錄本', `${c('saveFail')} 次`)] : []),
+    ]
+    : [row('使用狀況', '沒有人打開，或老師關閉了匿名統計')];
+  return { summary, section: { header: `${meta.icon} ${meta.name}`, widgets } };
+}
+
+/** 多個小工具合併成一則每日摘要卡片，避免一個工具發一則洗版 */
+export function buildCombinedDigestMessage(
+  date: string,
+  entries: DigestEntry[],
+): { text: string; cards: object[] } {
+  const label = dayLabel(date);
+  const built = entries.map(buildToolSection);
+  const anyUsed = entries.some((e) => (e.day.counts.dayOpen || 0) > 0);
+  const text = anyUsed
+    ? `📊 【小工具每日摘要】昨天 ${label}：${built.map((b) => b.summary).join('｜')}`
+    : `📊 【小工具每日摘要】昨天 ${label}：各工具皆沒有使用紀錄`;
+
+  return {
+    text,
+    cards: [{
+      cardId: `byok-digest-${date}`,
+      card: {
+        header: { title: '📊 小工具每日使用摘要', subtitle: `${label} 全天` },
+        sections: [
+          ...built.map((b) => b.section),
+          {
+            widgets: [
+              { buttonList: { buttons: [
+                { text: '看後台詳細狀況', onClick: { openLink: { url: ADMIN_URL } } },
+                { text: '輔導紀錄小幫手', onClick: { openLink: { url: TOOL_META.counseling.url } } },
+                { text: '領域共備GO', onClick: { openLink: { url: TOOL_META.report.url } } },
+              ] } },
+            ],
+          },
+        ],
+      },
+    }],
+  };
 }
 
 export function buildDigestMessage(

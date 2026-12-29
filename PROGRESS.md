@@ -1,5 +1,10 @@
 # 阿凱老師教育工具集 - 開發進度與歷史紀錄
 
+## 2026-12-29 v3.6.356
+
+- 匿名統計接上第二個工具「領域共備GO」：接收白名單、錯誤通知、每日合併摘要與後台面板切換（後端 12/27 已部署，這次補提交）
+- 每日摘要寫出失敗原因與卡住台數；Google Chat 回 429 時等一下再重送（`googleChatNotify.ts`，`recordByokUsage` 與 `byokDailyDigest` 12/29 已部署，其他函式下次部署才會用到）
+
 ## 2026-12-29 v3.6.355
 
 - 修正 reCAPTCHA 載不到時，匿名登入與 Firestore 跟著無限期卡住；App Check 初始化失敗改為至少隔 30 秒可重試（`recaptchaLoader.ts`、`appCheckReadiness.ts`），防護與後端強制驗證不變

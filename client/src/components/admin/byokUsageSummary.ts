@@ -29,6 +29,8 @@ export function describeCode(code: string): { text: string; who: '老師' | '我
   if (/REFERRER_BLOCKED/.test(code)) return { text: '金鑰設了網域限制', who: '老師' };
   if (/SERVICE_BLOCKED|SERVICE_DISABLED/.test(code)) return { text: '金鑰的專案沒有開啟 Gemini', who: '老師' };
   if (/FAILED_PRECONDITION/.test(code)) return { text: '帳號或地區不能用免費額度', who: '老師' };
+  if (/KEY_LEAKED/.test(code)) return { text: '金鑰曾外流，被 Google 停用', who: '老師' };
+  if (/PROJECT_DENIED/.test(code)) return { text: 'Google 不讓這個帳號的專案使用 Gemini', who: '老師' };
   if (code === '429:DAILY') return { text: '今天的免費額度用完了', who: '等一下' };
   if (code.startsWith('429')) return { text: '每分鐘額度用完，用得太密集', who: '等一下' };
   if (code.startsWith('401') || code.startsWith('403')) return { text: '金鑰沒有權限或已停用', who: '老師' };
@@ -41,6 +43,17 @@ export function describeCode(code: string): { text: string; who: '老師' | '我
     incomplete: { text: 'AI 回覆不完整', who: '我們' },
     blocked: { text: 'AI 拒絕產生內容', who: '我們' },
     nomodel: { text: '這把金鑰沒有可用的模型', who: '老師' },
+    unauthenticated: { text: '尚未登入或登入已過期', who: '老師' },
+    appcheck: { text: '人機驗證或憑證簽發失敗', who: '我們' },
+    'quota-daily': { text: '今日使用次數已達上限', who: '等一下' },
+    'quota-hourly': { text: '每小時使用次數已達上限', who: '等一下' },
+    'billing-depleted': { text: 'Gemini API 預付額度已耗盡', who: '我們' },
+    'safety-blocked': { text: '照片觸發隱私或安全機制', who: '老師' },
+    'empty-output': { text: 'AI 回傳空白內容', who: '我們' },
+    internal: { text: '後端 AI 處理失敗', who: '我們' },
+    'popup-blocked': { text: '瀏覽器擋下 Google 登入視窗', who: '老師' },
+    'file-unsupported': { text: '上傳了不支援的照片格式（如 HEIC）', who: '老師' },
+    'file-too-large': { text: '照片檔案超過 20MB 上限', who: '老師' },
   };
   return plain[code] || { text: '其他錯誤', who: '我們' };
 }
@@ -55,8 +68,8 @@ const ranked = (map: Record<string, number>) => Object.entries(map).sort((a, b) 
 export function summarizeByok(usage: ByokUsage) {
   const counts = sumMaps(usage.days.map((d) => d.counts));
   const c = (key: string) => counts[key] || 0;
-  const ok = c('genOk') + c('batchOk') + c('rewriteOk');
-  const fail = c('genFail') + c('batchFail') + c('rewriteFail');
+  const ok = c('genOk') + c('batchOk') + c('rewriteOk') + c('photoOk') + c('summaryOk');
+  const fail = c('genFail') + c('batchFail') + c('rewriteFail') + c('photoFail') + c('summaryFail');
   return {
     counts,
     ok,
@@ -69,8 +82,8 @@ export function summarizeByok(usage: ByokUsage) {
       date: d.date,
       devices: d.counts.dayOpen || 0,
       first: d.counts.firstOpen || 0,
-      ok: (d.counts.genOk || 0) + (d.counts.batchOk || 0) + (d.counts.rewriteOk || 0),
-      fail: (d.counts.genFail || 0) + (d.counts.batchFail || 0) + (d.counts.rewriteFail || 0),
+      ok: (d.counts.genOk || 0) + (d.counts.batchOk || 0) + (d.counts.rewriteOk || 0) + (d.counts.photoOk || 0) + (d.counts.summaryOk || 0),
+      fail: (d.counts.genFail || 0) + (d.counts.batchFail || 0) + (d.counts.rewriteFail || 0) + (d.counts.photoFail || 0) + (d.counts.summaryFail || 0),
       stuck: d.counts.stuck || 0,
     })),
   };

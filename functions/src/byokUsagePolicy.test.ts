@@ -59,4 +59,23 @@ describe('自備金鑰工具匿名統計', () => {
     const l = new MemoryRateLimiter(2, 1000);
     expect([l.allow('a', 0), l.allow('a', 1), l.allow('a', 2), l.allow('b', 2), l.allow('a', 1000)]).toEqual([true, true, false, true, true]);
   });
+
+  it('接受領域共備GO（report）與 semver 版本號、流程次數與新錯誤代碼', () => {
+    const r = parseByokReport({
+      tool: 'report',
+      version: 'v0.9.0',
+      device: 'desktop',
+      source: 'akai',
+      counts: { open: 1, dayOpen: 1, loginOk: 1, photoAdd: 2, photoOk: 2, summaryOk: 1, exportWord: 1, demo: 1, photoReject: 1 },
+      codes: { 'file-unsupported': 1, 'billing-depleted': 1, 'quota-daily': 1 },
+    });
+    expect(r).toEqual({
+      tool: 'report',
+      version: 'v0.9.0',
+      device: 'desktop',
+      source: 'akai',
+      counts: { open: 1, dayOpen: 1, loginOk: 1, photoAdd: 2, photoOk: 2, summaryOk: 1, exportWord: 1, demo: 1, photoReject: 1 },
+      codes: { 'file-unsupported': 1, 'billing-depleted': 1, 'quota-daily': 1 },
+    });
+  });
 });
