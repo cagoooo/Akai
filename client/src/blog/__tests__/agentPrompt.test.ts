@@ -319,7 +319,7 @@ describe('改造與擴充專用提示詞（#159 國語字音字形訓練平台�
   const phonics = {
     id: 159,
     title: '國語字音字形訓練平台（國小・國中語文競賽）',
-    description: '內建國小組 796 題與國中組 400 題教育部審訂題庫。',
+    description: '內建國小組 796 題與國中組 400 題自編練習題（對照教育部辭典）。',
     url: 'https://cagoooo.github.io/Phonics/',
     tags: ['字音字形', '國小國語', '國中組', '語文競賽'],
   };
