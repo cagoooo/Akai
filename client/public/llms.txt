@@ -184,7 +184,7 @@
 - [#147 生字學習站｜筆順動畫＋描寫偵測＋田字格練習卷](https://cagoooo.github.io/Akai/tool/147/): 老師貼上這一課的生字，就有筆順動畫、用手指描寫的筆順偵測，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。 標籤：生字、筆順、筆順動畫、描紅、田字格、練習卷。 實際工具：https://cagoooo.github.io/hanzi-practice/。教學情境文章：https://cagoooo.github.io/Akai/blog/hanzi-practice-147-stroke-order-worksheet/
 - [#148 把「點亮詩意」SKILLS 技能包裝進 Gemini｜照片寫詩・早安長輩圖](https://cagoooo.github.io/Akai/tool/148/): 下載「點亮詩意」的 Gemini 技能檔，上傳到自己的 Gemini，丟一張照片就能寫詩、做早安長輩圖；另附免費圖卡排版工具，7 種版型和原網站一樣。 標籤：Gemini 技能、SKILLS、SKILL.md、點亮詩意、早安長輩圖、照片寫詩。 實際工具：https://cagoooo.github.io/photopoet-skill/。教學情境文章：https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card/
 - [#159 國語字音字形訓練平台（國小・國中語文競賽）](https://cagoooo.github.io/Akai/tool/159/): 「千載難逢」和「載歌載舞」的「載」怎麼念？內建國小組 796 題與國中組 400 題教育部審訂題庫，支援頁內組別切換、破音字雙胞胎 PK、九宮格疊紅字練魔鬼字形，老師也能依組別印 200 題紙本模擬卷與派任務 標籤：字音字形、國小國語、國中組、語文競賽、破音字、注音聲調。 實際工具：https://cagoooo.github.io/Phonics/。教學情境文章：https://cagoooo.github.io/Akai/blog/phonics-159-practice/
-- [#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）](https://cagoooo.github.io/Akai/tool/161/): 「食朝」在四縣、海陸、大埔各怎麼標調？協助國小與國中選手練習全國語文競賽，收錄五大腔調 2,000 題教育部客語辭典審訂題庫、真人發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘紙本模擬卷列印 標籤：客語字音字形、臺灣客語、語文競賽、四縣腔、海陸腔、大埔腔。 實際工具：https://cagoooo.github.io/HakkaPhonics/。教學情境文章：https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/
+- [#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）](https://cagoooo.github.io/Akai/tool/161/): 「食朝」在四縣、海陸、大埔各怎麼標調？協助國小與國中選手練習全國語文競賽，收錄五大腔調 2,000 題取材自教育部辭典的自編練習題、真人發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘紙本模擬卷 標籤：客語字音字形、臺灣客語、語文競賽、四縣腔、海陸腔、大埔腔。 實際工具：https://cagoooo.github.io/HakkaPhonics/。教學情境文章：https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/
 
 ### 即時互動（19 款）
 
@@ -233,7 +233,7 @@
 
 每篇文章 5-10 分鐘閱讀，包含真實教學現場數據、學生回饋、實作思路、與其他工具的搭配建議。
 
-- [#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）｜五大腔調 2,000 題、動態拼音鍵盤與 15 分鐘紙本卷](https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/) (2026-12-29): 「食朝」在四縣、海陸、大埔各該怎麼標調？協助全國語文競賽國小與國中選手及指導老師系統練習，收錄五大腔調 2,000 題教育部客語辭典審訂題庫、官典原音發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘 200 題紙本模擬卷列印
+- [#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）｜五大腔調 2,000 題、動態拼音鍵盤與 15 分鐘紙本卷](https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/) (2026-12-29): 「食朝」在四縣、海陸、大埔各該怎麼標調？協助全國語文競賽國小與國中選手及指導老師系統練習，收錄五大腔調 2,000 題自編練習題（取材自教育部辭典）、官典原音發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘 200 題紙本模擬卷列印
 - [#160 Chrome 商店上架避雷 Skill：把三次過審與兩次退件經驗，做成讓 AI Agent 帶老師走的開源工作流](https://cagoooo.github.io/Akai/blog/chrome-webstore-publish-skill-160-guide/) (2026-12-28): 自己用 AI 寫好 Chrome 擴充功能，卻卡在 Google 審核、隱私權政策與退件代碼嗎？這套 MIT 開源 Skill 整合三款已上架教學與行政外掛的實戰經驗，協助全國老師與行政組長請 AI Agent 完成體檢、打包與過審。
 - [#159 國語字音字形訓練平台（國小・國中語文競賽）｜從兩個「載」開始，練到能在紙上寫出來](https://cagoooo.github.io/Akai/blog/phonics-159-practice/) (2026-12-27): 「千載難逢」和「載歌載舞」差在哪裡？平台現已升級為國小組 796 題＋國中組 400 題雙組別題庫與 52 組破音雙胞胎，帶指導老師從 10 題短測、九宮格疊紅字攻克魔鬼字形，一路排到 200 題紙本模擬考
 - [#158 三天，一個聖誕｜石門國小 2026 聖誕音樂會，家長按年級找影片](https://cagoooo.github.io/Akai/blog/christmas-results-site-158-find-my-child/) (2026-12-24): 石門國小 2026 聖誕音樂會分三天演出，家長可先選年級，再點歌單時間跳到表演片段。文內列出各年級演出日期，也分享學校整理活動影片與保護孩子照片的做法

@@ -409,7 +409,7 @@ describe('改造與擴充專用提示詞（#161 臺灣客語字音字形訓練�
   const hakka = {
     id: 161,
     title: '臺灣客語字音字形訓練平台（國小・國中語文競賽）',
-    description: '五大腔調 2,000 題教育部客語辭典審訂題庫。',
+    description: '五大腔調 2,000 題自編練習題（取材自教育部辭典）。',
     url: 'https://cagoooo.github.io/HakkaPhonics/',
     tags: ['客語字音字形', '四縣腔', '海陸腔', '大埔腔', '饒平腔', '詔安腔'],
   };
