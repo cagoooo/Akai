@@ -15,6 +15,27 @@ export type BlogPostMeta = Omit<BlogPost, 'body'>;
 
 export const POSTS_INDEX: BlogPostMeta[] = [
   {
+    "slug": "hakka-phonics-161-practice",
+    "title": "#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）｜五大腔調 2,000 題、動態拼音鍵盤與 15 分鐘紙本卷",
+    "excerpt": "「食朝」在四縣、海陸、大埔各該怎麼標調？協助全國語文競賽國小與國中選手及指導老師系統練習，收錄五大腔調 2,000 題教育部客語辭典審訂題庫、官典原音發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘 200 題紙本模擬卷列印",
+    "publishedAt": "2026-12-29",
+    "readingMinutes": 6,
+    "tags": [
+      "客語字音字形",
+      "臺灣客語",
+      "五大腔調",
+      "語文競賽",
+      "客語拼音",
+      "紙本模擬卷"
+    ],
+    "toolIds": [
+      161,
+      159
+    ],
+    "coverEmoji": "🏮",
+    "coverColor": "blue"
+  },
+  {
     "slug": "chrome-webstore-publish-skill-160-guide",
     "title": "#160 Chrome 商店上架避雷 Skill：把三次過審與兩次退件經驗，做成讓 AI Agent 帶老師走的開源工作流",
     "excerpt": "自己用 AI 寫好 Chrome 擴充功能，卻卡在 Google 審核、隱私權政策與退件代碼嗎？這套 MIT 開源 Skill 整合三款已上架教學與行政外掛的實戰經驗，協助全國老師與行政組長請 AI Agent 完成體檢、打包與過審。",

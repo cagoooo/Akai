@@ -44,6 +44,7 @@ export const OPERATIONS_SLUGS: ReadonlySet<string> = new Set([
   "gongwen-autofill-156-tw-school-open-source",
   "grade-filter-73-find-students-need-help",
   "graduation-103-shimen-wishwall-106",
+  "hakka-phonics-161-practice",
   "hanzi-practice-147-stroke-order-worksheet",
   "idiom-22-fill-blank-game",
   "idiom-71-typeTC-challenge",

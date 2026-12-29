@@ -582,6 +582,76 @@ ${toolBlock(tool)}
    - 工具介紹頁：${creditUrl}
    - 開源儲存庫：${repo}
 `,
+
+  // #161 臺灣客語字音字形訓練平台（國小・國中語文競賽）：五大腔調 2,000 題與教育部客語辭典自動把關改造指南（2026-12-29）
+  161: ({ post, tool, repo, articleUrl, creditUrl }) => `# 請幫我把開源的「臺灣客語字音字形訓練平台」改造成我們學校或本土語文的版本
+
+我讀了阿凱老師（桃園市龍潭區石門國小）的文章〈${post.title}〉，想以「#${tool.id} ${tool.title}」的開源架構為基礎，改造成適合我們學校或本土語文團隊的版本（例如：匯入本校／本縣市 1500 建議詞彙與歷屆客語考古題、擴充南四縣腔或高中組，或沿用同架構改造成臺灣台語／原住民族語字音字形訓練平台）。
+
+**請沿用原本的五大腔調架構、動態拼音鍵盤與教育部客語辭典自動驗證測試來改，不要從零重寫。**
+
+## 參考作品
+
+${toolBlock(tool)}
+- 五大腔調直達入口：四縣（\`?dialect=sixian\`）、海陸（\`?dialect=hailu\`）、大埔（\`?dialect=dapu\`）、饒平（\`?dialect=raoping\`）、詔安（\`?dialect=zhaoan\`）
+- 介紹文章：${articleUrl}
+
+## 我的需求與情境（請先填好；不確定的留空，AI 會再問）
+
+- 我的身分與對象（例：國小／國中客語指導老師、本土語文教學支援老師、台語／族語指導老師）：
+- 我想改造的方向（可複選）：
+  - [ ] 路線 A（校本客語題庫強化）：保留五大腔調引擎，換成我們學校名稱，並匯入本校或本縣市 1500 建議詞彙與歷屆考古題
+  - [ ] 路線 B（擴充腔調或組別）：在既有五大腔調之外新增「南四縣腔」或「高中組／社會組」
+  - [ ] 路線 C（改裝為其他本土語文）：沿用 15 分鐘 200 題、動態拼音鍵盤、九宮格盲寫與紙本模擬卷，改為臺灣台語（台羅拼音）或原住民族語字音字形
+- 學校簡稱與全名（要放進紙本考卷抬頭與頁尾）：
+- 我手邊有沒有現成的詞彙表、歷屆原卷或 CSV（沒有就寫「沒有，請依教育部官方辭典整理」）：
+- 我的電腦（Windows／Mac）與 GitHub 帳號：
+
+⚠️ 任何學生真實姓名、個人憑證或金鑰都不要貼進對話裡。
+
+## 四條不可妥協的品質與授權紅線（請你全程遵守）
+
+1. **每題必查教育部官方辭典，禁止 AI 憑記憶編造客語調型或本字**：
+   - 沿用 \`src/data/moeHakkaEvidence.ts\` 與 \`src/lib/__tests__/moeHakkaAlignment.test.ts\`：每一題的詞目、本調調型與序號都必須對應教育部《臺灣客語辭典》官方資料，並通過 \`isValidHakkaSyllable\` 檢查（尤其不可把鼻音尾 \`-ng\` 誤判為入聲尾 \`-g\`）。
+2. **嚴格遵守教育部辭典 CC BY-ND 3.0 TW 授權**：
+   - 保留官典原始釋義文字與原始 MP3 發音網址（\`https://hakkadict.moe.edu.tw/static/audio/<檔名>.mp3\`），不可重錄變造或轉碼再散布原音檔，並於頁尾與資源頁清楚標示出處。
+   - 字音題作答前維持隱藏發音鈕防止破題，揭曉詳解與字形題才可點播。
+3. **保留五大腔調動態鍵盤與原生紙本列印（\`window.print()\` + \`@media print\`）**：
+   - 動態鍵盤（\`src/lib/hakkaPinyin.ts\` 與 \`src/components/PracticeTab.tsx\`）須依腔調嚴格隔離合法聲母、韻母與調號（例如大埔 \`+\`／\`ˆ\`、詔安 \`bb\`／\`ee\`／\`oo\`／\`nn\`）。
+   - 200 題橫書／直書模擬卷（\`src/components/PrintableReport.tsx\`）維持原生標楷體列印，不要換成容易切字跑版的 \`html2canvas\` 或 \`jsPDF\`。
+4. **獨立 Service Worker 快取前綴與本機隱私**：
+   - 上線到自己的 GitHub Pages 時，維持專屬 SW 快取前綴（不影響同網域其他網站），不收學生真實姓名，純本機 \`localStorage\` 運作即可。
+
+## 請你這樣帶我一步一步做
+
+請用白話說明每一步，下指令前先說用途，**一次只做一步，我確認後才往下**。
+
+### 第 0 步：先讀懂原專案架構與確認改造計畫
+請先讀取 \`README.md\`、\`src/types/index.ts\`、\`src/lib/hakkaPinyin.ts\`、\`src/data/questions.ts\` 與 \`src/lib/__tests__/moeHakkaAlignment.test.ts\`（讀不到就請我貼給你，不要猜），用 6～8 行白話整理架構並確認我走路線 A、B 還是 C，等我確認再動手。
+
+### 第 1 步：下載到新資料夾並跑通基線驗證
+執行 \`git clone --depth 1 ${repo}.git\` 到新資料夾，移除原 \`.git\` 後重新 \`git init\`（**不要修改原作者的 repo**），跑 \`npm install\`、\`npm test\`、\`npm run check\` 與 \`npm run build\`，確認 2,400 筆官典查驗與 16 項測試全數通過。
+
+### 第 2 步：換掉學校名稱、網址與社群預覽圖
+全專案搜尋 \`石門\` 與 \`cagoooo.github.io/HakkaPhonics\`，換成我們學校／團隊名稱與網址（頁尾保留致謝連結與教育部辭典授權聲明），修改 \`scripts/generate_assets.py\` 後執行 \`npm run gen:assets\` 重新產生 OG 分享圖並核對圖片清晰無重疊。
+
+### 第 3 步：擴充題庫、腔調或語別並同步補測試
+- 路線 A：可用「題庫管理」CSV 匯入驗證格式，或將校本題目編入對應腔調的 \`src/data/*Questions.ts\` 並補上 \`moeHakkaEvidence.ts\`。
+- 路線 B／C：擴充 \`HakkaDialect\`、\`DIALECT_META\`、合法聲韻調表與雙胞胎題組，並補齊 \`hakkaPinyin.test.ts\` 與 \`moeHakkaAlignment.test.ts\`。
+
+### 第 4 步：建置、推上 GitHub Pages 並線上實測
+執行 \`npm test\`、\`npm run check\`、\`npm run build\` 全綠後推到自己的 GitHub repo，Settings → Pages → Source 選 **GitHub Actions**，上線後實測：
+1. \`version.json\`、\`sw.js\` 與新版 \`og-preview.png\` 正確載入、零主控台錯誤
+2. 各腔調切換、\`?dialect=...\` 直達網址、動態拼音鍵盤與九宮格盲寫正常
+3. 「紙本模擬卷」15 分鐘 200 題學生卷與教師紅字解答卷題號完全對應且列印預覽不切字
+
+## 授權與致謝
+
+1. 請先確認原專案 \`README.md\` 與 \`LICENSE\` 授權條款，並保留教育部《臺灣客語辭典》CC BY-ND 3.0 TW 出處標示。
+2. 歡迎在頁尾註明「參考自 阿凱老師 #${tool.id} ${tool.title}」並附上連結：
+   - 工具介紹頁：${creditUrl}
+   - 原始碼：${repo}
+`,
 };
 
 /** 這篇文章的主角工具若有「直接套用」的專屬提示詞，回傳它；沒有就回傳 null。 */

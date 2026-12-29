@@ -404,3 +404,43 @@ describe('直接使用開源 Skill 專用提示詞（#160 Chrome 商店上架避
     expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/160/');
   });
 });
+
+describe('改造與擴充專用提示詞（#161 臺灣客語字音字形訓練平台）', () => {
+  const hakka = {
+    id: 161,
+    title: '臺灣客語字音字形訓練平台（國小・國中語文競賽）',
+    description: '五大腔調 2,000 題教育部客語辭典審訂題庫。',
+    url: 'https://cagoooo.github.io/HakkaPhonics/',
+    tags: ['客語字音字形', '四縣腔', '海陸腔', '大埔腔', '饒平腔', '詔安腔'],
+  };
+  const prompt = buildAgentPrompt(
+    {
+      slug: 'hakka-phonics-161-practice',
+      title: '#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）｜五大腔調 2,000 題、動態拼音鍵盤與 15 分鐘紙本卷',
+      toolIds: [161, 159],
+    },
+    [hakka],
+  );
+
+  it('沿用五大腔調架構與教育部客語辭典自動驗證，不從零重寫', () => {
+    expect(prompt).toContain('不要從零重寫');
+    expect(prompt).toContain('?dialect=dapu');
+    expect(prompt).toContain('?dialect=zhaoan');
+    expect(prompt).toContain('src/data/moeHakkaEvidence.ts');
+    expect(prompt).toContain('moeHakkaAlignment.test.ts');
+    expect(prompt).toContain('isValidHakkaSyllable');
+    expect(prompt).not.toContain('提出 2～3 個改良方向');
+  });
+
+  it('涵蓋三條改造路線、CC BY-ND 授權與原生列印紅線', () => {
+    for (const key of ['路線 A', '路線 B', '路線 C', 'CC BY-ND 3.0 TW', 'window.print()', '南四縣腔', '臺灣台語', 'bb']) {
+      expect(prompt).toContain(key);
+    }
+  });
+
+  it('附開源原始碼、文章網址與工具介紹頁', () => {
+    expect(prompt).toContain('https://github.com/cagoooo/HakkaPhonics');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/');
+    expect(prompt).toContain('https://cagoooo.github.io/Akai/tool/161/');
+  });
+});

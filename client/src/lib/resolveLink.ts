@@ -53,6 +53,12 @@ const KEEP_EXTERNAL_PREFIXES = [
   'github.com/cagoooo/tw-school-gongwen-autofill/discussions',
   // 國語字音字形訓練平台（#159）的國中組直達入口：保留外部連結，主首頁仍改寫成 /tool/159
   'cagoooo.github.io/phonics/?level=junior',
+  // 臺灣客語字音字形訓練平台（#161）的五大腔調直達入口：保留外部連結，主首頁仍改寫成 /tool/161
+  'cagoooo.github.io/hakkaphonics/?dialect=sixian',
+  'cagoooo.github.io/hakkaphonics/?dialect=hailu',
+  'cagoooo.github.io/hakkaphonics/?dialect=dapu',
+  'cagoooo.github.io/hakkaphonics/?dialect=raoping',
+  'cagoooo.github.io/hakkaphonics/?dialect=zhaoan',
 ];
 
 /**

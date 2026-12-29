@@ -61,6 +61,15 @@ describe('convertExternalToolLink', () => {
     expect(convertExternalToolLink('https://cagoooo.github.io/Phonics/')).toBe('/tool/159');
   });
 
+  it('臺灣客語字音字形訓練平台的五大腔調直達連結保留原網址，主首頁仍改寫成工具頁', () => {
+    for (const d of ['sixian', 'hailu', 'dapu', 'raoping', 'zhaoan']) {
+      const url = `https://cagoooo.github.io/HakkaPhonics/?dialect=${d}`;
+      expect(convertExternalToolLink(url)).toBe(url);
+      expect(resolveInternalLink(url)).toBe(url);
+    }
+    expect(convertExternalToolLink('https://cagoooo.github.io/HakkaPhonics/')).toBe('/tool/161');
+  });
+
   it('外部網址不改寫', () => {
     expect(convertExternalToolLink('https://aistudio.google.com/apikey')).toBe('https://aistudio.google.com/apikey');
   });

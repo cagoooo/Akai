@@ -821,6 +821,11 @@
     <priority>0.78</priority>
   </url>
   <url>
+    <loc>https://cagoooo.github.io/Akai/tool/161/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
     <loc>https://cagoooo.github.io/Akai/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1627,6 +1632,11 @@
   </url>
   <url>
     <loc>https://cagoooo.github.io/Akai/blog/chrome-webstore-publish-skill-160-guide/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

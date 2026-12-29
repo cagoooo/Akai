@@ -4,11 +4,11 @@
     <title>科技教育創新專區 · 阿凱老師</title>
     <link>https://cagoooo.github.io/Akai/</link>
     <atom:link href="https://cagoooo.github.io/Akai/feed.xml" rel="self" type="application/rss+xml" />
-    <description>阿凱老師（桃園市石門國小）親手打造的 160+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
+    <description>阿凱老師（桃園市石門國小）親手打造的 161+ 款國小教育科技工具與教學情境長文。課堂互動、AI 教案、閱讀評量、教育遊戲一站搞定。</description>
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
-    <pubDate>Mon, 28 Dec 2026 02:12:44 GMT</pubDate>
-    <lastBuildDate>Mon, 28 Dec 2026 03:00:41 GMT</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 00:23:15 GMT</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:27:19 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -18,6 +18,27 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>🆕 新工具：臺灣客語字音字形訓練平台（國小・國中語文競賽）</title>
+      <link>https://cagoooo.github.io/Akai/tool/161/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/161</guid>
+      <pubDate>Tue, 29 Dec 2026 00:23:15 GMT</pubDate>
+      <description>「食朝」在四縣、海陸、大埔各怎麼標調？協助國小與國中選手練習全國語文競賽，收錄五大腔調 2,000 題教育部客語辭典審訂題庫、真人發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘紙本模擬卷列印</description>
+      <category>客語字音字形</category>
+      <category>臺灣客語</category>
+      <category>語文競賽</category>
+      <category>四縣腔</category>
+      <category>海陸腔</category>
+    </item>
+    <item>
+      <title>📖 教學情境：#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）｜五大腔調 2,000 題、動態拼音鍵盤與 15 分鐘紙本卷</title>
+      <link>https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/</link>
+      <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>「食朝」在四縣、海陸、大埔各該怎麼標調？協助全國語文競賽國小與國中選手及指導老師系統練習，收錄五大腔調 2,000 題教育部客語辭典審訂題庫、官典原音發音、動態拼音鍵盤、九宮格盲寫與 15 分鐘 200 題紙本模擬卷列印</description>
+      <category>blog</category>
+      <category>教學情境</category>
+    </item>
     <item>
       <title>🆕 新工具：Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審</title>
       <link>https://cagoooo.github.io/Akai/tool/160/</link>
@@ -311,30 +332,6 @@
       <description>老師把這一課的生字貼上，就有筆順動畫可以投影、學生用手指描寫會提醒筆順，還能一鍵印出附筆順分解的田字格練習卷。康軒、南一、翰林都能用，不用登入。</description>
       <category>blog</category>
       <category>教學情境</category>
-    </item>
-    <item>
-      <title>🆕 新工具：AI 作文批閱助教（試用版）｜手寫直書作文拍照批改</title>
-      <link>https://cagoooo.github.io/Akai/tool/146/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/146</guid>
-      <pubDate>Wed, 02 Dec 2026 12:08:52 GMT</pubDate>
-      <description>阿凱老師個人製作的試用版小工具：拍照上傳學生的手寫直書作文，AI 先逐格照抄、再只看文字批改，每一處修正都框出原稿位置，由老師決定採用或略過。用老師自己的免費 Gemini 金鑰，試試 AI 批改的品質。</description>
-      <category>作文批改</category>
-      <category>手寫辨識</category>
-      <category>直書作文</category>
-      <category>錯別字</category>
-      <category>會考寫作級分</category>
-    </item>
-    <item>
-      <title>🆕 新工具：海洋小偵探，猜猜我是誰？</title>
-      <link>https://cagoooo.github.io/Akai/tool/145/</link>
-      <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/145</guid>
-      <pubDate>Wed, 02 Dec 2026 04:18:58 GMT</pubDate>
-      <description>觀察五張海鮮照片，對照辨識小卡認識小管、花枝、軟絲、透抽和章魚；網站整理選擇，搭配紙本活動使用。</description>
-      <category>海洋教育</category>
-      <category>海鮮辨識</category>
-      <category>觀察比較</category>
-      <category>圖片題</category>
-      <category>辨識小卡</category>
     </item>
   </channel>
 </rss>

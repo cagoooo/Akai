@@ -379,14 +379,20 @@ async function generateOG(tool, faviconImg) {
   ctx.font = '900 13px "NotoSansTC"';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(tool.id === 159 ? "語言學習" : cat.label, textX + 47, 70);
+  ctx.fillText(tool.id === 159 || tool.id === 161 ? "語言學習" : cat.label, textX + 47, 70);
   ctx.textBaseline = 'alphabetic';
 
   // 主標題
   ctx.fillStyle = C.ink;
-  ctx.font = tool.id === 159 ? '900 42px "NotoSansTC"' : '900 48px "NotoSansTC"';
+  ctx.font = tool.id === 159 || tool.id === 161 ? '900 42px "NotoSansTC"' : '900 48px "NotoSansTC"';
   ctx.textAlign = 'left';
-  drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, tool.id === 159 ? ctx.measureText("國語字音字形訓練平台").width + 1 : textMaxW, 56, 2);
+  const customWrapWidth =
+    tool.id === 159
+      ? ctx.measureText("國語字音字形訓練平台").width + 1
+      : tool.id === 161
+        ? ctx.measureText("臺灣客語字音字形訓練平台").width + 1
+        : textMaxW;
+  drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, customWrapWidth, 56, 2);
 
   // 描述（最多 3 行）
   ctx.fillStyle = C.inkMuted;
