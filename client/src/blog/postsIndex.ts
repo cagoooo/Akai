@@ -1688,24 +1688,24 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "teacher-reply-89-pro-parent-message",
-    "title": "#89 教師回覆小幫手 Pro：親師訊息 1 分鐘草稿出爐，再也不怕家長半夜傳訊",
-    "excerpt": "#89 不是「情緒溫度計 + 三種口吻」 — 真實是 12 種情境分類（老師手選，不是 AI 判斷）+ 單一回覆 + 四種微調按鈕（再溫和 / 再正式 / 縮短 / 加細節）+ 對話截圖辨識（Gemini multimodal）。Next.js 15.2 + Genkit 1.8 + Gemini 2.5 Flash + Cloudflare Turnstile，Firestore 不存使用者輸入或回覆（隱私意識強）。",
+    "title": "#89 教師回覆小幫手 Pro：家長訊息不知道怎麼回？先呼吸 30 秒，再把 AI 草稿改成自己的話",
+    "excerpt": "貼上家長訊息或對話截圖，選 12 種狀況、3 種長度和 5 段語氣，AI 先寫草稿，老師直接在信紙上改字，再複製成純文字貼到 LINE，這篇整理 v1.2.0 怎麼用、每天幾次、個資要注意什麼",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
     "tags": [
       "親師溝通",
-      "Gemini 2.5 Flash",
-      "12 種情境",
+      "家長訊息",
+      "AI 回覆草稿",
       "截圖辨識",
-      "隱私零儲存"
+      "教師自我照顧"
     ],
     "toolIds": [
       89,
-      16,
+      149,
       10
     ],
     "coverEmoji": "💬",
-    "coverColor": "pink"
+    "coverColor": "green"
   },
   {
     "slug": "native-language-83-class-grouping",
