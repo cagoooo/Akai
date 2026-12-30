@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { isServiceWorkerScriptFetchFailure, reportServiceWorkerRegistrationFailure, reportServiceWorkerUpdateFailure } from '../swUpdateDiagnostics';
+import { isUpdateCheckPaused, resetUpdateCheckGateForTests } from '../updateCheckGate';
 
 const SCOPE = "('https://cagoooo.github.io/Akai/') with script ('https://cagoooo.github.io/Akai/sw.js')";
 const swError = (reason: string) => new TypeError(`Failed to update a ServiceWorker for scope ${SCOPE}: ${reason}`);
 const response = (ok: boolean) => ({ ok } as Response);
 
 describe('Service Worker 更新檢查失敗的回報', () => {
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => { vi.restoreAllMocks(); resetUpdateCheckGateForTests(); });
 
   it('第一次註冊抓不到 sw.js（503）：先探測伺服器，正常就不回報（2026-11-21 JAVASCRIPT-REACT-2Z）', async () => {
     const register = new TypeError(`Failed to register a ServiceWorker for scope ${SCOPE}: A bad HTTP response code (503) was received when fetching the script.`);
@@ -136,5 +137,25 @@ describe('Service Worker 更新檢查失敗的回報', () => {
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(report).not.toHaveBeenCalled();
     expect(info).toHaveBeenCalledTimes(1);
+  });
+
+  it('伺服器回 429（流量限制）：不再多送 HEAD、不當成網站故障，並暫停後續檢查（2026-12-30 JAVASCRIPT-REACT-55）', async () => {
+    const report = vi.fn();
+    const fetchImpl = vi.fn();
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    await reportServiceWorkerUpdateFailure(swError('A bad HTTP response code (429) was received when fetching the script.'), { fetchImpl, report });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(report).not.toHaveBeenCalled();
+    expect(info).toHaveBeenCalledTimes(1);
+    expect(isUpdateCheckPaused()).toBe(true);
+  });
+
+  it('Safari 的訊息沒有狀態碼：HEAD 探測得到 429 也照限流處理', async () => {
+    const report = vi.fn();
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    const limited = { ok: false, status: 429, headers: new Headers({ 'Retry-After': '600' }) } as Response;
+    await reportServiceWorkerUpdateFailure(new DOMException('Script https://cagoooo.github.io/Akai/sw.js load failed', 'SecurityError'), { fetchImpl: vi.fn().mockResolvedValue(limited), report });
+    expect(report).not.toHaveBeenCalled();
+    expect(isUpdateCheckPaused()).toBe(true);
   });
 });

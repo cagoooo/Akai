@@ -12,6 +12,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { isAbortedRequestError } from '@/lib/sentry';
+import { noteUpdateCheckLimited, shareCheck } from '@/lib/updateCheckGate';
 
 export interface VersionInfo {
   version: string;
@@ -53,6 +54,32 @@ interface UseVersionCheckReturn {
   checkNow: () => Promise<void>;
 }
 
+async function fetchVersion(): Promise<VersionInfo | null> {
+  try {
+    // 強制 no-store 避免瀏覽器或 SW 快取 version.json
+    const url = `${import.meta.env.BASE_URL}version.json?t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.status === 429) noteUpdateCheckLimited(res.headers.get('Retry-After'));
+    if (!res.ok) return null;
+    return (await res.json()) as VersionInfo;
+  } catch (err) {
+    // 手機切 App、收訊不穩時單次請求會被中止（iOS 是 "Load failed"），下一輪檢查會自己恢復，不需要告警
+    if (isAbortedRequestError(err)) {
+      console.info('[useVersionCheck] 暫時連不上網路，稍後自動重試');
+      return null;
+    }
+    console.warn('[useVersionCheck] 無法取得 version.json:', err);
+    return null;
+  }
+}
+
+// 首頁有三處、工具頁有兩處同時使用這個 hook：全站共用同一份檢查，不各自詢問伺服器
+let sharedFetchVersion = shareCheck(fetchVersion);
+
+export function resetSharedVersionCheckForTests(): void {
+  sharedFetchVersion = shareCheck(fetchVersion);
+}
+
 export function useVersionCheck(options: UseVersionCheckOptions = {}): UseVersionCheckReturn {
   const { intervalMs = 3 * 60 * 1000, onlyWhenVisible = true } = options;
 
@@ -63,27 +90,8 @@ export function useVersionCheck(options: UseVersionCheckOptions = {}): UseVersio
   const localVersionRef = useRef<VersionInfo | null>(null);
   localVersionRef.current = localVersion;
 
-  const fetchVersion = async (): Promise<VersionInfo | null> => {
-    try {
-      // 強制 no-store 避免瀏覽器或 SW 快取 version.json
-      const url = `${import.meta.env.BASE_URL}version.json?t=${Date.now()}`;
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) return null;
-      const data = (await res.json()) as VersionInfo;
-      return data;
-    } catch (err) {
-      // 手機切 App、收訊不穩時單次請求會被中止（iOS 是 "Load failed"），下一輪檢查會自己恢復，不需要告警
-      if (isAbortedRequestError(err)) {
-        console.info('[useVersionCheck] 暫時連不上網路，稍後自動重試');
-        return null;
-      }
-      console.warn('[useVersionCheck] 無法取得 version.json:', err);
-      return null;
-    }
-  };
-
   const check = async () => {
-    const data = await fetchVersion();
+    const data = await sharedFetchVersion();
     if (!data) return;
 
     // 第一次取得 → 記錄為 local baseline

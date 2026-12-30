@@ -388,13 +388,15 @@ async function navigateWithFallback(request) {
   const attempt = async () => {
     try {
       const response = await fetch(freshRequest);
-      return response.status >= 500 ? { failed: response } : { ok: response };
+      // 429 是 GitHub Pages 的流量限制：有離線快取就先用快取，別把錯誤頁丟給使用者（2026-12-30）
+      return response.status >= 500 || response.status === 429 ? { failed: response } : { ok: response };
     } catch {
       return { failed: null };
     }
   };
   let result = await attempt();
-  if (result.failed !== undefined) {
+  // 被限流時立刻重送只會加重限流，直接改用快取
+  if (result.failed !== undefined && result.failed?.status !== 429) {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     result = await attempt();
   }
