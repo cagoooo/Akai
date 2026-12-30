@@ -138,6 +138,7 @@ export const OPERATIONS_SLUGS: ReadonlySet<string> = new Set([
   "student-portfolio-68-handcraft-uploads",
   "substitute-117-online-class-swap",
   "swissknife-27-tool-vault",
+  "taigi-phonics-162-practice",
   "taiwan-sovereign-ai-corpus-105-shimen-edu",
   "talk-16-teacher-helper",
   "teacher-reply-89-pro-parent-message",

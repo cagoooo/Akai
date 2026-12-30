@@ -59,6 +59,9 @@ const KEEP_EXTERNAL_PREFIXES = [
   'cagoooo.github.io/hakkaphonics/?dialect=dapu',
   'cagoooo.github.io/hakkaphonics/?dialect=raoping',
   'cagoooo.github.io/hakkaphonics/?dialect=zhaoan',
+  // 臺灣台語字音字形訓練平台（#162）的國小組／國中組直達入口：保留外部連結，主首頁仍改寫成 /tool/162
+  'cagoooo.github.io/taigiphonics/?level=elementary',
+  'cagoooo.github.io/taigiphonics/?level=junior',
 ];
 
 /**

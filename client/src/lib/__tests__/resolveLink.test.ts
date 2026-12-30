@@ -70,6 +70,15 @@ describe('convertExternalToolLink', () => {
     expect(convertExternalToolLink('https://cagoooo.github.io/HakkaPhonics/')).toBe('/tool/161');
   });
 
+  it('臺灣台語字音字形訓練平台的國小組與國中組直達連結保留原網址，主首頁仍改寫成工具頁', () => {
+    for (const level of ['elementary', 'junior']) {
+      const url = `https://cagoooo.github.io/TaigiPhonics/?level=${level}`;
+      expect(convertExternalToolLink(url)).toBe(url);
+      expect(resolveInternalLink(url)).toBe(url);
+    }
+    expect(convertExternalToolLink('https://cagoooo.github.io/TaigiPhonics/')).toBe('/tool/162');
+  });
+
   it('外部網址不改寫', () => {
     expect(convertExternalToolLink('https://aistudio.google.com/apikey')).toBe('https://aistudio.google.com/apikey');
   });

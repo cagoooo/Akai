@@ -379,19 +379,16 @@ async function generateOG(tool, faviconImg) {
   ctx.font = '900 13px "NotoSansTC"';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(tool.id === 159 || tool.id === 161 ? "語言學習" : cat.label, textX + 47, 70);
+  // 字音字形三個姊妹站標題較長：字縮小一級，並在括號前換行
+  const phonicsTitle = { 159: "國語字音字形訓練平台", 161: "臺灣客語字音字形訓練平台", 162: "臺灣台語字音字形訓練平台" }[tool.id];
+  ctx.fillText(phonicsTitle ? "語言學習" : cat.label, textX + 47, 70);
   ctx.textBaseline = 'alphabetic';
 
   // 主標題
   ctx.fillStyle = C.ink;
-  ctx.font = tool.id === 159 || tool.id === 161 ? '900 42px "NotoSansTC"' : '900 48px "NotoSansTC"';
+  ctx.font = phonicsTitle ? '900 42px "NotoSansTC"' : '900 48px "NotoSansTC"';
   ctx.textAlign = 'left';
-  const customWrapWidth =
-    tool.id === 159
-      ? ctx.measureText("國語字音字形訓練平台").width + 1
-      : tool.id === 161
-        ? ctx.measureText("臺灣客語字音字形訓練平台").width + 1
-        : textMaxW;
+  const customWrapWidth = phonicsTitle ? ctx.measureText(phonicsTitle).width + 1 : textMaxW;
   drawWrappedText(ctx, stripEmoji(tool.title), textX, 145, customWrapWidth, 56, 2);
 
   // 描述（最多 3 行）

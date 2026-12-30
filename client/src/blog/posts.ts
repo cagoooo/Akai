@@ -17046,7 +17046,113 @@ const POST_161: BlogPost = {
 `,
 };
 
-export const POSTS: BlogPost[] = [POST_161, POST_160, POST_159, POST_158, POST_157, POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
+const POST_162: BlogPost = {
+  slug: 'taigi-phonics-162-practice',
+  title: '#162 臺灣台語字音字形訓練平台（國小・國中語文競賽）｜800 題自編練習、臺羅拼組鍵盤與 15 分鐘紙本模擬卷',
+  excerpt:
+    '「今仔」和「今年」的「今」，臺羅怎麼標不一樣？給國小、國中台語字音字形選手和指導老師，800 題取材自教育部辭典的自編練習題，附真人發音、臺羅拼組鍵盤、九宮格盲寫和可以直接印的 200 題模擬卷',
+  publishedAt: '2026-12-30',
+  readingMinutes: 6,
+  tags: ['台語字音字形', '臺灣台語', '閩南語', '語文競賽', '臺羅拼音', '紙本模擬卷'],
+  toolIds: [162, 161, 159],
+  coverEmoji: '📖',
+  coverColor: 'green',
+  body: `## 「今仔」和「今年」，同一個「今」怎麼標不一樣？
+
+「今仔」的「今」讀 **tann**，「今年」的「今」讀 **kin**，字一模一樣，考卷上要寫的臺羅卻完全不同
+
+帶過台語字音字形的人大概都有這種經驗：學生平常台語講得很順，一拿到考卷就卡住，因為會講和會寫是兩件事。最常卡在這三關：
+
+- **講的時候會變調，寫的時候要寫本調**：「雨傘」的「雨」嘴巴念起來變了調，考卷上還是要寫本調 **hōo**
+- **聲音聽得出來，字卻寫成華語**：「kah-ì」要寫「佮意」，很多人第一個想到的是「甲意」
+- **差一個字母就沒分**：「褲」是 **khòo**，少寫一個 o 變成 **khò**，那就是「靠」了
+
+國語版 [#159 國語字音字形訓練平台](/tool/159) 和客語版 [#161 臺灣客語字音字形訓練平台](/tool/161) 上線之後，有老師留言許願台語版，所以就有了這個 [臺灣台語字音字形訓練平台](https://cagoooo.github.io/TaigiPhonics/)
+
+## 名稱叫「台語」，就是閩南語組嗎？
+
+是同一種語言。教育部辭典現在的名稱是《臺灣台語常用詞辭典》，比賽的漢字用字也以這本辭典為準，網站就跟著用這個名稱，習慣說閩南語的老師和家長可以放心使用
+
+## 先練會拼，再練會寫
+
+### 1. 臺羅拼組鍵盤，自己把音拼出來
+
+四選一有時候靠感覺就猜對了，考場上可沒有選項。進到「臺羅拼音拼組特訓」，要自己選聲母、韻母和聲調，韻母分成母音結尾、鼻音和入聲三組，選到入聲字時只會留下第 4 調和第 8 調
+
+習慣打字的學生可以直接輸入數字調，打 lau7 會自動變成 **lāu**，調號會放在正確的字母上，多看幾次就知道該標在哪裡
+
+### 2. 真人發音，答完才聽得到
+
+發音直接播放教育部辭典的真人錄音。考讀音的題目在作答前看不到發音按鈕，免得學生聽完直接選答案，答完之後再聽一次、跟著念一次，記得比較牢
+
+### 3. 台語漢字，先寫再對答案
+
+「台語漢字・九宮格盲寫」會先把選項藏起來，學生看臺羅和詞義，在格子裡把字寫出來，按下按鈕後，紅色的標準字會疊在自己的筆跡上，少一筆或寫成別的字，自己就看得出來
+
+### 4. 兩種對決，各 40 組
+
+- **同字不同音**：「工課」的「工」讀 **khang**，「逐工」的「工」讀 **kang**
+- **同音不同字**：「干焦」的「干」和「時間」的「間」都讀 **kan**，寫的時候不能互換
+
+把兩個詞放在一起看，差別會比單獨背一個詞清楚很多，很適合投影出來讓全班一起猜
+
+### 5. 200 題模擬卷，線上和紙本都可以
+
+比賽是 15 分鐘寫 200 個字，每字 0.5 分，塗改不計分，平均一分鐘要寫 13 到 14 個字。線上模擬考有即時答題卡，剩 3 分鐘和 1 分鐘會響提示音
+
+想練手寫就印紙本卷，先選組別，再選橫書或直書，同一份題目可以分別印出學生手寫卷和紅字解答卷，抬頭能改成自己學校的名稱。平常也能印主題週考卷，或是把錯字本裡的題目印成個人訂正卷
+
+## 這 800 題是歷屆試題嗎？
+
+不是，題庫沒有收錄任何一年的考卷，使用前請先知道這幾件事：
+
+- **題目是自編的**：詞目、臺羅和釋義由程式從教育部辭典的資料檔取出，再編成題目，自動測試會逐題對照，沒有讓 AI 憑印象寫讀音
+- **有爭議的音先避開**：辭典列了兩種腔口、又唸作或俗唸作的字音，沒有拿來考
+- **不是教育部審定的題庫**：國小組、國中組是依詞語常見程度和難度分的，不代表大會命題範圍
+- **還沒有請台語老師逐題審過**：讀音或用字有疑問時，請以 [教育部《臺灣台語常用詞辭典》](https://sutian.moe.edu.tw/zh-hant/) 為準，也歡迎告訴我哪一題怪怪的
+
+比較好的用法是拿它打底，再搭配歷屆試題熟悉正式題型
+
+## 情境示例｜一週可以怎麼排？
+
+下面是建議的安排方式，不是已經上過課的紀錄：
+
+- **星期一、二**：每天做一回臺羅拼組特訓，先求拼對，不急著求快
+- **星期三**：晨光時間投影 5 組「同字不同音對決」，全班先猜，再放錄音對答案
+- **星期四**：九宮格盲寫一回，寫錯的自動收進錯字攻克本
+- **星期五**：印一份紙本卷，用原子筆寫，配合網站的 15 分鐘計時器
+
+錯字攻克本會依 1 天、3 天、7 天安排複習，同一題連續答對 3 次才會移到榮譽牆
+
+## 使用前提醒
+
+- **不用登入，也沒有使用 AI**：網站不呼叫任何 AI 模型，成績和錯字本存在這台裝置的瀏覽器裡，換一台電腦不會跟著過去，清除瀏覽資料也會不見
+- **發音需要網路**：錄音放在教育部的網站，斷網時還能做題目，但是聽不到聲音
+- **列印先試一份**：紙本卷已經輸出成 PDF 核對過，200 題都在，還沒有用真的印表機試過，印給全班之前建議先印一份看看
+- **平板手寫還沒實機測過**：電腦和手機尺寸的畫面都檢查過，iPad 上用手指或觸控筆寫字的手感還沒有試
+
+## 適合誰用？
+
+- 帶台語字音字形選手的國小、國中老師
+- 想認真學臺羅和台語漢字的學生
+- 本土語文老師和教學支援人員，想找現成的練習或週考卷
+- 想陪孩子一起練台語的家長
+
+## 配對工具推薦
+
+- [#159 國語字音字形訓練平台（國小・國中語文競賽）](/tool/159)：練注音和國字，10 分鐘 200 題
+- [#161 臺灣客語字音字形訓練平台（國小・國中語文競賽）](/tool/161)：四縣、海陸、大埔、饒平、詔安五種腔調都有
+- [#162 臺灣台語字音字形訓練平台（國小・國中語文競賽）](/tool/162)：本篇主角
+
+## 今天先練 10 題就好
+
+→ [前往 #162 臺灣台語字音字形訓練平台（國小・國中語文競賽）](/tool/162)
+
+也可以直接把 [國小組](https://cagoooo.github.io/TaigiPhonics/?level=elementary) 或 [國中組](https://cagoooo.github.io/TaigiPhonics/?level=junior) 的連結傳給選手，點開就是自己的組別，程式原始碼公開在 [GitHub](https://github.com/cagoooo/TaigiPhonics)
+`,
+};
+
+export const POSTS: BlogPost[] = [POST_162, POST_161, POST_160, POST_159, POST_158, POST_157, POST_156, POST_155, POST_154, POST_153, POST_152, POST_151, POST_150,POST_149, POST_148, POST_147, POST_146, POST_145, POST_144, POST_143, POST_142, POST_141, POST_140, POST_139, POST_138, POST_137, POST_136, POST_135, POST_134, POST_133, POST_132, POST_131, POST_130, POST_129, POST_128, POST_127, POST_126, POST_125, POST_124, POST_123, POST_122, POST_121, POST_120, POST_119, POST_118, POST_117, POST_116, POST_115, POST_114, POST_113, POST_112, POST_111, POST_110, POST_109, POST_108, POST_107, POST_106, POST_105, POST_104, POST_103, POST_102, POST_101, POST_100_MILESTONE, POST_81, POST_46, POST_10, POST_68, POST_3, POST_INDEX_AI, POST_53, POST_7, POST_88, POST_67, POST_72, POST_54, POST_76, POST_92, POST_82, POST_73, POST_51, POST_89, POST_83, POST_11, POST_87, POST_79, POST_97, POST_94, POST_41, POST_24, POST_25, POST_26, POST_27, POST_44, POST_49, POST_74, POST_75, POST_80, POST_17, POST_18, POST_20, POST_21, POST_22, POST_28, POST_29, POST_30, POST_31, POST_32, POST_33, POST_34, POST_35, POST_36, POST_37, POST_38, POST_4, POST_12, POST_13, POST_14, POST_15, POST_16, POST_43, POST_77, POST_9, POST_6, POST_69, POST_85, POST_56, POST_65, POST_66, POST_86, POST_58, POST_84, POST_2, POST_47, POST_48, POST_62, POST_5, POST_55, POST_70, POST_71, POST_95, POST_91, POST_45, POST_50, POST_52, POST_57, POST_60, POST_63, POST_64, POST_93, POST_96, POST_78, POST_23, POST_42, POST_61, POST_59, POST_90, POST_1, POST_19, POST_8, POST_39, POST_40, POST_98, POST_99];
 
 /**
  * 已有「手寫長文」覆蓋的工具 ID 集合。
