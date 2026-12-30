@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   PWA_UPDATE_AVAILABLE_EVENT,
+  requestServiceWorkerRefresh,
   shouldAnnounceServiceWorkerActivation,
   watchServiceWorkerRegistration,
 } from './serviceWorkerRegistration';
@@ -90,6 +91,38 @@ describe('Service Worker 更新通知', () => {
       expect(shouldAnnounceServiceWorkerActivation({ type: 'OTHER' }, true, controller)).toBe(false);
       expect(shouldAnnounceServiceWorkerActivation(null, true, controller)).toBe(false);
       expect(shouldAnnounceServiceWorkerActivation('SW_ACTIVATED', true, controller)).toBe(false);
+    });
+  });
+
+  describe('下拉更新前先請 Service Worker 檢查新版', () => {
+    const setRegistration = (registration: unknown) => Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: { getRegistration: async () => registration },
+    });
+
+    it('有等待中的新版就請它接手，並檢查一次更新', async () => {
+      const waiting = new FakeWorker();
+      const update = vi.fn(async () => undefined);
+      setRegistration({ waiting, update });
+      await requestServiceWorkerRefresh();
+      expect(waiting.postMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' });
+      expect(update).toHaveBeenCalledOnce();
+    });
+
+    it('檢查更新遇到 429：不往外丟錯誤，後面的重新載入才會執行（2026-12-30）', async () => {
+      const error = new TypeError("Failed to update a ServiceWorker for scope ('https://example.test/Akai/') with script ('https://example.test/Akai/sw.js'): A bad HTTP response code (429) was received when fetching the script.");
+      const report = vi.fn(async () => undefined);
+      setRegistration({ waiting: null, update: async () => { throw error; } });
+      await expect(requestServiceWorkerRefresh(report)).resolves.toBeUndefined();
+      // 錯誤仍交給共用的更新檢查診斷判斷，不是直接吞掉
+      expect(report).toHaveBeenCalledWith(error);
+    });
+
+    it('還沒有註冊 Service Worker：直接略過', async () => {
+      const report = vi.fn(async () => undefined);
+      setRegistration(undefined);
+      await expect(requestServiceWorkerRefresh(report)).resolves.toBeUndefined();
+      expect(report).not.toHaveBeenCalled();
     });
   });
 

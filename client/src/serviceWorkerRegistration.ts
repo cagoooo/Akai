@@ -1,5 +1,5 @@
 import { runWhenUpdateAllowed } from '@/lib/pwaUpdateHold';
-import { reportServiceWorkerRegistrationFailure } from '@/lib/swUpdateDiagnostics';
+import { reportServiceWorkerRegistrationFailure, reportServiceWorkerUpdateFailure } from '@/lib/swUpdateDiagnostics';
 
 export const PWA_UPDATE_AVAILABLE_EVENT = 'akai:pwa-update-available';
 
@@ -124,6 +124,23 @@ export function registerServiceWorker() {
       // 抓不到 sw.js（網路斷線、伺服器一時 503）先問伺服器，真的有問題才回報（JAVASCRIPT-REACT-2Z）
       void reportServiceWorkerRegistrationFailure(error);
     });
+}
+
+/**
+ * 重新載入前先請 Service Worker 檢查新版（/classic 下拉更新用）。
+ * 檢查失敗（例如伺服器回 429）交給共用診斷判斷要不要回報，不往外丟，後面的重新載入才會執行。
+ */
+export async function requestServiceWorkerRefresh(
+  report: (error: unknown) => Promise<void> = reportServiceWorkerUpdateFailure,
+): Promise<void> {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    registration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+    await registration?.update();
+  } catch (error) {
+    await report(error);
+  }
 }
 
 export function unregisterServiceWorker() {
