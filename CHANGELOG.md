@@ -2,6 +2,12 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.363] - 2026-12-30
+
+- **現象**：工具 #10 頁面在 Windows Chrome 148 反覆送出「AbortError: The user aborted a request.」告警（`JAVASCRIPT-REACT-54`）。**原因**：本機重現顯示，瀏覽器上另有程式把網路回應多讀一份又沒接錯誤時，Firestore 即時連線正常換線就會留下這筆；沒有這種程式時 Chrome 143～161 都不會出現。**修正**：`sentry.ts` 新增 `createUnhandledFetchAbortClassifier`，同一頁只通報第一筆、降為 warning、歸到固定議題，不略過
+- 錯誤物件被鎖住的沙箱瀏覽器規則（`isFrozenErrorSandbox`）補認「`stack` 是唯讀」的說法（`JAVASCRIPT-REACT-56`），仍只在時區 `Etc/Unknown` 時略過，真人時區照常通報
+- 有堆疊的中止、站方自己回報的操作失敗與其他錯誤都照常通報；登入、App Check 與資料讀寫沒有改動
+
 ## [3.6.362] - 2026-12-30
 
 - 工具 #156「公文自動填入小幫手」長文的各縣市對照表新增新竹市版（維護者回報校內已測穩），桃園以外共 7 個縣市、9 套；工具介紹頁、常見問答與 AI 搜尋頁的縣市清單同步更新
