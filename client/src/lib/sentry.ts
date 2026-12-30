@@ -277,6 +277,41 @@ export function createFirestoreStreamAbortClassifier() {
 }
 
 /**
+ * 沒有堆疊、也沒人接住的請求中止（2026-12-30 JAVASCRIPT-REACT-54：Windows Chrome 148，/tool/10，
+ * 55 分鐘內約每分鐘一次，每次之後 Firestore 即時連線都正常接上）。
+ * 本機重現：訪客瀏覽器上另有程式把 fetch 的回應多讀一份、又沒接錯誤，即時連線正常換線時就會留下這筆；
+ * 沒有這種外來程式時，Chrome 143～161 都不會出現。Chrome 151 以前丟的是沒有堆疊的
+ * 「The user aborted a request.」，156 以後改成帶 vendor-firebase 堆疊的說法，由上面的 isFirestoreStreamAbort 歸類。
+ * 沒有堆疊就無法證明來源，所以不略過：同一頁只回報第一筆、降為 warning，另外歸到自己的固定 issue 觀察人數。
+ * 站方程式自己接住後印出來的操作失敗（開頭不是下面這句）、有堆疊的中止，都照常回報。
+ */
+const UNHANDLED_REJECTION_LOG_PREFIX = 'Unhandled promise rejection:';
+const STACKLESS_FETCH_ABORT = /^(?:AbortError|Error: AbortError): The user aborted a request\.$/;
+
+function isUnhandledFetchAbort(event: SentryEvent): boolean {
+  const extra = event.extra as { arguments?: unknown[]; source?: unknown } | undefined;
+  const unhandled = extra?.source === 'unhandledrejection'
+    || (event.logger === 'console' && extra?.arguments?.[0] === UNHANDLED_REJECTION_LOG_PREFIX);
+  if (!unhandled) return false;
+  const values = event.exception?.values ?? [];
+  return values.length > 0 && values.every((value) =>
+    !value.stacktrace?.frames?.length
+    && STACKLESS_FETCH_ABORT.test(`${value.type ?? ''}: ${value.value ?? ''}`));
+}
+
+export function createUnhandledFetchAbortClassifier() {
+  let reported = false;
+  return (event: SentryEvent): SentryEvent | null => {
+    if (!isUnhandledFetchAbort(event)) return event;
+    if (reported) return null;
+    reported = true;
+    event.level = 'warning';
+    event.fingerprint = ['unhandled-fetch-abort'];
+    return event;
+  };
+}
+
+/**
  * 瀏覽器自己的 IndexedDB 連線斷了：Mac 睡眠喚醒、分頁在背景太久、關分頁中途，瀏覽器會把資料庫程序關掉，
  * 舊分頁接著存取就失敗，重新整理即恢復（2026-11-06／07 三則：Safari 的 Connection lost、
  * App Check 寫不進權杖、Chrome 的 database connection is closing，分別在 /tool/134、首頁、部落格文章）。
@@ -494,8 +529,10 @@ function isPageDocumentFirstLine(frame: { filename?: string; lineno?: number }):
  * （2026-11-11 JAVASCRIPT-REACT-24～29：10 秒內 6 則，Edge 138 與 iOS 12.2 輪流出現，
  * 全來自 Council Bluffs 機房、時區 Etc/Unknown）。真人瀏覽器的時區都辨識得出來，
  * 只略過「時區 Etc/Unknown 且是不可擴充錯誤」的事件；真人遇到同樣錯誤照常回報。
+ * 另一種鎖法是把 Error 的 stack 設成唯讀（2026-12-30 JAVASCRIPT-REACT-56：Chrome 116，同一個機房與時區），
+ * 文章排版套件 vfile-message 一載入就要設定 `VFileMessage.prototype.stack`，在那一行丟 TypeError。
  */
-const NON_EXTENSIBLE_ERROR = /Cannot add property \w+, object is not extensible/;
+const NON_EXTENSIBLE_ERROR = /Cannot add property \w+, object is not extensible|Cannot assign to read only property 'stack' of object/;
 
 export function isFrozenErrorSandbox(event: SentryEvent): boolean {
   const timezone = (event.contexts?.culture as { timezone?: unknown } | undefined)?.timezone;
@@ -674,6 +711,7 @@ export function initSentry() {
       const classifyAppCheckLock = createAppCheckLockClassifier();
       const classifyAppCheckRetryFailing = createAppCheckRetryFailingClassifier();
       const classifyFirestoreStreamAbort = createFirestoreStreamAbortClassifier();
+      const classifyUnhandledFetchAbort = createUnhandledFetchAbortClassifier();
       const classifyBrowserStorageLost = createBrowserStorageLostClassifier();
       const classifyTranslatedDomDesync = createTranslatedDomDesyncClassifier();
       const classifyFirestoreAssertion = createFirestoreAssertionClassifier();
@@ -721,6 +759,7 @@ export function initSentry() {
           if (!lockChecked) return null;
           if (!classifyAppCheckRetryFailing(lockChecked)) return null;
           if (!classifyFirestoreStreamAbort(lockChecked)) return null;
+          if (!classifyUnhandledFetchAbort(lockChecked)) return null;
           if (!classifyBrowserStorageLost(lockChecked)) return null;
           if (!classifyTranslatedDomDesync(lockChecked)) return null;
           if (!classifyFirestoreAssertion(lockChecked)) return null;

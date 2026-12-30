@@ -6,6 +6,7 @@ import {
   createTranslatedDomDesyncClassifier,
   isPageTranslated,
   createFirestoreStreamAbortClassifier,
+  createUnhandledFetchAbortClassifier,
   createUnreliableNetworkTracker,
   isAbortedRequestError,
   isAppCheckRejection,
@@ -348,6 +349,57 @@ describe('Firestore 即時連線被中止：同一頁只回報一次', () => {
   });
 });
 
+describe('沒有堆疊、沒人接住的請求中止：同一頁只回報一次', () => {
+  // Chrome 151 以前，讀到一半的回應被中止時丟的是沒有堆疊的 DOMException，Sentry SDK 會改寫成 type "Error"
+  const abort = (overrides: object = {}) => ({
+    level: 'error' as const,
+    exception: { values: [{ type: 'Error', value: 'AbortError: The user aborted a request.' }] },
+    ...overrides,
+  });
+  const fromConsole = () => abort({ logger: 'console', extra: { arguments: ['Unhandled promise rejection:', { name: 'AbortError' }] } });
+  const fromHandler = () => abort({ extra: { source: 'unhandledrejection' } });
+
+  it('2026-12-30 JAVASCRIPT-REACT-54：第一筆降為 warning 並固定歸類，之後略過', () => {
+    for (const make of [fromConsole, fromHandler]) {
+      const classify = createUnhandledFetchAbortClassifier();
+      const first = classify(make());
+      expect(first?.level).toBe('warning');
+      expect(first?.fingerprint).toEqual(['unhandled-fetch-abort']);
+      expect(classify(fromConsole())).toBeNull();
+      expect(classify(fromHandler())).toBeNull();
+    }
+  });
+
+  it('保留名稱的 AbortError 也認得', () => {
+    const event = { ...fromHandler(), exception: { values: [{ type: 'AbortError', value: 'The user aborted a request.' }] } };
+    expect(createUnhandledFetchAbortClassifier()(event)?.fingerprint).toEqual(['unhandled-fetch-abort']);
+  });
+
+  it('查得到堆疊、操作自己回報的失敗，或其他錯誤，照常回報', () => {
+    const classify = createUnhandledFetchAbortClassifier();
+    classify(fromHandler());
+    const value = 'The user aborted a request.';
+    const others = [
+      // 有堆疊＝查得到是哪支程式丟的
+      { ...fromHandler(), exception: { values: [{ type: 'AbortError', value, stacktrace: { frames: [{ filename: 'https://cagoooo.github.io/Akai/assets/index-abc.js' }] } }] } },
+      // 站方程式自己接住後印出來的操作失敗
+      abort({ logger: 'console', extra: { arguments: ['取得評分統計失敗:', { name: 'AbortError' }] } }),
+      abort({ extra: { source: 'ErrorBoundary' } }),
+      abort(),
+      // 其他沒人接住的錯誤
+      { ...fromHandler(), exception: { values: [{ type: 'Error', value: 'TimeoutError: signal timed out' }] } },
+      { ...fromHandler(), exception: { values: [{ type: 'Error', value: 'AbortError: BodyStreamBuffer was aborted' }] } },
+      { ...fromHandler(), exception: { values: [{ type: 'TypeError', value: "Cannot read properties of undefined (reading 'map')" }] } },
+      { ...fromHandler(), exception: { values: [] } },
+    ];
+    for (const input of others) {
+      const before = structuredClone(input);
+      expect(classify(input)).toBe(input);
+      expect(input).toEqual(before);
+    }
+  });
+});
+
 describe('瀏覽器 IndexedDB 連線斷掉：同一頁只回報一次', () => {
   // 2026-11-06／07 三則告警：Safari 睡眠喚醒、App Check 寫權杖、Chrome 關閉中的資料庫連線
   const inputs = [
@@ -625,6 +677,16 @@ describe('錯誤物件被凍結的沙箱瀏覽器（爬蟲）不送進 Sentry', 
       exceptionEvent('Error', 'FIRESTORE (12.8.0) INTERNAL ASSERTION FAILED: Unexpected state (ID: b815) CONTEXT: {"Pc":"TypeError: Cannot add property code, object is not extensible\\n    at new mr (https://cagoooo.github.io/Akai/assets/vendor-firebase-X71Uj1rx.js:150:89)"}'),
     ];
     for (const input of inputs) expect(isFrozenErrorSandbox(withTimezone(input, 'Etc/Unknown'))).toBe(true);
+  });
+
+  it('時區 Etc/Unknown 且 Error 的 stack 是唯讀：2026-12-30 JAVASCRIPT-REACT-56', () => {
+    const readOnlyStack = exceptionEvent('TypeError', "Cannot assign to read only property 'stack' of object ''");
+    expect(isFrozenErrorSandbox(withTimezone(readOnlyStack, 'Etc/Unknown'))).toBe(true);
+    // 真人的瀏覽器遇到同樣錯誤會看不到文章，照常回報
+    expect(isFrozenErrorSandbox(withTimezone(readOnlyStack, 'Asia/Taipei'))).toBe(false);
+    expect(isFrozenErrorSandbox(readOnlyStack)).toBe(false);
+    // 不是 stack 的唯讀錯誤可能是站方程式改到不該改的物件
+    expect(isFrozenErrorSandbox(withTimezone(exceptionEvent('TypeError', "Cannot assign to read only property 'title' of object '#<Object>'"), 'Etc/Unknown'))).toBe(false);
   });
 
   it('真人時區的同樣錯誤、或 Etc/Unknown 的其他錯誤，照常回報', () => {
