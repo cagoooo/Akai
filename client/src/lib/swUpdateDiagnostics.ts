@@ -1,4 +1,5 @@
 import { safeDiagnostic } from '@/lib/safeDiagnostic';
+import { noteUpdateCheckLimited, takePersistentLimitReport } from '@/lib/updateCheckGate';
 
 /**
  * Chrome 在「更新檢查／第一次註冊抓不到 sw.js」時丟的訊息：404、5xx、或不明的網路錯誤。
@@ -35,6 +36,12 @@ export function isServiceWorkerScriptFetchFailure(error: unknown): boolean {
     && typeof message === 'string' && WEBKIT_SW_SCRIPT_LOAD_FAILURE.test(message);
 }
 
+/** Chrome 會把狀態碼寫在訊息裡；429 是伺服器的流量限制，不是 sw.js 壞掉（2026-12-30 JAVASCRIPT-REACT-55） */
+export function isServiceWorkerRateLimited(error: unknown): boolean {
+  return error instanceof Error && SW_SCRIPT_FETCH_FAILURE.test(error.message)
+    && error.message.includes('HTTP response code (429)');
+}
+
 interface ReportOptions {
   /** 回報時的前置文字（更新檢查與第一次註冊共用同一套判斷） */
   label?: string;
@@ -65,16 +72,33 @@ export async function reportServiceWorkerUpdateFailure(error: unknown, options: 
     return;
   }
 
-  if (isServiceWorkerScriptFetchFailure(error)) {
+  // 已經知道是 429：不再送 HEAD 探測，那只會讓限流更久
+  let limited = isServiceWorkerRateLimited(error);
+  let retryAfter: string | null = null;
+
+  if (!limited && isServiceWorkerScriptFetchFailure(error)) {
     try {
       const response = await fetchImpl(swUrl, { method: 'HEAD', cache: 'no-store' });
       if (response.ok) {
         console.info('[PWA] 更新檢查暫時抓不到 sw.js，重新確認伺服器正常，下次檢查會自動重試');
         return;
       }
+      if (response.status === 429) {
+        limited = true;
+        retryAfter = response.headers.get('Retry-After');
+      }
     } catch {
       // 連伺服器都連不上＝訪客的網路問題，不是網站的錯
       console.info('[PWA] 更新檢查失敗：目前連不上伺服器，稍後自動重試');
+      return;
+    }
+  }
+
+  if (limited) {
+    noteUpdateCheckLimited(retryAfter);
+    // 單次限流會自己恢復；連續好幾輪都被限流才回報，讓我們知道狀況沒有緩解
+    if (!takePersistentLimitReport()) {
+      console.info('[PWA] 伺服器暫時限制流量（429），更新檢查先暫停幾分鐘，網站可照常使用');
       return;
     }
   }

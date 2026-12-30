@@ -1,5 +1,6 @@
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { resetUpdateCheckGateForTests } from '@/lib/updateCheckGate';
 import { usePWAUpdate } from '../usePWAUpdate';
 
 describe('usePWAUpdate', () => {
@@ -14,6 +15,7 @@ describe('usePWAUpdate', () => {
     }
     vi.useRealTimers();
     vi.restoreAllMocks();
+    resetUpdateCheckGateForTests();
   });
 
   it('先顯示 waiting 更新，直到 updateApp 才送出 SKIP_WAITING', async () => {
@@ -122,6 +124,40 @@ describe('usePWAUpdate', () => {
     expect(result.current.isUpdating).toBe(false);
     expect(result.current.updateError).toContain('網路連線');
     expect(update).toHaveBeenCalledTimes(1);
+  });
+
+  it('按「立即更新」遇到 429：說明伺服器忙碌、頁面仍可使用，不要求檢查網路', async () => {
+    const update = vi.fn().mockRejectedValue(new TypeError(
+      "Failed to update a ServiceWorker for scope ('https://cagoooo.github.io/Akai/') with script ('https://cagoooo.github.io/Akai/sw.js'): A bad HTTP response code (429) was received when fetching the script.",
+    ));
+    mockRegistration({ waiting: null, installing: null, update });
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { result } = renderHook(() => usePWAUpdate());
+    await act(async () => { await result.current.updateApp(); });
+    expect(result.current.isUpdating).toBe(false);
+    expect(result.current.updateError).toContain('過幾分鐘再試');
+    // 使用者自己按重試不受背景暫停限制
+    await act(async () => { await result.current.updateApp(); });
+    expect(update).toHaveBeenCalledTimes(2);
+  });
+
+  it('切回分頁遇到 429：同時觸發的檢查只送一次，暫停期間不再送、不留警告', async () => {
+    const update = vi.fn().mockRejectedValue(new TypeError(
+      "Failed to update a ServiceWorker for scope ('https://cagoooo.github.io/Akai/') with script ('https://cagoooo.github.io/Akai/sw.js'): A bad HTTP response code (429) was received when fetching the script.",
+    ));
+    mockRegistration({ waiting: null, installing: null, update });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    renderHook(() => usePWAUpdate());
+    await act(async () => {});
+    for (let i = 0; i < 3; i += 1) {
+      await act(async () => {
+        document.dispatchEvent(new Event('visibilitychange'));
+        window.dispatchEvent(new Event('focus'));
+      });
+    }
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(warn).not.toHaveBeenCalled();
   });
 
   describe('背景更新檢查（回到分頁時）抓不到 sw.js', () => {

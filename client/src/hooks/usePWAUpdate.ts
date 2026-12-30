@@ -1,5 +1,6 @@
 import { safeDiagnostic } from '@/lib/safeDiagnostic';
-import { reportServiceWorkerUpdateFailure } from '@/lib/swUpdateDiagnostics';
+import { isServiceWorkerRateLimited, reportServiceWorkerUpdateFailure } from '@/lib/swUpdateDiagnostics';
+import { noteUpdateCheckLimited, shareCheck } from '@/lib/updateCheckGate';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PWA_UPDATE_AVAILABLE_EVENT } from '@/serviceWorkerRegistration';
 
@@ -79,12 +80,19 @@ export function usePWAUpdate() {
             if (!cancelled) registrationRef.current = registration;
         });
 
-        const checkForUpdate = () => {
-            if (!document.hidden) {
-                void registrationRef.current?.update().catch((error) => {
-                    void reportServiceWorkerUpdateFailure(error);
-                });
+        const runUpdateCheck = shareCheck(async () => {
+            const registration = registrationRef.current;
+            if (!registration) return null;
+            try {
+                await registration.update();
+                return true;
+            } catch (error) {
+                await reportServiceWorkerUpdateFailure(error);
+                return null;
             }
+        });
+        const checkForUpdate = () => {
+            if (!document.hidden) void runUpdateCheck();
         };
         const checkInterval = window.setInterval(checkForUpdate, 3 * 60 * 1000);
         const handleVisibilityChange = () => {
@@ -126,15 +134,15 @@ export function usePWAUpdate() {
         setIsUpdating(true);
         setUpdateError(null);
         let removeWorkerListener = () => {};
-        const fail = () => {
+        const fail = (message = '更新尚未完成，請確認網路連線後重試。') => {
             if (updateAttemptRef.current !== attempt) return;
             updateCleanupRef.current?.();
             updateAttemptRef.current = null;
             reloadAfterActivationRef.current = false;
             setIsUpdating(false);
-            setUpdateError('更新尚未完成，請確認網路連線後重試。');
+            setUpdateError(message);
         };
-        const timeout = window.setTimeout(fail, 45000);
+        const timeout = window.setTimeout(() => fail(), 45000);
         // 保底：換手（清舊快取、GitHub 偶發 503）太慢時直接重新整理。HTML 走網路優先，
         // 重新載入一定拿到新版；以前只等 controllerchange，最久卡 45 秒才顯示「請重試」。
         const reloadFallback = window.setTimeout(() => {
@@ -206,6 +214,11 @@ export function usePWAUpdate() {
             window.location.reload();
         } catch (error) {
             safeDiagnostic('[PWA] 套用更新失敗：', error, 'warn');
+            if (isServiceWorkerRateLimited(error)) {
+                noteUpdateCheckLimited();
+                fail('網站伺服器目前比較忙，請過幾分鐘再試；現在的頁面可以照常使用。');
+                return;
+            }
             fail();
         }
     }, []);
