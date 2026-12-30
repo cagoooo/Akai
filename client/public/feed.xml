@@ -8,7 +8,7 @@
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
     <pubDate>Tue, 29 Dec 2026 00:23:15 GMT</pubDate>
-    <lastBuildDate>Tue, 29 Dec 2026 13:59:20 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:43:30 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -140,7 +140,7 @@
       <link>https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-      <description>台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、高雄與臺南社群版本及外縣市改造手冊</description>
+      <description>台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、外縣市改造手冊，以及新北、臺中、彰化、高雄、臺南、屏東夥伴維護的在地版本</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>

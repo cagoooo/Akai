@@ -16526,9 +16526,9 @@ const POST_156: BlogPost = {
   slug: 'gongwen-autofill-156-tw-school-open-source',
   title: '#156 公文自動填入小幫手｜台灣學校公文簽辦、批次歸檔、無障礙送校網 Chrome 外掛與外縣市改裝教學',
   excerpt:
-    '台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、高雄與臺南社群版本及外縣市改造手冊',
+    '台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、外縣市改造手冊，以及新北、臺中、彰化、高雄、臺南、屏東夥伴維護的在地版本',
   publishedAt: '2026-12-21',
-  readingMinutes: 7,
+  readingMinutes: 8,
   tags: ['公文系統', '學校行政', 'Chrome 擴充功能', '行政減量', '無障礙公告', 'WCAG', 'MIT 開源'],
   toolIds: [156, 123, 72],
   coverEmoji: '🚀',
@@ -16537,7 +16537,7 @@ const POST_156: BlogPost = {
 
 「公文自動填入小幫手」的 Chrome 商店版適用桃園市公文整合資訊系統（ODIS／EDMS）與 XOOPS／NSS 雙校網。學校行政人員可以套用擬辦範本、自訂會辦與核稿意見、核對決行後的存查清單，再把要公開的內容轉成符合 WCAG 2.2 的無障礙校網公告，安裝前也能先到 [官方介紹頁與免安裝線上互動練習場](https://cagoooo.github.io/tw-school-gongwen-autofill/simulator/) 試玩流程
 
-**其他縣市能直接安裝桃園版嗎？** 請先查看開源專案是否已有當地版本（目前已有高雄版與兩套臺南版由各地夥伴維護）。各地公文系統的網址、欄位和操作流程不同，沒有現成版本時，可依文末連結的改造手冊逐項調整
+**其他縣市能直接安裝桃園版嗎？** 不行，請改用自己縣市的版本。新北、臺中、彰化、高雄、臺南、屏東 6 個縣市已經有夥伴維護的版本，連結整理在下方的各縣市對照表。各地公文系統的網址、欄位和操作流程不同，沒有現成版本時，可依改造手冊逐項調整
 
 **按「送校網」會直接公開嗎？** 外掛只協助填入 XOOPS 或 NSS 的新增公告草稿，榮譽榜永不自動勾選、活動過期先提醒。發布前請核對公告對象、活動日期和附件，確認沒有內部簽辦內容或個資，再由承辦人親自按下儲存發布
 
@@ -16560,15 +16560,42 @@ const POST_156: BlogPost = {
 - **絕不碰自然人憑證 PIN 碼**：擴充功能永遠不讀取、不儲存、不代填任何憑證 PIN 碼或登入密碼；\`debugger\` 權限僅於送出最後一步對「確定」按鈕送出單次滑鼠點擊（避免瀏覽器擋下 HiPKI 彈窗觸發 P11 錯誤），點完立即中斷附加。
 - **官方入口與教學**：[官方介紹頁](https://cagoooo.github.io/tw-school-gongwen-autofill/) ｜ [免安裝線上練習場](https://cagoooo.github.io/tw-school-gongwen-autofill/simulator/) ｜ [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe) ｜ [第一集：5 步驟教學影片](https://youtu.be/HjLUcOu5ylQ) ｜ [第二集：六個新功能影片](https://youtu.be/OOhAHfDaQBc)
 
+## 全台各縣市有哪些現成的公文小幫手版本？
+
+12 月 21 日開源到現在，除了桃園版，已經有 **6 個縣市、8 套版本** 由各地夥伴自己改好、自己維護，謝謝每一位強者！請依學校所在縣市選擇（2026-12-30 整理）：
+
+| 縣市 | 公文系統與主要功能 | 安裝說明與維護者 |
+|------|------|------|
+| <span style="white-space:nowrap">桃園市</span> | ODIS／EDMS 簽辦、會辦、批次歸檔與 XOOPS／NSS 校網公告 | [<span style="white-space:nowrap">Chrome 商店</span>](https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe)<br><span style="white-space:nowrap">阿凱老師</span> |
+| <span style="white-space:nowrap">新北市</span> | 公務雲簽辦、回覆會辦、判存、Gmail 草稿與 RPage 校網公告 | [<span style="white-space:nowrap">新北版</span>](https://github.com/waibaba-fifi/ntpc-gongwen-autofill#%E5%AE%89%E8%A3%9D%E8%88%87%E8%A8%AD%E5%AE%9A)<br>[<span style="white-space:nowrap">@waibaba-fifi</span>](https://github.com/waibaba-fifi) |
+| <span style="white-space:nowrap">臺中市</span> | ODIS／EDMS 簽辦、會辦、歸檔、轉寄與校務系統公告（試用） | [<span style="white-space:nowrap">臺中版</span>](https://github.com/jung915st/tw-school-gongwen-autofill/blob/taichung/taichung/README.md)<br>[<span style="white-space:nowrap">@jung915st</span>](https://github.com/jung915st) |
+| <span style="white-space:nowrap">彰化縣</span> | ODIS／EDMS 簽辦、會辦、歸檔、轉寄、校網公告與教育處公告轉校網（試用） | [<span style="white-space:nowrap">彰化版</span>](https://github.com/hspsICT/tw-school-gongwen-autofill/blob/changhua/changhua/README.md)<br>[<span style="white-space:nowrap">@hspsICT</span>](https://github.com/hspsICT) |
+| <span style="white-space:nowrap">高雄市</span> | 第三代公文系統簽辦、核稿會辦意見、批次存查與 SWeb 校網公告 | [<span style="white-space:nowrap">高雄版</span>](https://github.com/sj115566/tw-school-gongwen-autofill/blob/feat/kaohsiung/docs/KAOHSIUNG-INSTALL.md)<br>[<span style="white-space:nowrap">@sj115566</span>](https://github.com/sj115566) |
+| <span style="white-space:nowrap">臺南市</span> | SPEED30 簽辦、單筆與批次歸檔、轉寄與校網公告 | [<span style="white-space:nowrap">臺南版 1</span>](https://github.com/imshikar/tn-school-gongwen-autofill)<br>[<span style="white-space:nowrap">@imshikar</span>](https://github.com/imshikar) |
+| <span style="white-space:nowrap">臺南市</span> | SPEED30 清單點範本就填好擬辦與分類號（可自動傳到下一關）、批次歸檔、校網公告與教育公告轉校網 | [<span style="white-space:nowrap">臺南版 2</span>](https://github.com/mickey811teaching/tainan-gongwen#-%E5%AE%89%E8%A3%9D%E6%96%B9%E5%BC%8F%E5%8F%B0%E5%8D%97)<br>[<span style="white-space:nowrap">@mickey811teaching</span>](https://github.com/mickey811teaching) |
+| <span style="white-space:nowrap">臺南市</span> | 公文與教育公告送校網、轉寄與存檔，只填表不自動送出 | [<span style="white-space:nowrap">臺南版 3</span>](https://github.com/IceGGininder/tw-school-gongwen-autofill/blob/tainan/README.md#%E5%AE%89%E8%A3%9D)<br>[<span style="white-space:nowrap">@IceGGininder</span>](https://github.com/IceGGininder) |
+| <span style="white-space:nowrap">屏東縣</span> | 縣府電子公文系統簽辦、會辦、歸檔、轉寄與 NSS 校網公告 | [<span style="white-space:nowrap">屏東版</span>](https://github.com/buddhaists/edoc-automation/blob/main/pingtung-gongwen-extension/README-PINGTUNG.md)<br>[<span style="white-space:nowrap">@buddhaists</span>](https://github.com/buddhaists) |
+
+花蓮縣與新竹市也有夥伴正在改裝測試，還沒開放給其他學校安裝，等他們測穩會再補上連結
+
+**安裝外縣市版本前，先知道三件事：**
+
+- **由各縣市維護**：這些版本由維護者各自開發與發布，我這邊沒有實測，安裝與使用問題請看各版本說明，或直接到該專案詢問
+- **自動做到哪一步不一樣**：有的只填表，有的選好範本就會送出，權限與資料處理方式也以各版本說明為準，第一次請先拿單純的公文試
+- **目前要手動安裝**：下載後用瀏覽器的「載入未封裝項目」安裝，之後更新也要自己換檔案；只有桃園版可以從 Chrome 商店直接安裝
+
+最新清單會持續更新在 [官網全台各縣市清單](https://cagoooo.github.io/tw-school-gongwen-autofill/#counties-title) 與 [專案 README](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/README.md)，各縣市夥伴也會在 [版本進度交流](https://github.com/cagoooo/tw-school-gongwen-autofill/issues/1) 分享更新
+
 ## 外縣市行政組長怎麼改裝成自己縣市的版本？
 
-**先看有沒有現成的**：各地夥伴已經陸續推出 [高雄版（@sj115566）](https://github.com/sj115566/tw-school-gongwen-autofill/tree/feat/kaohsiung)、[臺南版・SPEED30 簽辦與批次歸檔（@imshikar）](https://github.com/imshikar/tn-school-gongwen-autofill) 與 [臺南版・公文與教育公告送校網（@IceGGininder）](https://github.com/IceGGininder/tw-school-gongwen-autofill/tree/tainan)，由各縣市維護者各自開發與發布，安裝與使用問題請看各版本說明。各縣市的公文系統不同，我這邊沒有實測；之後有新的縣市版本，會持續更新在 [官網各縣市對照表](https://cagoooo.github.io/tw-school-gongwen-autofill/) 與 [專案 README](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/README.md)。
+**先看上面的對照表**：自己縣市已經有版本，就先試用或跟維護者一起改進，不用重做一份
 
 還沒有版本的縣市，可以從這裡開始。開源專案刻意把「全台通用引擎」與「縣市網頁轉接層」分開，並附上完整的 [外縣市改造實戰手冊（ADAPTATION-GUIDE.md）](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/docs/ADAPTATION-GUIDE.md)：
 
 1. **先檢查能沿用的程式**：\`parser.js\`（PDF 與無障礙 HTML）、\`options.html/js\`、\`sign-templates.js\` 與 \`native/\` 可先對照實際需求逐一檢查。
 2. **只對接 3 個縣市接點**：改 \`manifest.json\` 網域權限、用 F12 查貴縣市公文清單表頭對齊 \`odis.js\`，再視需求決定是否對接公文編輯器 \`edms.js\`。
 3. **直接按左下角「🤖 複製 AI 開發提示詞」**：這篇文章左下角已經內建專屬的「外縣市公文系統改造流程提示詞」，貼給自己的 AI 助手（Claude、ChatGPT、Gemini、Codex 等）並填入貴縣市系統資訊，它就會一步步帶你檢查環境、遮罩取樣、走最小可用版本（MVP）並產出貴縣市專屬的改造紀錄說明檔。
+4. **測穩後再考慮上架**：想讓同縣市學校按一下就能安裝，可以參考 [Chrome 商店上架實戰避雷指南](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/docs/CHROME-WEBSTORE-GUIDE.md)，改好也歡迎到 [GitHub Issues](https://github.com/cagoooo/tw-school-gongwen-autofill/issues) 說一聲，我會把連結加進對照表
 
 ## 跨縣市改裝情境示例（情境示例，非他校實際上線紀錄）
 
@@ -16584,7 +16611,8 @@ const POST_156: BlogPost = {
 ## 適用對象
 
 - 桃園市各級學校資訊組長、教學／生教／事務／輔導組長與六處室主任（Chrome 商店直接安裝）
-- 台北、新北、台中、台南、高雄等其他縣市想自製公文自動化工具的學校資訊組長與行政夥伴（Fork 並搭配左下角 AI 改造提示詞）
+- 新北、臺中、彰化、高雄、臺南、屏東的學校行政夥伴（先從上方對照表找自己縣市的版本）
+- 還沒有版本的縣市，想自製公文自動化工具的學校資訊組長與行政夥伴（Fork 並搭配左下角 AI 改造提示詞）
 
 ## 想試試或改裝成貴縣市版本？
 

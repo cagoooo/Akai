@@ -122,9 +122,9 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "gongwen-autofill-156-tw-school-open-source",
     "title": "#156 公文自動填入小幫手｜台灣學校公文簽辦、批次歸檔、無障礙送校網 Chrome 外掛與外縣市改裝教學",
-    "excerpt": "台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、高雄與臺南社群版本及外縣市改造手冊",
+    "excerpt": "台灣學校行政人員可用公文自動填入小幫手（MIT 開源、100% 本機不接 AI）加速公文簽辦、批次歸檔與 XOOPS／NSS 無障礙校網公告，附免安裝線上練習場、兩集教學片、外縣市改造手冊，以及新北、臺中、彰化、高雄、臺南、屏東夥伴維護的在地版本",
     "publishedAt": "2026-12-21",
-    "readingMinutes": 7,
+    "readingMinutes": 8,
     "tags": [
       "公文系統",
       "學校行政",
