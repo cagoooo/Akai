@@ -16546,7 +16546,7 @@ const POST_156: BlogPost = {
 | <span style="white-space:nowrap">新北市</span> | 公務雲簽辦、回覆會辦、判存、Gmail 草稿與 RPage 校網公告 | [<span style="white-space:nowrap">新北版</span>](https://github.com/waibaba-fifi/ntpc-gongwen-autofill#%E5%AE%89%E8%A3%9D%E8%88%87%E8%A8%AD%E5%AE%9A)<br>[<span style="white-space:nowrap">@waibaba-fifi</span>](https://github.com/waibaba-fifi) |
 | <span style="white-space:nowrap">新竹市</span> | ODIS／EDMS 簽辦、會辦、歸檔、紅綠燈快篩（紅燈代表要細看）與 NSS 校網公告 | [<span style="white-space:nowrap">新竹市版</span>](https://github.com/hhjht11005-ZJ/tw-school-gongwen-autofill/blob/feat/hsinchu-city/docs/HSINCHU-INSTALL.md)<br>[<span style="white-space:nowrap">@hhjht11005-ZJ</span>](https://github.com/hhjht11005-ZJ) |
 | <span style="white-space:nowrap">臺中市</span> | ODIS／EDMS 簽辦、會辦、歸檔、轉寄與校務系統公告（試用） | [<span style="white-space:nowrap">臺中版</span>](https://github.com/jung915st/tw-school-gongwen-autofill/blob/taichung/taichung/README.md)<br>[<span style="white-space:nowrap">@jung915st</span>](https://github.com/jung915st) |
-| <span style="white-space:nowrap">彰化縣</span> | ODIS／EDMS 簽辦、會辦、歸檔、轉寄、校網公告與教育處公告轉校網（試用） | [<span style="white-space:nowrap">彰化版</span>](https://github.com/hspsICT/tw-school-gongwen-autofill/blob/changhua/changhua/README.md)<br>[<span style="white-space:nowrap">@hspsICT</span>](https://github.com/hspsICT) |
+| <span style="white-space:nowrap">彰化縣</span> | ODIS／EDMS 簽辦、會辦、歸檔、轉寄、校網公告與教育處公告轉校網（試用） | [<span style="white-space:nowrap">彰化版</span>](https://github.com/hspsICT/tw-school-gongwen-autofill/blob/changhua/changhua/README.md)<br>[<span style="white-space:nowrap">Chrome 商店</span>](https://chromewebstore.google.com/detail/ggcgnhbnjebfdpojhiojieidlgojmbhh)<br>[<span style="white-space:nowrap">@hspsICT</span>](https://github.com/hspsICT) |
 | <span style="white-space:nowrap">高雄市</span> | 第三代公文系統簽辦、核稿會辦意見、批次存查與 SWeb 校網公告 | [<span style="white-space:nowrap">高雄版</span>](https://github.com/sj115566/tw-school-gongwen-autofill/blob/feat/kaohsiung/docs/KAOHSIUNG-INSTALL.md)<br>[<span style="white-space:nowrap">@sj115566</span>](https://github.com/sj115566) |
 | <span style="white-space:nowrap">臺南市</span> | SPEED30 簽辦、單筆與批次歸檔、轉寄與校網公告 | [<span style="white-space:nowrap">臺南版 1</span>](https://github.com/imshikar/tn-school-gongwen-autofill)<br>[<span style="white-space:nowrap">@imshikar</span>](https://github.com/imshikar) |
 | <span style="white-space:nowrap">臺南市</span> | SPEED30 清單點範本就填好擬辦與分類號（可自動傳到下一關）、批次歸檔、校網公告與教育公告轉校網 | [<span style="white-space:nowrap">臺南版 2</span>](https://github.com/mickey811teaching/tainan-gongwen#-%E5%AE%89%E8%A3%9D%E6%96%B9%E5%BC%8F%E5%8F%B0%E5%8D%97)<br>[<span style="white-space:nowrap">@mickey811teaching</span>](https://github.com/mickey811teaching) |
@@ -16559,7 +16559,7 @@ const POST_156: BlogPost = {
 
 - **由各縣市維護**：這些版本由維護者各自開發與發布，我這邊沒有實測，安裝與使用問題請看各版本說明，或直接到該專案詢問
 - **自動做到哪一步不一樣**：有的只填表，有的選好範本就會送出，權限與資料處理方式也以各版本說明為準，第一次請先拿單純的公文試
-- **目前要手動安裝**：下載後用瀏覽器的「載入未封裝項目」安裝，之後更新也要自己換檔案；只有桃園版可以從 Chrome 商店直接安裝
+- **多數要手動安裝**：桃園版和彰化版可以從 Chrome 商店直接安裝，其他版本下載後用瀏覽器的「載入未封裝項目」安裝，之後更新也要自己換檔案
 
 最新清單會持續更新在 [官網全台各縣市清單](https://cagoooo.github.io/tw-school-gongwen-autofill/#counties-title) 與 [專案 README](https://github.com/cagoooo/tw-school-gongwen-autofill/blob/main/README.md)，各縣市夥伴也會在 [版本進度交流](https://github.com/cagoooo/tw-school-gongwen-autofill/issues/1) 分享更新
 
