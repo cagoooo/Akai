@@ -28,6 +28,7 @@ import { tools as allTools } from "@/lib/data";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { MobileSidebarDrawer } from "@/components/MobileSidebarDrawer";
 import { markHomeEntryForEngagementNotifications } from "@/lib/analytics";
+import { requestServiceWorkerRefresh } from "@/serviceWorkerRegistration";
 
 // ─── URL Query String 工具函數 ───────────────────────────────────────────────
 /** 從當前 URL 讀取篩選參數（不依賴 wouter，直接操作 window.location） */
@@ -136,13 +137,7 @@ export function Home() {
 
   // 處理強制下拉更新
   const handleRefresh = async () => {
-    if ('serviceWorker' in navigator) {
-      const reg = await navigator.serviceWorker.getRegistration();
-      if (reg && reg.waiting) {
-        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-      }
-      await reg?.update();
-    }
+    await requestServiceWorkerRefresh();
     // 加入一點延遲讓動畫走完
     await new Promise(resolve => setTimeout(resolve, 800));
     window.location.reload();

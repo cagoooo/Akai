@@ -123,7 +123,6 @@ const CACHE_STRATEGIES = {
   // 需要跳過的請求（完全不經 SW，直接交給瀏覽器 + network）
   skip: [
     /firestore\.googleapis\.com/,
-    /firebase/,
     /googleapis\.com/,
     /chrome-extension/,
     /\/version\.json$/, // version.json 必須永遠走網路，否則無法偵測新版
@@ -137,11 +136,21 @@ function matchesPattern(url, patterns) {
   return patterns.some(pattern => pattern.test(url));
 }
 
+/** 是不是 Akai 自己網站底下的檔案（外部服務與 cagoooo.github.io 的其他工具都不算） */
+function isOwnSite(url) {
+  return url.startsWith(`${self.location.origin}${BASE_PATH}`);
+}
+
 /**
  * 判斷請求的快取策略
  */
 function getCacheStrategy(url) {
   if (matchesPattern(url, CACHE_STRATEGIES.skip)) {
+    return 'skip';
+  }
+  // Firebase 後端與外部 SDK 完全不經快取。本站自己打包的 vendor-firebase-*.js 也含這個字，
+  // 以前一起被略過、從來沒進離線快取，網站被限流時工具頁就打不開（2026-12-30）
+  if (/firebase/.test(url) && !isOwnSite(url)) {
     return 'skip';
   }
   if (matchesPattern(url, CACHE_STRATEGIES.cacheFirst)) {
@@ -346,6 +355,10 @@ async function networkFirst(request) {
   if (request.mode === 'navigate') return navigateWithFallback(request);
   try {
     const networkResponse = await fetch(request);
+    // 429 是 GitHub Pages 的流量限制：本站資料有離線快取就先用（2026-12-30）；外部服務的 429 照實交給頁面
+    if (networkResponse.status === 429 && isOwnSite(request.url)) {
+      return (await caches.match(request)) || networkResponse;
+    }
     // 只快取完整的成功響應 (status 200)，跳過 206 Partial Response
     if (networkResponse.ok && networkResponse.status === 200) {
       const cache = await caches.open(DYNAMIC_CACHE);
