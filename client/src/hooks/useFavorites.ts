@@ -20,11 +20,13 @@ import { getCurrentUser } from '@/lib/authService';
 import { safeDiagnostic } from '@/lib/safeDiagnostic';
 
 const FAVORITES_KEY = 'akai-favorites';
+// 還沒和雲端合併完就取消的收藏。合併是「本機∪雲端」，不記下來的話，剛取消的會被雲端舊清單加回來。
+const UNFAVORITED_KEY = 'akai-favorites-unfavorited';
 
 // ── LocalStorage helpers ───────────────────────────────────
-function loadFromLocalStorage(): number[] {
+function loadFromLocalStorage(key = FAVORITES_KEY): number[] {
     try {
-        const stored = localStorage.getItem(FAVORITES_KEY);
+        const stored = localStorage.getItem(key);
         return stored ? JSON.parse(stored) : [];
     } catch (e) {
         console.error('Failed to load favorites from LocalStorage:', e);
@@ -32,11 +34,27 @@ function loadFromLocalStorage(): number[] {
     }
 }
 
-function saveToLocalStorage(favorites: number[]): void {
+function saveToLocalStorage(favorites: number[], key = FAVORITES_KEY): void {
     try {
-        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        localStorage.setItem(key, JSON.stringify(favorites));
     } catch (e) {
         console.error('Failed to save favorites to LocalStorage:', e);
+    }
+}
+
+/** 記下（或劃掉）等合併時要一起取消的收藏；沒有待處理的就不留這個欄位 */
+function markUnfavorited(toolId: number, unfavorited: boolean): void {
+    const pending = loadFromLocalStorage(UNFAVORITED_KEY).filter((id) => id !== toolId);
+    if (unfavorited) pending.push(toolId);
+    if (pending.length > 0) saveToLocalStorage(pending, UNFAVORITED_KEY);
+    else clearUnfavorited();
+}
+
+function clearUnfavorited(): void {
+    try {
+        localStorage.removeItem(UNFAVORITED_KEY);
+    } catch (e) {
+        console.error('Failed to clear unfavorited list from LocalStorage:', e);
     }
 }
 
@@ -129,6 +147,8 @@ function subscribeSharedState(listener: () => void): () => void {
 let activeSync: { uid: string; refs: number; stop: () => void } | null = null;
 // 這次開頁已經和雲端合併過的 uid；換頁讓卡片重新掛上時不必再讀一次
 let mergedUid: string | null = null;
+// 這次開頁已經讀到雲端清單的 uid。讀到之前只知道本機的收藏，先寫會蓋掉別台裝置加的，所以交給合併一起寫
+let cloudReadUid: string | null = null;
 // 自己剛寫進雲端的那一次 onSnapshot 不必再更新畫面
 let skipNextSnapshot = false;
 
@@ -138,7 +158,7 @@ function startCloudSync(uid: string): () => void {
     const isCurrent = () => !cancelled && getCurrentUser()?.uid === uid;
 
     (async () => {
-        // 第一次合併：local + cloud → 雙寫
+        // 第一次合併：local + cloud − 合併前取消的 → 雙寫
         if (mergedUid !== uid) {
             setSharedState({ syncing: true });
             try {
@@ -146,15 +166,19 @@ function startCloudSync(uid: string): () => void {
                 if (!isCurrent()) return;
                 // 讀取失敗時保留本機收藏，不把失敗當成空的雲端清單再覆寫。
                 if (cloud === null) return;
-                const merged = mergeFavorites(loadFromLocalStorage(), cloud);
+                const unfavorited = loadFromLocalStorage(UNFAVORITED_KEY);
+                const merged = mergeFavorites(loadFromLocalStorage(), cloud).filter((id) => !unfavorited.includes(id));
                 setSharedState({ favorites: merged });
                 saveToLocalStorage(merged);
                 skipNextSnapshot = true;
-                if (cloud.length !== merged.length) {
+                cloudReadUid = uid;
+                // 取消一個又加入一個時數量不變，所以也要比內容
+                if (cloud.length !== merged.length || merged.some((id) => !cloud.includes(id))) {
                     await saveToFirestore(uid, merged, isCurrent);
                 }
                 if (!isCurrent()) return;
                 mergedUid = uid;
+                clearUnfavorited();
             } finally {
                 if (!cancelled) setSharedState({ syncing: false });
             }
@@ -229,6 +253,7 @@ export function resetFavoritesStoreForTests(): void {
     activeSync?.stop();
     activeSync = null;
     mergedUid = null;
+    cloudReadUid = null;
     skipNextSnapshot = false;
     sharedState = null;
     stateListeners.clear();
@@ -252,12 +277,14 @@ export function useFavorites() {
     const toggleFavorite = useCallback(
         (toolId: number) => {
             const prev = getSharedState().favorites;
-            const newFavorites = prev.includes(toolId)
+            const removing = prev.includes(toolId);
+            const newFavorites = removing
                 ? prev.filter((id) => id !== toolId)
                 : [...prev, toolId];
             setSharedState({ favorites: newFavorites });
             saveToLocalStorage(newFavorites);
-            if (uid && isFirebaseAvailable()) {
+            if (!uid || mergedUid !== uid) markUnfavorited(toolId, removing);
+            if (uid && cloudReadUid === uid && isFirebaseAvailable()) {
                 skipNextSnapshot = true; // 自己剛寫的 onSnapshot 不必再 setState
                 saveToFirestore(uid, newFavorites, () => getCurrentUser()?.uid === uid).catch(() => { /* logged */ });
             }
