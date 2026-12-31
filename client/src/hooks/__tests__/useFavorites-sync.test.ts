@@ -145,3 +145,129 @@ describe('整頁共用一份收藏（JAVASCRIPT-REACT-2S：每張卡片各讀一
         warning.mockRestore();
     });
 });
+
+describe('還沒和雲端合併就取消收藏（剛開頁約 1 秒內，取消後會自己跳回來）', () => {
+    const cloudHas = (toolIds: number[]) => ({ exists: () => true, data: () => ({ toolIds }) });
+    const lastSaved = () => state.setDoc.mock.lastCall?.[1].toolIds;
+
+    beforeEach(() => {
+        vi.clearAllMocks(); localStorage.clear();
+        resetFavoritesStoreForTests();
+        state.user = state.currentUser = null; state.listeners = [];
+        state.getDoc.mockResolvedValue(cloudHas([3, 7, 8])); state.setDoc.mockResolvedValue(undefined);
+        state.onSnapshot.mockImplementation((ref, next, error) => {
+            state.listeners.push({ uid: ref.uid, next, error }); return state.unsubscribe;
+        });
+        localStorage.setItem('akai-favorites', '[3,7]');
+    });
+
+    /** 身分恢復後重新渲染，等到合併完成並開始訂閱 */
+    const restoreIdentity = async (rerender: () => void) => {
+        state.user = state.currentUser = { uid: 'visitor' };
+        rerender();
+        await waitFor(() => expect(state.onSnapshot).toHaveBeenCalled());
+    };
+
+    it('身分恢復前取消：合併後不會跳回來，雲端也一起刪掉，別台裝置的收藏仍保留', async () => {
+        const { result, rerender } = renderHook(() => useFavorites());
+        act(() => result.current.toggleFavorite(3));
+        await restoreIdentity(rerender);
+        expect(result.current.favorites).toEqual([7, 8]);
+        expect(lastSaved()).toEqual([7, 8]);
+        expect(JSON.parse(localStorage.getItem('akai-favorites')!)).toEqual([7, 8]);
+    });
+
+    it('取消後身分還沒恢復就離開：下次開頁也不會跳回來', async () => {
+        const first = renderHook(() => useFavorites());
+        act(() => first.result.current.toggleFavorite(3));
+        first.unmount(); resetFavoritesStoreForTests();
+        const next = renderHook(() => useFavorites());
+        await restoreIdentity(next.rerender);
+        expect(next.result.current.favorites).toEqual([7, 8]);
+        expect(lastSaved()).toEqual([7, 8]);
+    });
+
+    it('雲端清單還在讀取時取消：不先覆寫雲端，也不會被晚到的清單加回來', async () => {
+        let resolveRead!: (value: unknown) => void;
+        state.getDoc.mockReturnValue(new Promise((resolve) => { resolveRead = resolve; }));
+        state.user = state.currentUser = { uid: 'visitor' };
+        const { result } = renderHook(() => useFavorites());
+        await waitFor(() => expect(state.getDoc).toHaveBeenCalledOnce());
+        act(() => result.current.toggleFavorite(3));
+        await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+        expect(state.setDoc).not.toHaveBeenCalled(); // 這時只知道本機的 [7]，寫上去會弄丟別台裝置的 8
+        await act(async () => { resolveRead(cloudHas([3, 7, 8])); });
+        await waitFor(() => expect(state.onSnapshot).toHaveBeenCalledOnce());
+        expect(state.setDoc).toHaveBeenCalledOnce();
+        expect(result.current.favorites).toEqual([7, 8]);
+        expect(lastSaved()).toEqual([7, 8]);
+    });
+
+    it('雲端讀取失敗後的變更先留在本機，換頁重讀成功就補上，不弄丟別台裝置的收藏', async () => {
+        const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        state.getDoc.mockRejectedValueOnce(Object.assign(new Error('offline'), { code: 'unavailable' }));
+        state.user = state.currentUser = { uid: 'visitor' };
+        const first = renderHook(() => useFavorites());
+        await waitFor(() => expect(warning).toHaveBeenCalledOnce());
+        act(() => first.result.current.toggleFavorite(3));
+        act(() => first.result.current.toggleFavorite(9));
+        await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+        expect(state.setDoc).not.toHaveBeenCalled();
+        expect(first.result.current.favorites).toEqual([7, 9]);
+        first.unmount();
+        const next = renderHook(() => useFavorites());
+        await waitFor(() => expect(state.onSnapshot).toHaveBeenCalledOnce());
+        expect(next.result.current.favorites).toEqual([7, 9, 8]);
+        expect(lastSaved()).toEqual([7, 9, 8]);
+        warning.mockRestore();
+    });
+
+    it('合併結果還在寫入時的變更照常寫進雲端', async () => {
+        let finishSave!: () => void;
+        state.setDoc.mockReturnValueOnce(new Promise<void>((resolve) => { finishSave = resolve; }));
+        localStorage.setItem('akai-favorites', '[3,7,5]');
+        state.user = state.currentUser = { uid: 'visitor' };
+        const { result } = renderHook(() => useFavorites());
+        await waitFor(() => expect(lastSaved()).toEqual([3, 7, 5, 8]));
+        act(() => result.current.toggleFavorite(3));
+        await waitFor(() => expect(lastSaved()).toEqual([7, 5, 8]));
+        await act(async () => { finishSave(); });
+        expect(result.current.favorites).toEqual([7, 5, 8]);
+    });
+
+    it('取消一個又加入另一個、數量沒變時，雲端仍會更新', async () => {
+        state.getDoc.mockResolvedValue(cloudHas([3, 7]));
+        const { result, rerender } = renderHook(() => useFavorites());
+        act(() => result.current.toggleFavorite(3));
+        act(() => result.current.toggleFavorite(9));
+        await restoreIdentity(rerender);
+        expect(result.current.favorites).toEqual([7, 9]);
+        expect(lastSaved()).toEqual([7, 9]);
+    });
+
+    it('取消後又反悔加回來：保留收藏', async () => {
+        const { result, rerender } = renderHook(() => useFavorites());
+        act(() => result.current.toggleFavorite(3));
+        act(() => result.current.toggleFavorite(3));
+        await restoreIdentity(rerender);
+        expect([...result.current.favorites].sort()).toEqual([3, 7, 8]);
+    });
+
+    it('取消紀錄用過就清掉：之後別台裝置重新收藏同一個工具，不會又被刪掉', async () => {
+        const first = renderHook(() => useFavorites());
+        act(() => first.result.current.toggleFavorite(3));
+        await restoreIdentity(first.rerender);
+        first.unmount(); resetFavoritesStoreForTests(); state.onSnapshot.mockClear();
+        const next = renderHook(() => useFavorites());
+        await waitFor(() => expect(state.onSnapshot).toHaveBeenCalledOnce());
+        expect([...next.result.current.favorites].sort()).toEqual([3, 7, 8]);
+    });
+
+    it('合併完成後才取消（平常情況）：直接寫雲端，不留取消紀錄', async () => {
+        const { result, rerender } = renderHook(() => useFavorites());
+        await restoreIdentity(rerender);
+        act(() => result.current.toggleFavorite(3));
+        await waitFor(() => expect(lastSaved()).toEqual([7, 8]));
+        expect(Object.keys(localStorage)).toEqual(['akai-favorites']);
+    });
+});
