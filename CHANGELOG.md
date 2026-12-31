@@ -2,6 +2,11 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.375] - 2027-01-01
+
+- **現象**：iPhone App 內建瀏覽器開 #156 公文小幫手文章時，又送出一筆「`window.webkit.messageHandlers` 不存在」告警（`JAVASCRIPT-REACT-2K`）。**原因**：出錯的是 App 自己塞進頁面的腳本，三層堆疊都在頁面第 1 行（那一行只有 `<!DOCTYPE html>`），站方程式與列印按鈕都沒有參與；從站內連結點進文章時網址結尾沒有斜線，`isPageDocumentFirstLine` 只認 `/` 或 `.html` 結尾，所以沒認出來。**修正**：補認本站文章與工具頁沒有斜線的網址；頁面其他行、站方打包程式、其他網站的錯誤照常回報
+- 這次只調整告警辨識，文章閱讀與列印功能沒有改動
+
 ## [3.6.374] - 2027-01-01
 
 - **現象**：iPhone 臉書內建瀏覽器開首頁 6 秒後，送出一筆「Error thrown when writing to IndexedDB … AbortError」告警（`JAVASCRIPT-REACT-58`）。**原因**：瀏覽器中止了 `@firebase/app` 寫入自己的使用紀錄，SDK 接住後只印警告；`sentry.ts` 的 `BROWSER_STORAGE_LOST` 沒收錄這種說法，所以另開新議題。**修正**：補上這句（讀取與寫入都認、只限 AbortError），歸到固定議題、同一頁只通報第一筆；空間不足等其他原因照常回報

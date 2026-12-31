@@ -658,6 +658,36 @@ describe('App 內建瀏覽器自己注入的腳本出錯不送進 Sentry', () =>
     ))).toBe(true);
   });
 
+  // 2027-01-01 JAVASCRIPT-REACT-2K 再現：iOS 26.5.2 WKWebView 開 #156 文章，站內連結開的頁面網址結尾沒有斜線
+  it('iPhone 版壓縮過的注入腳本：頁面網址結尾沒有斜線也略過', () => {
+    const article = 'https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source';
+    expect(isInAppBrowserInjectedError(iosMinified(
+      { filename: article, lineno: 1 },
+      { filename: article, function: 'M', lineno: 1 },
+      { filename: article, function: 'T', lineno: 1 },
+    ))).toBe(true);
+    expect(isInAppBrowserInjectedError(iosMinified(
+      { filename: '/Akai/tool/146', function: 'T', lineno: 1 },
+    ))).toBe(true);
+  });
+
+  it('結尾沒有斜線的頁面：其他行、經過站方打包程式、或站內腳本檔，照常回報', () => {
+    const article = 'https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source';
+    expect(isInAppBrowserInjectedError(iosMinified({ filename: article, function: 'T', lineno: 42 }))).toBe(false);
+    expect(isInAppBrowserInjectedError(iosMinified(
+      { filename: 'https://cagoooo.github.io/Akai/assets/BlogPost-abc.js', function: 'handlePrint', lineno: 1 },
+      { filename: article, function: 'T', lineno: 1 },
+    ))).toBe(false);
+    for (const filename of [
+      'https://cagoooo.github.io/Akai/sw.js',
+      'https://cagoooo.github.io/Akai/assets/index-abc',
+      'https://example.com/Akai/blog/some-post',
+      'https://www.googletagmanager.com/gtag/js?id=G-X',
+    ]) {
+      expect(isInAppBrowserInjectedError(iosMinified({ filename, function: 'T', lineno: 1 }))).toBe(false);
+    }
+  });
+
   it('頁面其他行（站方內嵌程式）、.js 檔第 1 行、或經過站方打包程式，照常回報', () => {
     expect(isInAppBrowserInjectedError(iosMinified(
       { filename: 'https://cagoooo.github.io/Akai/', function: 'T', lineno: 42 },
