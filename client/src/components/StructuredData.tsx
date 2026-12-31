@@ -162,6 +162,11 @@ export function OrganizationSchema() {
     url: `${SITE_URL}/`,
     sameAs: [AUTHOR_URL, 'https://www.threads.com/@18888kkkkkk', 'https://github.com/cagoooo'],
     jobTitle: '國小教師 / 教育科技工具開發者',
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Gemini AI 認證講師',
+      credentialCategory: '講師認證',
+    },
     worksFor: {
       '@type': 'EducationalOrganization',
       name: SCHOOL_NAME,
