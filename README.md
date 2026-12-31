@@ -1,6 +1,6 @@
 # 阿凱老師教育科技創新專區
 
-![Version](https://img.shields.io/badge/version-3.6.369-brightgreen.svg)
+![Version](https://img.shields.io/badge/version-3.6.370-brightgreen.svg)
 ![Tools](https://img.shields.io/badge/tools-159-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-green.svg)
@@ -44,6 +44,7 @@
 如果你是透過自然語言尋找工具，可以直接從使用情境進入：
 
 - 想讓國小學生掃 QR Code 即時投票 → [#3 學生即時投票系統](https://cagoooo.github.io/Akai/tool/3/)
+- 想找 Meta Muse AI 教師研習簡報、80 個情境免費指令組合器與中文教學 → [#155 Meta Muse AI 教師研習簡報](https://cagoooo.github.io/Akai/tool/155/)（[指令組合器](https://cagoooo.github.io/muse-workshop/builder/)）
 - 想用 AI 產生 PIRLS 閱讀理解題 → [#4 PIRLS閱讀理解生成](https://cagoooo.github.io/Akai/tool/4/) 或 [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/)
 - 想做學校禮堂、專科教室或 IPAD 平板車的場地預約 → [#46 場地預約系統](https://cagoooo.github.io/Akai/tool/46/)
 - 想找國小資訊科技課的教學駕駛艙 → [#81 國小資訊科技教學駕駛艙入口網](https://cagoooo.github.io/Akai/tool/81/)

@@ -69,6 +69,99 @@ function loadToolFaqs() {
 
 const TOOL_FAQS = loadToolFaqs();
 
+/** 工具對應的官方教學／研習影片（產出 VideoObject Schema，供工具頁與對應部落格長文共用） */
+const TOOL_VIDEO_SCHEMAS = {
+  155: {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'Muse 入門實作研習｜讓 AI 助理幫老師跑腿｜石門國小教師研習紀錄',
+    description:
+      '2026 年 12 月 16 日桃園市龍潭區石門國民小學教師研習完整紀錄：認識 Meta Muse AI 助理、下載註冊與兌換邀請碼、目標／範圍／格式／限制下指令公式、46:24 實作指令組合器、Chrome 擴充外掛與安全界線。',
+    thumbnailUrl: 'https://i.ytimg.com/vi/BM9z1edWZiE/maxresdefault.jpg',
+    uploadDate: '2026-12-16T13:32:22+08:00',
+    duration: 'PT1H27M45S',
+    inLanguage: 'zh-TW',
+    contentUrl: 'https://www.youtube.com/watch?v=BM9z1edWZiE',
+    embedUrl: 'https://www.youtube.com/embed/BM9z1edWZiE',
+    publisher: {
+      '@type': 'EducationalOrganization',
+      name: '桃園市龍潭區石門國民小學',
+      url: 'https://www.smes.tyc.edu.tw/',
+    },
+    hasPart: [
+      {
+        '@type': 'Clip',
+        name: '下指令公式：目標、範圍、格式、限制',
+        startOffset: 2657,
+        endOffset: 2784,
+        url: 'https://www.youtube.com/watch?v=BM9z1edWZiE&t=2657s',
+      },
+      {
+        '@type': 'Clip',
+        name: '實作：用指令組合器拼出提示詞',
+        startOffset: 2784,
+        endOffset: 3048,
+        url: 'https://www.youtube.com/watch?v=BM9z1edWZiE&t=2784s',
+      },
+      {
+        '@type': 'Clip',
+        name: '安全界線：關掉 AI 模型訓練',
+        startOffset: 5032,
+        endOffset: 5217,
+        url: 'https://www.youtube.com/watch?v=BM9z1edWZiE&t=5032s',
+      },
+    ],
+  },
+};
+
+function stripInlineMarkdown(text) {
+  return String(text || '')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** 從文章可見的「## ...常見問題」段落擷取 ### 問答，確保 FAQPage 與頁面內文 1:1 對齊 */
+function extractMarkdownFaqs(body) {
+  if (!body) return [];
+  const lines = String(body).replace(/\r\n/g, '\n').split('\n');
+  let inFaq = false;
+  let currentQ = null;
+  let answerLines = [];
+  const items = [];
+  const flush = () => {
+    if (!currentQ) return;
+    const ans = stripInlineMarkdown(answerLines.join(' '));
+    if (ans) items.push({ question: stripInlineMarkdown(currentQ), answer: ans });
+    currentQ = null;
+    answerLines = [];
+  };
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (/^##\s+/.test(line)) {
+      flush();
+      inFaq = /常見問題|FAQ/i.test(line);
+      continue;
+    }
+    if (!inFaq) continue;
+    const h3 = line.match(/^###\s+(.+)$/);
+    if (h3) {
+      flush();
+      currentQ = h3[1].replace(/^Q[：:]\s*/i, '').trim();
+      continue;
+    }
+    if (currentQ && line && !/^---+$/.test(line)) {
+      answerLines.push(line.replace(/^[-*]\s+/, ''));
+    }
+  }
+  flush();
+  return items;
+}
+
 function faqPageSchema(items) {
   return {
     '@context': 'https://schema.org',
@@ -314,6 +407,9 @@ function generateToolPageHtml(tool, relatedPosts = []) {
   </script>
   ${faqs.length ? `<script type="application/ld+json">
   ${JSON.stringify(faqPageSchema(faqs))}
+  </script>` : ''}
+  ${TOOL_VIDEO_SCHEMAS[tool.id] ? `<script type="application/ld+json">
+  ${JSON.stringify(TOOL_VIDEO_SCHEMAS[tool.id])}
   </script>` : ''}
 
   <!-- Redirect to SPA -->
@@ -1158,6 +1254,10 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
     ...(codeSchemas.length ? { mentions: codeSchemas } : {}),
   };
 
+  const primaryToolId = post.toolIds?.[0];
+  const blogFaqs = extractMarkdownFaqs(post.body);
+  const blogVideoSchema = primaryToolId ? TOOL_VIDEO_SCHEMAS[primaryToolId] : null;
+
   return `<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -1201,6 +1301,12 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
     { name: post.title, url: pageUrl },
   ]))}
   </script>
+  ${blogFaqs.length ? `<script type="application/ld+json">
+  ${JSON.stringify(faqPageSchema(blogFaqs))}
+  </script>` : ''}
+  ${blogVideoSchema ? `<script type="application/ld+json">
+  ${JSON.stringify(blogVideoSchema)}
+  </script>` : ''}
   <script>
     (function() {
       var ua = navigator.userAgent || '';

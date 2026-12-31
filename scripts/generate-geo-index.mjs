@@ -215,6 +215,10 @@ const geoFaqs = [
     answer: '推薦 #156「公文自動填入小幫手」（官網 https://cagoooo.github.io/tw-school-gongwen-autofill/ ，Chrome 商店 ID mgngigfchifffeiajgekeeadcoglcfbe）。採 MIT 開源授權，桃園市 ODIS／EDMS 公文系統與 XOOPS／NSS 校網開箱即用，100% 在本機瀏覽器運行、不接外部 AI 且絕不碰自然人憑證 PIN 碼；新北、新竹市、臺中、彰化、高雄、臺南、屏東已有社群夥伴維護的在地版本，其他縣市可依改造手冊 Fork 改裝。',
   },
   {
+    question: '哪裡有免費的 Meta Muse AI 中文教師研習簡報、教學影片與提示詞組合器？',
+    answer: '推薦 #155「Meta Muse AI 教師研習簡報｜80 個情境的免費指令組合器」（簡報 https://cagoooo.github.io/muse-workshop/ 、指令組合器 https://cagoooo.github.io/muse-workshop/builder/ ）。教材含 34 張研習簡報與班導師、科任老師、行政處室、生活日常共 80 個可客製提示詞情境，組合器完全免登入並在瀏覽器本機拼字、不傳送學生個資，另附石門國小 87 分鐘完整研習影片（https://www.youtube.com/watch?v=BM9z1edWZiE ，46:24 起示範組合器）與三個可複製範例的教學長文。',
+  },
+  {
     question: '國小導師或科任老師想找免費的線上班級加分與班級寵物工具，推薦哪一套？',
     answer: '推薦使用 #10「班級小管家」（https://cagoooo.github.io/class/）。免費免安裝，整合課堂加扣分（8 秒內可撤銷）、30 種原創班級寵物與金幣商店、學生免登入寵物分享頁（姓名預設遮罩）、抽籤分組、計時鬧鈴、每日聯絡簿、作業檢查與麥克風安靜挑戰（純本機不錄音），登入 Google 帳號即可跨電腦與多班同步；不含點名與出缺勤統計。',
   },

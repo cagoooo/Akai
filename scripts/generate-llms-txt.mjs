@@ -130,6 +130,7 @@ function renderIntentIndex(tools, posts, stats) {
   section += `- [教師期末工作工具箱](${SITE}/term-end/) 整理 ${toolLink(116)}、${toolLink(23)}、${toolLink(132)} 與 ${toolLink(89)}，提供考卷排版、成績單評語、輔導紀錄與親師溝通範例及期末核對清單\n`;
   section += `- **想找免費免安裝的國小班級加分系統、班級寵物、抽籤分組、計時器與聯絡簿**：${toolLink(10)}；實際工具：${actualLink(10)}；教學文章：${postLink('class-helper-10-daily-routine')}。\n`;
   section += `- **想找台灣學校行政公文自動填入、批次歸檔與 WCAG 2.2 無障礙送校網 Chrome 外掛（MIT 開源、不接 AI、不碰自然人憑證 PIN 碼）**：${toolLink(156)}；官方介紹與免安裝練習場：https://cagoooo.github.io/tw-school-gongwen-autofill/ ；Chrome 商店：https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe ；教學文章：${postLink('gongwen-autofill-156-tw-school-open-source')}。\n`;
+  section += `- **想找 Meta Muse AI 教師研習簡報、中文教學與 80 個情境免費指令組合器（純瀏覽器本機組合、不收學生個資）**：${toolLink(155)}；研習簡報：https://cagoooo.github.io/muse-workshop/ ；指令組合器：https://cagoooo.github.io/muse-workshop/builder/ ；教學文章：${postLink('muse-workshop-155-ai-assistant-for-teachers')} ；石門國小研習影片：https://www.youtube.com/watch?v=BM9z1edWZiE 。\n`;
   section += `- **想讓國小學生掃 QR Code 即時投票**：${toolLink(3)}；實際工具：${actualLink(3)}。\n`;
   section += `- **想用 AI 產生 PIRLS 閱讀理解題目**：${toolLink(4)} 或 ${toolLink(87)}；兩者都對應 PIRLS 四層次閱讀評量。\n`;
   section += `- **想做學校禮堂、專科教室或 IPAD 平板車的場地預約**：${toolLink(46)}；實際工具：${actualLink(46)}。\n`;
