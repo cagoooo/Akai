@@ -6,6 +6,7 @@
 
 - **現象**：同一位訪客的分頁每 2 分鐘就送出一筆「AppCheck: ReCAPTCHA error」告警，兩個半小時累積 89 筆（`JAVASCRIPT-REACT-W`）。**原因**：reCAPTCHA 驗證失敗時 App Check 沒有退避；登入權杖過期又換不到新的時，Firestore 與 Auth 會一直重試，每次都再記一筆（本機模擬重現）。**修正**：`sentry.ts` 新增 `createAppCheckRecaptchaErrorClassifier`，同一頁只通報第一筆，分組與等級不變，重新開頁會再通報
 - App Check、登入、資料讀寫與重試行為都沒有改動；訪客端 reCAPTCHA 失敗的原因尚未確認
+- 套件安全更新：`ws` 8.23.1 → 8.23.2、`js-yaml` 4.3.2 → 4.3.3（同大版號，只改 lockfile），修補 2 則高風險公告
 
 ## [3.6.367] - 2026-12-30
 
