@@ -2,6 +2,10 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.374] - 2027-01-01
+
+- **現象**：iPhone 臉書內建瀏覽器開首頁 6 秒後，送出一筆「Error thrown when writing to IndexedDB … AbortError」告警（`JAVASCRIPT-REACT-58`）。**原因**：瀏覽器中止了 `@firebase/app` 寫入自己的使用紀錄，SDK 接住後只印警告；`sentry.ts` 的 `BROWSER_STORAGE_LOST` 沒收錄這種說法，所以另開新議題。**修正**：補上這句（讀取與寫入都認、只限 AbortError），歸到固定議題、同一頁只通報第一筆；空間不足等其他原因照常回報
+
 ## [3.6.373] - 2026-12-31
 
 - 新增三個高搜尋需求主題落地專頁（均含專屬 1200×630 `cover.png`、`CollectionPage`＋`FAQPage`＋`BreadcrumbList` 結構化資料並納入 `sitemap.xml`、`llms.txt` 與 `/geo/`）：

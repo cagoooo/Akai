@@ -371,6 +371,9 @@ const BROWSER_STORAGE_LOST = [
   // 清資料時也一樣（2026-12-11 JAVASCRIPT-REACT-45～4A：iPhone 的 Google App，/tool/11/ 開 9 分鐘後
   // 「delete range」失敗，Firestore 隨即 b815，重新整理才恢復）
   /Attempt to (?:get (?:a record|records)|delete range) from database without an in-progress transaction/i,
+  // @firebase/app 讀寫自己的使用紀錄（heartbeat）時被瀏覽器中止；SDK 接住後只印警告，不影響登入與資料
+  // （2026-12-31 JAVASCRIPT-REACT-58：iPhone 臉書內建瀏覽器，iOS 26.3，首頁開啟 6 秒後）。只認 AbortError，其他原因照常回報
+  /Error thrown when (?:reading from|writing to) IndexedDB\. Original error: AbortError\b/i,
 ];
 
 /** 瀏覽器整個擋掉本機儲存時，碰 localStorage／IndexedDB 丟的訊息（Safari「阻擋所有 Cookie」等，JAVASCRIPT-REACT-31） */

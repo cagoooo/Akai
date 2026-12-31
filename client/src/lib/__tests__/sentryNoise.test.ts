@@ -464,6 +464,8 @@ describe('瀏覽器 IndexedDB 連線斷掉：同一頁只回報一次', () => {
     // 2026-12-17 JAVASCRIPT-REACT-4B／4D：Windows Chrome 硬碟滿了，開不了資料庫（Firestore 寫入失敗 26 筆＋未處理的 QuotaExceededError）
     consoleEvent("[2026-12-17T00:46:53.786Z]  @firebase/firestore: Firestore (12.8.0): AsyncQueue Failed to persist write: IndexedDbTransactionError: [code=unavailable]: IndexedDB transaction 'Locally write mutations' failed: QuotaExceededError: Encountered full disk while opening backing store for indexedDB.open."),
     exceptionEvent('QuotaExceededError', 'Encountered full disk while opening backing store for indexedDB.open.'),
+    // 2026-12-31 JAVASCRIPT-REACT-58：iPhone 臉書內建瀏覽器中止 @firebase/app 寫入使用紀錄
+    consoleEvent('[2026-12-31T14:54:46.050Z]  @firebase/app: Firebase: Error thrown when writing to IndexedDB. Original error: AbortError. (app/idb-set).'),
   ];
 
   it('第一筆降為 warning 並歸到固定 issue，之後同一頁略過', () => {
@@ -507,6 +509,8 @@ describe('瀏覽器 IndexedDB 連線斷掉：同一頁只回報一次', () => {
       exceptionEvent('IndexedDbTransactionError', "IndexedDB transaction 'createOrUpgrade' failed: QuotaExceededError: The quota has been exceeded."),
       // 同樣是讀取 IndexedDB 失敗，但原因不是資料庫被刪掉，照常回報
       consoleEvent('@firebase/app: Firebase: Error thrown when reading from IndexedDB. Original error: QuotaExceededError: The quota has been exceeded. (app/idb-get).'),
+      // 同樣是寫入 IndexedDB 失敗，但原因是空間不足，照常回報
+      consoleEvent('@firebase/app: Firebase: Error thrown when writing to IndexedDB. Original error: QuotaExceededError: The quota has been exceeded. (app/idb-set).'),
       // NotFoundError 但不是「資料表不見」（例如找不到文件）照常回報
       exceptionEvent('IndexedDbTransactionError', "IndexedDB transaction 'Allocate target' failed: NotFoundError: The object can not be found here."),
       // 同樣退回記憶體快取，但原因不是「瀏覽器沒有 IndexedDB」（例如空間不足）照常回報
