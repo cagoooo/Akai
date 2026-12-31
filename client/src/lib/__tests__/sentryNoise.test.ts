@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   createAppCheckLockClassifier,
+  createAppCheckRecaptchaErrorClassifier,
   createAppCheckRetryFailingClassifier,
   createBrowserStorageLostClassifier,
   createTranslatedDomDesyncClassifier,
@@ -315,6 +316,39 @@ describe('App Check 持續換權杖失敗：同一頁只回報一次', () => {
     const others = [
       consoleEvent('[2026-10-23T15:12:16.932Z]  @firebase/app-check: AppCheck: 403 error. Attempts allowed again after 01d:00m:00s (appCheck/initial-throttle).'),
       consoleEvent('@firebase/app-check: AppCheck: ReCAPTCHA error. (appCheck/recaptcha-error).'),
+      exceptionEvent('FirebaseError', 'Missing or insufficient permissions.'),
+    ];
+    for (const input of others) expect(classify(input)).toBe(input);
+  });
+});
+
+describe('App Check 的 reCAPTCHA 驗證失敗：同一頁只回報一次', () => {
+  // 2026-12-31 JAVASCRIPT-REACT-W：同一位訪客的背景分頁每 2 分鐘記一筆，兩個半小時累積 89 筆
+  const viaAuth = (time: string) => consoleEvent(`[${time}]  @firebase/auth: Auth (12.8.0): Error while retrieving App Check token: FirebaseError: AppCheck: ReCAPTCHA error. (appCheck/recaptcha-error).`);
+
+  it('第一筆照常回報、分組與等級不變，之後略過', () => {
+    const classify = createAppCheckRecaptchaErrorClassifier();
+    const first = viaAuth('2026-12-31T00:34:24.989Z');
+    expect(classify(first)).toBe(first);
+    expect(first).toEqual(viaAuth('2026-12-31T00:34:24.989Z'));
+    expect(classify(viaAuth('2026-12-31T00:36:24.984Z'))).toBeNull();
+    expect(classify(consoleEvent('@firebase/app-check: AppCheck: ReCAPTCHA error. (appCheck/recaptcha-error).'))).toBeNull();
+    expect(classify(exceptionEvent('FirebaseError', 'AppCheck: ReCAPTCHA error. (appCheck/recaptcha-error).'))).toBeNull();
+  });
+
+  it('重新開頁會再回報一次', () => {
+    createAppCheckRecaptchaErrorClassifier()(viaAuth('2026-12-31T00:34:24.989Z'));
+    const next = viaAuth('2026-12-31T00:40:00.000Z');
+    expect(createAppCheckRecaptchaErrorClassifier()(next)).toBe(next);
+  });
+
+  it('403、401 與其他錯誤不受影響', () => {
+    const classify = createAppCheckRecaptchaErrorClassifier();
+    classify(viaAuth('2026-12-31T00:34:24.989Z'));
+    const others = [
+      consoleEvent('@firebase/app-check: AppCheck: 403 error. Attempts allowed again after 01d:00m:00s (appCheck/initial-throttle).'),
+      consoleEvent('@firebase/app-check: AppCheck: Requests throttled due to previous 401 error. Attempts allowed again after 04m:33s (appCheck/throttled).'),
+      exceptionEvent('Error', 'reCAPTCHA Timeout (b)'),
       exceptionEvent('FirebaseError', 'Missing or insufficient permissions.'),
     ];
     for (const input of others) expect(classify(input)).toBe(input);
