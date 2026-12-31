@@ -2,6 +2,11 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.368] - 2026-12-31
+
+- **現象**：同一位訪客的分頁每 2 分鐘就送出一筆「AppCheck: ReCAPTCHA error」告警，兩個半小時累積 89 筆（`JAVASCRIPT-REACT-W`）。**原因**：reCAPTCHA 驗證失敗時 App Check 沒有退避；登入權杖過期又換不到新的時，Firestore 與 Auth 會一直重試，每次都再記一筆（本機模擬重現）。**修正**：`sentry.ts` 新增 `createAppCheckRecaptchaErrorClassifier`，同一頁只通報第一筆，分組與等級不變，重新開頁會再通報
+- App Check、登入、資料讀寫與重試行為都沒有改動；訪客端 reCAPTCHA 失敗的原因尚未確認
+
 ## [3.6.367] - 2026-12-30
 
 - **現象**：GitHub Pages 限制流量（HTTP 429）時，頁面外殼已會改用離線快取，但工具頁仍可能顯示「工具資料暫時無法載入」或「發生錯誤」（`JAVASCRIPT-REACT-55` 續查，本機模擬限流重現）。**原因**：`sw.js` 讀工具資料遇到 429 時沒有改用已有的快取；略過規則 `/firebase/` 連本站打包的 `vendor-firebase-*.js` 也略過，這些檔案從來沒有進離線快取。**修正**：本站資料遇到 429 先用快取；Firebase 略過規則只套用在外部網址，本站檔案照一般規則快取

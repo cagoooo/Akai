@@ -252,6 +252,24 @@ export function createAppCheckRetryFailingClassifier() {
 }
 
 /**
+ * reCAPTCHA 驗證失敗時 App Check 沒有退避，Auth 每次送出請求都會再試、再記一筆。登入權杖過期後又換不到新的，
+ * Firestore 與 Auth 會一直重試，開著的分頁就每 1～2 分鐘多一筆
+ * （2026-12-31 JAVASCRIPT-REACT-W：同一位訪客兩個半小時 89 筆）。
+ * 同一頁只回報第一筆，分組與等級不變；重新開頁會再回報。
+ */
+const APP_CHECK_RECAPTCHA_ERROR = /\(appCheck\/recaptcha-error\)/;
+
+export function createAppCheckRecaptchaErrorClassifier() {
+  let reported = false;
+  return (event: SentryEvent): SentryEvent | null => {
+    if (!eventTexts(event).some((text) => APP_CHECK_RECAPTCHA_ERROR.test(text))) return event;
+    if (reported) return null;
+    reported = true;
+    return event;
+  };
+}
+
+/**
  * Firestore 即時連線（WebChannel）被關閉時，SDK 內部中止請求、留下沒人接的 AbortError。
  * 連線一直被切斷的網路（防毒軟體、網路過濾）上，SDK 每次重連都再記一筆
  * （2026-10-25 JAVASCRIPT-REACT-1B／1C：同一位訪客在首頁 17 分鐘記了 1000 筆）。
@@ -710,6 +728,7 @@ export function initSentry() {
       const classifyFirestoreClockSkew = createFirestoreClockSkewClassifier();
       const classifyAppCheckLock = createAppCheckLockClassifier();
       const classifyAppCheckRetryFailing = createAppCheckRetryFailingClassifier();
+      const classifyAppCheckRecaptchaError = createAppCheckRecaptchaErrorClassifier();
       const classifyFirestoreStreamAbort = createFirestoreStreamAbortClassifier();
       const classifyUnhandledFetchAbort = createUnhandledFetchAbortClassifier();
       const classifyBrowserStorageLost = createBrowserStorageLostClassifier();
@@ -758,6 +777,7 @@ export function initSentry() {
           const lockChecked = classifyAppCheckLock(event);
           if (!lockChecked) return null;
           if (!classifyAppCheckRetryFailing(lockChecked)) return null;
+          if (!classifyAppCheckRecaptchaError(lockChecked)) return null;
           if (!classifyFirestoreStreamAbort(lockChecked)) return null;
           if (!classifyUnhandledFetchAbort(lockChecked)) return null;
           if (!classifyBrowserStorageLost(lockChecked)) return null;
