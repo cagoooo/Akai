@@ -1,6 +1,6 @@
 # 阿凱老師教育科技創新專區
 
-![Version](https://img.shields.io/badge/version-3.6.371-brightgreen.svg)
+![Version](https://img.shields.io/badge/version-3.6.372-brightgreen.svg)
 ![Tools](https://img.shields.io/badge/tools-159-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-green.svg)

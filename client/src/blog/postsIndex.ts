@@ -1350,7 +1350,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "cockpit-81-info-tech-class",
-    "title": "#81 國小資訊科技教學駕駛艙：43 個教學艙 × 資優班週次專區，三到六年級到教師研習的一站式資訊課",
+    "title": "#81 國小資訊科技教學駕駛艙｜資優班與三到六年級 47 個免費互動資訊課單元",
     "excerpt": "#81 從 5 月的 25 個駕駛艙長成 43 個已上線教學艙：三到六年級資訊課、十週二十節的資優班「石門智繪客」週次專區，加上 3 個教師研習艙。41 個附投影簡報模式、37 個嵌入自學影片，資安、媒體識讀與生成式 AI 素養是這半年新增的主軸。",
     "publishedAt": "2026-05-20",
     "readingMinutes": 7,
@@ -1438,7 +1438,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "live-vote-3-classroom-democracy",
-    "title": "#3 學生即時投票：4 題型 + 4 碼房間代碼避混淆 + 匿名升級 Google + 投影專用頁 + 表情彈幕的真實架構",
+    "title": "#3 免費學生即時投票系統｜免登入 QR Code 課堂互動、班會表決與文字雲",
     "excerpt": "#3 不只是「全班舉手投票」 — 是 4 種題型（單選 / 多選 / 是非 / 簡答 WordCloud）+ 4 碼房間代碼（字元集避開 0/O/1/I/L 給小學生）+ 匿名升級 Google 保留歷史題目 + 投影專用頁 /present/:id 含 QR 四檔大小 + confetti + 表情彈幕。Firestore onSnapshot + Cloud Functions 排程清理 + LINE Flex 通知管理員。",
     "publishedAt": "2026-05-20",
     "readingMinutes": 6,
@@ -1563,7 +1563,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "expense-voucher-72-auto-generator",
-    "title": "#72 動支及黏存單自動產生系統：拖廠商報價 PDF → PDF.js 自動解析品項數量單價 → 填入學校官方制式 Excel 範本",
+    "title": "#72 學校動支單與黏存單自動產生器｜拖曳廠商報價單 PDF 直接填入會計 Excel",
     "excerpt": "#72 不是「老師手鍵動支單」 — 是拖廠商報價 PDF → PDF.js 3.11 座標式擷取 + Tesseract.js OCR fallback → 自動填入石門國小現用 template.xlsx（含「預算內」「代收代辦」兩工作表）。教育部歲出政事別三碼代號內建，純瀏覽器零後端，PDF 不傳外部 server。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -1689,7 +1689,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "auto-schedule-51-curriculum-planner",
-    "title": "#51 SMES AI 智慧排課 v2.12：遺傳演算法 GA v3.1 + 混合修復突變 + Smart Seed + BFS 鏈式衝突解的石門國小客製神器",
+    "title": "#51 國小智慧自動排課系統｜教務組排課解衝突與全校課表查詢工具",
     "excerpt": "#51 不是 CSP 演算法 — 是「SMES AI 智慧排課系統 v2.12.0」用遺傳演算法 GA v3.1 + 混合修復突變（教師衝突修復 30% / 數學修復 17.5% / 國語修復 17.5% / 定向優化 21% / 隨機 14%）+ Smart Seed 種子 + BFS 鏈式衝突解。台灣國小規則寫死（週三下午全校停課、低年級只有週二全天）。127 單元測試 + 23 Firestore Rules 測試，CI 三 jobs。取代舊版 STC.EXE 桌機軟體。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -2741,7 +2741,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "prepare-58-lesson-plan",
-    "title": "#58 十二年國教教案生成器：Python Flask + Gemini 1.5 Flash + Word docx 下載 + Email 自動寄送的教案 AI",
+    "title": "#58 免費十二年國教 AI 教案產生器｜國小素養教案自動編寫與 Word 一鍵下載",
     "excerpt": "#58 真實名稱「十二年國教教案生成器 (Lesson Plan Generator)」是阿凱**用 Python Flask 寫的教案生成系統**（跟其他大多 Node 工具不同）。Google Gemini 1.5 Flash + 生成 20 項目完整教案（核心素養 / 學習重點 / 教學活動）+ python-docx Word 下載 + Flask-Mail Email 自動寄送。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -2909,7 +2909,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "typing-70-zhuyin-pro",
-    "title": "#70 中文注音打字遊戲 Pro v1.3.0：4 級難度（初學者 / 入門 / 進階 / 大師）+ 全球排行榜 + 成績單分享 + PWA",
+    "title": "#70 免費線上中文注音打字遊戲 Pro｜國小中打四級難度、自訂詞庫與成績單分享",
     "excerpt": "#70「中文注音打字遊戲 Pro (Zhuyin Challenge Pro) v1.3.0」是 [#21 中打](/blog/typing-21-zhuyin-keymap) 的 Vite + Tailwind 升級版。4 級難度（初學者 / 入門 / 進階 / 大師）+ 進階詞庫（常用漢字 / 詞語 / 四字成語）+ 全球排行榜 + 一鍵生成成績單圖片分享 + PWA 離線可裝桌面。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
