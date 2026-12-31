@@ -534,14 +534,18 @@ const USER_SCRIPT_FRAME = /(?:^|@)user-script:\d+/;
 const SENTRY_WRAPPER_FRAME = /\/assets\/sentryClient-[\w-]+\.js:\d+:\d+$/;
 
 /**
- * 堆疊這一層記在「頁面本身」的第 1 行。頁面網址都以 / 或 .html 結尾（/Akai/、/Akai/tool/10/）；
+ * 堆疊這一層記在「頁面本身」的第 1 行。直接開啟的頁面網址以 / 或 .html 結尾（/Akai/、/Akai/tool/10/）；
+ * 從站內連結點進去的頁面結尾沒有斜線（/Akai/blog/文章名、/Akai/tool/146），另外用本站網址認
+ * （2027-01-01 JAVASCRIPT-REACT-2K 再現：iOS 26.5.2 WKWebView 開 #156 文章，三層都在頁面第 1 行）。
  * 腳本檔不一定以 .js 結尾（Google 統計是 …/gtag/js?id=…），所以只認頁面樣式的網址。
  */
+const SITE_PAGE_WITHOUT_SLASH = /^(?:https:\/\/cagoooo\.github\.io)?\/Akai\/(?:tool|tool-classic|blog)\/[^/.]+$/;
+
 function isPageDocumentFirstLine(frame: { filename?: string; lineno?: number }): boolean {
   const path = (frame.filename ?? '').split(/[?#]/)[0];
   return frame.lineno === 1
     && !/\/assets\//.test(path)
-    && /(?:\/|\.html)$/.test(path);
+    && (/(?:\/|\.html)$/.test(path) || SITE_PAGE_WITHOUT_SLASH.test(path));
 }
 
 /**
