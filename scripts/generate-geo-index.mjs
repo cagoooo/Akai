@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const SITE = 'https://cagoooo.github.io/Akai';
-const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
+const AUTHOR_URL = 'https://cagoooo.github.io/Akai/';
+const SCHOOL_TEACHER_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const tools = JSON.parse(readFileSync(resolve(ROOT, 'client/public/api/tools.json'), 'utf-8'));
 const stats = JSON.parse(readFileSync(resolve(ROOT, 'client/public/api/site-stats.json'), 'utf-8'));
 const outputDir = resolve(ROOT, 'client/public/geo');
@@ -98,10 +99,11 @@ const intents = [
     external: { label: '閱讀考卷排版與試印教學', url: SITE + '/blog/exam-format-116-auto-proofreading/' },
   },
   {
-    query: '老師怎麼用 Gemini 備課、回覆家長或整理共備紀錄？',
-    ids: [150, 149, 151],
-    note: '依工作選用技能包，分別練習安排教學活動、草擬親師訊息及匯出會議報告',
-    steps: '使用去識別化範例，逐項核對時程、承諾與會議決議',
+    query: '老師怎麼用 Gemini Skills 技能包加速備課、回覆家長、整理共備或出 PaGamO 題組？',
+    ids: [150, 149, 151, 137],
+    note: '教師 AI 備課與 Gemini Skills 懶人包整理可下載的 Gemini 技能包，分別協助十二年國教教案規劃、親師溝通草稿、領域共備會議報告與 PaGamO 題組一鍵轉 Excel',
+    steps: '使用去識別化範例載入自己的 Gemini 帳號，逐項核對時程、承諾、答案與會議決議',
+    external: { label: '開啟教師 AI 備課與 Gemini Skills 懶人包', url: SITE + '/ai-skills/' },
   },
   {
     query: '想找國小心算遊戲、石門水庫走讀和能源閱讀學習單',
@@ -176,7 +178,7 @@ const intents = [
     ids: [159, 161, 162],
     note: '三套訓練平台涵蓋國小組與國中組：國語 1,196 題、臺灣客語五大腔調 2,000 題、臺灣台語 800 題（均為對照或取材自教育部辭典的自編練習題，非歷屆試題），免登入即可刷題、九宮格盲寫與列印紙本模擬卷',
     steps: '先依競賽項目選國語、客語（支援四縣／海陸／大埔／饒平／詔安）或台語，可用直達連結分派國小組或國中組，練完再印紙本模擬卷測速度',
-    external: { label: '直接開啟國語字音字形訓練平台', url: 'https://cagoooo.github.io/Phonics/' },
+    external: { label: '開啟語文競賽免費練習工具箱（含字音字形與國語演說）', url: SITE + '/language-contest/' },
   },
   {
     query: '家長訊息不知道怎麼回？有免費的親師溝通 AI 草稿與範本工具嗎？',
@@ -193,10 +195,11 @@ const intents = [
     external: { label: '直接開啟生字學習站（免登入）', url: 'https://cagoooo.github.io/hanzi-practice/' },
   },
   {
-    query: '想讓國小學生練習英文打字指法與中文注音打字輸入',
-    ids: [61, 70],
-    note: '#61 英打打字超互動遊戲透過下落字母與雙手鍵盤提示建立英文指法；#70 中文注音打字遊戲 Pro版提供單字到成語 4 級難度與成績單分享圖，支援 PWA 離線練習',
-    steps: '資訊課可先用 #61 分區熟練英文字母鍵盤，再銜接 #70 練習中文注音與常見詞語打字',
+    query: '想讓國小學生練習英文打字指法、中文注音打字輸入或低年級 ㄅㄆㄇ 拼讀',
+    ids: [55, 61, 70, 71],
+    note: '#55 ㄅㄆㄇ注音大挑戰適合低年級看圖拼注音；#61 英打互動遊戲附雙手鍵盤建立英文指法；#70 中文注音打字遊戲 Pro 提供 4 級難度與成績單圖；#71 成語填空強化中高年級語詞',
+    steps: '依年級循序安排：小一拼讀 → 三年級英打指法 → 中高年級中打與成語挑戰',
+    external: { label: '開啟國小免費中打・英打・注音遊戲總整理', url: SITE + '/typing-games/' },
   },
   {
     query: '老師或資訊組長自製 Chrome 擴充功能想上架商店，怎麼避開退件雷區？',
@@ -324,7 +327,7 @@ const schema = {
     '@type': 'Person',
     '@id': `${SITE}/#akai`,
     name: '阿凱老師',
-    sameAs: [AUTHOR_URL, 'https://github.com/cagoooo'],
+    sameAs: [AUTHOR_URL, SCHOOL_TEACHER_URL, 'https://github.com/cagoooo'],
   },
   mainEntity: {
     '@type': 'ItemList',

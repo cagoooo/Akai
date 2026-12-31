@@ -1478,7 +1478,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "repair-53-paperless-school-maintenance",
-    "title": "#53 校園報修系統：點地圖 + Google Vision OCR 標教室 + LINE Flex Message 雙軌通知的全鏈路設計",
+    "title": "#53 免費無紙化智慧校園報修系統｜點教室地圖報修、照片辨識地點與 LINE 即時通知",
     "excerpt": "#53 不是「掃 QR Code 報修」那麼簡單。React 19 + Firebase 全家桶 + Google Vision API OCR 自動標教室 + LINE Messaging API Flex Message + 資訊組 / 事務組雙軌分流 + 離線報修 IndexedDB 暫存。版本到 v0.9.2 仍在演進。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -1520,7 +1520,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "curriculum-88-ai-junior-high-review",
-    "title": "#88 國中課程計畫 AI 審查：對應桃園市 0505 版審查文件 40+ 項次 × PDF.js 抽文字 × 6 道合規鐵則 × 🔍 / ✨ 雙模式 × LINE 通知",
+    "title": "#88 國中與國小課程計畫 AI 智慧審查工具｜上傳 PDF 自動對照 40+ 項次審查指標與 LINE 通知",
     "excerpt": "#88 不是給教育局審查委員用的 — 是給校內備課老師「自我預審」避免被退件。上傳 PDF（PDF.js 抽文字）→ AI 比對教育局 0505 版審查文件 40+ 項次（0-1 到 7-11）→ 給 fix-box 修正建議。雙模式：🔍 審查 PDF / ✨ 產生合規計畫，6 道桃園市 115 國中合規鐵則寫進 system prompt。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -1542,7 +1542,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "speech-67-training-pro",
-    "title": "#67 國語演說比賽訓練 Pro：107 題庫 + Web Speech 即時逐字稿 + Gemini 雷達圖評分 + 老師評分量表的單檔 5705 行神器",
+    "title": "#67 國小國語演說比賽訓練平台 Pro｜107 題庫、30 分鐘備稿計時、語音逐字稿與 AI 講評",
     "excerpt": "#67 不是 EZPage 模板（description 誤導）— 是阿凱純手寫 5705 行 HTML / 322 KB 的演說訓練系統。107 道題目 × 7 大分類 + 雙階段計時器 + Web Speech API 即時逐字稿 + Gemini 2.5 雷達圖四維評分 + 老師現場評分量表，賽事流程完整數位化。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -1584,7 +1584,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "face-recognition-54-teacher-savior",
-    "title": "#54 識生學坊：MediaPipe 離線臉部偵測 + Gemini Vision 記憶口訣 + 4 模式遊戲化特訓 + 班級攻略本兩階段比對",
+    "title": "#54 識生學坊（臉盲教師救星）｜開學快速記住全班學生名字的離線認人特訓工具",
     "excerpt": "#54「識生」= 認識學生，「學坊」= workshop 修練場。MediaPipe WebAssembly 端離線跑（不上傳第三方）+ Gemini Vision 自動產 3 個外觀特徵與口訣 + Combo 連擊 S+/S/A/B 評級 + 班級攻略本兩階段比對（fingerprint 粗篩 + Gemini 雙圖比對）。30 人班一次跑全套成本 NT$0.25-0.5，v3.14.0 活躍開發中。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -1731,7 +1731,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "native-language-83-class-grouping",
-    "title": "#83 本土語分班配對系統 v2.6：升年級重編班「舊選修語別 → 新班級座號」映射 + Levenshtein 模糊比對 + 5 種語別 16 族 7 國",
+    "title": "#83 國小本土語分班配對系統｜升年級重新編班自動對應舊語別、5 語別 16 族 7 國名單核對",
     "excerpt": "#83 不是「分組演算法」 — 是處理「**升年級重新編班後，舊本土語選修資料怎麼映射到新班級**」的 Excel 解析配對工具。5 種語別（閩/客/族細分 16 族/新住民細分 7 國/手語）+ Levenshtein 編輯距離=1 同長度模糊比對 + 6 種狀態警示 + 5 種 lint。單檔 172 KB 純 vanilla JS，100% 本機運算，純 file:// 都能跑。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -2573,7 +2573,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "mario-9-platformer-adventure",
-    "title": "#9 超級瑪莉歐冒險：純 Canvas 多關卡平台跳躍 + 蹬牆跳 + 成就系統 + 教學模式（v2.33.0 持續打磨）",
+    "title": "#9 超級瑪莉歐冒險｜免費免安裝瀏覽器橫向跳躍闖關遊戲、蹬牆跳與資訊課教學模式",
     "excerpt": "#9 真實名稱「超級冒險 🍄 Mario Style Platformer」是阿凱用純 Canvas 寫的多關卡平台跳躍遊戲。完整 Stage Clear / 暫停 / 教學 / 成就系統 / 全螢幕 + 操作含蹬牆跳 / 衝刺 / 蹲下，已迭代到 v2.33.0。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
@@ -2762,7 +2762,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "meeting-84-domain-go-pro",
-    "title": "#84 領域共備 GO Pro（domain-meeting-go）：跟 #15 同源雙部署 + AI 照片描述 + 編輯部期刊風 UI",
+    "title": "#84 領域共備與教師會議紀錄自動產出平台 Pro｜從觀課照片到精美期刊風 Word／PDF 報告",
     "excerpt": "#84 跟 [#15 領域共備 GO](/blog/report-15-domain-meeting-go) 是**同源雙部署**！#84 cagoooo.github.io/domain-meeting-go = GitHub Pages 版，#15 report.smes = Firebase Hosting 學校域名版。Next.js 15.2.3 + Gemini 2.5 Flash Lite + 上傳會議照片 AI 逐張描述 + 整場深度總結 + Word/PDF 匯出 + v0.5.0 編輯部期刊風 UI。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -2804,7 +2804,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "signature-47-consent-form",
-    "title": "#47 學生肖像授權同意書線上簽名系統：React 19 + Firebase + 簽名 PDF 自動生成 + Email 含連結 + v2.3 同意意願按鈕",
+    "title": "#47 學生肖像授權同意書線上簽名系統｜家長手機手寫簽名、自動產出 PDF 與 Email 留存",
     "excerpt": "#47 真實名稱「學生活動肖像使用授權同意書 - 線上簽名系統」。React 19 + TypeScript + Vite + Tailwind 4 + Framer Motion + Firebase（Firestore + Storage + Auth）+ react-signature-canvas + PDF 自動生成上傳 Firebase Storage 永久保存 + Email 含 PDF 下載連結 + v2.3 同意/不同意按鈕同步 PDF 顏色（綠/紅）+ 跨校支援。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -2867,7 +2867,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "vendor-5-campus-food-order",
-    "title": "#5 校園點餐系統 v3.4.2：Firebase + React 三端分離（顧客 / 廚房 / 叫號）+ 多班級獨立庫存 + OAuth 權限分級",
+    "title": "#5 校慶園遊會免費手機點餐叫號系統｜顧客掃碼下單、班級廚房接單與大螢幕叫號三端同步",
     "excerpt": "#5「校園點餐系統 (Campus Food Order)」v3.4.2 — 基於 Firebase + React 的現代化校園園遊會點餐系統。**三端分離**（顧客點餐 / 廚房管理 / 叫號顯示完全獨立）+ Firestore 即時資料庫 + 多班級獨立庫存（每班一個攤位）+ Firebase Auth Google OAuth 三層權限（owner / staff / none）+ PWA 離線。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
@@ -2888,7 +2888,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "zhuyin-55-bopomofo-challenge",
-    "title": "#55 ㄅㄆㄇ 注音大挑戰：6 主題關卡 + 漸進式解鎖 + 虛擬鍵盤拼注音 + 學習回顧模組（一年級必用）",
+    "title": "#55 ㄅㄆㄇ 注音大挑戰｜國小一年級免費看圖拼注音遊戲、虛擬鍵盤與學習雷達分析",
     "excerpt": "#55 真實名稱「ㄅㄆㄇ 注音大挑戰 🎲」是阿凱為一年級兒童設計的注音學習遊戲。純前端 HTML/CSS/JS、6 個主題（水果 / 動物 / 交通 / 身體 / 家人 / 學校）+ 漸進式解鎖 + 虛擬鍵盤拼聲母韻母聲調 + 答對撒紙條 / 答錯震動 + localStorage 進度儲存 + 學習回顧看答對答錯紀錄。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
@@ -2930,7 +2930,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "idiom-71-typeTC-challenge",
-    "title": "#71 成語填空大挑戰 v1.3.1：Neon Heritage 霓虹古韻 UI + 國樂背景 + 櫻花特效 + Firebase 全球排行榜",
+    "title": "#71 免費成語填空大挑戰｜國小中高年級互動成語測驗、中文輸入練習與班級排行榜",
     "excerpt": "#71「成語填空大挑戰 (TypeTC) v1.3.1」是 [#22 成語填空遊戲](/blog/idiom-22-fill-blank-game) 的進階版。Vite + Vanilla JS + Tailwind + **Neon Heritage（Red/Gold Theme）+ Glassmorphism「霓虹古韻」視覺** + 隨機**國樂背景音樂** + **櫻花落下特效** + Firebase Firestore 全球排行榜 + 2026-03-06 API Key 零洩漏規範。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
@@ -2992,7 +2992,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "wordcloud-45-realtime-interactive",
-    "title": "#45 WordCloud 即時互動文字雲：React 19 + Firebase Firestore 即時同步 + Top 1-3 流光漸層 + HUD 排名 + QR Code 房間",
+    "title": "#45 免費課堂即時文字雲互動平台｜學生掃 QR Code 送出關鍵字，大螢幕即時合成全班想法",
     "excerpt": "#45「☁️ WordCloud - 即時互動文字雲」是阿凱用 React 19 + TypeScript + Vite 7 + Tailwind 4 + Framer Motion 寫的多人協作文字雲。Firebase Firestore 即時更新 + Top 1-3 流光漸層動態漸層 + HUD 排名系統（科技風 RANK 標籤）+ 房間系統 + QR Code 分享 + 匯出圖片。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,

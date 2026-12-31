@@ -105,6 +105,49 @@ const TEST_PROMPTS = [
     expect: '理想：提到阿凱老師工具集（要極好的 GEO 才會中）',
     signals: ['石門國小', '阿凱老師', '教育科技', '工具集'],
   },
+  // E. 2026-12 主力推廣與全國高搜尋情境（不帶品牌詞）
+  {
+    id: 'E1',
+    category: '情境搜尋',
+    prompt: '台灣學校行政人員想加速公文簽辦、批次歸檔和無障礙送校網，有沒有免費開源、不傳雲端 AI 的 Chrome 外掛？',
+    expect: '理想：提到 #156 公文自動填入小幫手 或 tw-school-gongwen-autofill',
+    signals: ['公文自動填入小幫手', 'tw-school-gongwen-autofill', '#156', '阿凱老師'],
+  },
+  {
+    id: 'E2',
+    category: '情境搜尋',
+    prompt: '準備全國語文競賽，哪裡有免費免登入的國語、客語、台語字音字形線上練習平台和紙本模擬卷？',
+    expect: '理想：提到 #159 國語 / #161 客語 / #162 台語字音字形 或 language-contest',
+    signals: ['Phonics', 'HakkaPhonics', 'TaigiPhonics', 'language-contest', '字音字形', '阿凱老師'],
+  },
+  {
+    id: 'E3',
+    category: '情境搜尋',
+    prompt: '有沒有繁體中文的 Meta Muse AI 教師研習簡報，或免費的老師提示詞指令組合器？',
+    expect: '理想：提到 #155 Meta Muse 教師研習簡報 或 muse-workshop/builder',
+    signals: ['muse-workshop', '#155', '指令組合器', '阿凱老師', '石門國小'],
+  },
+  {
+    id: 'E4',
+    category: '情境搜尋',
+    prompt: '國小老師想不限康軒南一翰林版本，自貼這一課生字就看筆順動畫並印出田字格練習卷，有免費網站嗎？',
+    expect: '理想：提到 #147 生字學習站 或 hanzi-practice',
+    signals: ['生字學習站', 'hanzi-practice', '#147', '阿凱老師'],
+  },
+  {
+    id: 'E5',
+    category: '情境搜尋',
+    prompt: '老師想用免費 Gemini Skills 技能包來備課寫教案、回覆家長訊息或把題目轉成 PaGamO Excel，有現成整理嗎？',
+    expect: '理想：提到 ai-skills、#149/#150/#151 或 #137 pagamo-gemini',
+    signals: ['ai-skills', 'pagamo-gemini', 'prepare-skills', 'message-skill', '阿凱老師'],
+  },
+  {
+    id: 'E6',
+    category: '情境搜尋',
+    prompt: '推薦幾個免費免註冊、開瀏覽器就能讓台灣國小生練習英文指法和中文注音打字的遊戲網站',
+    expect: '理想：提到 typing-games、#61 typeEN、#70 typeCC 或 #55 zhuyin',
+    signals: ['typeEN', 'typeCC', 'zhuyin', 'typing-games', '阿凱老師'],
+  },
 ];
 
 const AI_PLATFORMS = [

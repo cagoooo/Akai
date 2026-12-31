@@ -2,6 +2,16 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.373] - 2026-12-31
+
+- 新增三個高搜尋需求主題落地專頁（均含專屬 1200×630 `cover.png`、`CollectionPage`＋`FAQPage`＋`BreadcrumbList` 結構化資料並納入 `sitemap.xml`、`llms.txt` 與 `/geo/`）：
+  - `/language-contest/` 語文競賽免費練習工具箱（整合國語／客語／台語字音字形三部曲、國語演說 Pro、生字筆順與成語填空）
+  - `/ai-skills/` 教師 AI 備課與 Gemini Skills 懶人包（整合 Meta Muse 80 情境指令、教案／親師溝通／領域共備／PaGamO 技能包與考卷線稿生圖）
+  - `/typing-games/` 國小免費中打、英打與注音練習遊戲總整理（依低中高年級分齡規劃）
+- 優化 12 篇早期高價值長文的白話搜尋標題（#5、#9、#45、#47、#53、#54、#55、#67、#71、#83、#84、#88，完全保留原 `slug` 與發布日）並替 14 篇主力長文（另含 #11、#99）補齊 4 題可見「常見問題」（全站具 `FAQPage` 主力長文由 22 篇推進至 36 篇）
+- 擴大 `scripts/generate-og-pages.mjs` 的 `TOOL_VIDEO_SCHEMAS`，新增 #10 班級小管家、#78/#88 課程計畫審查、#87/#136 PIRLS 擴充教學、#128 石門・心晴校園、#137 PaGamO 題組下載器等石門國小官方 YouTube `VideoObject` 結構化資料
+- 修正 `scripts/generate-geo-index.mjs` 作者主連結為 `https://cagoooo.github.io/Akai/` 並補齊 Gemini Skills 情境卡；於 `.github/workflows/deploy-pages.yml` 部署完成後加入非阻斷自動 IndexNow 通報；擴編 `scripts/test-geo-discoverability.mjs` 實測題庫至 16 題
+
 ## [3.6.372] - 2026-12-31
 
 - 優化 6 篇早期主力長文標題（#3、#51、#58、#70、#72、#81），全面改為台灣教師易搜尋的白話句型並同步更新 #81 單元數為 47（完全保留原 `slug` 與發布日，網址不斷鏈）

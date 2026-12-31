@@ -243,3 +243,36 @@ jobs:
         with:
           # Pages 檔案同步曾超過預設 10 分鐘；延長等待，保留失敗回報。
           timeout: 1200000
+
+      - name: Notify IndexNow after Pages deploy
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          key = "e9ddc12afbc3486493a9802645993361"
+          urls = [
+              "https://cagoooo.github.io/Akai/",
+              "https://cagoooo.github.io/Akai/llms.txt",
+              "https://cagoooo.github.io/Akai/geo/",
+              "https://cagoooo.github.io/Akai/year/",
+              "https://cagoooo.github.io/Akai/term-end/",
+              "https://cagoooo.github.io/Akai/language-contest/",
+              "https://cagoooo.github.io/Akai/ai-skills/",
+              "https://cagoooo.github.io/Akai/typing-games/",
+              "https://cagoooo.github.io/Akai/blog/",
+          ]
+          payload = {
+              "host": "cagoooo.github.io",
+              "key": key,
+              "keyLocation": f"https://cagoooo.github.io/{key}.txt",
+              "urlList": urls,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/IndexNow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print(f"IndexNow pinged {len(urls)} hub URLs -> HTTP {resp.status}")
+          PY

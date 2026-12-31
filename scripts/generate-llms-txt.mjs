@@ -126,6 +126,9 @@ function renderIntentIndex(tools, posts, stats) {
   let section = `## 教師情境快速索引\n\n`;
   section += `以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 ${tools.length} 款（${displayCount}），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。\n\n`;
   section += `- [教師全年工具箱](${SITE}/year/) 開學、命題、期末評語、親師溝通、輔導、備課、行政與研習，含[作者與作品](${SITE}/year/#author)\n`;
+  section += `- [語文競賽免費練習工具箱](${SITE}/language-contest/) 國語、臺灣客語五大腔調、臺灣台語字音字形三部曲（共 3,996 題）、國語演說 107 題庫、生字筆順與成語挑戰\n`;
+  section += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/) Meta Muse 80 情境指令、十二年國教教案、親師回覆、領域共備、PIRLS／PaGamO 出題與考卷黑白線稿生圖\n`;
+  section += `- [國小免費中打、英打與注音練習遊戲](${SITE}/typing-games/) 從小一 ㄅㄆㄇ 拼讀、英打指法、中打注音 Pro 四級難度到成語填空與資訊課駕駛艙\n`;
   section += `- [300 則成績單評語與三種改寫比較](https://cagoooo.github.io/comments/examples/) · [七篇 Word 試卷排版圖解](https://cagoooo.github.io/exam-format-app/resources/#lessons) · [六則輔導紀錄範例](https://cagoooo.github.io/counseling/examples/) · [補登清單](https://cagoooo.github.io/counseling/term-end/)\n`;
   section += `- [教師期末工作工具箱](${SITE}/term-end/) 整理 ${toolLink(116)}、${toolLink(23)}、${toolLink(132)} 與 ${toolLink(89)}，提供考卷排版、成績單評語、輔導紀錄與親師溝通範例及期末核對清單\n`;
   section += `- **想找免費免安裝的國小班級加分系統、班級寵物、抽籤分組、計時器與聯絡簿**：${toolLink(10)}；實際工具：${actualLink(10)}；教學文章：${postLink('class-helper-10-daily-routine')}。\n`;
@@ -200,6 +203,9 @@ function main() {
   out += `## 主要頁面\n\n`;
   out += `- [首頁工具集](${SITE}/): 互動公佈欄首頁，呈現全部 ${tools.length} 款工具的拍立得拼貼 + 分類篩選 + 許願池\n`;
   out += `- [部落格](${SITE}/blog/): ${posts.length} 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題\n`;
+  out += `- [語文競賽免費練習工具箱](${SITE}/language-contest/): 國語、客語、台語字音字形三部曲、國語演說 Pro、生字筆順與成語填空總整理\n`;
+  out += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/): Meta Muse 80 情境指令、教案／親師／共備／PaGamO Gemini 技能包與考卷插圖工具\n`;
+  out += `- [國小免費中打・英打・注音遊戲](${SITE}/typing-games/): 依低中高年級分齡規劃的免費打字與注音練習入口\n`;
   out += `- [100 工具達成宣傳影片](${SITE}/share/100.html): 5:32 宣傳影片（含旁白與同步字幕）\n`;
   out += `- [許願池](${SITE}/wish/): 蒐集老師、家長、學生對下一個工具的需求\n`;
   out += `- [GitHub Repository](https://github.com/cagoooo/Akai): 完整原始碼，可自由 fork 自架\n\n`;

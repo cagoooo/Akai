@@ -70,7 +70,137 @@ function loadToolFaqs() {
 const TOOL_FAQS = loadToolFaqs();
 
 /** 工具對應的官方教學／研習影片（產出 VideoObject Schema，供工具頁與對應部落格長文共用） */
+const SMES_PUBLISHER = {
+  '@type': 'EducationalOrganization',
+  name: '桃園市龍潭區石門國民小學',
+  url: 'https://www.smes.tyc.edu.tw/',
+};
+
+const PIRLS_EXTENSION_VIDEO = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'PIRLS 閱讀題組小幫手｜Chrome 擴充套件完整教學：好文章一鍵變題組、送進 PaGamO 題庫',
+  description:
+    '示範如何安裝並使用 PIRLS 閱讀題組小幫手 Chrome 擴充功能，從網頁截圖、全文或反白文字產出 PIRLS 四層次閱讀理解題組，老師審題後一鍵匯入 PaGamO 教師後台。',
+  thumbnailUrl: 'https://i.ytimg.com/vi/Pn3XxfHRySw/maxresdefault.jpg',
+  uploadDate: '2026-11-10T22:38:48+08:00',
+  duration: 'PT4M44S',
+  inLanguage: 'zh-TW',
+  contentUrl: 'https://www.youtube.com/watch?v=Pn3XxfHRySw',
+  embedUrl: 'https://www.youtube.com/embed/Pn3XxfHRySw',
+  publisher: SMES_PUBLISHER,
+  hasPart: [
+    {
+      '@type': 'Clip',
+      name: '從 Chrome 商店安裝並設定 Gemini 金鑰',
+      startOffset: 26,
+      endOffset: 102,
+      url: 'https://www.youtube.com/watch?v=Pn3XxfHRySw&t=26s',
+    },
+    {
+      '@type': 'Clip',
+      name: '帶入文章、出題檢查與一鍵送進 PaGamO 題庫',
+      startOffset: 102,
+      endOffset: 247,
+      url: 'https://www.youtube.com/watch?v=Pn3XxfHRySw&t=102s',
+    },
+  ],
+};
+
+const CURRICULUM_REVIEW_VIDEO = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: '課程計畫智慧審查工具｜使用及管理手冊導讀（桃園市115年度AI好幫手入選作品）',
+  description:
+    '完整導讀桃園市 115 年度 AI 好幫手入選作品「課程計畫智慧審查工具」，示範 Gemini 金鑰設定、產生合規課程計畫草稿、上傳 PDF 審查與各校自行部署維護。',
+  thumbnailUrl: 'https://i.ytimg.com/vi/O7UB2RW_0I8/maxresdefault.jpg',
+  uploadDate: '2026-12-19T07:01:16+08:00',
+  duration: 'PT7M50S',
+  inLanguage: 'zh-TW',
+  contentUrl: 'https://www.youtube.com/watch?v=O7UB2RW_0I8',
+  embedUrl: 'https://www.youtube.com/embed/O7UB2RW_0I8',
+  publisher: SMES_PUBLISHER,
+};
+
 const TOOL_VIDEO_SCHEMAS = {
+  10: {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: '班級小管家 5 分鐘上手教學｜加扣分、班級寵物、抽籤分組、聯絡簿、雲端同步｜石門國小',
+    description:
+      '5 分鐘完整示範阿凱老師「班級小管家」所有核心功能：建立學生名單、課堂加扣分、30 種班級寵物與金幣商店、抽籤分組、大時鐘計時器、聯絡簿作業檢查、安靜挑戰與 Google 雲端同步。',
+    thumbnailUrl: 'https://i.ytimg.com/vi/_e-KferUFns/maxresdefault.jpg',
+    uploadDate: '2026-11-08T11:15:19+08:00',
+    duration: 'PT4M12S',
+    inLanguage: 'zh-TW',
+    contentUrl: 'https://www.youtube.com/watch?v=_e-KferUFns',
+    embedUrl: 'https://www.youtube.com/embed/_e-KferUFns',
+    publisher: SMES_PUBLISHER,
+    hasPart: [
+      {
+        '@type': 'Clip',
+        name: '建立名單、加扣分與班級寵物商店',
+        startOffset: 44,
+        endOffset: 117,
+        url: 'https://www.youtube.com/watch?v=_e-KferUFns&t=44s',
+      },
+      {
+        '@type': 'Clip',
+        name: '抽籤分組、計時器、聯絡簿與雲端同步',
+        startOffset: 117,
+        endOffset: 233,
+        url: 'https://www.youtube.com/watch?v=_e-KferUFns&t=117s',
+      },
+    ],
+  },
+  78: CURRICULUM_REVIEW_VIDEO,
+  87: PIRLS_EXTENSION_VIDEO,
+  88: CURRICULUM_REVIEW_VIDEO,
+  128: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: '地震來了第一步？石門・心晴校園新任務：地震防災＋雨天青蛙｜石門國小',
+      description:
+        '介紹石門・心晴校園 3D 網頁遊戲新增的「地震防災小尖兵」與「雨天青蛙小觀察員」兩項生命教育與防災闖關任務。',
+      thumbnailUrl: 'https://i.ytimg.com/vi/fru2VhpihMI/maxresdefault.jpg',
+      uploadDate: '2026-11-27T17:03:30+08:00',
+      duration: 'PT1M49S',
+      inLanguage: 'zh-TW',
+      contentUrl: 'https://www.youtube.com/watch?v=fru2VhpihMI',
+      embedUrl: 'https://www.youtube.com/embed/fru2VhpihMI',
+      publisher: SMES_PUBLISHER,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: '晚上的石門長什麼樣子？石門・心晴校園 3D 校園遊戲 #Shorts',
+      description:
+        '42 秒帶看方塊版石門國小 3D 校園遊戲，體驗 SEL 社會情緒學習任務、MBTI 性格卡與隨台灣時間變化的星空夜晚校園。',
+      thumbnailUrl: 'https://i.ytimg.com/vi/mtRFLc7sz5s/hqdefault.jpg',
+      uploadDate: '2026-11-05T12:31:55+08:00',
+      duration: 'PT42S',
+      inLanguage: 'zh-TW',
+      contentUrl: 'https://www.youtube.com/watch?v=mtRFLc7sz5s',
+      embedUrl: 'https://www.youtube.com/embed/mtRFLc7sz5s',
+      publisher: SMES_PUBLISHER,
+    },
+  ],
+  136: PIRLS_EXTENSION_VIDEO,
+  137: {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'PaGamO 題組下載器完整教學｜Gemini 出題，一鍵變成 PaGamO 題組 Excel',
+    description:
+      '一步一步示範如何安裝 Gemini 技能、貼上文章自動產出閱讀題組，並在瀏覽器純本機轉換成 PaGamO 官方匯入 Excel 檔。',
+    thumbnailUrl: 'https://i.ytimg.com/vi/VPUuUjXlqLw/maxresdefault.jpg',
+    uploadDate: '2026-11-20T18:06:23+08:00',
+    duration: 'PT2M57S',
+    inLanguage: 'zh-TW',
+    contentUrl: 'https://www.youtube.com/watch?v=VPUuUjXlqLw',
+    embedUrl: 'https://www.youtube.com/embed/VPUuUjXlqLw',
+    publisher: SMES_PUBLISHER,
+  },
   155: {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
