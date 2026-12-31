@@ -112,7 +112,53 @@ const TOOL_VIDEO_SCHEMAS = {
       },
     ],
   },
+  156: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: '公文自動填入小幫手｜桃園各校通用・5 步驟完整使用教學（一鍵簽辦／歸檔／送校網）',
+      description:
+        '帶桃園市各校行政組長從安裝到上手「公文自動填入小幫手」Chrome 擴充功能，示範一鍵簽辦、決行存查歸檔與無障礙送校網公告。',
+      thumbnailUrl: 'https://i.ytimg.com/vi/HjLUcOu5ylQ/maxresdefault.jpg',
+      uploadDate: '2026-12-18T12:41:39+08:00',
+      duration: 'PT4M37S',
+      inLanguage: 'zh-TW',
+      contentUrl: 'https://www.youtube.com/watch?v=HjLUcOu5ylQ',
+      embedUrl: 'https://www.youtube.com/embed/HjLUcOu5ylQ',
+      publisher: {
+        '@type': 'EducationalOrganization',
+        name: '桃園市龍潭區石門國民小學',
+        url: 'https://www.smes.tyc.edu.tw/',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: '公文小幫手第二彈｜六個更省時的新功能（批次歸檔・主任會辦・一鍵轉寄・到期提醒）',
+      description:
+        '介紹公文自動填入小幫手六個省時新功能：決行批次歸檔核對、處室主任會辦與核稿意見、純本機一鍵轉寄附件與限辦日期提醒。',
+      thumbnailUrl: 'https://i.ytimg.com/vi/OOhAHfDaQBc/maxresdefault.jpg',
+      uploadDate: '2026-12-25T10:12:23+08:00',
+      duration: 'PT4M13S',
+      inLanguage: 'zh-TW',
+      contentUrl: 'https://www.youtube.com/watch?v=OOhAHfDaQBc',
+      embedUrl: 'https://www.youtube.com/embed/OOhAHfDaQBc',
+      publisher: {
+        '@type': 'EducationalOrganization',
+        name: '桃園市龍潭區石門國民小學',
+        url: 'https://www.smes.tyc.edu.tw/',
+      },
+    },
+  ],
 };
+
+function renderVideoSchemas(schemaOrList) {
+  if (!schemaOrList) return '';
+  const list = Array.isArray(schemaOrList) ? schemaOrList : [schemaOrList];
+  return list
+    .map((item) => `<script type="application/ld+json">\n  ${JSON.stringify(item)}\n  </script>`)
+    .join('\n  ');
+}
 
 function stripInlineMarkdown(text) {
   return String(text || '')
@@ -408,9 +454,7 @@ function generateToolPageHtml(tool, relatedPosts = []) {
   ${faqs.length ? `<script type="application/ld+json">
   ${JSON.stringify(faqPageSchema(faqs))}
   </script>` : ''}
-  ${TOOL_VIDEO_SCHEMAS[tool.id] ? `<script type="application/ld+json">
-  ${JSON.stringify(TOOL_VIDEO_SCHEMAS[tool.id])}
-  </script>` : ''}
+  ${renderVideoSchemas(TOOL_VIDEO_SCHEMAS[tool.id])}
 
   <!-- Redirect to SPA -->
   <script>
@@ -1304,9 +1348,7 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
   ${blogFaqs.length ? `<script type="application/ld+json">
   ${JSON.stringify(faqPageSchema(blogFaqs))}
   </script>` : ''}
-  ${blogVideoSchema ? `<script type="application/ld+json">
-  ${JSON.stringify(blogVideoSchema)}
-  </script>` : ''}
+  ${renderVideoSchemas(blogVideoSchema)}
   <script>
     (function() {
       var ua = navigator.userAgent || '';

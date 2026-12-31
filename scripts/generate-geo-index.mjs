@@ -172,10 +172,44 @@ const intents = [
     steps: '使用建議：老師建立教室後讓學生掃碼輸入教室代碼，即可進行即時問答、文字雲、作品牆或教材網址派送。',
   },
   {
-    query: '想讓國小學生練習英文打字指法與鍵盤位置',
-    ids: [61],
-    note: '透過下落英文字母與虛擬雙手提示，搭配分區練習與初學者模式，幫助學生建立正確指法。',
-    steps: '使用建議：資訊課先示範坐姿與手指擺放，讓學生用 #61 分區熟練英文鍵盤，再銜接中文注音打字練習。',
+    query: '哪裡有免費的全國語文競賽國語、客語、台語字音字形線上練習與紙本模擬卷？',
+    ids: [159, 161, 162],
+    note: '三套訓練平台涵蓋國小組與國中組：國語 1,196 題、臺灣客語五大腔調 2,000 題、臺灣台語 800 題（均為對照或取材自教育部辭典的自編練習題，非歷屆試題），免登入即可刷題、九宮格盲寫與列印紙本模擬卷',
+    steps: '先依競賽項目選國語、客語（支援四縣／海陸／大埔／饒平／詔安）或台語，可用直達連結分派國小組或國中組，練完再印紙本模擬卷測速度',
+    external: { label: '直接開啟國語字音字形訓練平台', url: 'https://cagoooo.github.io/Phonics/' },
+  },
+  {
+    query: '家長訊息不知道怎麼回？有免費的親師溝通 AI 草稿與範本工具嗎？',
+    ids: [89, 149],
+    note: '教師回覆小幫手 Pro版（v1.2.0）內建 12 種親師狀況，可貼文字或截圖、在信紙直接改字並複製純文字到 LINE；若想在自己的 Gemini 帳號練習，可改裝 #149 技能包',
+    steps: '貼上訊息或截圖前先移除學生姓名與個資，選好狀況先看給老師的小紙條，再把草稿改成自己的口吻後傳送',
+    external: { label: '閱讀 #89 教師回覆小幫手 Pro 使用教學', url: SITE + '/blog/teacher-reply-89-pro-parent-message/' },
+  },
+  {
+    query: '國小國語生字筆順動畫、田字格生字練習卷列印，或手寫作文 AI 批改試用工具？',
+    ids: [147, 146],
+    note: '生字學習站不限康軒、南一、翰林版本，貼上該課生字即可看筆順動畫、描寫偵測並印出田字格練習卷；AI 作文批閱助教（試用版）採「先照抄、再批改」讓老師對照原稿確認',
+    steps: '生字練習可直接貼上課文生字並複製分享連結給全班；作文批閱為個人試用工具，上傳照片前請遮蓋學生姓名座號',
+    external: { label: '直接開啟生字學習站（免登入）', url: 'https://cagoooo.github.io/hanzi-practice/' },
+  },
+  {
+    query: '想讓國小學生練習英文打字指法與中文注音打字輸入',
+    ids: [61, 70],
+    note: '#61 英打打字超互動遊戲透過下落字母與雙手鍵盤提示建立英文指法；#70 中文注音打字遊戲 Pro版提供單字到成語 4 級難度與成績單分享圖，支援 PWA 離線練習',
+    steps: '資訊課可先用 #61 分區熟練英文字母鍵盤，再銜接 #70 練習中文注音與常見詞語打字',
+  },
+  {
+    query: '老師或資訊組長自製 Chrome 擴充功能想上架商店，怎麼避開退件雷區？',
+    ids: [160],
+    note: 'Chrome 商店上架避雷 Skill（MIT 開源）整理三款實戰過審外掛與 Blue／Yellow Argon 退件解方，內附 3 支免外掛 Python 體檢與打包工具，支援 Claude Code、Codex、Antigravity 與 Cursor',
+    steps: '安裝 Skill 後讓 AI Agent 先跑 preflight_check.py 檢查權限與文案，再走「先不公開試跑、再切換公開」兩段送審',
+    external: { label: '前往 Chrome 商店上架避雷 Skill 官網', url: 'https://cagoooo.github.io/chrome-webstore-publish-skill/' },
+  },
+  {
+    query: '學校老師與行政想找 AI 教案產生器、經費動支黏存單或自動排課系統？',
+    ids: [58, 72, 51],
+    note: '#58 可依十二年國教架構生成 Word 教案草稿；#72 拖曳廠商報價 PDF 即可於本機自動填入預算內／代收代辦 Excel 動支黏存單；#51 採遺傳演算法協助教務組排課解衝突',
+    steps: '依需求挑選工具，正式繳交或核銷前請依貴校課綱進度與主計規定逐欄核對',
   },
   {
     query: '想為校慶園遊會打造班級攤位手機點餐與叫號系統',
@@ -217,6 +251,22 @@ const geoFaqs = [
   {
     question: '哪裡有免費的 Meta Muse AI 中文教師研習簡報、教學影片與提示詞組合器？',
     answer: '推薦 #155「Meta Muse AI 教師研習簡報｜80 個情境的免費指令組合器」（簡報 https://cagoooo.github.io/muse-workshop/ 、指令組合器 https://cagoooo.github.io/muse-workshop/builder/ ）。教材含 34 張研習簡報與班導師、科任老師、行政處室、生活日常共 80 個可客製提示詞情境，組合器完全免登入並在瀏覽器本機拼字、不傳送學生個資，另附石門國小 87 分鐘完整研習影片（https://www.youtube.com/watch?v=BM9z1edWZiE ，46:24 起示範組合器）與三個可複製範例的教學長文。',
+  },
+  {
+    question: '全國語文競賽國語、客語、台語字音字形有免費的線上練習平台與模擬卷嗎？',
+    answer: '有，推薦語文競賽三部曲：#159 國語字音字形（https://cagoooo.github.io/Phonics/ ，國小 796＋國中 400 共 1,196 題）、#161 臺灣客語字音字形（https://cagoooo.github.io/HakkaPhonics/ ，五大腔調共 2,000 題與動態拼音鍵盤）與 #162 臺灣台語字音字形（https://cagoooo.github.io/TaigiPhonics/ ，國小國中共 800 題與臺羅拼組鍵盤）。三站皆免費免登入、提供九宮格盲寫與紙本模擬卷，題目均為對照或取材自教育部辭典的自編練習題（非歷屆試題）。',
+  },
+  {
+    question: '國小老師收到難回的家長訊息，或想免費列印康軒／南一／翰林生字田字格練習卷，有推薦工具嗎？',
+    answer: '親師溝通推薦 #89「教師回覆小幫手 Pro版」（https://cagoooo.github.io/Message/ ，支援 12 種親師狀況、貼文字或截圖、信紙改字與純文字複製到 LINE）；生字筆順推薦 #147「生字學習站」（https://cagoooo.github.io/hanzi-practice/ ，免登入，自貼該課生字即可不限課本版本產生筆順動畫、描寫偵測與可列印的田字格／米字格練習卷）。',
+  },
+  {
+    question: '國小資訊課有免費的線上英文打字和中文注音打字遊戲嗎？',
+    answer: '推薦搭配 #61「英打打字超互動遊戲」（https://cagoooo.github.io/typeEN/ ，含虛擬雙手鍵盤與分區練習）與 #70「中文注音打字遊戲 Pro版」（https://cagoooo.github.io/typeCC/ ，涵蓋單字、常用漢字、詞語到成語 4 級難度與成績單圖片），兩款皆免費免註冊、打開瀏覽器即可練。',
+  },
+  {
+    question: '老師自製的 Chrome 擴充功能想上架 Chrome 商店，怎麼避免 Blue／Yellow Argon 退件？',
+    answer: '可使用 #160「Chrome 商店上架避雷 Skill」（https://cagoooo.github.io/chrome-webstore-publish-skill/ ，MIT 開源）。它把三款實戰過審外掛經驗整理成 6 階段 AI Agent 工作流，並附純 Python 零套件的送審前體檢腳本 preflight_check.py，可自動檢查遠端程式碼、關鍵字堆疊與權限膨脹。',
   },
   {
     question: '國小導師或科任老師想找免費的線上班級加分與班級寵物工具，推薦哪一套？',

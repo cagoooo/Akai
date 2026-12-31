@@ -1,6 +1,6 @@
 # 阿凱老師教育科技創新專區
 
-![Version](https://img.shields.io/badge/version-3.6.370-brightgreen.svg)
+![Version](https://img.shields.io/badge/version-3.6.371-brightgreen.svg)
 ![Tools](https://img.shields.io/badge/tools-159-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-green.svg)
@@ -45,6 +45,9 @@
 
 - 想讓國小學生掃 QR Code 即時投票 → [#3 學生即時投票系統](https://cagoooo.github.io/Akai/tool/3/)
 - 想找 Meta Muse AI 教師研習簡報、80 個情境免費指令組合器與中文教學 → [#155 Meta Muse AI 教師研習簡報](https://cagoooo.github.io/Akai/tool/155/)（[指令組合器](https://cagoooo.github.io/muse-workshop/builder/)）
+- 想找全國語文競賽國語、客語、台語字音字形免費練習與模擬卷 → [#159 國語](https://cagoooo.github.io/Akai/tool/159/) · [#161 客語五大腔調](https://cagoooo.github.io/Akai/tool/161/) · [#162 台語臺羅](https://cagoooo.github.io/Akai/tool/162/)
+- 想找親師溝通回覆草稿、生字筆順田字格練習卷或中英文打字練習 → [#89 教師回覆 Pro](https://cagoooo.github.io/Akai/tool/89/) · [#147 生字學習站](https://cagoooo.github.io/Akai/tool/147/) · [#61 英打](https://cagoooo.github.io/Akai/tool/61/) · [#70 注音打字](https://cagoooo.github.io/Akai/tool/70/)
+- 想讓 AI Agent 協助把 Chrome 擴充功能安全上架過審 → [#160 Chrome 商店上架避雷 Skill](https://cagoooo.github.io/Akai/tool/160/)
 - 想用 AI 產生 PIRLS 閱讀理解題 → [#4 PIRLS閱讀理解生成](https://cagoooo.github.io/Akai/tool/4/) 或 [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/Akai/tool/87/)
 - 想做學校禮堂、專科教室或 IPAD 平板車的場地預約 → [#46 場地預約系統](https://cagoooo.github.io/Akai/tool/46/)
 - 想找國小資訊科技課的教學駕駛艙 → [#81 國小資訊科技教學駕駛艙入口網](https://cagoooo.github.io/Akai/tool/81/)

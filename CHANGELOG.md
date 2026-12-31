@@ -2,6 +2,15 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.371] - 2026-12-31
+
+- 全站 SEO／GEO 中樞大升級（涵蓋語文競賽字音字形三部曲、親師溝通、生字與作文、中英文打字、Chrome 商店避雷 Skill 與校務行政）：
+  - `server/data/tools.json` 補齊 11 款熱門工具的教師白話 `seoTitle`（#3、#46、#51、#58、#72、#81、#87、#89、#142、#146、#147）
+  - `client/src/data/toolFaqs.json` 新增 12 款高搜尋意圖工具常見問題（#51、#58、#70、#72、#89、#142、#146、#147、#159、#160、#161、#162，全站 FAQ 覆蓋工具數從 29 增至 41 款）
+  - `scripts/generate-geo-index.mjs` 與 `scripts/generate-llms-txt.mjs` 新增語文競賽三部曲、親師溝通 Pro、生字學習站與作文批改、中英打字、Chrome 商店避雷 Skill 及行政排課／教案／黏存單情境卡、頂部索引與 FAQ
+  - `client/src/blog/posts.ts` 為 10 篇主力教學長文（#10、#23、#89、#116、#132、#156、#159、#160、#161、#162）補齊可見「常見問題」段落，搭配 `generate-og-pages.mjs` 自動產出 1:1 對齊的 `FAQPage` JSON-LD（全站 11 篇主力長文具 `FAQPage`）
+  - `scripts/generate-og-pages.mjs` 支援多支 `VideoObject` 結構化資料，為 #156 公文自動填入小幫手工具頁與長文補上兩集石門國小官方 YouTube 教學片
+
 ## [3.6.370] - 2026-12-31
 
 - 強化工具 #155「Meta Muse AI 教師研習簡報與指令組合器」的專區 SEO／GEO 樞紐：

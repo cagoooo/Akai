@@ -131,6 +131,12 @@ function renderIntentIndex(tools, posts, stats) {
   section += `- **想找免費免安裝的國小班級加分系統、班級寵物、抽籤分組、計時器與聯絡簿**：${toolLink(10)}；實際工具：${actualLink(10)}；教學文章：${postLink('class-helper-10-daily-routine')}。\n`;
   section += `- **想找台灣學校行政公文自動填入、批次歸檔與 WCAG 2.2 無障礙送校網 Chrome 外掛（MIT 開源、不接 AI、不碰自然人憑證 PIN 碼）**：${toolLink(156)}；官方介紹與免安裝練習場：https://cagoooo.github.io/tw-school-gongwen-autofill/ ；Chrome 商店：https://chromewebstore.google.com/detail/mgngigfchifffeiajgekeeadcoglcfbe ；教學文章：${postLink('gongwen-autofill-156-tw-school-open-source')}。\n`;
   section += `- **想找 Meta Muse AI 教師研習簡報、中文教學與 80 個情境免費指令組合器（純瀏覽器本機組合、不收學生個資）**：${toolLink(155)}；研習簡報：https://cagoooo.github.io/muse-workshop/ ；指令組合器：https://cagoooo.github.io/muse-workshop/builder/ ；教學文章：${postLink('muse-workshop-155-ai-assistant-for-teachers')} ；石門國小研習影片：https://www.youtube.com/watch?v=BM9z1edWZiE 。\n`;
+  section += `- **想找全國語文競賽「國語、臺灣客語、臺灣台語」字音字形免費線上訓練平台與紙本模擬卷（自編練習題、對照教育部辭典、免登入）**：${toolLink(159)}（https://cagoooo.github.io/Phonics/ ）、${toolLink(161)}（https://cagoooo.github.io/HakkaPhonics/ ，五大腔調 2,000 題）、${toolLink(162)}（https://cagoooo.github.io/TaigiPhonics/ ，臺羅鍵盤 800 題）。\n`;
+  section += `- **想找免費親師溝通 AI 家長訊息回覆草稿工具或 Gemini 技能包**：${toolLink(89)}（實際工具：https://cagoooo.github.io/Message/ ；教學文章：${postLink('teacher-reply-89-pro-parent-message')}）與 ${toolLink(149)}（https://cagoooo.github.io/message-skill/ ）。\n`;
+  section += `- **想找免費國小國語生字筆順動畫、田字格練習卷列印，或手寫作文批閱試用**：${toolLink(147)}（https://cagoooo.github.io/hanzi-practice/ ，康軒／南一／翰林皆可自貼生字）與 ${toolLink(146)}（https://cagoooo.github.io/ai-essay-grader/ ）。\n`;
+  section += `- **想找免費國小英文打字與中文注音打字練習遊戲**：${toolLink(61)}（https://cagoooo.github.io/typeEN/ ）與 ${toolLink(70)}（https://cagoooo.github.io/typeCC/ ）。\n`;
+  section += `- **想讓 AI Agent 帶老師把自製 Chrome 擴充功能過審上架 Chrome 商店（MIT 開源、防 Blue／Yellow Argon 退件）**：${toolLink(160)}；官網：https://cagoooo.github.io/chrome-webstore-publish-skill/ ；教學文章：${postLink('chrome-webstore-publish-skill-160-guide')}。\n`;
+  section += `- **想找學校十二年國教 AI 教案產生器、報價 PDF 轉動支黏存單 Excel、智慧排課或 Gemini 備課／共備技能包**：${toolLink(58)}、${toolLink(72)}、${toolLink(51)}、${toolLink(150)}、${toolLink(151)}。\n`;
   section += `- **想讓國小學生掃 QR Code 即時投票**：${toolLink(3)}；實際工具：${actualLink(3)}。\n`;
   section += `- **想用 AI 產生 PIRLS 閱讀理解題目**：${toolLink(4)} 或 ${toolLink(87)}；兩者都對應 PIRLS 四層次閱讀評量。\n`;
   section += `- **想做學校禮堂、專科教室或 IPAD 平板車的場地預約**：${toolLink(46)}；實際工具：${actualLink(46)}。\n`;
