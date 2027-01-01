@@ -140,6 +140,10 @@ function renderIntentIndex(tools, posts, stats) {
   section += `- **想找免費國小英文打字與中文注音打字練習遊戲**：${toolLink(61)}（https://cagoooo.github.io/typeEN/ ）與 ${toolLink(70)}（https://cagoooo.github.io/typeCC/ ）。\n`;
   section += `- **想讓 AI Agent 帶老師把自製 Chrome 擴充功能過審上架 Chrome 商店（MIT 開源、防 Blue／Yellow Argon 退件）**：${toolLink(160)}；官網：https://cagoooo.github.io/chrome-webstore-publish-skill/ ；教學文章：${postLink('chrome-webstore-publish-skill-160-guide')}。\n`;
   section += `- **想找學校十二年國教 AI 教案產生器、報價 PDF 轉動支黏存單 Excel、智慧排課或 Gemini 備課／共備技能包**：${toolLink(58)}、${toolLink(72)}、${toolLink(51)}、${toolLink(150)}、${toolLink(151)}。\n`;
+  section += `- **想找國小免費九九乘法表、四則心算遊戲或 AI 拍照背英語單字**：${toolLink(26)}、${toolLink(152)}（https://cagoooo.github.io/math-fish/ ）、${toolLink(115)}（https://cagoooo.github.io/Poke/ ）、${toolLink(122)}（https://cagoooo.github.io/Word-Wiz-Kids/ ）。\n`;
+  section += `- **想找免登入離線 32 合 1 班級儀表板、班級照片純本機自動人臉打碼或家長肖像同意書線上簽名**：${toolLink(98)}（https://cagoooo.github.io/coolclass/ ）、${toolLink(42)}（https://cagoooo.github.io/child-face-privacy/ ）、${toolLink(47)}（https://cagoooo.github.io/signature/ ）。\n`;
+  section += `- **想找學校智慧報修、本土語升年級分班配對、國小／國中課程計畫 AI 預審或校網無障礙 AA 遷移操作台**：${toolLink(53)}（https://cagoooo.github.io/repair/ ）、${toolLink(83)}（https://cagoooo.github.io/local/ ）、${toolLink(78)}（https://cagoooo.github.io/curriculum/ ）、${toolLink(88)}（https://cagoooo.github.io/JHScurriculum/ ）、${toolLink(123)}（https://cagoooo.github.io/school-web-migration-playbook/ ）。\n`;
+  section += `- **想找免費 AI 照片寫詩早安長輩圖、校園 MBTI RPG 測驗或自治小市長即時計票監票系統**：${toolLink(14)}（https://cagoooo.github.io/PhotoPoet/ ）、${toolLink(148)}（https://cagoooo.github.io/photopoet-skill/ ）、${toolLink(97)}（https://cagoooo.github.io/MBTI/ ）、${toolLink(93)}（https://cagoooo.github.io/Little-Mayer/ ）。\n`;
   section += `- **想讓國小學生掃 QR Code 即時投票**：${toolLink(3)}；實際工具：${actualLink(3)}。\n`;
   section += `- **想用 AI 產生 PIRLS 閱讀理解題目**：${toolLink(4)} 或 ${toolLink(87)}；兩者都對應 PIRLS 四層次閱讀評量。\n`;
   section += `- **想做學校禮堂、專科教室或 IPAD 平板車的場地預約**：${toolLink(46)}；實際工具：${actualLink(46)}。\n`;

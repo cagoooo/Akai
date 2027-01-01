@@ -1922,7 +1922,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "multiplication-26-adventure",
-    "title": "#26 九九乘法大冒險：Web Audio + Tailwind + Lucide 純前端遊戲化練習（無 LLM 也能做好工具）",
+    "title": "#26 國小免費九九乘法表線上練習遊戲｜免登入開瀏覽器直接闖關練心算",
     "excerpt": "#26 真實名稱「九九乘法大冒險」是純前端遊戲化練習器 — Tailwind + Lucide + **Web Audio API**（OscillatorNode 合成音效）做的 25KB 單檔 HTML，嵌進 Google Sites。3 狀態反饋（答對了 / 哎呀答錯了 / 挑戰完成）+ 計分計時，**沒用 LLM** — 證明「好的教學工具不一定需要 AI」。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
@@ -3139,7 +3139,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "mayor-93-little-mayor",
-    "title": "#93 石門國小自治市市長計票系統：5 畫面雙端架構（公開監票 / 後台唱票 / A4 報告 / OBS 直播 / 1080×1920 海報）",
+    "title": "#93 國小自治市市長選舉免費即時計票監票系統｜後台唱票、全校班級同步投影與開票報告",
     "excerpt": "#93「🗳️ 石門國小自治市市長選舉計票系統」是阿凱寫的**即時計票 + 即時監票雙端系統**。**5 個畫面**：viewer 公開監票 / admin 教師後台唱票 / report A4 直式開票報告 / overlay OBS 直播浮層 / poster 1080×1920 當選海報。Firebase Realtime Database + Auth + GitHub Pages 部署。可嵌入學校官網 5 分鐘上線。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -3181,7 +3181,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "curriculum-78-elementary-review",
-    "title": "#78 桃園市 115 學年度國小課程計畫 AI 審查工具 v4.1：跟 #88 國中版同源（國小 vs 國中對應版）+ 40+ 項審查 + 雙模式 + PWA",
+    "title": "#78 桃園市 115 學年度國小課程計畫 AI 自我預審工具｜上傳 PDF 自動檢核 40+ 項次審查指標",
     "excerpt": "#78 是 [#88 國中課程計畫 AI 審查](/blog/curriculum-88-ai-junior-high-review) 的**國小對應版**！v4.1 雙模式（🔍 審查現成 PDF / ✨ 產生合規計畫）+ 對應桃園市教育局 40+ 項審查標準（0-1 到 7-12）+ 單項/批次雙模式 + 修正稿生成 + 多格式下載（HTML/Word/CSV/圖卡/LINE/Email）+ 產→審閉環 + 特殊班級提醒 + PWA 離線。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -3225,7 +3225,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "privacy-42-child-face",
-    "title": "#42 兒童臉部隱私保護工具：SSD MobileNet 自動偵測 + 三種遮蓋（Emoji / 馬賽克 / 模糊）+ 臉部旋轉偵測 + 批次 ZIP",
+    "title": "#42 免費照片自動人臉打碼工具｜班級活動照兒童臉部 Emoji／馬賽克批次遮蓋（本機不上傳）",
     "excerpt": "#42「🛡️ 兒童臉部隱私保護工具」用 **SSD MobileNet** 自動偵測照片中的兒童臉部，遮蓋成 **Emoji** / 馬賽克 / 模糊三種風格。**Emoji 隨臉部角度旋轉**（神細節）+ 手動編輯 + 對比滑桿 + 批次處理 + 單張 PNG / 批次 ZIP 下載 + PWA。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -3414,7 +3414,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "classroom-kit-98-daily-teacher-toolkit",
-    "title": "#98 教室小幫手：26 個課堂小工具裝進一個分頁，免登入不上傳的導師百寶箱",
+    "title": "#98 免費班級儀表板「教室小幫手」｜32 個導師日常課堂小工具一頁搞定（免登入可離線）",
     "excerpt": "#98 教室小幫手把導師每天分散在 8 個分頁的小工具（情緒打卡、點名、抽號、計時器、跑馬燈、分組、座位表、生日榜⋯）合進一頁 PWA，設定班級名單一次 26 工具自動帶入，所有資料只存瀏覽器本機 IndexedDB，不上傳任何雲端。",
     "publishedAt": "2026-05-22",
     "readingMinutes": 5,

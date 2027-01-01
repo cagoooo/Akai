@@ -2,6 +2,16 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.376] - 2027-01-02
+
+- 完成第四波 16 款高搜尋需求獨立教學與校務工具站 SEO／GEO 升級（`math-fish`、`Poke`、`Word-Wiz-Kids`、`coolclass`、`PhotoPoet`、`photopoet-skill`、`child-face-privacy`、`repair`、`vendor`、`signature`、`local`、`curriculum`、`JHScurriculum`、`school-web-migration-playbook`、`MBTI`、`Little-Mayer`），補齊 `JSON-LD`（`WebApplication`＋`FAQPage`＋`BreadcrumbList`）、`llms.txt`、`sitemap.xml` 與 GitHub 專案簡介／主題標籤，並修復 6 站破圖或相對路徑 OG 分享圖（含 `MBTI` 雙路徑 `/MBTI/MBTI/` 404 與 `repair`／`vendor`／`child-face-privacy` 缺圖補產 1200×630 繁中圖）
+- 補齊前波 `pagamo-ntpc-1202` 與 `pagamo-pirls-talk` 簡報頁的 `FAQPage` 結構化資料，並將根網域 `cagoooo.github.io` 的 `robots.txt`、`sitemap-index.xml` 與 `llms.txt` 擴增至 55 站
+- 阿凱專區樞紐同步升級：
+  - `server/data/tools.json` 補齊 13 款工具白話搜尋 `seoTitle`（累計 52 款）
+  - `client/src/data/toolFaqs.json` 新增 12 款並擴充 `#152` 常見問題（累計 53 款工具具獨立 `FAQPage`）
+  - `client/src/blog/posts.ts` 優化 5 篇早期高價值長文白話標題（保留原 `slug` 與發布日）並為 12 篇長文補齊可見「常見問題」（全站累計 48 篇主力長文具 1:1 對齊 `FAQPage`）
+  - 擴充 `/geo/`、`llms.txt` 頂部情境索引與首頁 `<noscript>` 三個主題專頁入口，涵蓋九九乘法心算、兒童英語單字、32 合 1 班級儀表板、照片本機人臉打碼、肖像同意書簽名、校園報修、本土語配對、課程計畫預審與校網無障礙 AA 遷移
+
 ## [3.6.375] - 2027-01-01
 
 - **現象**：iPhone App 內建瀏覽器開 #156 公文小幫手文章時，又送出一筆「`window.webkit.messageHandlers` 不存在」告警（`JAVASCRIPT-REACT-2K`）。**原因**：出錯的是 App 自己塞進頁面的腳本，三層堆疊都在頁面第 1 行（那一行只有 `<!DOCTYPE html>`），站方程式與列印按鈕都沒有參與；從站內連結點進文章時網址結尾沒有斜線，`isPageDocumentFirstLine` 只認 `/` 或 `.html` 結尾，所以沒認出來。**修正**：補認本站文章與工具頁沒有斜線的網址；頁面其他行、站方打包程式、其他網站的錯誤照常回報

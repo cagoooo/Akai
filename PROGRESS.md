@@ -1,5 +1,10 @@
 # 阿凱老師教育工具集 - 開發進度與歷史紀錄
 
+## 2027-01-02 v3.6.376
+
+- 完成第四波 16 個獨立教學與校務工具站 SEO／GEO 升級（補齊 `FAQPage`、`llms.txt`、`sitemap.xml`、GitHub 專案資訊，修復 6 站破圖或相對路徑 OG 分享圖），並補齊前波 `pagamo-ntpc-1202`／`pagamo-pirls-talk` 的 `FAQPage`；根網域 `cagoooo.github.io` 總目錄與 Sitemap 總索引擴增至 55 站
+- 同步升級阿凱專區樞紐：新增 13 款 `seoTitle`（累計 52 款）、12 款 `toolFaqs.json`（累計 53 款）、12 篇主力長文可見「常見問題」（累計 48 篇主力長文具 1:1 對齊 `FAQPage`），並擴充 `/geo/`、`llms.txt` 與首頁 `<noscript>` 入口
+
 ## 2027-01-01 v3.6.375
 
 - iPhone App 內建瀏覽器自己的腳本在文章頁出錯時，網址結尾沒有斜線也認得出來，不再誤送告警

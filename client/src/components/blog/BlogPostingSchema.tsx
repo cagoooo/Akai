@@ -24,7 +24,7 @@ const AUTHOR_NAME = '阿凱老師';
 const AUTHOR_URL = 'https://www.smes.tyc.edu.tw/modules/school/index.php?department_id=2&zone_id=0&page_id=2&content_id=11&type=news&from_op=all_news#a5';
 const PUBLISHER_NAME = '科技教育創新專區';
 const PUBLISHER_LOGO = `${SITE_URL}/icon-512.png`;
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-preview-d5f2ab4d4bbc572f.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-preview-3619281701549eee.png`;
 
 /**
  * 為部落格文章內頁注入 schema.org BlogPosting JSON-LD。
