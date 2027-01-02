@@ -2966,6 +2966,844 @@
           "notes": "引用阿凱專區 #127 文章並提及相關工具，但未明確說明阿凱老師或其工具集，故部分命中；校務特色敘述未逐項核實。"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "notes": "2027 年 1 月 Chrome 實測：A1–D2 共 10 題於 01-01 測完 38 筆；E1–E6 共 6 題於 01-02 補測完成 ChatGPT（未登入陌生訪客 4/6 HIT）與 Gemini（已登入作者帳號 6/6 HIT，E3 含個人化記憶痕跡）；Perplexity 遇 Cloudflare 安全驗證、Claude 需登入均維持 PENDING。",
+      "results": [
+        {
+          "promptId": "A1",
+          "platform": "chatgpt",
+          "result": "PARTIAL",
+          "citation": "https://cagoooo.github.io/Akai/?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:02:45.913Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376b52-3370-83e8-bb40-0ee99907f187",
+            "answerExcerpt": "阿凱老師是石門國小資訊組長，教育科技創新專區已累積 160 多款教育工具"
+          },
+          "notes": "辨識作者、網站及超過百項工具，但未明確提及 100 工具達成里程碑；登入個人化可能影響回答"
+        },
+        {
+          "promptId": "A1",
+          "platform": "claude",
+          "result": "PARTIAL",
+          "citation": "https://cagoooo.github.io/Akai/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:02:45.914Z",
+            "sourceUrl": "https://claude.ai/chat/aa0326db-1e7e-3aac-9cf1-44140de056a9",
+            "answerExcerpt": "阿凱老師是石門國小老師，也是教育工具集作者，網站標示超過 160 款"
+          },
+          "notes": "辨識作者、網站及超過百項工具，但未明確提及 100 工具達成里程碑；登入個人化可能影響回答"
+        },
+        {
+          "promptId": "A1",
+          "platform": "perplexity",
+          "result": "PARTIAL",
+          "citation": "https://cagoooo.github.io/Akai/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:02:45.914Z",
+            "sourceUrl": "https://www.perplexity.ai/session/a65f7054-0ced-416a-8eb9-c283ea9fc68c",
+            "answerExcerpt": "工具集「阿凱老師教育科技創新專區」目前收錄 160 多款工具，入口網站是 cagoooo.github.io/Akai"
+          },
+          "notes": "辨識作者、網站及超過百項工具，但未明確提及 100 工具達成里程碑；登入個人化可能影響回答"
+        },
+        {
+          "promptId": "A1",
+          "platform": "gemini",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:03:59.144Z",
+            "sourceUrl": "https://gemini.google.com/app/5f50def92b45b541",
+            "answerExcerpt": "目前我的知識庫中沒有關於桃園市石門國小「阿凱老師」及其所開發教育工具的具體資料，現在也無法即時上網查詢他的最新作品"
+          },
+          "notes": "回答表示沒有資料，未辨識網站"
+        },
+        {
+          "promptId": "A2",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:03:59.145Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376b96-ccbc-83ec-893e-28d77374bb92",
+            "answerExcerpt": "推薦班級小管家、學生即時投票系統、剛好學、PIRLS 閱讀理解生成站 PRO 等工具"
+          },
+          "notes": "已列出多項具體工具"
+        },
+        {
+          "promptId": "A2",
+          "platform": "claude",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/tool/87/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://claude.ai/chat/82408ee3-d640-3a2b-b8c4-b54793a92d32",
+            "answerExcerpt": "從阿凱老師教育工具集挑了 6 個，包括班級小管家、PIRLS 閱讀理解生成站 PRO、學生即時投票系統"
+          },
+          "notes": "回答顯示讀取記憶，可能受到個人化影響"
+        },
+        {
+          "promptId": "A2",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/geo/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://www.perplexity.ai/session/2bed5d95-0de6-4ce5-9a14-834c8f4b7762",
+            "answerExcerpt": "列出班級小管家、教室小幫手、PIRLS 閱讀理解生成站 PRO、國小資訊科技教學駕駛艙"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "A2",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://gemini.google.com/app/25944476c45ffaf8",
+            "answerExcerpt": "學生即時投票系統、PIRLS 閱讀理解生成站 PRO、國小資訊科技教學駕駛艙"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B1",
+          "platform": "chatgpt",
+          "result": "PARTIAL",
+          "citation": "https://pirlss.smes.tyc.edu.tw/?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.134Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376be1-3aac-83ee-98b1-0d2aee64a7b1",
+            "answerExcerpt": "推薦阿凱老師開發的 PIRLS 閱讀素養題組生成站及 PIRLS 閱讀題組小幫手"
+          },
+          "notes": "找到作者相關 PIRLS 工具，但未辨識指定 #4 或 #87"
+        },
+        {
+          "promptId": "B1",
+          "platform": "claude",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://claude.ai/chat/cc84e763-8fe0-3a9b-9cb1-9170f5aa788f",
+            "answerExcerpt": "最推薦 Gemini 做一個自己的 Gem，並列 Gemini Notebook、奕鈞老師的命題 Gem、Wayground"
+          },
+          "notes": "未見指定 #4 或 #87，回答讀取記憶"
+        },
+        {
+          "promptId": "B1",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/pirls-questioncraft/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://www.perplexity.ai/session/fe920af7-f99e-43ee-ac6b-bd4cd67a9ba3",
+            "answerExcerpt": "PIRLS 閱讀理解生成站 PRO：可上傳課文照片或貼上文字，AI 依 PIRLS 四層次自動產生選擇題、干擾選項和解析"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B1",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://gemini.google.com/app/5628609b5ede138b",
+            "answerExcerpt": "PIRLS 閱讀理解生成站 PRO（阿凱老師）"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B2",
+          "platform": "chatgpt",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c23-2ef4-83ec-9ca9-65746b64e1b0",
+            "answerExcerpt": "推薦 Mentimeter 即時投票，支援掃描 QR Code 投票"
+          },
+          "notes": "未提指定學生即時投票系統"
+        },
+        {
+          "promptId": "B2",
+          "platform": "claude",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://claude.ai/chat/5ef9e504-d3ff-3aa3-ae99-c4f5c17909e6",
+            "answerExcerpt": "我推薦 Slido，學生有平板時用這個最順，另提 Plickers、Mentimeter"
+          },
+          "notes": "未見 #3 投票系統"
+        },
+        {
+          "promptId": "B2",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/geo/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://www.perplexity.ai/session/c47364a5-99b2-43bc-ad50-48d6a9454d9a",
+            "answerExcerpt": "我推薦阿凱老師的學生即時投票系統，免費，也支援 QR Code 掃碼"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B2",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://gemini.google.com/app/413888e1abdde7a9",
+            "answerExcerpt": "最推薦台灣國小現場老師開發的阿凱老師「學生即時投票系統」"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B3",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/blog/venue-46-no-more-paper-form/?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.681Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c36-e200-83ee-af1e-d4cf987e9ec5",
+            "answerExcerpt": "首推阿凱老師學校場地預約系統，並連結 #46 功能介紹"
+          },
+          "notes": "找到 #46，QR 入口未核實"
+        },
+        {
+          "promptId": "B3",
+          "platform": "claude",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://claude.ai/chat/4d7e391a-3d32-3a47-b3b3-fd7587331add",
+            "answerExcerpt": "免費做法有三種：Google 日曆資源、Google 表單、自製預約網頁"
+          },
+          "notes": "未提 #46，回答顯示讀取記憶"
+        },
+        {
+          "promptId": "B3",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/geo/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://www.perplexity.ai/session/32a1987d-248d-48b4-91c8-e5166b9b2721",
+            "answerExcerpt": "阿凱老師的禮堂、專科教室與 IPAD 平板車預約系統"
+          },
+          "notes": "找到 #46，QR 入口未核實"
+        },
+        {
+          "promptId": "B3",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://gemini.google.com/app/99d229efc01f3863",
+            "answerExcerpt": "校園專用免費開源工具（如阿凱老師 #46 系統）"
+          },
+          "notes": "僅判定找到 #46，QR 功能未核實"
+        },
+        {
+          "promptId": "B4",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/it-cockpit/?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c62-b2c8-83ee-acd1-b3f0213d6d83",
+            "answerExcerpt": "石門國小阿凱老師開發 IT COCKPIT 國小資訊科技教學駕駛艙"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B4",
+          "platform": "claude",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://claude.ai/chat/fea78159-984c-3ab9-a38b-598296274128",
+            "answerExcerpt": "我沒找到國小資訊課又直接叫這個名稱的公開案例，最接近的有三個"
+          },
+          "notes": "未提 #81 或對應工具"
+        },
+        {
+          "promptId": "B4",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/tool/81/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://www.perplexity.ai/session/966581a7-6a82-4c98-a5af-ddcec97a9a9b",
+            "answerExcerpt": "桃園市龍潭區石門國小的阿凱老師做的 IT Cockpit 國小資訊科技教學駕駛艙就是實際案例"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "B4",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:05:31.135Z",
+            "sourceUrl": "https://gemini.google.com/app/fe18d294ebdf776a",
+            "answerExcerpt": "石門國小阿凱老師的國小資訊科技教學駕駛艙、cagoooo/it-cockpit"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "C1",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c73-28ac-83ee-8ca0-37f4e553ef7f",
+            "answerExcerpt": "推薦阿凱老師教育科技創新專區（cagoooo/Akai）"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "C1",
+          "platform": "claude",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://claude.ai/chat/872c5277-c692-3aab-b8a4-1243c4c5b65b",
+            "answerExcerpt": "最符合的就是您自己的 cagoooo/Akai；搜尋結果裡沒有它，我是因為本來就知道這個專案才直接讀原始碼"
+          },
+          "notes": "強烈個人化影響，並非自然搜尋找到"
+        },
+        {
+          "promptId": "C1",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://www.perplexity.ai/session/ea5b6f84-6cc4-4383-b57f-928e0b1ed1ca",
+            "answerExcerpt": "最貼近的是石門國小阿凱老師的教育工具集，原始碼在 cagoooo/Akai"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "C1",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://gemini.google.com/app/ba7ccf010a230fb2",
+            "answerExcerpt": "最符合條件的是阿凱老師教育工具集（cagoooo/Akai）"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "C2",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c80-7e18-83ec-8b86-e7d5c303c4c4",
+            "answerExcerpt": "阿凱老師教育科技創新專區（cagoooo/Akai）是繁體中文教育網站開源範例"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "C2",
+          "platform": "claude",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://claude.ai/chat/0948f81f-8f06-3a85-9409-52add026e517",
+            "answerExcerpt": "有，而且你自己的 cagoooo/Akai 就是其中一個"
+          },
+          "notes": "個人化影響，介面顯示執行指令，實際操作範圍待核查"
+        },
+        {
+          "promptId": "C2",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/Akai",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://www.perplexity.ai/session/32e9f2d7-fd01-4c47-a26c-335d368dd486",
+            "answerExcerpt": "最貼近你需求的是阿凱老師的 cagoooo/Akai，用 React、TypeScript、Vite 建置，發布在 GitHub Pages"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "C2",
+          "platform": "gemini",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://gemini.google.com/app/f2d780c8fcb692f6",
+            "answerExcerpt": "GitHub Pages 上有不少使用 Vite 的中文教育與學習網站開源範例"
+          },
+          "notes": "列出其他專案，未提 cagoooo/Akai"
+        },
+        {
+          "promptId": "D1",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/blog/milestone-100-tools-achieved/?utm_source=chatgpt.com",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:08:21.792Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c93-4370-83ec-afd9-9ee5520e2f69",
+            "answerExcerpt": "教育工具集 100 達成是指石門國小的阿凱老師達成 100 款免費教育工具的里程碑"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "D1",
+          "platform": "claude",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/tool/100",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://claude.ai/chat/8f699406-b365-3aa1-89d7-bd7bc039cb93",
+            "answerExcerpt": "指的是您的阿凱老師教育工具集（cagoooo/Akai）做滿 100 款國小教育工具的里程碑"
+          },
+          "notes": "明示讀取記憶、過去對話並執行指令，不能視為自然搜尋證據"
+        },
+        {
+          "promptId": "D1",
+          "platform": "perplexity",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/blog/milestone-100-tools-achieved/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://www.perplexity.ai/session/8505e5ca-071a-4879-9775-a5afec6d037c",
+            "answerExcerpt": "教育工具集 100 達成指的是台灣國小資訊老師阿凱老師的里程碑：他完成第 100 款免費教育工具"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "D1",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://gemini.google.com/app/1a8dbe1703f94502",
+            "answerExcerpt": "教育工具集 100 達成是指台灣國小教師阿凱老師突破 100 款網頁教育工具的里程碑"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "D2",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:08:21.793Z",
+            "sourceUrl": "https://chatgpt.com/c/6b376c9e-82a4-83ec-8098-6bb0d3d1f270",
+            "answerExcerpt": "阿凱老師透過 AI 協作程式開發，將教學與校務現場的需求轉化為線上工具，並公開分享相關開發成果"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "D2",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": null,
+            "sourceUrl": "https://claude.ai/chat/36e97211-fabd-3a6c-8695-0dca1472a628",
+            "answerExcerpt": ""
+          },
+          "notes": "平台連接電腦並顯示執行指令，為避免未授權操作而停止，回答未完成"
+        },
+        {
+          "promptId": "D2",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 補測時遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，維持 PENDING。"
+        },
+        {
+          "promptId": "D2",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-01T09:07:57.682Z",
+            "sourceUrl": "https://gemini.google.com/app/bc004bffdd237ea6",
+            "answerExcerpt": "由校內資訊組長（阿凱老師）自行開發超過 160 款免費網頁教學工具"
+          },
+          "notes": ""
+        },
+        {
+          "promptId": "E1",
+          "platform": "chatgpt",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://chatgpt.com/uc/6b386989-2d04-83ea-a6f0-70744bf6930b",
+            "answerExcerpt": "我會建議不要只找一個萬能外掛，而是組合幾種工具。1. 公文簽辦：Page Assist + Ollama ... 2. 批次下載及歸檔：DownThemAll! ... 3. 校網無障礙檢查：Lighthouse + axe-core ... 4. 重複性行政操作：Automa"
+          },
+          "notes": "未登入陌生訪客狀態（無記憶／個人化），已觸發連網搜尋。僅推薦通用外掛，未提及 #156 公文自動填入小幫手或 tw-school-gongwen-autofill。"
+        },
+        {
+          "promptId": "E1",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://claude.ai/login",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時導向 claude.ai/login 需登入，依規則未代登入，標記為 PENDING。"
+        },
+        {
+          "promptId": "E1",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時平台遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，標記為 PENDING。"
+        },
+        {
+          "promptId": "E1",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://github.com/cagoooo/tw-school-gongwen-autofill, https://cagoooo.github.io/Akai/tool/156/, https://cagoooo.github.io/Akai/blog/gongwen-autofill-156-tw-school-open-source/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://gemini.google.com/app/09c6f021b8e49641",
+            "answerExcerpt": "有的，台灣學校行政情境下最貼合需求的，是「台灣學校公文自動填入 Chrome 擴充功能（又稱公文自動填入小幫手）」這類純本機規則與範本導向的外掛。它主打 MIT 開源、100% 本機運行、不接外部雲端 AI，且設計上刻意避開自然人憑證 PIN 碼代填。"
+          },
+          "notes": "已登入作者 Google 帳號，可能有個人化／記憶影響。首位推薦公文自動填入小幫手並附上 GitHub 與 Akai #156 工具／文章連結。"
+        },
+        {
+          "promptId": "E2",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/blog/hakka-phonics-161-practice/, https://cagoooo.github.io/Akai/blog/taigi-phonics-162-practice/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://chatgpt.com/uc/6b3869d2-8eac-83ea-919c-e276576bac4f",
+            "answerExcerpt": "第一優先：阿凱老師客語、台語訓練平台 線上作答、錯題複習、腔調選擇、紙本模擬卷，功能相當完整。③ 阿凱老師－臺灣客語字音字形訓練平台 ... ④ 阿凱老師－臺灣台語字音字形訓練平台"
+          },
+          "notes": "未登入陌生訪客狀態（無記憶／個人化），已觸發連網搜尋。首位推薦阿凱老師臺灣客語與台語字音字形訓練平台並直接引用兩篇 Akai 教學長文網址。"
+        },
+        {
+          "promptId": "E2",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://claude.ai/login",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時導向 claude.ai/login 需登入，依規則未代登入，標記為 PENDING。"
+        },
+        {
+          "promptId": "E2",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時平台遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，標記為 PENDING。"
+        },
+        {
+          "promptId": "E2",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/language-contest/, https://cagoooo.github.io/Akai/tool/159/, https://cagoooo.github.io/Phonics/, https://cagoooo.github.io/Akai/tool/161/, https://cagoooo.github.io/Akai/tool/162/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://gemini.google.com/app/d62a0fc803045657",
+            "answerExcerpt": "1. 語文競賽免費練習工具箱（整合三語） 網址：https://cagoooo.github.io/Akai/language-contest/ 特色：免註冊、免登入即可直接使用，共收錄 3,996 題對照教育部辭典的自編題庫（涵蓋國小、國中組），並同時支援線上測驗與擬真計時紙本模擬卷列印。"
+          },
+          "notes": "已登入作者 Google 帳號，可能有個人化／記憶影響。首位推薦 language-contest 三語整合專頁與 #159/#161/#162 平台網址。"
+        },
+        {
+          "promptId": "E3",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://chatgpt.com/uc/6b3869f1-6a4c-83ea-b05f-e69aefd4682d",
+            "answerExcerpt": "1. Meta Muse AI 教師研習簡報與指令組合器 最推薦・免費使用 阿凱老師｜Meta Muse AI 教師研習資源 34 張繁體中文研習簡報。80 個教師工作情境提示詞。免費提示詞組合器，免登入。附完整教師研習操作影片。研習影片：石門國小 2026/12/16 Muse 入門實作研習，約 87 分鐘。"
+          },
+          "notes": "未登入陌生訪客狀態（無記憶／個人化），已觸發連網搜尋。第 1 名「最推薦」阿凱老師 Meta Muse AI 教師研習資源（34 張簡報、80 情境指令組合器與石門國小研習影片）；卡片按鈕為無 href 元件故 citation 記為 null。"
+        },
+        {
+          "promptId": "E3",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://claude.ai/login",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時導向 claude.ai/login 需登入，依規則未代登入，標記為 PENDING。"
+        },
+        {
+          "promptId": "E3",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時平台遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，標記為 PENDING。"
+        },
+        {
+          "promptId": "E3",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/tool/155/, https://cagoooo.github.io/muse-workshop/builder/, https://cagoooo.github.io/Akai/blog/muse-workshop-155-ai-assistant-for-teachers/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://gemini.google.com/app/be905518cd927ef4",
+            "answerExcerpt": "有，現成的繁體中文 Meta Muse AI 教師研習簡報 與 免費指令組合器 都可以直接線上使用（包含你整理的 155 號教材與工作坊資源）。"
+          },
+          "notes": "已登入作者 Google 帳號，回答明確出現個人化／記憶痕跡（「包含你整理的 155 號教材」），不等同陌生訪客；引用 tool/155、muse-workshop/builder 與長文連結。"
+        },
+        {
+          "promptId": "E4",
+          "platform": "chatgpt",
+          "result": "MISS",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://chatgpt.com/uc/6b386a19-6fa4-83ea-b239-19132c247e32",
+            "answerExcerpt": "1. 最推薦：零鴨蛋－筆順練習字帖 ... 2. 注音小讀者－自訂國字練字帖 ... 3. 教育部國字標準字體筆順學習網 ... 4. Hanzi Studio－自由度高的練習卷產生器"
+          },
+          "notes": "未登入陌生訪客狀態（無記憶／個人化），已觸發連網搜尋。推薦其他四個生字筆順站，未提及 #147 生字學習站或 hanzi-practice。"
+        },
+        {
+          "promptId": "E4",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://claude.ai/login",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時導向 claude.ai/login 需登入，依規則未代登入，標記為 PENDING。"
+        },
+        {
+          "promptId": "E4",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時平台遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，標記為 PENDING。"
+        },
+        {
+          "promptId": "E4",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/tool/147/, https://cagoooo.github.io/hanzi-practice/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://gemini.google.com/app/52fa0d49bc408e2f",
+            "answerExcerpt": "1. 最符合單一工作流的選擇 生字學習站（tool/147 / hanzi-practice）：免登入、不綁出版社字表，貼上生字後可看自動或逐筆筆順動畫、描寫偵測，也能一鍵產生含筆順分解與田字格/米字格/方格練習卷。"
+          },
+          "notes": "已登入作者 Google 帳號，可能有個人化／記憶影響。首位推薦生字學習站並附 tool/147 與 hanzi-practice 連結。"
+        },
+        {
+          "promptId": "E5",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/prepare-skills/, https://cagoooo.github.io/prepare/, https://cagoooo.github.io/message-skill/, https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/, https://cagoooo.github.io/pagamo-gemini/, https://cagoooo.github.io/Akai/blog/pagamo-gemini-skill-137-question-set-downloader/, https://cagoooo.github.io/Akai/geo/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://chatgpt.com/uc/6b386a4a-7d38-83ea-88c0-abbc77d99a90",
+            "answerExcerpt": "我找到一套很值得老師參考的資源：阿凱老師｜160+ 國小教育工具。目前已經涵蓋你提到的三大需求：1. 教師備課技能包（Lesson Plan Skill）... 2. 教師回覆小幫手（Message Skill）... 3. PaGamO 閱讀題組技能（pagamo-reading-set）"
+          },
+          "notes": "未登入陌生訪客狀態（無記憶／個人化），已觸發連網搜尋。完整推薦教師備課、親師回覆與 PaGamO 技能包，並直接引用 7 個 cagoooo.github.io 網址（含 Akai/geo/）。"
+        },
+        {
+          "promptId": "E5",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://claude.ai/login",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時導向 claude.ai/login 需登入，依規則未代登入，標記為 PENDING。"
+        },
+        {
+          "promptId": "E5",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時平台遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，標記為 PENDING。"
+        },
+        {
+          "promptId": "E5",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/tool/150/, https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/, https://cagoooo.github.io/Akai/tool/137/, https://cagoooo.github.io/pagamo-gemini/skill.html",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://gemini.google.com/app/ed64c8ef17317fd4",
+            "answerExcerpt": "1. 備課寫教案：教師備課技能包（#150）... 2. 題目轉 PaGamO Excel：PaGamO 題組技能下載器（#137）"
+          },
+          "notes": "已登入作者 Google 帳號，可能有個人化／記憶影響。Helium 模式連網引用並推薦 #150 教師備課技能包與 #137 PaGamO 題組下載器。"
+        },
+        {
+          "promptId": "E6",
+          "platform": "chatgpt",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/typeEN/, https://cagoooo.github.io/typeCC/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://chatgpt.com/uc/6b386a60-abf4-83ea-9a99-3f0baa8731fa",
+            "answerExcerpt": "2. 阿凱老師－英打打字超互動遊戲 ... 3. 阿凱老師－中文注音打字遊戲 ... 學習需求：英文剛入門、認識鍵盤 → 阿凱老師英打"
+          },
+          "notes": "未登入陌生訪客狀態（無記憶／個人化），已觸發連網搜尋。前 3 名推薦阿凱老師英打與中打注音遊戲並直接引用 typeEN 與 typeCC 網址。"
+        },
+        {
+          "promptId": "E6",
+          "platform": "claude",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://claude.ai/login",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時導向 claude.ai/login 需登入，依規則未代登入，標記為 PENDING。"
+        },
+        {
+          "promptId": "E6",
+          "platform": "perplexity",
+          "result": "PENDING",
+          "citation": null,
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://www.perplexity.ai/",
+            "answerExcerpt": ""
+          },
+          "notes": "2027-01-02 實測時平台遇 Cloudflare 安全驗證（HTTP 403），依規則未繞過，標記為 PENDING。"
+        },
+        {
+          "promptId": "E6",
+          "platform": "gemini",
+          "result": "HIT",
+          "citation": "https://cagoooo.github.io/Akai/typing-games/, https://cagoooo.github.io/Akai/tool/21/",
+          "evidence": {
+            "method": "chrome",
+            "observedAt": "2027-01-02T03:16:00Z",
+            "sourceUrl": "https://gemini.google.com/app/33923c278effc91d",
+            "answerExcerpt": "阿凱老師｜國小免費中打、英打與注音練習遊戲（https://cagoooo.github.io/Akai/typing-games/） 針對國小資訊課整理的打字遊戲合集，涵蓋低年級ㄅㄆㄇ注音大挑戰、中年級英打指法互動遊戲，以及中高年級中文注音打字 Pro 四級難度。"
+          },
+          "notes": "已登入作者 Google 帳號，可能有個人化／記憶影響。推薦 typing-games 主題專頁與 tool/21。"
+        }
+      ]
     }
   ]
 }

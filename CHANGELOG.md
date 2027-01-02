@@ -2,6 +2,15 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.380] - 2027-01-02
+
+- **全網域 SEO／GEO 四項破百里程碑達成**：
+  - 完成第七波 17 個全國通用遊戲與創作工具站 SEO／GEO 升級（`staff`、`bee`、`song`、`kids`、`lantern`、`food`、`3D`、`Grok-Canva`、`Sora`、`monkey`、`penguin`、`music-cover-storyboard`、`maze-3d-game`、`alien-invasion`、`pikachu-flappy-bird`、`space-meteor-evasion-3d`、`zombie`），補產 6 張 1200×630 繁中 OG 圖並將根網域 `cagoooo.github.io` 擴充至 **100 站**（99 個獨立公開子站＋根網域）
+  - 完成 Bing Webmaster Tools 根網域 `cagoooo.github.io` 驗證（`BingSiteAuth.xml`＋`msvalidate.01`），送交 `sitemap-index.xml` 與 `Akai/sitemap.xml` 全數綠燈，並透過 URL Submission 即時送出 256 個核心網址
+  - 阿凱專區樞紐補齊前波 17 款漏網明星工具與第 7 批 17 款資料：`seoTitle` 突破 **105 款**、`toolFaqs.json` 突破 **107 款**、主力長文可見「常見問題」（1:1 `FAQPage`）突破 **103 篇**
+  - 為 7 篇已掛 `VideoObject` 結構化資料的主力教學長文（`#10`、`#78`、`#87`、`#88`、`#128`、`#136`、`#137`）補上正文可見「官方實作教學影片」YouTube 導覽段，確保結構化資料與內文 1:1 對齊
+  - 一併收錄 2027-01 月度 GEO 實測更新（`geo-tests.json` 補完 E1–E6 無品牌實測，總命中率 78.0%，未登入 ChatGPT 4/6 命中）
+
 ## [3.6.379] - 2027-01-02
 
 - 修正 `/year/` 教師全年工具箱因共用首頁浮動雜湊檔名（Windows 與 Linux CI 字體雜湊不同）造成的 `og:image` 404 問題：改為專屬穩定 1200×630 繁中封面圖 `year/cover.png`（與其他主題專頁一致）
