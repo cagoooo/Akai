@@ -172,7 +172,8 @@ export const AdvancedSearch = forwardRef<HTMLInputElement, AdvancedSearchProps>(
                     {/* 搜尋結果提示 */}
                     <div className="flex items-center gap-2">
                         <Sparkles className="w-4 h-4 text-orange-500" />
-                        <p className="text-sm text-gray-700">
+                        {/* key：兩種說明整塊切換，翻譯過的頁面才不會因為抽不掉舊文字而當機（JAVASCRIPT-REACT-5A 同類） */}
+                        <p key={searchQuery || selectedTags.length > 0 ? 'found' : 'all'} className="text-sm text-gray-700">
                             {searchQuery || selectedTags.length > 0 ? (
                                 <>
                                     找到 <span className="font-bold text-orange-800">{resultCount}</span> 個工具

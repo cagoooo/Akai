@@ -1,7 +1,7 @@
 {
-  "version": "3.6.383",
-  "cacheVersion": "v3.6.383-46c8df0a-202701021808",
-  "gitHash": "46c8df0a",
-  "buildTime": "2027-01-02T10:08:48.542Z",
-  "buildTimestamp": 1798884528542
+  "version": "3.6.384",
+  "cacheVersion": "v3.6.384-c29c9b87-202701021834",
+  "gitHash": "c29c9b87",
+  "buildTime": "2027-01-02T10:34:15.545Z",
+  "buildTimestamp": 1798886055545
 }

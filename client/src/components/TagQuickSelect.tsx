@@ -113,12 +113,12 @@ export function TagQuickSelect({
                     {isExpanded ? (
                         <>
                             <ChevronUp className="w-3 h-3 mr-1" />
-                            收合標籤
+                            <span>收合標籤</span>
                         </>
                     ) : (
                         <>
                             <ChevronDown className="w-3 h-3 mr-1" />
-                            顯示更多 ({tagStats.length - 8} 個)
+                            <span>{`顯示更多 (${tagStats.length - 8} 個)`}</span>
                         </>
                     )}
                 </Button>

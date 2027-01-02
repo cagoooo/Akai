@@ -883,7 +883,8 @@ export function BlogList() {
           <section className="bp-trending-section" aria-labelledby="bp-trending-title">
             <div className="bp-trending-head">
               <span className="bp-trending-flame" aria-hidden="true">🔥</span>
-              <h2 id="bp-trending-title" className="bp-trending-title">
+              {/* key：翻譯過的頁面只改文字會停在舊標題，整塊換掉才會跟著更新 */}
+              <h2 key={hasAnyBlogViews ? 'views' : 'recent'} id="bp-trending-title" className="bp-trending-title">
                 {hasAnyBlogViews ? (
                   <>
                     熱門點閱 TOP 3 <span className="en">· Popular Articles</span>

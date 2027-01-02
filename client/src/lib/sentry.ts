@@ -427,8 +427,11 @@ export function createFirestoreAssertionClassifier() {
  * 丟出 removeChild／insertBefore 錯誤；ErrorBoundary 會自動重新渲染
  * （2026-12-10 JAVASCRIPT-REACT-43／44：Windows Edge 把網站翻成簡體中文，按「最新工具」時出錯）。
  * 只在「確定頁面被翻譯過」時歸類，沒翻譯的同樣錯誤是站方 bug，照常回報。
+ * iPhone／iPad 上所有瀏覽器都是 WebKit，同一件事只說「The object can not be found here.」
+ * （2027-01-02 JAVASCRIPT-REACT-5A／59：馬來西亞訪客的 iPad Chrome，更新倒數中碰了螢幕）。
+ * IndexedDB 找不到資料表也是這句，所以 WebKit 說法只認「NotFoundError 整句」與 ErrorBoundary 自己印的那句。
  */
-const DOM_DESYNC = /Failed to execute '(?:removeChild|insertBefore)' on 'Node'/;
+const DOM_DESYNC = /Failed to execute '(?:removeChild|insertBefore)' on 'Node'|^(?:NotFoundError: |\[ErrorBoundary\] 偵測到 DOM 脫節錯誤.* )The object can not be found here\.$/;
 
 export function isPageTranslated(doc: Document = document): boolean {
   const root = doc.documentElement;

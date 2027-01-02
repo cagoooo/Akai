@@ -203,6 +203,8 @@ export function PWAUpdatePrompt() {
         </AnimatePresence>
     );
 
+    const isCountingDown = !isUpdating && !updateError && autoUpdateCountdown !== null && autoUpdateCountdown > 0;
+
     // 更新提示 — cork 黃色便利貼（含倒數進度條）
     const UpdatePrompt = () => (
         <AnimatePresence>
@@ -304,17 +306,26 @@ export function PWAUpdatePrompt() {
                                 )}
                             </div>
                             <p role="status" aria-live="polite" style={{ margin: '0 0 12px', fontSize: 13, color: tokens.inkSoft, lineHeight: 1.5, fontWeight: 500 }}>
-                                {isUpdating ? '正在取得並套用新版，完成後會自動重新載入。' : updateError ? updateError : autoUpdateCountdown !== null && autoUpdateCountdown > 0 ? (
-                                    <>
+                                {/* 兩種內容各用一個有 key 的 <span> 包住，切換時整塊換掉。
+                                    文字直接放在 <p> 裡的話，瀏覽器翻譯把文字換成 <font> 後 React 抽不掉舊文字，
+                                    整個網站會當掉重建（2027-01-02 JAVASCRIPT-REACT-5A：馬來西亞訪客的 iPad Chrome） */}
+                                {isCountingDown ? (
+                                    <span key="countdown">
                                         <span style={{ fontWeight: 900, color: tokens.accent, fontSize: 15 }}>{autoUpdateCountdown}</span> 秒後自動套用最新功能與修復
-                                    </>
-                                ) : isAutoUpdateCancelled ? (
-                                    '已延後更新，隨時可以按「立即更新」'
-                                ) : !isIdle ? (
-                                    // P0-3：使用者還在操作 → 不倒數、不打斷，等停手再說
-                                    '等你忙完會自動更新，不會打斷正在做的事'
+                                    </span>
                                 ) : (
-                                    '正在套用更新...'
+                                    <span key="message">
+                                        {isUpdating
+                                            ? '正在取得並套用新版，完成後會自動重新載入。'
+                                            : updateError
+                                                ? updateError
+                                                : isAutoUpdateCancelled
+                                                    ? '已延後更新，隨時可以按「立即更新」'
+                                                    // P0-3：使用者還在操作 → 不倒數、不打斷，等停手再說
+                                                    : !isIdle
+                                                        ? '等你忙完會自動更新，不會打斷正在做的事'
+                                                        : '正在套用更新...'}
+                                    </span>
                                 )}
                             </p>
                             <div style={{ display: 'flex', gap: 8 }}>

@@ -836,6 +836,20 @@ describe('瀏覽器翻譯造成的 DOM 脫節：確定翻譯過才歸類', () =>
     expect(classify(consoleEvent(`[ErrorBoundary] 偵測到 DOM 脫節錯誤，自動重試恢復渲染... ${message}`))).toBeNull();
   });
 
+  // 2027-01-02 JAVASCRIPT-REACT-5A／59：iPad Chrome（WebKit）的說法
+  it('iPhone／iPad 的說法也認得，兩則合成一則；資料庫的同一句話不算', () => {
+    const webkit = 'The object can not be found here.';
+    const classify = createTranslatedDomDesyncClassifier(() => true);
+    expect(classify(exceptionEvent('NotFoundError', webkit))?.fingerprint).toEqual(['dom-desync-translation']);
+    expect(classify(consoleEvent(`[ErrorBoundary] 偵測到 DOM 脫節錯誤，自動重試恢復渲染... ${webkit}`))).toBeNull();
+    const database = exceptionEvent('IndexedDbTransactionError', `IndexedDB transaction 'Allocate target' failed: NotFoundError: ${webkit}`);
+    expect(createTranslatedDomDesyncClassifier(() => true)(database)).toBe(database);
+    expect(database.fingerprint).toBeUndefined();
+    const notTranslated = exceptionEvent('NotFoundError', webkit);
+    expect(createTranslatedDomDesyncClassifier(() => false)(notTranslated)).toBe(notTranslated);
+    expect(notTranslated.fingerprint).toBeUndefined();
+  });
+
   it('沒翻譯的頁面、或其他錯誤照常回報', () => {
     const untouched = exceptionEvent('NotFoundError', message);
     expect(createTranslatedDomDesyncClassifier(() => false)(untouched)).toBe(untouched);
