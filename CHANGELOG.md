@@ -2,6 +2,10 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.379] - 2027-01-02
+
+- 修正 `/year/` 教師全年工具箱因共用首頁浮動雜湊檔名（Windows 與 Linux CI 字體雜湊不同）造成的 `og:image` 404 問題：改為專屬穩定 1200×630 繁中封面圖 `year/cover.png`（與其他主題專頁一致）
+
 ## [3.6.378] - 2027-01-02
 
 - 完成第六波（收官波）12 個公開教學與 AI 研習工具站 SEO／GEO 升級（`form`、`words`、`TieTu`、`storytell`、`PlayRight`、`twinkle-hub-guide`、`taic-edu`、`PhotoLibrary`、`ncu-ai-agent-workshop-20260826`、`ccu-ai-workshop`、`moda-akai-briefing`、`xianyu-minecraft`），補齊 `JSON-LD`（`WebApplication`＋`FAQPage`＋`BreadcrumbList`）、`llms.txt`、`sitemap.xml`、3 張 1200×630 繁中 OG 圖與 GitHub 專案資訊（`ipad-battery-monitor` 刻意維持即時校務監控 `noindex` 隱私，僅優化 GitHub 簡介與專區介紹頁）；根網域 `cagoooo.github.io` 擴增至 83 站，全網域 82 個子站實測全綠通過
