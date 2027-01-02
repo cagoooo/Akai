@@ -1417,7 +1417,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "student-portfolio-68-handcraft-uploads",
-    "title": "#68 學生手作作品集 v3.2：純 HTML 中繼導引頁 + 6 班 Drive 資料夾 + go.html 防手機 OS 攔截 Drive App 跳轉",
+    "title": "#68 手作課程照片影片上傳平台：讓全班輕鬆把作品交進 Google 雲端班級資料夾",
     "excerpt": "#68 不是自建上傳平台 — 是給石門國小**六年級**手作課的精緻 Google Drive 中繼導引頁。6 張班級卡（601~606）對應 6 個硬編碼 Drive folder ID，學生用 `@mail2.smes.tyc.edu.tw` 學校信箱登入 → 自動跳該班 Drive 資料夾。`go.html` 中繼頁專門解決「手機 OS 攔截 drive.google.com 跳 Drive App」的踩雷。",
     "publishedAt": "2026-05-20",
     "readingMinutes": 5,
@@ -1626,7 +1626,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "inspire-92-5w1h-pro-writing",
-    "title": "#92 5W1H 靈感發射器 PRO（Aura）：6 格同時呈現 + Prompt 防 LLM 爛梗 + 6 種故事風格 + 名人堂的創意寫作神器",
+    "title": "#92 5W1H 靈感發射器 PRO：用六格寫作框架與 AI 看圖編故事，幫國小作文課打開靈感",
     "excerpt": "#92 內部代號 Aura，不是分步引導工具 — 是 6 格（Who/What/When/Where/Why/How）同時呈現任意順序操作，Gemini 2.0 Flash 一鍵合成短篇故事 + 自動下標題。Prompt 明令禁止「外星人 / 時間旅行 / AI / 預言 / 神祇」這些 LLM 爛梗，逼 AI 挖日常微妙與職人題材。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -1647,7 +1647,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "inventory-82-classroom-equipment",
-    "title": "#82 設備盤點系統：iPhone 拍照 + Gemini 2.5 Vision 辨識 + 三大資產跨表自動路由 + Veyon 整合的 54.75 小時打造神器",
+    "title": "#82 教室資訊設備盤點系統：手機入班拍照 AI 辨識銘牌與標籤，讓開學財產盤點省一半時間",
     "excerpt": "#82 不是「QR Code 掃描盤點」那麼簡單 — 是阿凱花 54.75 小時、跑 40+ 版本（v7.4.12）打造的真實校園資管系統。iPhone 拍照 + Gemini 2.5 Flash Vision 辨識財產編號 + Supabase 6 張表跨表路由 + 設備搬家自動偵測 + Veyon 150 台教室電腦設定 JSON 匯出。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,
@@ -3097,7 +3097,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "email-63-memory-park",
-    "title": "#63 Email 帳密記憶遊樂園：教學生記學校信箱帳密的 Vite + React + shadcn/ui 遊戲化工具",
+    "title": "#63 Email 帳密記憶遊樂園：用免費闖關遊戲教國小學生記住學校信箱與密碼安全",
     "excerpt": "#63「Email 帳密記憶遊樂園」是阿凱用 Vite + TypeScript + React + shadcn-ui + Tailwind CSS 寫的學校信箱帳密記憶遊戲。解決國中小學生「忘記學校 Google 帳號 / 密碼」的真實痛點，遊戲化方式幫學生記住每天要登入的工具。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 4,
@@ -3118,7 +3118,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   },
   {
     "slug": "music-64-rhythm-beat-master",
-    "title": "#64 簡譜節拍師 v2.6 Rhythm Beat Master：太鼓達人風格 × Web Audio API 即時合成 × 7 鍵 Do Re Mi × 4 段難度",
+    "title": "#64 簡譜節拍節奏大師：國小音樂課 7 鍵 Do Re Mi 太鼓風格網頁節奏遊戲",
     "excerpt": "#64「🎵 簡譜節拍師 v2.6 — Rhythm Beat Master」是阿凱寫的**太鼓達人風格 × 簡譜節奏遊戲**。7 個按鍵（1-7 對應 Do Re Mi Fa Sol La Si）+ 三種判定（PERFECT 金 / GOOD 綠 / MISS 紅）+ COMBO 連擊 + Web Audio API 即時合成背景旋律 + 4 段難度（初學 / 一般 / 高手 / 地獄）+ LocalStorage 每首每難度獨立紀錄。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 5,

@@ -242,6 +242,27 @@ const intents = [
     steps: '想做早安圖先試 #14，額度用完改裝 #148 技能包；班會輔導課可用 #97 搭配討論，自治市選舉則用 #93 全校同步投影開票',
   },
   {
+    query: '開學教育雲 OpenID 帳密總表更新、學生名單錯漏字比對、期中考前 X% 篩選或教室設備盤點？',
+    ids: [107, 114, 73, 82],
+    note: '#107 學生教育雲帳號更新工具三步驟自動比對轉入轉出與防身分證末四碼撞號；#114 學生名單校對平台秒抓班級座號姓名錯漏字；#73 國小期中考成績篩選工具本機篩選國英數前 X%／前 N 名；#82 教室資訊設備盤點系統支援手機拍照 AI 辨識銘牌與離線盤點',
+    steps: '#107、#114、#73 均採純瀏覽器本機運算，學生名冊與成績不上傳雲端，適合開學與段考後安全核對',
+    external: { label: '開啟 #107 學生教育雲帳號更新工具（本機不上傳）', url: 'https://cagoooo.github.io/edu-cloud-updater/' },
+  },
+  {
+    query: '國小資訊課反詐騙釣魚郵件闖關、記憶學校 Email 帳密，或資訊素養雙人答題快打？',
+    ids: [108, 63, 118],
+    note: '#108 資安特攻隊透過五看口訣與 AI 教官實戰揪出釣魚信；#63 Email 帳密記憶遊樂園幫孩子熟記學校信箱格式與密碼強度；#118 資訊科技駕駛艙答題快打支援單挑 AI 與同桌雙人對決',
+    steps: '三年級剛發帳號先玩 #63，中高年級資訊素養課搭配 #108 反詐騙闖關與 #118 分組快打複習',
+    external: { label: '開啟 #108 資安特攻隊：釣魚郵件偵蒐', url: 'https://cagoooo.github.io/security-squad-cockpit/' },
+  },
+  {
+    query: '國小音樂課簡譜節奏遊戲、5W1H 作文看圖編故事、SDGs 永續冒險、海洋食魚辨識或全漢字射擊遊戲？',
+    ids: [64, 92, 119, 145, 143, 121, 68],
+    note: '#64 簡譜節拍節奏大師用 7 鍵練 Do Re Mi 節奏；#92 5W1H 靈感發射器 PRO 結合六格寫作與 AI 看圖編故事；#119 SDGs 地球守護隊闖九大環境任務；#145 海洋小偵探分辨小管花枝軟絲透抽章魚；#143 字戰星河全漢字射擊；#121 小墨龍水墨跑酷；#68 手作作品上傳平台',
+    steps: '依領域挑選：音樂課開 #64、作文課開 #92、自然綜合開 #119／#145、藝文交作品用 #68、課間舒壓開 #143／#121',
+    external: { label: '直接試玩 #143 字戰星河（全漢字射擊遊戲）', url: 'https://cagoooo.github.io/zizhan-xinghe/' },
+  },
+  {
     query: '想為校慶園遊會打造班級攤位手機點餐與叫號系統',
     ids: [5],
     note: '三端分離設計（顧客手機點餐、廚房後台接單、大螢幕叫號），各班獨立管理菜單與庫存。',
@@ -309,6 +330,18 @@ const geoFaqs = [
   {
     question: '學校教務處與資訊組在處理本土語升年級配對、課程計畫審查或校網無障礙 AA 遷移時，有哪些免費工具？',
     answer: '升年級重新編班後可用 #83「本土語分班配對系統」（https://cagoooo.github.io/local/ ，100% 本機比對 5 語別 16 族 7 國名單）；課程計畫送審前可用 #78 國小版（https://cagoooo.github.io/curriculum/ ）與 #88 國中版（https://cagoooo.github.io/JHScurriculum/ ）預審 40+ 指標；校網搬遷送審可依 #123「校網無障礙 AA 遷移操作台」（https://cagoooo.github.io/school-web-migration-playbook/ ）12 步驟逐項檢核。',
+  },
+  {
+    question: '開學要更新全校教育雲（OpenID）帳密總表、比對學生名單錯漏字或篩選段考前 X% 名單，有純本機不外洩個資的免費工具嗎？',
+    answer: '有，推薦三款 100% 瀏覽器本機處理工具：#107「學生教育雲帳號更新工具」（https://cagoooo.github.io/edu-cloud-updater/ ，三步驟自動比對轉入轉出與防身分證末四碼撞號）、#114「學生名單校對平台」（https://cagoooo.github.io/student-list-checker/ ，秒抓班級座號姓名錯漏字與重複名單）與 #73「國小期中考成績篩選工具」（https://cagoooo.github.io/filter/ ，本機篩選國英數前 X%／前 N 名並匯出 Excel／CSV）。',
+  },
+  {
+    question: '國小資訊科技課想帶學生學反詐騙釣魚郵件、記住學校 Email 帳密或玩資訊素養對戰複習，有哪些免費教材？',
+    answer: '推薦搭配 #63「Email 帳密記憶遊樂園」（https://cagoooo.github.io/email/ ，熟記信箱格式與密碼強度）、#108「資安特攻隊：釣魚郵件偵蒐」（https://cagoooo.github.io/security-squad-cockpit/ ，用五看口訣與 AI 教官實戰揪出釣魚信）與 #118「資訊科技駕駛艙：答題快打對戰遊戲」（https://cagoooo.github.io/smes-it-quiz-battle/ ，支援單挑 AI 與同桌雙人對決）。',
+  },
+  {
+    question: '有適合國小音樂課、國語作文、海洋食魚教育或 SDGs 永續主題的免費互動網頁工具嗎？',
+    answer: '有：音樂課可用 #64「簡譜節拍節奏大師」（https://cagoooo.github.io/music/ ，7 鍵 Do Re Mi 太鼓節奏遊戲）；國語作文可用 #92「5W1H 靈感發射器 PRO」（https://cagoooo.github.io/Aura/ ，六格框架與 AI 看圖編故事）；海洋與食魚教育可用 #145「海洋小偵探」（https://cagoooo.github.io/ocean-detective-quiz/ ，分辨小管、花枝、軟絲、透抽與章魚）；永續教育可用 #119「SDGs 地球守護隊」（https://cagoooo.github.io/Shoot/ ），課間還可體驗全漢字射擊 #143「字戰星河」（https://cagoooo.github.io/zizhan-xinghe/ ）。',
   },
   {
     question: '國小導師或科任老師想找免費的線上班級加分與班級寵物工具，推薦哪一套？',

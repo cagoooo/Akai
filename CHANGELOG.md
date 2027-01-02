@@ -2,6 +2,16 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.377] - 2027-01-02
+
+- 完成第五波 16 款高搜尋需求獨立教學與校務工具站 SEO／GEO 升級（`PaperWorld`、`energy-knowledge-king`、`smes-it-quiz-battle`、`zizhan-xinghe`、`music`、`filter`、`files`、`smes-inventory`、`Aura`、`edu-cloud-updater`、`security-squad-cockpit`、`student-list-checker`、`Shoot`、`ocean-detective-quiz`、`email`、`ink-dragon-runner`），補齊 `JSON-LD`（`WebApplication`＋`FAQPage`＋`BreadcrumbList`）、`llms.txt`、`sitemap.xml` 與 GitHub 專案簡介／主題標籤，並為 3 站補產 1200×630 繁中 OG 分享圖（`smes-it-quiz-battle`、`smes-inventory`、`security-squad-cockpit`）、修正 `email`／`ink-dragon-runner` 相對 OG 路徑與 `filter`／`email` 語系標記，同步更新白名單部署工作流
+- 根網域 `cagoooo.github.io` 的 `robots.txt`、`sitemap-index.xml` 與 `llms.txt` 擴增至 71 站，全網域 70 個子站實測全綠通過
+- 阿凱專區樞紐同步升級：
+  - `server/data/tools.json` 補齊 14 款工具白話搜尋 `seoTitle`（累計 66 款）
+  - `client/src/data/toolFaqs.json` 新增 14 款並擴充 `#153`／`#154` 常見問題（累計 67 款工具具獨立 `FAQPage`）
+  - `client/src/blog/posts.ts` 優化 5 篇早期長文白話標題（保留原 `slug` 與發布日）並為 16 篇長文補齊可見「常見問題」（全站累計 64 篇主力長文具 1:1 對齊 `FAQPage`）
+  - 擴充 `/geo/` 與 `llms.txt` 頂部情境索引與常見問題，新增教育雲 OpenID 帳密更新、名單校對、段考成績篩選、AI 拍照盤點、釣魚郵件反詐騙、Email 帳密遊樂園、資訊素養答題快打、簡譜節奏、5W1H 寫作、SDGs 地球守護隊、海洋食魚辨識與字戰星河導引
+
 ## [3.6.376] - 2027-01-02
 
 - 完成第四波 16 款高搜尋需求獨立教學與校務工具站 SEO／GEO 升級（`math-fish`、`Poke`、`Word-Wiz-Kids`、`coolclass`、`PhotoPoet`、`photopoet-skill`、`child-face-privacy`、`repair`、`vendor`、`signature`、`local`、`curriculum`、`JHScurriculum`、`school-web-migration-playbook`、`MBTI`、`Little-Mayer`），補齊 `JSON-LD`（`WebApplication`＋`FAQPage`＋`BreadcrumbList`）、`llms.txt`、`sitemap.xml` 與 GitHub 專案簡介／主題標籤，並修復 6 站破圖或相對路徑 OG 分享圖（含 `MBTI` 雙路徑 `/MBTI/MBTI/` 404 與 `repair`／`vendor`／`child-face-privacy` 缺圖補產 1200×630 繁中圖）
