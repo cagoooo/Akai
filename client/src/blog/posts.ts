@@ -3200,6 +3200,21 @@ const POST_79: BlogPost = {
 - 寫作教學 / 文學社團
 - 對「**用 AI 探索語言深度**」有興趣的家長
 
+
+## 常見問題
+
+### 「漢語新解」可以用在國語文課或班級活動嗎？
+
+適合國中與國小高年級國語修辭課、班會破冰或成語新解活動，讓學生輸入日常詞彙觀察幽默拆解角度，再引導自己仿寫創意定義。
+
+### 產生的古典宣紙金句卡片可以下載圖片分享嗎？
+
+可以，內建卡片轉圖下載功能與印章風格調整，一鍵即可輸出宣紙水墨圖卡貼進簡報或作品牆。
+
+### 需要安裝軟體才能使用嗎？
+
+不需要，電腦與手機打開瀏覽器就能直接輸入詞彙創作。
+
 ## 想試試？
 
 → [前往 #79 漢語新解](/tool/79)
@@ -3517,7 +3532,7 @@ const POST_94: BlogPost = {
 
 const POST_41: BlogPost = {
   slug: 'song-41-akai-night-tape-magazine',
-  title: '#41 吉他點唱系統「阿凱彈唱之夜」：用 Firestore 即時投票 + 卡帶雜誌風大螢幕模式打造演出儀式感',
+  title: '#41 吉他點唱系統「阿凱彈唱之夜」：全場即時投票點歌與卡帶雜誌風大螢幕互動秀',
   excerpt:
     '#41 不是教吉他課的工具，是阿凱老師的「彈唱之夜演出系統」。觀眾掃 QR 點歌 + Firestore 即時排行榜 + 雜誌風大螢幕模式 + 卡帶 SIDE A/B 期數收藏。一個老師把午休彈唱變成校園文化。',
   publishedAt: '2026-05-21',
@@ -4040,7 +4055,7 @@ const POST_27: BlogPost = {
 
 const POST_44: BlogPost = {
   slug: 'math-adventure-44-grade-one',
-  title: '#44 快樂數學小冒險：國小一年級 4 關卡（10 以內加減 + 20 以內加減）+ canvas-confetti 撒花獎勵的純前端遊戲',
+  title: '#44 快樂數學小冒險：國小一年級 10 與 20 以內加減法四關卡免費互動遊戲',
   excerpt:
     '#44 真實名稱「快樂數學小冒險 | 國小一年級數學練習」是阿凱給**一年級**做的數學練習遊戲。4 個關卡（10 以內加法 / 10 以內減法 / 20 以內加法 / 20 以內減法）+ canvas-confetti 撒花獎勵 + 純 Tailwind + 26KB 單檔 HTML 嵌進 Google Sites。是 #26 九九乘法大冒險的低年級姊妹工具。',
   publishedAt: '2026-05-21',
@@ -4339,7 +4354,7 @@ const POST_74: BlogPost = {
 
 const POST_75: BlogPost = {
   slug: 'slide-extractor-75-video-pdf-images',
-  title: '#75 Slide Extractor 影片與 PDF 簡報擷取神器：PDF.js + jsPDF + JSZip + Firebase 設定流程的單檔擷取工具',
+  title: '#75 簡報擷取神器 Slide Extractor：從教學影片與 PDF 一鍵擷取重點投影片打包下載',
   excerpt:
     '#75 真實名稱「Slide Extractor - 影片與 PDF 簡報擷取神器」— 兩大模式（影片轉圖片 / PDF 轉圖片），用 PDF.js 抓 PDF 每頁渲染成圖、JSZip 打包下載、jsPDF 重新匯出、Firebase 設定流程（立即設定 / 取消 / 儲存並連線）。37,748 字元單檔 HTML 嵌進 Google Sites Embedded HTML。',
   publishedAt: '2026-05-21',
@@ -4543,7 +4558,7 @@ const POST_80: BlogPost = {
 
 const POST_17: BlogPost = {
   slug: 'draw-17-creative-lottery',
-  title: '#17 創意抽籤系統：純前端 Tailwind + canvas-confetti 輸入名單一個一個抽 + 剩餘項目即時顯示（XOOPS VM 部署）',
+  title: '#17 創意抽籤系統：貼上班級名單一鍵不重複抽籤與彩帶特效，課堂點名必備',
   excerpt:
     '#17 真實名稱「創意抽籤系統」是阿凱用 Gemini Canvas 寫的純前端 + Tailwind + canvas-confetti 抽籤工具，部署在 XOOPS 校網 VM。輸入名單後一個一個抽出（不是一次全抽），剩餘項目即時顯示，每抽中觸發 confetti 撒花，可複製結果 + 重新開始。footer 寫「桃園市石門國小 資訊組 阿凱老師 設計」。',
   publishedAt: '2026-05-21',
@@ -4724,7 +4739,7 @@ const POST_18: BlogPost = {
 
 const POST_20: BlogPost = {
   slug: 'typing-20-english-letters-falling',
-  title: '#20 英文字母打字練習遊戲：26 字母從上落下 + 手指提示 + 純前端 Tailwind 無 LLM 遊戲化練習',
+  title: '#20 英文字母打字練習遊戲：26 字母掉落與指法提示，國小入門英打免費練',
   excerpt:
     '#20 真實名稱「英文字母打字練習遊戲」— 26 個英文字母從上方落下，學生要在字母落到底部前正確按鍵。內建手指提示（標準鍵盤打字法），完成時間計分。純 Tailwind 單檔 HTML 18KB 部署 XOOPS VM。',
   publishedAt: '2026-05-21',
@@ -5039,7 +5054,7 @@ const idioms = [
 
 const POST_28: BlogPost = {
   slug: 'mario-28-jump-platform',
-  title: '#28 瑪莉歐風格平台跳躍遊戲：純 Canvas 2D + requestAnimationFrame + AudioContext 音效 + 最高分紀錄',
+  title: '#28 瑪莉歐風格平台跳躍遊戲：免安裝零廣告的電腦教室下課 5 分鐘經典闖關',
   excerpt:
     '#28 真實名稱「瑪莉歐風格平台跳躍遊戲」是阿凱用純 Canvas 2D（無框架）寫的橫向卷軸跳跳遊戲。方向鍵移動 + 空白鍵跳躍，AudioContext 合成音效，localStorage 存最高分。20KB 單檔部署 XOOPS VM。',
   publishedAt: '2026-05-21',
@@ -5121,7 +5136,7 @@ const POST_28: BlogPost = {
 
 const POST_29: BlogPost = {
   slug: 'solar-29-system-explorer',
-  title: '#29 太陽系探索者：Three.js 3D 渲染 + 滑鼠拖旋轉 + 模擬速度滑桿 + 內外太陽系三視角切換',
+  title: '#29 太陽系探索者：國小自然課互動 3D 行星公轉模擬，自由拖曳旋轉三視角觀察',
   excerpt:
     '#29 真實名稱「太陽系探索者 🚀」— 阿凱用 **Three.js 3D 渲染**寫的太陽系互動模擬。拖曳滑鼠旋轉視角 + 滾輪縮放 + 點擊行星顯示資訊 + 模擬速度滑桿 + 顯示軌道 / 行星標籤開關 + 三種預設視角（總覽 / 內太陽系 / 外太陽系）。24KB 單檔部署 XOOPS VM。',
   publishedAt: '2026-05-21',
@@ -5338,7 +5353,7 @@ const POST_30: BlogPost = {
 
 const POST_31: BlogPost = {
   slug: 'claw-31-machine-game',
-  title: '#31 改進得分機制的夾娃娃機遊戲（放大版）：Canvas 2D + 60 秒倒數 + 最高分紀錄',
+  title: '#31 教室大螢幕夾娃娃機遊戲（放大版）：60 秒限時抓寶與班級獎勵互動挑戰',
   excerpt:
     '#31 真實標題「改進得分機制的夾娃娃機遊戲 - 放大版」— 阿凱用純 Canvas 2D 寫的夾娃娃機模擬遊戲，60 秒倒數挑戰看誰夾最多娃娃，含分數 / 最高分 / 新最高分慶祝。14KB 單檔部署學校網域。',
   publishedAt: '2026-05-21',
@@ -5421,7 +5436,7 @@ const POST_31: BlogPost = {
 
 const POST_32: BlogPost = {
   slug: 'touch-32-bombbombbomb',
-  title: '#32 石門國小觸屏碰碰碰：AudioContext 音效 + Canvas 隨機浮動圖案的觸控互動遊戲',
+  title: '#32 石門國小觸屏碰碰碰：專為教室大觸控螢幕設計的音效反應互動破冰遊戲',
   excerpt:
     '#32 真實標題「**石門國小觸屏碰碰碰！**」是阿凱專為石門國小觸控螢幕設計的小遊戲 — 觸碰畫面就會獲得隨機浮動圖案，AudioContext 合成音效 + Canvas 動畫。10KB 單檔部署 XOOPS VM。',
   publishedAt: '2026-05-21',
@@ -5511,7 +5526,7 @@ const POST_32: BlogPost = {
 
 const POST_33: BlogPost = {
   slug: 'sound-33-visualizer',
-  title: '#33 讓聲音具現化吧！Sound Visualizer：AudioContext + Web Audio API 即時顯示分貝值 + 音頻頻率',
+  title: '#33 讓聲音具現化吧！即時分貝與音波波形投影工具，讓孩子「看見」教室音量',
   excerpt:
     '#33 真實名稱「石門國小互動觸屏-讓聲音具現化吧！Visualizer」是阿凱專為觸控螢幕設計的**聲音視覺化教具**。AudioContext 抓麥克風即時顯示分貝值 / 最大分貝值 / 音頻頻率 / 最大音頻頻率，純前端 6.9KB 單檔。',
   publishedAt: '2026-05-21',
@@ -5777,7 +5792,7 @@ XOOPS tadnews 的好處：
 
 const POST_36: BlogPost = {
   slug: 'snake-36-game',
-  title: '#36 貪食蛇互動遊戲：純 Canvas 2D + 200ms 更新間隔 + 最高分紀錄的經典復刻',
+  title: '#36 貪食蛇互動遊戲：免安裝零廣告的經典復刻版，練方向鍵反應與最高分挑戰',
   excerpt:
     '#36 真實標題「Snake Game」是阿凱用純 Canvas 2D 寫的經典貪食蛇復刻版。20px 格子 + 200ms 更新間隔 + localStorage 存最高分。7.6KB 單檔極簡部署 XOOPS VM。',
   publishedAt: '2026-05-21',
@@ -6044,7 +6059,7 @@ const POST_38: BlogPost = {
 
 const POST_4: BlogPost = {
   slug: 'pirls-4-firebase-mirror',
-  title: '#4 PIRLS 閱讀理解生成（pirlss.smes Firebase Hosting）：跟 #87 PIRLS Pro 是同 repo 兩部署的 Firebase Hosting + 學校自訂域名版本',
+  title: '#4 PIRLS 閱讀理解生成站（石門校網版）：國小三至六年級四層次閱讀提問 AI 出題工具',
   excerpt:
     '#4 pirlss.smes.tyc.edu.tw 跟 [#87 PIRLS Pro](/blog/pirls-87-questioncraft-rewrite) 是**同個 cagoooo/pirls-questioncraft repo 的兩個部署**！#4 用 Firebase Hosting + 學校自訂域名，#87 用 GitHub Pages。Next.js + Tailwind + shadcn/ui + Radix UI 完全相同架構。同樣含 8 / 10 題模式 + 繁中 / English 雙語 + Gemini 2.5 Flash 出題。',
   publishedAt: '2026-05-21',
@@ -6274,7 +6289,7 @@ const POST_12: BlogPost = {
 
 const POST_13: BlogPost = {
   slug: 'aura-13-firebase-mirror',
-  title: '#13 5W1H 靈感發射器（5w1h.smes Firebase Hosting）：跟 #92 Aura PRO 同 repo 雙部署的學校網域版本',
+  title: '#13 5W1H 靈感發射器（石門校網版）：用人、事、時、地、物六格框架啟動國小作文靈感',
   excerpt:
     '#13 跟 [#92 5W1H 靈感發射器 PRO（Aura）](/blog/inspire-92-5w1h-pro-writing) 是**同個 cagoooo/Aura repo 的兩個部署**！#13 用 Firebase Hosting + 5w1h.smes.tyc.edu.tw 學校自訂域名，#92 用 GitHub Pages。Next.js + 同樣 6 格同時呈現 + Prompt 防 LLM 爛梗 + 6 種故事風格 + 5 段年級難度。',
   publishedAt: '2026-05-21',
@@ -6424,7 +6439,7 @@ AI 詩句可能需要修改或重新檢查；生成速度與使用限制請以�
 
 const POST_15: BlogPost = {
   slug: 'report-15-domain-meeting-go',
-  title: '#15 領域共備 GO（report.smes）：Next.js + AI 自動生成國小教師社群領域會議記錄摘要',
+  title: '#15 領域共備 GO（校網版）：AI 自動整理國小教師社群領域會議記錄與決議摘要',
   excerpt:
     '#15 真實名稱「**領域共備 GO**」是阿凱專為 108 課綱「**教師專業社群**」設計的會議記錄 AI 工具。Next.js + Firebase Hosting + 自動生成國小教師社群領域會議記錄摘要 + 提升協作效率。',
   publishedAt: '2026-05-21',
@@ -6956,7 +6971,7 @@ const POST_9: BlogPost = {
 
 const POST_6: BlogPost = {
   slug: 'bee-6-pair-game',
-  title: '#6 蜂勤耘友配對消消樂：3 難度 × 6 主題包 + themes.json 可擴充 + PWA 離線 + 鍵盤無障礙的記憶配對遊戲',
+  title: '#6 蜂類配對消消樂：三段難度與六大主題包，支援離線與鍵盤無障礙的記憶翻牌遊戲',
   excerpt:
     '#6 真實名稱「🐝 蜂勤耘友配對消消樂」是阿凱寫的記憶配對遊戲。3 難度（初 / 中 / 高）× 6 主題（蜂勤耘友 / 注音 / 唐詩 / 英文 / 數字 / 水果）= 18 種組合，**themes.json 可擴充不寫程式**新增主題。純前端 ES Modules + PWA + 鍵盤無障礙 + WebP 省 50%。',
   publishedAt: '2026-05-21',
@@ -7069,7 +7084,7 @@ const POST_6: BlogPost = {
 
 const POST_69: BlogPost = {
   slug: 'monkey-69-pixel-clash',
-  title: '#69 猴子投擲大戰 Monkey Pixel-Art Clash：致敬 1991 QBASIC GORILLAS.BAS + 拋物線物理 + Firebase 雲端排行榜',
+  title: '#69 猴子丟香蕉投擲大戰：經典拋物線角度力道對決與全校雲端排行榜',
   excerpt:
     '#69 真實名稱「🐒 猴子投擲大戰 (Monkey Pixel-Art Clash)」致敬 1991 年 QBASIC 經典遊戲 **GORILLAS.BAS**。React + TypeScript + Vite + 拋物線物理（重力 + 風力）+ 地形破壞 + 道具系統（10X / 酸 / 流星雨 / 雷射）+ Firebase Firestore 雲端排行榜（含防刷分 Rules）+ 8-bit 音效。',
   publishedAt: '2026-05-21',
@@ -7202,7 +7217,7 @@ DOS 時代 1991 年的 QBASIC 內建範例遊戲 **GORILLAS.BAS** — 兩隻大�
 
 const POST_85: BlogPost = {
   slug: 'penguin-85-runner',
-  title: '#85 南極大冒險：企鵝跑酷 — 致敬 Konami 1983 Antarctic Adventure + 隱藏 God Mode 指令 + React 19 重製版',
+  title: '#85 南極大冒險企鵝跑酷：復刻經典雪地障礙衝刺與隱藏彩蛋，下課安全舒壓遊戲',
   excerpt:
     '#85 真實名稱「🐧 南極大冒險：企鵝跑酷」是阿凱致敬 Konami 1983 年經典《Antarctic Adventure》的 React 19 重製版，為石門國小學生製作。包含 ← / → 切換車道 + ↑/Space 跳躍 + ↓ 減速 + **🥚 隱藏指令 ↑↑↓↓←←→→AB 啟動 God Mode**。配 1882 年公版《Skaters Waltz》音樂。',
   publishedAt: '2026-05-21',
@@ -7329,7 +7344,7 @@ README 寫的「**起源：Google AI Studio Remix 模板**」。
 
 const POST_56: BlogPost = {
   slug: 'lantern-56-festival-riddles',
-  title: '#56 2026 石門國小元宵猜燈謎：Vite + React + PWA 中國紅主題 + 一起來猜燈謎歡慶元宵',
+  title: '#56 石門國小元宵猜燈謎闖關遊戲：喜氣紅金主題與互動燈謎題庫，班會親子同樂',
   excerpt:
     '#56 真實名稱「2026 石門國小元宵猜燈謎 | Lantern Festival Riddles」是阿凱專為石門國小 2026 年元宵節活動做的猜燈謎遊戲。Vite + React + PWA + 中國紅主題色 #E60012 + Noto Sans TC 字體 + Service Worker 完整支援。',
   publishedAt: '2026-05-21',
@@ -7773,6 +7788,21 @@ LINE 個人原創貼圖人人都能上架，但真的要做，通常卡在三件
 - [#91 ✨ 點亮詩意 Pro ✨早安長輩圖](/tool/91) — 單張 AI 圖文，跟 TieTu 的 24 張一組互補
 - [#94 封面串故事 · 音樂影片分鏡產生器](/blog/music-cover-storyboard-94/) — 同樣用 AI 讀圖再創作
 - [#65 AI 影片創作與教學整合資源](/blog/ai-video-65-creator-hub/) — 把貼圖角色延伸到影片
+
+
+## 常見問題
+
+### 「TieTu 3D Q版貼圖生成器」可以幫老師和學生做什麼？
+
+上傳一張人物或吉祥物照片，即可生成 24 張不同表情與問候語的 3D Q 版貼圖，適合製作班級獎勵貼紙或聯絡簿鼓勵圖章。
+
+### 生成的整張貼圖需要手動一張張裁切嗎？
+
+不需要，內建 4×6 貼圖網格自動分割與打包下載流程，省去繁瑣修圖裁切時間。
+
+### 使用人物照片時有什麼隱私提醒？
+
+建議優先用老師本人、班級吉祥物或虛擬角色生成；若涉及學生肖像，務必先取得家長書面授權。
 
 ## 想試試？
 
@@ -8498,6 +8528,21 @@ README 第一行寫：「**旨在取代舊有的 Google Apps Script 表單**」 
 - 教師研習承辦
 - 補習班 / 安親班（學生資料蒐集）
 - 想看「**現代化 Google 表單替代品**」的開發者
+
+
+## 常見問題
+
+### 「動態表單自動回報系統」適合用在哪些校務與教學情境？
+
+適合學校研習報名、校慶活動回報、班級意願調查、設備借用或行政填報，免寫程式即可設定欄位並立即發布收集。
+
+### 有人送出表單時，承辦老師會即時收到通知嗎？
+
+會的，系統支援設定 Webhook 即時推播通知，不用每隔幾小時就手動打開後台重新整理確認。
+
+### 需要安裝軟體嗎？別校資訊組可以客製使用嗎？
+
+完全免安裝，電腦與手機瀏覽器皆可填寫與管理；原始碼公開於 GitHub，各校可依自家設定部署使用。
 
 ## 想試試？
 
@@ -9599,7 +9644,7 @@ const POST_45: BlogPost = {
 
 const POST_50: BlogPost = {
   slug: 'kids-50-zone-learning',
-  title: '#50 童樂學園 KidsZone v1.5.0：💰 星星幣經濟系統 + 🛍️ 快樂商店 + 🧑‍🚀 個人化頭像 + 🎶 節奏達人 + 三級記憶翻牌',
+  title: '#50 童趣學園 KidsZone：星星幣獎勵商店、節奏達人與記憶翻牌的國小互動樂園',
   excerpt:
     '#50「KidsZone Learning Games (童樂學園)」v1.5.0 是阿凱為國小低中年級做的完整兒童遊戲學習平台。💰 星星幣經濟系統（簽到+10 / 遊戲分數/10）+ 🛍️ 快樂商店（限定頭像 / 驚喜貼紙包）+ 🧑‍🚀 20+ 角色個人化頭像 + 🎶 節奏達人（小星星 / 兩隻老虎）+ 記憶翻牌 2.0 三級分（經典 / 識字 / 心算）。',
   publishedAt: '2026-05-21',
@@ -9745,7 +9790,7 @@ const POST_50: BlogPost = {
 
 const POST_52: BlogPost = {
   slug: 'soka-52-expo-registration',
-  title: '#52 2026 創價・教育 EXPO 線上選課系統：React + Vite 整合式教育博覽會數位導覽小幫手',
+  title: '#52 創價・教育 EXPO 線上選課系統：教育博覽會場次查詢與即時報名導覽幫手',
   excerpt:
     '#52「**2026 創價・教育 EXPO ｜ 線上報名系統**」是阿凱為**創價・教育 EXPO 博覽會**做的線上選課平台。React + Vite + 流暢介面瀏覽科技 / 人文藝術各領域課程 + 即時選課 + 報名狀態追蹤 + 個人化課程清單管理。',
   publishedAt: '2026-05-21',
@@ -9871,7 +9916,7 @@ const POST_52: BlogPost = {
 
 const POST_57: BlogPost = {
   slug: 'food-57-restaurant-wheel',
-  title: '#57 選擇障礙專用 - 餐廳命運轉盤：React + Vite 純前端極簡轉盤工具（解決「今天吃什麼」永恆難題）',
+  title: '#57 選擇障礙專用餐廳命運轉盤：一鍵轉出今天吃什麼，聚餐與班級隨機抽選都好用',
   excerpt:
     '#57「餐廳命運轉盤」是阿凱用 React + Vite 寫的極簡轉盤工具，**解決選擇障礙**的「**今天吃什麼**」永恆難題。輕鬆一點讓轉盤決定 — 1.5KB 入口 HTML 純前端，課堂 / 親師活動 / 朋友聚餐通用。',
   publishedAt: '2026-05-21',
@@ -9994,7 +10039,7 @@ const POST_57: BlogPost = {
 
 const POST_60: BlogPost = {
   slug: '3d-60-gallery-carousel',
-  title: '#60 專屬創意 3D 畫廊：純 CSS transform-style preserve-3d 真實 3D 空間 + 拖曳旋轉 + 慣性滑動 + 倒影效果',
+  title: '#60 專屬創意 3D 畫廊：把學生畫作與班級成果搬進可自由拖曳旋轉的線上立體展間',
   excerpt:
     '#60「**🖼️ 專屬創意 3D 畫廊**」是阿凱用**純靜態零依賴**寫的 3D 旋轉木馬照片畫廊。CSS `transform-style: preserve-3d` 真實 3D 空間感 + 滑鼠拖曳旋轉 + 觸控手勢 + **慣性滑動效果**（仿物理摩擦感）+ 本機圖片上傳 + `-webkit-box-reflect` 地板倒影 + RWD。',
   publishedAt: '2026-05-21',
@@ -11275,7 +11320,7 @@ const POST_59: BlogPost = {
 
 const POST_90: BlogPost = {
   slug: 'storytell-90-picturebook-form',
-  title: '#90 繪本→Google 表單一條龍工作坊 v0.6：Gemini 繪本 → Google Doc → Apps Script → Google 表單 → QR Code 給學生',
+  title: '#90 繪本到 Google 表單一條龍工作坊：用 Gemini 繪本一鍵自動建立課堂測驗與 QR Code',
   excerpt:
     '#90「📚 繪本 → Google 表單 一條龍工作坊」v0.6 是阿凱整合**多個 Google 服務工作流**的工具。把「Gemini 畫繪本 → Google Doc 整理 → 發布共用 → Apps Script → 圖片網址轉換 → Google 表單 → QR Code 發給學生」**6 步驟收進一個網頁** + 零安裝 + 單檔網頁 + 離線可用 + 5 分鐘上手指南。',
   publishedAt: '2026-05-21',
@@ -11413,6 +11458,21 @@ Gemini 畫繪本  →  Google Doc 整理  →  發布 + 共用
 - 想做「**多服務串接工作流**」的工程師
 - 想看「**Apps Script 動態生成**」案例的開發者
 - 想學「**Drive 圖片 URL 直連格式**」技巧的老師
+
+
+## 常見問題
+
+### 「繪本 → Google 表單一條龍工作坊」適合哪些老師？
+
+適合想把 AI 故事繪本快速變成課堂閱讀理解測驗的國小導師與閱讀推動老師，不懂寫程式也能照步驟複製範本腳本完成。
+
+### 為什麼要透過 Apps Script 產生 Google 表單？
+
+手動一題一題複製貼上相當耗時，套用工作坊腳本幾十秒就能自動建好題目、選項、解答回饋與學生作答 QR Code。
+
+### 這份工作坊教材需要登入或付費嗎？
+
+完全免費免登入，打開瀏覽器即可逐步跟著操作並套用在學校 Google Workspace 帳號。
 
 ## 想試試？
 
@@ -13028,6 +13088,21 @@ const POST_103: BlogPost = {
 - **好奇 AI 能幹嘛的家長 / 高年級學生**——用親切視覺看懂硬核概念
 - **聽過 Playwright / Webwright 卻講不清楚的人**——這頁就是為你做的
 
+
+## 常見問題
+
+### Playwright 和 Webwright 在 AI Agent 實務上有什麼差別？
+
+本互動導讀頁用圖解與比較表整理兩大瀏覽器自動化引擎在速度、DOM 操作、驗證流程與校務網頁測試上的取捨，3 分鐘挑對工具。
+
+### 不懂寫程式的老師也可以看懂這頁嗎？
+
+可以，內容以白話情境與圖解架構為主，幫助老師理解 AI 代理程式如何自動操作瀏覽器完成重複性表單與驗收工作。
+
+### 閱讀這份導讀需要安裝環境嗎？
+
+不用安裝也不用登入，手機與電腦打開網頁即可瀏覽全部對照表。
+
 ## 想試試？
 
 → [前往 #103 AI Agent 的 Web 技能雙引擎](/tool/103)
@@ -13157,6 +13232,21 @@ Twinkle Hub 是一個 **MCP（Model Context Protocol）服務**。講白話，�
 - **常踩台灣在地資料雷的人** — 郵遞區號、農曆、簡繁轉換不再出錯
 - **家長** — 純演算法驗證、不碰個資，可以放心讓孩子用
 - **想入門 MCP 的人** — 從一個有完整中文介紹、三步驟就裝好的服務開始
+
+
+## 常見問題
+
+### 為什麼老師需要把台灣官方資料庫接進 AI 助教？
+
+通用 AI 容易記錯台灣課綱名詞、氣象、法規或教育部辭典條目；透過 Twinkle-Hub 串接官方權威來源可大幅降低在地知識錯誤。
+
+### 這份導覽指南涵蓋哪些重點？
+
+整理了 Twinkle-Hub 的定位、常見台灣政府開放資料來源、教學與行政應用範例，以及串接前的設定觀念與安全提醒。
+
+### 查看這份教學指南需要付費嗎？
+
+完全免費免登入，歡迎教師直接書籤收藏或於研習投影分享。
 
 ## 想試試？
 
@@ -13709,6 +13799,21 @@ const POST_105: BlogPost = {
 - **家長** — 親子共讀、交安媒體素養延伸，每份素材都追得到來源
 - **關心臺灣主權 AI 的人** — 看國家級語料如何真正落地到一間國小教室
 
+
+## 常見問題
+
+### 什麼是「臺灣主權 AI 訓練語料庫 × 石門國小」共學平台？
+
+這是將數位發展部推動的臺灣主權 AI 本土開放語料結合國小 108 課綱素養，示範如何把台灣本土文本轉為家鄉探究、閱讀理解與 AI 學習單教材的互動網。
+
+### 老師在課堂上可以怎麼運用這些本土語料？
+
+可依領域與主題挑選站內範例，直接搭配 AI 提問示範與學習單設計流程，帶領學生認識台灣在地文化與媒體查證。
+
+### 外校老師可以免費參考改編嗎？
+
+完全免費免登入，歡迎全國國中小教師直接投影教學或改編為校本課程。
+
 ## 想試試？
 
 → [前往 #105 臺灣主權 AI 訓練語料庫 × 石門國小](/tool/105)
@@ -13795,6 +13900,21 @@ const POST_110: BlogPost = {
 - **社團 / 班級經營者** — 想給家長一支有溫度的回顧片，但不會也沒空學剪輯
 - **行政承辦** — 校慶、研習、典禮的紀錄影片，上傳照片就有
 - **想體驗「多模態 AI 看圖說故事」的人** — 看一個真實情境裡，AI 怎麼把一疊照片讀成一個故事
+
+
+## 常見問題
+
+### 「智慧自動化照片成果轉影片產生器」解決了什麼痛點？
+
+活動結束拍了幾十張照片卻沒時間學剪輯軟體；只要批次上傳照片，系統就能自動辨識內容撰寫旁白，一鍵套用動態轉場、配樂與字幕匯出成果影片。
+
+### 需要下載安裝剪輯軟體嗎？
+
+不需要，直接在電腦瀏覽器裡即可完成照片整理、字幕調整與成果影片輸出。
+
+### 使用學生照片製作公開影片前要注意什麼？
+
+公開發布前請先確認家長肖像授權，或搭配 #42 兒童臉部隱私保護工具先將未授權臉孔本機打碼。
 
 ## 想試試？
 
@@ -14987,6 +15107,21 @@ const POST_124: BlogPost = {
 - [#87 PIRLS 閱讀理解生成站 PRO](https://cagoooo.github.io/pirls-questioncraft/)：把閱讀題目設計與評量素材帶進上午的教學工作室，再用下午的資料流程練習分析與人工複核。
 - [#124 從 AI 教學與研究助理到 AI Agent](https://cagoooo.github.io/ncu-ai-agent-workshop-20260826/)：本篇主角，先從資源導航選一條路線開始。
 
+
+## 常見問題
+
+### 「從 AI 教學與研究助理到 AI Agent」工作坊適合誰看？
+
+適合大專教師、研究生與中小學資訊／領域教師，從基礎 AI 教學研究協作循序進階到能自主規劃執行任務的 AI Agent 工作流。
+
+### 沒去現場參加研習也能透過網站自學嗎？
+
+可以，站內完整保留上午場與下午場互動簡報、步驟資源導覽與實作範例，打開網頁即可照順序自學。
+
+### 教材需要帳號登入或付費嗎？
+
+完全免費免登入，歡迎教師在校內共備或研習時參考引用。
+
 ## 想試試？
 
 → [前往 #124 從 AI 教學與研究助理到 AI Agent](https://cagoooo.github.io/ncu-ai-agent-workshop-20260826/)
@@ -15658,6 +15793,20 @@ const POST_133: BlogPost = {
 → [打開 AI 數位教學實務工作坊互動簡報](https://cagoooo.github.io/ccu-ai-workshop/)
 
 建議先翻到「助教守則」那一頁，複製範本，換成你下週要上的那一課試一次；試得順手，再翻到「三個欄位，把守則變成技能」，把它存成你的第一個 Gemini 技能。
+
+## 常見問題
+
+### 「一張課本照片，長出一整套 AI 教學」的核心流程是什麼？
+
+老師只需拍下課本一頁內容，透過結構化提示詞就能延伸出學習目標、PIRLS 提問、分層學習單與互動評量素材，大幅縮短備課時間。
+
+### 這個工作坊網站包含哪些內容？
+
+整合互動簡報、現場實作步驟與延伸工具連結，方便老師邊演練邊套用到自己下週要上的課。
+
+### 不同學科與年級都適用嗎？
+
+適用，國語、社會、自然、英語等學科都可以沿用同一套「拍課本 → 拆概念 → 產出提問與學習單」方法。
 `,
 };
 
@@ -15876,6 +16025,21 @@ const POST_135: BlogPost = {
 - 負責資訊業務、準備公共程式上架或資安檢測的行政同仁
 - 想自己做教學工具、想知道怎麼公開給其他學校使用的老師
 - 想參考成果報告簡報怎麼安排的人
+
+
+## 常見問題
+
+### 這份「公共程式平臺上架報告」介紹了什麼？
+
+完整記錄桃園市石門國小阿凱老師如何將 160+ 款校園教學與行政工具整理開源，正式收錄於數位發展部公共程式平臺（code.gov.tw），涵蓋資安防線、MIT 授權與跨校導入經驗。
+
+### 其他學校或機關想採用公共程式上的工具要怎麼開始？
+
+直接透過報告裡的索引與 GitHub 連結免費試用或 Fork 自架，無需授權費，也能依校內流程微調欄位。
+
+### 可以在校際交流或研習時直接投影這份報告嗎？
+
+可以，採純靜態網頁設計、免登入免安裝，電腦和平板打開即可簡報。
 
 ## 想試試？
 
@@ -16146,6 +16310,21 @@ const POST_139: BlogPost = {
 - 規劃校本或彈性課程的教學組，以及負責電腦教室的資訊組
 - 外校老師：題目和地圖是石門在地內容，但網站的課程結構、學習單與證書流程可以當成設計範例
 
+
+## 常見問題
+
+### 「鱻魚特色學園｜Minecraft 教育版課程世界」是什麼課程？
+
+這是桃園市石門國小結合校本「鱻魚特色學園」與 Minecraft 教育版打造的數位走讀課程，用方塊世界呈現石門水庫水文、活魚文化與校園空間。
+
+### 沒有安裝 Minecraft 也可以先看課程內容嗎？
+
+可以，網站公開展示課程世界地圖介紹、分齡任務設計與教學理念，打開瀏覽器就能免登入參觀。
+
+### 其他學校想規劃家鄉主題 Minecraft 課程可以參考嗎？
+
+非常歡迎，網站完整呈現從場域踏查、建模到學生探究任務的設計脈絡，可作為校本課程範本。
+
 ## 想試試？
 
 → [前往 #139 鱻魚特色學園](https://cagoooo.github.io/xianyu-minecraft/)
@@ -16321,6 +16500,21 @@ Jamf 其實看得到每台平板的電量，問題是要每天登入、打開清
 - 用 Jamf Pro 管理 iPad 的學校資訊組長、資訊老師
 - 負責平板充電車與充電線的設備組
 - 想參考「GitHub Actions＋Apps Script」不用架主機做法的老師
+
+
+## 常見問題
+
+### 「iPad 電量監控站」怎麼幫學校資訊組巡查平板充電車？
+
+透過 GitHub Actions 每 30 分鐘自動從學校 Jamf MDM 抓取全校平板電量，主動標示半夜沒充飽或連續低電量的平板，並可一鍵列印充電車格子巡車單帶到現場檢查充電線。
+
+### 為什麼石門國小自己的監控儀表板沒有開放搜尋引擎收錄？
+
+因為運作中的監控頁顯示校內實際平板充電狀態，刻意標記 noindex 保護校務營運隱私；外校資訊組可從本站介紹頁與 GitHub 公開原始碼 Fork 成自己學校的專屬監控站。
+
+### 其他使用 Jamf 的學校需要另外租伺服器來跑這套監控嗎？
+
+不需要租主機，直接用 GitHub Actions 排程搭配 GitHub Pages 與自家 Jamf API Secrets 就能零伺服器成本自動巡查與發送異常通知。
 
 ## 想試試？
 

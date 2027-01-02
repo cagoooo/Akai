@@ -34,6 +34,9 @@ urls.push({ loc: `${SITE_URL}/term-end/`, changefreq: 'monthly', priority: '0.9'
 urls.push({ loc: `${SITE_URL}/language-contest/`, changefreq: 'monthly', priority: '0.9' });
 urls.push({ loc: `${SITE_URL}/ai-skills/`, changefreq: 'monthly', priority: '0.9' });
 urls.push({ loc: `${SITE_URL}/typing-games/`, changefreq: 'monthly', priority: '0.9' });
+urls.push({ loc: `${SITE_URL}/school-admin/`, changefreq: 'monthly', priority: '0.9' });
+urls.push({ loc: `${SITE_URL}/classroom-management/`, changefreq: 'monthly', priority: '0.9' });
+urls.push({ loc: `${SITE_URL}/math-science/`, changefreq: 'monthly', priority: '0.9' });
 
 // ⚠️ 不列入 sitemap 的頁面（與 generate-og-pages.mjs 的 noindex 決策對齊）：
 //   - /wish/              → OG 分享頁，<meta robots="noindex">（純導流，真人 JS 導回主站）

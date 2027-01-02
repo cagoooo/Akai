@@ -2,6 +2,19 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.378] - 2027-01-02
+
+- 完成第六波（收官波）12 個公開教學與 AI 研習工具站 SEO／GEO 升級（`form`、`words`、`TieTu`、`storytell`、`PlayRight`、`twinkle-hub-guide`、`taic-edu`、`PhotoLibrary`、`ncu-ai-agent-workshop-20260826`、`ccu-ai-workshop`、`moda-akai-briefing`、`xianyu-minecraft`），補齊 `JSON-LD`（`WebApplication`＋`FAQPage`＋`BreadcrumbList`）、`llms.txt`、`sitemap.xml`、3 張 1200×630 繁中 OG 圖與 GitHub 專案資訊（`ipad-battery-monitor` 刻意維持即時校務監控 `noindex` 隱私，僅優化 GitHub 簡介與專區介紹頁）；根網域 `cagoooo.github.io` 擴增至 83 站，全網域 82 個子站實測全綠通過
+- 新增三個高搜尋需求主題專頁（皆含專屬 1200×630 `cover.png`、`CollectionPage`＋`FAQPage`＋`BreadcrumbList`，同步納入 `sitemap.xml`、`/geo/`、`llms.txt` 與首頁 `<noscript>`）：
+  - `/school-admin/` 台灣學校行政減量與開學工具箱
+  - `/classroom-management/` 國小班級經營與親師溝通工具箱
+  - `/math-science/` 國小數學心算、自然閱讀與跨領域遊戲專區
+- 阿凱專區樞紐全面收斂升級：
+  - `server/data/tools.json` 補齊 13 款 Wave 6 白話搜尋 `seoTitle`（累計 79 款），並將全站 35 條偏短或未切題的客群推薦理由全部重寫通過健康檢查（0 警告）
+  - `client/src/data/toolFaqs.json` 新增 13 款 Wave 6 常見問題（累計 80 款工具具獨立 `FAQPage`）
+  - `client/src/blog/posts.ts` 將全站剩餘最後 23 篇帶技術名詞的早期文章標題全面改寫為白話搜尋標題（保留原 `slug` 與發布日），並為 13 篇 Wave 6 長文補齊可見「常見問題」（累計 77 篇主力長文具 1:1 對齊 `FAQPage`）
+  - 修復 `/year/` 過期 OG 圖片連結，於 `/year/`、`/geo/`、`llms.txt` 與 `README.md` 補齊「教育工具集 100 達成」里程碑摘要並同步工具數徽章（162）與首頁 `<noscript>` 明星工具導覽
+
 ## [3.6.377] - 2027-01-02
 
 - 完成第五波 16 款高搜尋需求獨立教學與校務工具站 SEO／GEO 升級（`PaperWorld`、`energy-knowledge-king`、`smes-it-quiz-battle`、`zizhan-xinghe`、`music`、`filter`、`files`、`smes-inventory`、`Aura`、`edu-cloud-updater`、`security-squad-cockpit`、`student-list-checker`、`Shoot`、`ocean-detective-quiz`、`email`、`ink-dragon-runner`），補齊 `JSON-LD`（`WebApplication`＋`FAQPage`＋`BreadcrumbList`）、`llms.txt`、`sitemap.xml` 與 GitHub 專案簡介／主題標籤，並為 3 站補產 1200×630 繁中 OG 分享圖（`smes-it-quiz-battle`、`smes-inventory`、`security-squad-cockpit`）、修正 `email`／`ink-dragon-runner` 相對 OG 路徑與 `filter`／`email` 語系標記，同步更新白名單部署工作流

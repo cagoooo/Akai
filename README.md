@@ -1,7 +1,7 @@
 # 阿凱老師教育科技創新專區
 
-![Version](https://img.shields.io/badge/version-3.6.377-brightgreen.svg)
-![Tools](https://img.shields.io/badge/tools-159-orange.svg)
+![Version](https://img.shields.io/badge/version-3.6.378-brightgreen.svg)
+![Tools](https://img.shields.io/badge/tools-162-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-green.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6.3-blue.svg)
@@ -9,7 +9,7 @@
 
 [開啟教育科技創新專區](https://cagoooo.github.io/Akai/)　·　[教師全年工具箱](https://cagoooo.github.io/Akai/year/)　·　[期末工作檢查表](https://cagoooo.github.io/Akai/term-end/)　·　[教學文章](https://cagoooo.github.io/Akai/blog/)
 
-由桃園市龍潭區石門國民小學的阿凱老師開發整理，這一版收錄 159 筆工具與資源，包含網頁工具、研習簡報、遊戲與可下載的技能包
+由桃園市龍潭區石門國民小學的阿凱老師開發整理（2026 年 5 月 24 日達成「教育工具集 100 達成」里程碑），這一版收錄 162 筆工具與資源，包含網頁工具、研習簡報、遊戲與可下載的技能包
 
 想先試用可以從下表挑一件手邊的工作，範例使用虛構情境，請勿將學生姓名、成績明細、輔導原文或校內機密貼進公開服務或 GitHub Issue
 

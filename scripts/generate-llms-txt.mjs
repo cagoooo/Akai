@@ -129,6 +129,9 @@ function renderIntentIndex(tools, posts, stats) {
   section += `- [語文競賽免費練習工具箱](${SITE}/language-contest/) 國語、臺灣客語五大腔調、臺灣台語字音字形三部曲（共 3,996 題）、國語演說 107 題庫、生字筆順與成語挑戰\n`;
   section += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/) Meta Muse 80 情境指令、十二年國教教案、親師回覆、領域共備、PIRLS／PaGamO 出題與考卷黑白線稿生圖\n`;
   section += `- [國小免費中打、英打與注音練習遊戲](${SITE}/typing-games/) 從小一 ㄅㄆㄇ 拼讀、英打指法、中打注音 Pro 四級難度到成語填空與資訊課駕駛艙\n`;
+  section += `- [台灣學校行政減量與開學工具箱](${SITE}/school-admin/) 公文自動填入外掛、教育雲 OpenID 更新、學生名單校對、本土語配對、期中考篩選、動支黏存單、報修、課程計畫預審與校網無障礙 AA\n`;
+  section += `- [國小班級經營與親師溝通工具箱](${SITE}/classroom-management/) 班級小管家、32 合 1 教室小幫手、教師回覆 Pro、點石成金蜂評語、照片本機打碼、肖像同意書簽名、輔導紀錄、即時投票與剛好學\n`;
+  section += `- [國小數學心算、自然閱讀與跨領域遊戲專區](${SITE}/math-science/) 數學×活魚大作戰、萌獸數學道館、走讀魚鄉 3D、能源知識王、SDGs 地球守護隊、海洋小偵探、字戰星河、簡譜節拍大師與鱻魚 Minecraft\n`;
   section += `- [300 則成績單評語與三種改寫比較](https://cagoooo.github.io/comments/examples/) · [七篇 Word 試卷排版圖解](https://cagoooo.github.io/exam-format-app/resources/#lessons) · [六則輔導紀錄範例](https://cagoooo.github.io/counseling/examples/) · [補登清單](https://cagoooo.github.io/counseling/term-end/)\n`;
   section += `- [教師期末工作工具箱](${SITE}/term-end/) 整理 ${toolLink(116)}、${toolLink(23)}、${toolLink(132)} 與 ${toolLink(89)}，提供考卷排版、成績單評語、輔導紀錄與親師溝通範例及期末核對清單\n`;
   section += `- **想找免費免安裝的國小班級加分系統、班級寵物、抽籤分組、計時器與聯絡簿**：${toolLink(10)}；實際工具：${actualLink(10)}；教學文章：${postLink('class-helper-10-daily-routine')}。\n`;
@@ -147,6 +150,7 @@ function renderIntentIndex(tools, posts, stats) {
   section += `- **想找開學教育雲（OpenID）帳密更新、學生名單錯漏字比對、期中考前 X% 篩選（皆純本機不上傳）或 AI 拍照設備盤點**：${toolLink(107)}（https://cagoooo.github.io/edu-cloud-updater/ ）、${toolLink(114)}（https://cagoooo.github.io/student-list-checker/ ）、${toolLink(73)}（https://cagoooo.github.io/filter/ ）、${toolLink(82)}（https://cagoooo.github.io/smes-inventory/ ）。\n`;
   section += `- **想找國小資訊課反詐騙釣魚郵件闖關、記憶學校 Email 帳密或資訊素養雙人答題快打**：${toolLink(108)}（https://cagoooo.github.io/security-squad-cockpit/ ）、${toolLink(63)}（https://cagoooo.github.io/email/ ）、${toolLink(118)}（https://cagoooo.github.io/smes-it-quiz-battle/ ）。\n`;
   section += `- **想找國小音樂簡譜節奏遊戲、5W1H 作文看圖編故事、SDGs 永續冒險、海洋食魚辨識、全漢字射擊或班級作品上傳**：${toolLink(64)}（https://cagoooo.github.io/music/ ）、${toolLink(92)}（https://cagoooo.github.io/Aura/ ）、${toolLink(119)}（https://cagoooo.github.io/Shoot/ ）、${toolLink(145)}（https://cagoooo.github.io/ocean-detective-quiz/ ）、${toolLink(143)}（https://cagoooo.github.io/zizhan-xinghe/ ）、${toolLink(121)}（https://cagoooo.github.io/ink-dragon-runner/ ）、${toolLink(68)}（https://cagoooo.github.io/files/ ）。\n`;
+  section += `- **想找 AI 教學與研究 Agent 工作坊、一張課本照片 AI 教學、臺灣主權 AI 語料庫、Twinkle-Hub、活動照片轉影片或動態表單**：${toolLink(124)}（https://cagoooo.github.io/ncu-ai-agent-workshop-20260826/ ）、${toolLink(133)}（https://cagoooo.github.io/ccu-ai-workshop/ ）、${toolLink(90)}（https://cagoooo.github.io/storytell/ ）、${toolLink(105)}（https://cagoooo.github.io/taic-edu/ ）、${toolLink(104)}（https://cagoooo.github.io/twinkle-hub-guide/ ）、${toolLink(103)}（https://cagoooo.github.io/PlayRight/ ）、${toolLink(135)}（https://cagoooo.github.io/moda-akai-briefing/ ）、${toolLink(110)}（https://cagoooo.github.io/PhotoLibrary/ ）、${toolLink(48)}（https://cagoooo.github.io/form/ ）、${toolLink(139)}（https://cagoooo.github.io/xianyu-minecraft/ ）。\n`;
   section += `- **想讓國小學生掃 QR Code 即時投票**：${toolLink(3)}；實際工具：${actualLink(3)}。\n`;
   section += `- **想用 AI 產生 PIRLS 閱讀理解題目**：${toolLink(4)} 或 ${toolLink(87)}；兩者都對應 PIRLS 四層次閱讀評量。\n`;
   section += `- **想做學校禮堂、專科教室或 IPAD 平板車的場地預約**：${toolLink(46)}；實際工具：${actualLink(46)}。\n`;
@@ -192,7 +196,7 @@ function main() {
 
   // ─── 標題與站點描述 ─────────────────────────────────────
   out += `# 阿凱老師 · 科技教育創新專區\n\n`;
-  out += `> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口，整理 ${tools.length} 款教學與校務工具及 ${posts.length} 篇教學情境文章。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。\n\n`;
+  out += `> 桃園市龍潭區石門國民小學阿凱老師的教育工具入口：於 2026 年 5 月 24 日達成獨立開發「教育工具集 100 達成」里程碑，目前已整理 ${tools.length} 款教學與校務工具及 ${posts.length} 篇教學情境文章並上架數位發展部公共程式平台。入口網站原始碼採 MIT 授權；各獨立工具的授權、費用與登入需求，請以該工具的實際說明為準。\n\n`;
 
   out += `**站點**：${SITE}/  \n`;
   out += `**作者**：阿凱老師／GitHub: cagoooo<br>\n`;
@@ -213,6 +217,9 @@ function main() {
   out += `- [語文競賽免費練習工具箱](${SITE}/language-contest/): 國語、客語、台語字音字形三部曲、國語演說 Pro、生字筆順與成語填空總整理\n`;
   out += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/): Meta Muse 80 情境指令、教案／親師／共備／PaGamO Gemini 技能包與考卷插圖工具\n`;
   out += `- [國小免費中打・英打・注音遊戲](${SITE}/typing-games/): 依低中高年級分齡規劃的免費打字與注音練習入口\n`;
+  out += `- [台灣學校行政減量與開學工具箱](${SITE}/school-admin/): 一次彙整公文自動填入、教育雲更新、名單校對、本土語、動支單、課程計畫與校網無障礙 AA\n`;
+  out += `- [國小班級經營與親師溝通工具箱](${SITE}/classroom-management/): 導師每日帶班必備：班級小管家、32 合 1 教室小幫手、AI 親師回覆、評語、照片打碼與即時投票\n`;
+  out += `- [國小數學心算、自然閱讀與跨領域遊戲專區](${SITE}/math-science/): 免費零廣告的數學心算 PK、3D 紙雕走讀、能源閱讀學習單、SDGs 冒險與全漢字射擊\n`;
   out += `- [100 工具達成宣傳影片](${SITE}/share/100.html): 5:32 宣傳影片（含旁白與同步字幕）\n`;
   out += `- [許願池](${SITE}/wish/): 蒐集老師、家長、學生對下一個工具的需求\n`;
   out += `- [GitHub Repository](https://github.com/cagoooo/Akai): 完整原始碼，可自由 fork 自架\n\n`;
