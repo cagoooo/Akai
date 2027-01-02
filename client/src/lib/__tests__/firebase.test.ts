@@ -106,4 +106,13 @@ describe('Firebase Firestore 快取初始化（防範多分頁 removeAndCleanupT
       { persistence: mocks.inMemoryPersistence },
     );
   });
+
+  it('預設停用 reCAPTCHA Enterprise App Check：有 site key 但未開啟旗標時不呼叫 initializeAppCheck', async () => {
+    vi.stubEnv('VITE_FIREBASE_APPCHECK_SITE_KEY', '6Leu0MotTESTKEY');
+    const appCheckMod = await import('firebase/app-check');
+
+    await import('../firebase');
+
+    expect(appCheckMod.initializeAppCheck).not.toHaveBeenCalled();
+  });
 });

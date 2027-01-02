@@ -11,7 +11,6 @@ import { createHash } from 'node:crypto';
 import { normalizeVisit, publishedSlug } from './operationsPolicy';
 import {
   analyticsRateLimitBuckets,
-  appCheckDecision,
   isAnalyticsKind,
   nextRateLimitState,
   validateBlogSlug,
@@ -520,9 +519,10 @@ export const recordPublicAnalytics = onCall(
     region: REGION,
     memory: '256MiB',
     maxInstances: 10,
-    // 2026-09-23 切 enforce：前端統計已改為等 App Check 就緒（waitForAppCheck）才送出。
-    // 沒有有效 token 的請求（舊版快取、reCAPTCHA 被擋、腳本直打）會在進入 handler 前被拒。
-    enforceAppCheck: true,
+    // 2027-01-02 節費調整：reCAPTCHA Enterprise 每月超過 10,000 次即固定收費 US$8/月（~NT$264），
+    // Firestore 與 Auth 亦於 2026-12-17 切回 UNENFORCED。本端點已具備 Firebase Auth、UID+IP 跨實例限流、
+    // eventId 冪等去重與白名單驗證四層防護，關閉 App Check 強制驗證以消除每月固定費用。
+    enforceAppCheck: false,
   },
   async (request) => {
     requireAuth(request);
@@ -533,13 +533,6 @@ export const recordPublicAnalytics = onCall(
     const kind: AnalyticsKind = rawKind;
     const isAdmin = request.auth?.token?.admin === true;
     const uid = request.auth?.uid ?? 'unknown';
-    const appCheck = appCheckDecision(Boolean(request.app), true);
-    if (appCheck === 'monitor-missing' && shouldSampleMonitorLog(uid, kind)) {
-      logger.warn('public_analytics_app_check_missing', {
-        kind,
-        identityHash: secureHash(uid).slice(0, 16),
-      });
-    }
 
     let eventId: string | null;
     try {

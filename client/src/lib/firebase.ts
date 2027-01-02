@@ -35,6 +35,9 @@ const firebaseConfig = {
 // 檢查是否有有效的 Firebase 設定
 const hasValidConfig = firebaseConfig.apiKey && firebaseConfig.projectId;
 const appCheckSiteKey = import.meta.env.VITE_FIREBASE_APPCHECK_SITE_KEY || '';
+// 2027-01-02 節費調整：reCAPTCHA Enterprise 每月超過 10,000 次即固定收費 US$8/月（~NT$264），
+// 預設停用 App Check（僅顯式設定 VITE_FIREBASE_APPCHECK_ENABLED=true 才啟用），後端改由 Auth + UID/IP 限流 + 冪等去重防護。
+const appCheckEnabled = import.meta.env.VITE_FIREBASE_APPCHECK_ENABLED === 'true';
 
 let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
@@ -48,12 +51,11 @@ if (hasValidConfig) {
     // 初始化 Firebase
     app = initializeApp(firebaseConfig);
 
-    // 後端已 enforceAppCheck；不變更風險門檻或使用 debug token。
-    // reCAPTCHA Enterprise 金鑰只允許 cagoooo.github.io；本機 / CI E2E（localhost）取 token 必失敗並不斷重試，直接略過
+    // 本機 / CI E2E（localhost）略過受保護統計，避免開發測試污染正式數據
     const isLocalhost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
-    if (appCheckSiteKey && isLocalhost) {
-      console.info('Firebase App Check：本機網址略過（金鑰僅允許正式網域）');
-    } else if (appCheckSiteKey) {
+    if (isLocalhost) {
+      console.info('Firebase 統計送出：本機網址略過');
+    } else if (appCheckEnabled && appCheckSiteKey) {
       const firebaseApp = app;
       checkAppCheckReadiness = createAppCheckReadiness(async () => {
         const { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } = await import('firebase/app-check');
@@ -66,7 +68,11 @@ if (hasValidConfig) {
         return async () => (await getToken(appCheck)).token;
       }, userInteractionReady);
     } else {
-      console.warn('Firebase App Check 尚未設定 site key，不會傳送受保護的統計。');
+      // 預設不呼叫 reCAPTCHA Enterprise，仍延後到首次使用者互動後才允許送出公開統計
+      checkAppCheckReadiness = async () => {
+        await userInteractionReady;
+        return true;
+      };
     }
 
     // 瀏覽器擋掉本機儲存（Safari「阻擋所有 Cookie」等）時，離線快取一啟動就丟 SecurityError，
