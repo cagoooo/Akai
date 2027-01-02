@@ -35,6 +35,137 @@ const CATEGORY_LABELS = {
   interactive: '即時互動',
 };
 
+/**
+ * 六大專題工具箱（Hub-and-Spoke 雙向內連）
+ * 讓 161 個工具靜態頁與 100+ 篇部落格長文都把站內權重回傳給最對應的主題專頁與 /geo/。
+ */
+const TOPIC_HUBS = [
+  {
+    slug: 'school-admin',
+    path: '/Akai/school-admin/',
+    emoji: '🏫',
+    title: '台灣學校行政減量與開學工具箱',
+    summary: '公文自動填入、教育雲更新、名單校對、本土語配對、段考篩選、動支單、報修、課程計畫預審與校網無障礙 AA',
+    toolIds: new Set([2, 15, 24, 40, 46, 48, 51, 53, 72, 73, 78, 80, 82, 83, 84, 88, 95, 104, 107, 109, 113, 114, 116, 117, 123, 129, 134, 135, 141, 144, 156, 157]),
+    categories: [],
+    keywords: /公文|行政|教育雲|OpenID|名單校對|本土語|期中考|動支|黏存單|報修|課程計畫|無障礙|校網|盤點|調代課|預約|會議紀錄/i,
+  },
+  {
+    slug: 'classroom-management',
+    path: '/Akai/classroom-management/',
+    emoji: '📚',
+    title: '國小班級經營與親師溝通工具箱',
+    summary: '班級小管家、32合1教室小幫手、親師回覆 Pro、AI 評語、兒童照片打碼、肖像同意書、輔導紀錄與 QR 即時投票',
+    toolIds: new Set([1, 3, 7, 10, 11, 16, 17, 18, 23, 42, 45, 47, 54, 59, 62, 74, 89, 93, 96, 98, 128, 132, 138, 149]),
+    categories: ['communication', 'interactive'],
+    keywords: /班級|導師|親師|家長|評語|肖像|打碼|臉部|輔導|投票|抽籤|聯絡簿|文字雲|教室小幫手/i,
+  },
+  {
+    slug: 'math-science',
+    path: '/Akai/math-science/',
+    emoji: '🔬',
+    title: '國小數學心算、自然閱讀與跨領域遊戲專區',
+    summary: '撈金魚九九乘法、萌獸數學道館、走讀魚鄉 3D、能源知識王、SDGs 永續、海洋小偵探、字戰星河與簡譜節奏',
+    toolIds: new Set([6, 26, 29, 44, 64, 101, 102, 108, 112, 115, 118, 119, 120, 121, 126, 139, 143, 145, 152, 153, 154]),
+    categories: ['games'],
+    keywords: /數學|九九乘法|加減|心算|能源|SDGs|海洋|走讀|紙雕|Minecraft|簡譜|節奏|字戰星河|太陽系|3D/i,
+  },
+  {
+    slug: 'language-contest',
+    path: '/Akai/language-contest/',
+    emoji: '📝',
+    title: '語文競賽免費練習工具箱',
+    summary: '國語・客語五大腔調・台語字音字形三部曲、國語演說 Pro、生字筆順田字格練習卷與成語填空',
+    toolIds: new Set([25, 43, 67, 71, 77, 79, 122, 146, 147, 159, 161, 162]),
+    categories: ['language'],
+    keywords: /字音字形|語文競賽|客語|台語|臺羅|國語演說|生字|筆順|田字格|成語|作文|英語單字/i,
+  },
+  {
+    slug: 'ai-skills',
+    path: '/Akai/ai-skills/',
+    emoji: '🤖',
+    title: '教師 AI 備課與 Gemini Skills 懶人包',
+    summary: 'Meta Muse 80 情境指令組合器、教案／親師溝通／領域共備／PaGamO Gemini Skills、PIRLS 出題、試卷生圖與上架避雷',
+    toolIds: new Set([4, 8, 12, 13, 58, 65, 66, 84, 87, 89, 90, 92, 99, 103, 105, 124, 127, 133, 136, 137, 142, 146, 148, 149, 150, 151, 155, 160]),
+    categories: ['teaching', 'reading'],
+    keywords: /Gemini|Skill|技能包|Muse|提示詞|教案|PIRLS|PaGamO|AI 備課|共備|試卷生圖|Chrome 商店/i,
+  },
+  {
+    slug: 'typing-games',
+    path: '/Akai/typing-games/',
+    emoji: '⌨️',
+    title: '國小免費中打、英打與注音練習遊戲總整理',
+    summary: 'ㄅㄆㄇ 注音大挑戰、英打指法互動遊戲、中文注音打字 Pro、成語填空與資訊科技教學駕駛艙',
+    toolIds: new Set([20, 21, 22, 55, 61, 70, 71, 81]),
+    categories: [],
+    keywords: /打字|中打|英打|ㄅㄆㄇ|注音|指法|駕駛艙/i,
+  },
+];
+
+function resolveTopicHubs(tools = [], extraText = '') {
+  const matched = [];
+  const seen = new Set();
+  const addHub = (hub) => {
+    if (!hub || seen.has(hub.slug)) return;
+    seen.add(hub.slug);
+    matched.push(hub);
+  };
+
+  for (const tool of tools) {
+    for (const hub of TOPIC_HUBS) {
+      if (hub.toolIds.has(tool.id)) addHub(hub);
+    }
+  }
+
+  if (!matched.length && extraText) {
+    for (const hub of TOPIC_HUBS) {
+      if (hub.keywords.test(extraText)) addHub(hub);
+    }
+  }
+
+  if (!matched.length) {
+    for (const tool of tools) {
+      for (const hub of TOPIC_HUBS) {
+        if (hub.categories.includes(tool.category)) addHub(hub);
+      }
+    }
+  }
+
+  if (!matched.length) {
+    addHub(TOPIC_HUBS[0]);
+    addHub(TOPIC_HUBS[1]);
+  }
+
+  return matched.slice(0, 3);
+}
+
+function renderTopicHubSection(tools = [], extraText = '') {
+  const hubs = resolveTopicHubs(tools, extraText);
+  const items = hubs.map(
+    (hub) =>
+      `<li><a href="${hub.path}"><strong>${hub.emoji} ${escapeHtml(hub.title)}</strong></a>：${escapeHtml(hub.summary)}</li>`
+  ).join('\n      ');
+  return `<section class="topic-hubs">
+    <h2>🧭 所屬專題工具箱與延伸閱讀</h2>
+    <ul>
+      ${items}
+      <li><a href="/Akai/year/"><strong>📅 教師全年工具箱</strong></a> · <a href="/Akai/term-end/"><strong>🗂️ 教師期末工作箱</strong></a> · <a href="/Akai/geo/"><strong>🗺️ 教師情境總導覽</strong></a></li>
+    </ul>
+  </section>`;
+}
+
+function renderAllTopicHubsNav() {
+  const items = TOPIC_HUBS.map(
+    (hub) => `<li><a href="${hub.path}"><strong>${hub.emoji} ${escapeHtml(hub.title)}</strong></a>：${escapeHtml(hub.summary)}</li>`
+  ).join('\n      ');
+  return `<section class="topic-hubs">
+    <h2>🧰 六大專題工具箱</h2>
+    <ul>
+      ${items}
+    </ul>
+  </section>`;
+}
+
 function getHomeOgImageUrl() {
   try {
     const statsPath = path.resolve(__dirname, '../client/public/api/site-stats.json');
@@ -421,6 +552,7 @@ a{color:#b4520f}img{max-width:100%;height:auto}table{border-collapse:collapse;wi
 pre{background:#1f2430;color:#f5f5f5;padding:14px;border-radius:6px;overflow-x:auto}code{font-family:Consolas,monospace}
 .meta{color:#5a4a30;font-size:14px}.lead{font-size:17px;color:#4a3a20}.actions a{display:inline-block;margin:6px 8px 6px 0;padding:10px 18px;background:#ea8a3e;color:#fff;text-decoration:none;border:2.5px solid #1a1a1a;border-radius:10px;font-weight:900;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
 .actions a.secondary{background:#fff27a;color:#1a1a1a}.source{margin-top:36px;padding:16px 20px;background:#fff8d6;border:2px dashed #b4520f;border-radius:8px}
+.topic-hubs{margin-top:28px;padding:16px 20px;background:#eef6ff;border:2px solid #2b6cb0;border-radius:10px}.topic-hubs h2{margin-top:0;color:#1e3a8a}.topic-hubs ul{margin:8px 0 0;padding-left:20px}.topic-hubs li{margin:6px 0}
 footer{max-width:820px;margin:0 auto 32px;padding:0 16px;text-align:center;font-size:13px;color:#1a1a1a}
 @media (max-width:600px){main{margin:12px;padding:18px 16px}h1{font-size:23px}}`;
 
@@ -625,6 +757,7 @@ function generateToolPageHtml(tool, relatedPosts = []) {
     <ul>
       ${relatedPosts.map((post) => `<li><a href="/Akai/blog/${post.slug}/">${escapeHtml(post.title)}</a></li>`).join('\n      ')}
     </ul>` : ''}
+    ${renderTopicHubSection([tool], `${tool.title} ${(tool.tags || []).join(' ')}`)}
     ${openSourceSection([tool])}
   </main>
   <footer>Made with ❤️ by <a href="${AUTHOR_URL}" rel="noopener">阿凱老師</a> · 桃園市龍潭區石門國民小學</footer>
@@ -1360,6 +1493,7 @@ function generateBlogIndexHtml(posts) {
     <p class="meta"><a href="/Akai/">科技教育創新專區</a> › 部落格</p>
     <h1>📖 教學情境部落格</h1>
     <p class="lead">${description}</p>
+    ${renderAllTopicHubsNav()}
     <ul>
       ${posts.map((post) => `<li><a href="/Akai/blog/${post.slug}/">${escapeHtml(post.title)}</a></li>`).join('\n      ')}
     </ul>
@@ -1501,6 +1635,7 @@ function generateBlogPostHtml(post, toolsById = new Map()) {
       <p class="lead">${escapeHtml(description)}</p>
       ${post.body ? renderMarkdown(post.body) : ''}
     </article>
+    ${renderTopicHubSection(relatedTools, `${post.title} ${(post.tags || []).join(' ')}`)}
     ${openSourceSection(relatedTools)}
   </main>
   <footer>Made with ❤️ by <a href="${AUTHOR_URL}" rel="noopener">阿凱老師</a> · 桃園市龍潭區石門國民小學</footer>

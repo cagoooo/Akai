@@ -1,5 +1,6 @@
 import { tokens } from '@/design/tokens';
 import { POSTS_INDEX } from '@/blog/postsIndex';
+import { TOPIC_HUB_LINKS } from '@/data/topicHubs';
 
 /**
  * BulletinInternalLinks — 全站頁尾的「內部連結 SEO 區塊」
@@ -43,7 +44,7 @@ export function BulletinInternalLinks() {
   return (
     <nav
       className="bil-nav"
-      aria-label="網站內部導航：經典工具、主要頁面、最新文章"
+      aria-label="網站內部導航：經典工具、專題工具箱、主要頁面、最新文章"
       style={{
         maxWidth: 900,
         margin: '8px auto 28px',
@@ -80,6 +81,40 @@ export function BulletinInternalLinks() {
               }}
             >
               #{id}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* 六大專題與學期工具箱（集中站內權重並方便老師依情境直達） */}
+      <div className="bil-section bil-section--hubs" style={{ marginBottom: 14 }}>
+        <div className="bil-title" style={{ fontSize: 12, fontWeight: 800, color: tokens.muted2, marginBottom: 8, letterSpacing: '0.08em' }}>
+          🧰 六大專題與學期工具箱
+        </div>
+        <div className="bil-chips bil-chips--hubs" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          {TOPIC_HUB_LINKS.map((hub) => (
+            <a
+              key={hub.path}
+              href={`${base}${hub.path}`}
+              title={`${hub.label}：${hub.desc}`}
+              className="bil-chip bil-chip--hub"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                padding: '5px 11px',
+                background: '#fff',
+                color: tokens.ink,
+                border: `1.5px solid ${tokens.ink}33`,
+                borderRadius: 999,
+                textDecoration: 'none',
+                fontSize: 12,
+                fontWeight: 700,
+                transition: 'background .15s, color .15s, transform .15s',
+              }}
+            >
+              <span aria-hidden="true">{hub.emoji}</span>
+              <span>{hub.label}</span>
             </a>
           ))}
         </div>

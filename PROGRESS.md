@@ -1,5 +1,10 @@
 # 阿凱老師教育工具集 - 開發進度與歷史紀錄
 
+## 2027-01-02 v3.6.381
+
+- 完成六大專題工具箱 Hub-and-Spoke 雙向內連：全站預渲染 `/tool/<id>/`、`/blog/<slug>/` 與 `/blog/` 均自動回連所屬專題工具箱，並同步在公佈欄版（`BulletinInternalLinks`）與傳統版（`Footer`）雙胞胎頁尾補齊六大專題＋全年／期末工具箱入口
+- 補齊 `.github/workflows/deploy-pages.yml` 的 IndexNow 六大專題完整清單、升級生字學習站（`hanzi-practice` `v1.1.1` ＋ `#147` `seoTitle`）去除重複 meta 並強化國小國語與田字格關鍵字，以及根網域 `cagoooo.github.io/robots.txt` 明確放行主流 AI 爬蟲
+
 ## 2027-01-02 v3.6.380
 
 - 全網域 SEO／GEO 四項破百里程碑：完成第七波 17 個全國通用互動遊戲與創作站升級，根網域 `cagoooo.github.io` 正式推進至 **100 站**；完成 Bing Webmaster Tools 根網域驗證、雙 Sitemap 全綠與 256 頁即時送交

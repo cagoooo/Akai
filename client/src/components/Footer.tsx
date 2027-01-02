@@ -1,4 +1,5 @@
 import { AKAI_THREADS_URL } from '@/components/bulletin/BulletinThreadsFollow';
+import { TOPIC_HUB_LINKS } from '@/data/topicHubs';
 
 // 使用 Vite 的 import.meta.env.BASE_URL 獲取正確的資源路徑
 const getAssetPath = (path: string) => {
@@ -9,6 +10,23 @@ const getAssetPath = (path: string) => {
 export function Footer() {
   return (
     <footer className="w-full py-4 px-6 mt-auto border-t border-border bg-background">
+      <nav
+        aria-label="六大專題與學期工具箱"
+        className="container mx-auto mb-3 pb-3 border-b border-border/70 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm"
+      >
+        <span className="font-semibold text-foreground/80">🧰 專題工具箱：</span>
+        {TOPIC_HUB_LINKS.map((hub) => (
+          <a
+            key={hub.path}
+            href={getAssetPath(hub.path)}
+            title={`${hub.label}：${hub.desc}`}
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-border bg-muted/40 text-foreground/90 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors duration-200"
+          >
+            <span aria-hidden="true">{hub.emoji}</span>
+            <span>{hub.label}</span>
+          </a>
+        ))}
+      </nav>
       <div className="container mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm text-muted-foreground">
         <a
           href="https://www.smes.tyc.edu.tw/"

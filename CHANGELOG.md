@@ -2,6 +2,15 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.381] - 2027-01-02
+
+- **六大專題工具箱雙向內連與全站 SEO／GEO 收尾優化**：
+  - **Hub-and-Spoke 雙向權重回傳**：升級 `scripts/generate-og-pages.mjs`，讓所有預渲染工具頁（`/tool/<id>/`）、教學長文頁（`/blog/<slug>/`）與部落格總覽頁（`/blog/`）自動顯示「🧭 所屬專題工具箱與延伸閱讀」區塊，精準回連所屬專題頁（`/school-admin/`、`/classroom-management/`、`/math-science/`、`/language-contest/`、`/ai-skills/`、`/typing-games/`）及 `/year/`、`/term-end/`、`/geo/`
+  - **雙胞胎首頁頁尾對齊**：抽離共用資料 `client/src/data/topicHubs.ts`，在公佈欄拍立得版（`BulletinInternalLinks`）與傳統版（`Footer`）同步新增「🧰 六大專題與學期工具箱」快速入口列，確保兩套版面與所有分頁都能直達六大專題
+  - **自動化部署通報補齊**：於 `.github/workflows/deploy-pages.yml` 的 IndexNow 自動通報清單補齊 `/school-admin/`、`/classroom-management/`、`/math-science/`，使全部六大專題每次上線皆自動通報 Bing／IndexNow
+  - **強化 `#147` 生字學習站高意圖關鍵字**：同步升級獨立站 `cagoooo/hanzi-practice`（`v1.1.1`，清除重複 `meta description` 並強化 `<title>`／`<h1>`／`JSON-LD`／`llms.txt` 納入國小國語、康軒南一翰林與田字格練習卷列印）與專區 `tools.json` `#147` `seoTitle`
+  - **根網域 AI 爬蟲明確放行**：同步於 `cagoooo/cagoooo.github.io/robots.txt` 補齊 `GPTBot`、`OAI-SearchBot`、`ChatGPT-User`、`ClaudeBot`、`PerplexityBot`、`Google-Extended`、`Applebot-Extended`、`CCBot` 明確 `Allow: /` 宣告與 `llms.txt` 指標
+
 ## [3.6.380] - 2027-01-02
 
 - **全網域 SEO／GEO 四項破百里程碑達成**：

@@ -2327,7 +2327,8 @@ body {
     font-weight: 900 !important;
     margin-bottom: 14px !important;
   }
-  .bil-section--chips {
+  .bil-section--chips,
+  .bil-section--hubs {
     margin-bottom: 26px !important;
     padding-bottom: 24px;
     border-bottom: 1.5px dashed rgba(74, 58, 32, .3);
@@ -2342,6 +2343,10 @@ body {
     text-align: center;
     border-width: 2px !important;
     box-shadow: 2px 2px 0 rgba(26, 15, 5, .18);
+  }
+  .bil-chip--hub {
+    padding: 8px 16px !important;
+    font-size: 15.5px !important;
   }
   .bil-chip:hover,
   .bil-chip:focus-visible {
