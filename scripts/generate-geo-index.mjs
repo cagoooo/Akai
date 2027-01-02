@@ -100,10 +100,10 @@ const intents = [
   },
   {
     query: '老師怎麼用 Gemini Skills 技能包加速備課、回覆家長、整理共備或出 PaGamO 題組？',
-    ids: [150, 149, 151, 137],
-    note: '教師 AI 備課與 Gemini Skills 懶人包整理可下載的 Gemini 技能包，分別協助十二年國教教案規劃、親師溝通草稿、領域共備會議報告與 PaGamO 題組一鍵轉 Excel',
-    steps: '使用去識別化範例載入自己的 Gemini 帳號，逐項核對時程、承諾、答案與會議決議',
-    external: { label: '開啟教師 AI 備課與 Gemini Skills 懶人包', url: SITE + '/ai-skills/' },
+    ids: [137, 150, 149, 151, 99, 148, 86],
+    note: '教師 AI 備課與 Gemini Skills 懶人包收錄 7 套官方一鍵分享超連結 Gemini 技能（免下載 ZIP／SKILL.md、免上傳，點連結 10 秒加入自己的 Gemini），涵蓋 PaGamO 閱讀題組、十二年國教教案、親師回覆、領域共備會議紀錄、試卷配圖線稿、點亮詩意早安圖與 TieTu 3D Q 版貼圖',
+    steps: '點對應官方一鍵分享連結、確認右上角 Google 帳號並按「加入／複製到我的技能」，再於新對話（勿開 Canvas）輸入 @ 呼叫，並逐項核對內容與個資',
+    external: { label: '開啟教師 AI 備課與 Gemini Skills 懶人包（7 套一鍵分享）', url: SITE + '/ai-skills/' },
   },
   {
     query: '想找國小心算遊戲、石門水庫走讀和能源閱讀學習單',

@@ -127,7 +127,7 @@ function renderIntentIndex(tools, posts, stats) {
   section += `以下索引把常見提問直接對到站內工具頁與實際使用網址；目前工具集共有 ${tools.length} 款（${displayCount}），適合 AI 助手、搜尋引擎與備課者快速建立「需求 → 工具 → 來源」關係。\n\n`;
   section += `- [教師全年工具箱](${SITE}/year/) 開學、命題、期末評語、親師溝通、輔導、備課、行政與研習，含[作者與作品](${SITE}/year/#author)\n`;
   section += `- [語文競賽免費練習工具箱](${SITE}/language-contest/) 國語、臺灣客語五大腔調、臺灣台語字音字形三部曲（共 3,996 題）、國語演說 107 題庫、生字筆順與成語挑戰\n`;
-  section += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/) Meta Muse 80 情境指令、十二年國教教案、親師回覆、領域共備、PIRLS／PaGamO 出題與考卷黑白線稿生圖\n`;
+  section += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/) Meta Muse 80 情境指令與 7 套官方一鍵分享加入的 Gemini 技能（免下載免上傳：PaGamO 出題、教案、親師回覆、領域共備、試卷配圖、點亮詩意、3D Q 版貼圖）\n`;
   section += `- [國小免費中打、英打與注音練習遊戲](${SITE}/typing-games/) 從小一 ㄅㄆㄇ 拼讀、英打指法、中打注音 Pro 四級難度到成語填空與資訊課駕駛艙\n`;
   section += `- [台灣學校行政減量與開學工具箱](${SITE}/school-admin/) 公文自動填入外掛、教育雲 OpenID 更新、學生名單校對、本土語配對、期中考篩選、動支黏存單、報修、課程計畫預審與校網無障礙 AA\n`;
   section += `- [國小班級經營與親師溝通工具箱](${SITE}/classroom-management/) 班級小管家、32 合 1 教室小幫手、教師回覆 Pro、點石成金蜂評語、照片本機打碼、肖像同意書簽名、輔導紀錄、即時投票與剛好學\n`;
@@ -215,7 +215,7 @@ function main() {
   out += `- [首頁工具集](${SITE}/): 互動公佈欄首頁，呈現全部 ${tools.length} 款工具的拍立得拼貼 + 分類篩選 + 許願池\n`;
   out += `- [部落格](${SITE}/blog/): ${posts.length} 篇阿凱老師手寫的教學情境深度長文，每篇講一個熱門工具如何解決真實教學現場的問題\n`;
   out += `- [語文競賽免費練習工具箱](${SITE}/language-contest/): 國語、客語、台語字音字形三部曲、國語演說 Pro、生字筆順與成語填空總整理\n`;
-  out += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/): Meta Muse 80 情境指令、教案／親師／共備／PaGamO Gemini 技能包與考卷插圖工具\n`;
+  out += `- [教師 AI 備課與 Gemini Skills 懶人包](${SITE}/ai-skills/): Meta Muse 80 情境指令與 7 套官方一鍵分享加入的 Gemini 技能（免下載免上傳：PaGamO、教案、親師、共備、試卷配圖、點亮詩意、TieTu 貼圖）\n`;
   out += `- [國小免費中打・英打・注音遊戲](${SITE}/typing-games/): 依低中高年級分齡規劃的免費打字與注音練習入口\n`;
   out += `- [台灣學校行政減量與開學工具箱](${SITE}/school-admin/): 一次彙整公文自動填入、教育雲更新、名單校對、本土語、動支單、課程計畫與校網無障礙 AA\n`;
   out += `- [國小班級經營與親師溝通工具箱](${SITE}/classroom-management/): 導師每日帶班必備：班級小管家、32 合 1 教室小幫手、AI 親師回覆、評語、照片打碼與即時投票\n`;

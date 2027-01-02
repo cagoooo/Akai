@@ -15,6 +15,7 @@ import { BulletinRelatedTools } from '@/components/bulletin/BulletinRelatedTools
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
 import { ToolFaqSection } from '@/components/ToolFaqSection';
+import { GeminiSkillShareCard } from '@/components/GeminiSkillShareCard';
 
 import { type EducationalTool } from '@/lib/data';
 import { getToolStats, trackToolUsage } from '@/lib/firestoreService';
@@ -954,6 +955,9 @@ export function BulletinToolDetail() {
                 </Link>
               </div>
             )}
+
+            {/* Gemini 官方一鍵分享技能卡（有對應技能的工具才顯示） */}
+            <GeminiSkillShareCard toolId={tool.id} variant="bulletin" />
 
             {/* 描述（白底便條 — Markdown 渲染） */}
             <div

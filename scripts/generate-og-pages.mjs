@@ -85,10 +85,10 @@ const TOPIC_HUBS = [
     path: '/Akai/ai-skills/',
     emoji: '🤖',
     title: '教師 AI 備課與 Gemini Skills 懶人包',
-    summary: 'Meta Muse 80 情境指令組合器、教案／親師溝通／領域共備／PaGamO Gemini Skills、PIRLS 出題、試卷生圖與上架避雷',
-    toolIds: new Set([4, 8, 12, 13, 58, 65, 66, 84, 87, 89, 90, 92, 99, 103, 105, 124, 127, 133, 136, 137, 142, 146, 148, 149, 150, 151, 155, 160]),
+    summary: 'Meta Muse 80 情境指令組合器與 7 套官方一鍵分享加入的 Gemini 技能（PaGamO、教案、親師回覆、領域共備、試卷配圖、點亮詩意、3D Q 版貼圖）',
+    toolIds: new Set([4, 8, 12, 13, 14, 58, 65, 66, 84, 86, 87, 89, 90, 91, 92, 99, 103, 105, 124, 127, 133, 136, 137, 142, 146, 148, 149, 150, 151, 155, 160]),
     categories: ['teaching', 'reading'],
-    keywords: /Gemini|Skill|技能包|Muse|提示詞|教案|PIRLS|PaGamO|AI 備課|共備|試卷生圖|Chrome 商店/i,
+    keywords: /Gemini|Skill|技能包|Muse|提示詞|教案|PIRLS|PaGamO|AI 備課|共備|試卷生圖|TieTu|Chrome 商店/i,
   },
   {
     slug: 'typing-games',

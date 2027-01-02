@@ -253,7 +253,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "domain-meeting-go-gemini-skill-151-meeting-report",
     "title": "#151 領域共備GO｜老師用 Gemini 整理社群會議紀錄，匯出 Word 與 PDF",
-    "excerpt": "教師社群的備課、觀課與議課紀錄怎麼寫？領域共備GO 用 Gemini 整理會議照片和討論摘要，再用排版工具製作含簽到表的 Word 或 PDF 報告",
+    "excerpt": "教師社群的備課、觀課與議課紀錄怎麼寫？點官方一鍵分享超連結 10 秒把領域共備GO 加入自己的 Gemini（免下載、免上傳），整理照片和討論摘要，再用免費排版工具製作含簽到表的 Word 或 PDF 報告",
     "publishedAt": "2026-12-04",
     "readingMinutes": 5,
     "tags": [
@@ -274,7 +274,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "lesson-plan-gemini-skill-150",
     "title": "#150 教師備課技能包｜國小老師用 Gemini 設計 40 分鐘教案的指令範例",
-    "excerpt": "用教師備課技能包規劃一堂 40 分鐘的課，從年級、科目和單元開始，請 Gemini 安排教學活動、差異化練習與評量，附技能檔安裝方法及教案檢查重點",
+    "excerpt": "透過官方一鍵分享超連結 10 秒把教師備課技能包加入自己的 Gemini（免下載、免上傳），從年級、科目和單元開始規劃 40 分鐘教案、差異化練習與評量，附範例指令及教案檢查重點",
     "publishedAt": "2026-12-04",
     "readingMinutes": 4,
     "tags": [
@@ -295,7 +295,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "message-gemini-skill-149-parent-reply",
     "title": "#149 教師回覆小幫手｜導師如何用 Gemini 回覆家長 LINE 訊息？",
-    "excerpt": "家長問補交作業，導師怎麼回得親切又清楚？用教師回覆小幫手草擬親師訊息，從遮蔽個資、設定語氣到調整 LINE 回覆，附 Gemini 技能安裝步驟與免安裝用法",
+    "excerpt": "家長問補交作業，導師怎麼回得親切又清楚？用教師回覆小幫手官方一鍵分享超連結 10 秒加入自己的 Gemini（免下載、免上傳），從遮蔽個資、設定語氣到調整 LINE 回覆，另附免裝技能的指令組裝器",
     "publishedAt": "2026-12-04",
     "readingMinutes": 5,
     "tags": [
@@ -316,7 +316,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "photopoet-gemini-skill-148-poem-card",
     "title": "#148 每天 3 首不夠寫？把「點亮詩意」裝進自己的 Gemini，照片寫詩、早安長輩圖繼續做",
-    "excerpt": "「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。",
+    "excerpt": "「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程做成 Google Gemini 官方一鍵分享技能（免下載、免上傳），點連結 10 秒加入就能用自己額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。",
     "publishedAt": "2026-12-04",
     "readingMinutes": 5,
     "tags": [
@@ -545,7 +545,7 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "pagamo-gemini-skill-137-question-set-downloader",
     "title": "#137 題目出好了卻卡在貼範本：用一份 Gemini 技能和一個下載器，把閱讀題組直接送進 PaGamO",
-    "excerpt": "用 Gemini 出題很快，把題目一格一格搬進 PaGamO 題組範本才是最累的一步。#137 用一份 Gemini 技能把出題規則固定下來（5／8／10 題、PIRLS 四層次、引導式解說），再用下載器把題組資料一鍵轉成官方範本 Excel。",
+    "excerpt": "用 Gemini 出題很快，把題目一格一格搬進 PaGamO 題組範本才是最累的一步。#137 提供官方一鍵分享超連結（10 秒加入自己的 Gemini，免下載、免上傳），固定 5／8／10 題 PIRLS 四層次與引導式解說，再用本機下載器一鍵轉成官方範本 Excel。",
     "publishedAt": "2026-11-20",
     "readingMinutes": 5,
     "tags": [
@@ -2721,13 +2721,13 @@ export const POSTS_INDEX: BlogPostMeta[] = [
   {
     "slug": "tietu-86-chibi-sticker",
     "title": "#86 TieTu 3D Q版貼圖生成器：一張自拍變 24 張 LINE 貼圖，測試期間改用自己的 Gemini 免費畫",
-    "excerpt": "#86 TieTu — 上傳自拍、選 5 種畫風、填主題與 24 句文字，做出 4×6 Q 版貼圖並打包成 LINE 上架格式。測試期間網站 AI 生圖暫停，改成「下載技能檔 SKILL.md → 裝進自己的 Gemini → 畫好再上傳回 TieTu 切 24 張」，不用登入、不扣次數。",
+    "excerpt": "#86 TieTu — 上傳自拍、選 5 種畫風、填主題與 24 句文字，做出 4×6 Q 版貼圖並打包成 LINE 上架格式。測試期間網站 AI 生圖暫停，改成「點官方一鍵分享超連結 10 秒加入自己的 Gemini（免下載、免上傳）→ 畫好再上傳回 TieTu 切 24 張」，不用登入、不扣次數。",
     "publishedAt": "2026-05-21",
     "readingMinutes": 6,
     "tags": [
       "LINE 貼圖",
       "Gemini 技能",
-      "SKILL.md",
+      "一鍵分享連結",
       "AI 圖像生成",
       "一鍵去背"
     ],

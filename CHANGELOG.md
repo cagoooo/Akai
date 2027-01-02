@@ -2,6 +2,14 @@
 
 此文件記錄專案的所有重要變更。
 
+## [3.6.383] - 2027-01-02
+
+- **7 套教師 Gemini 技能全面升級為「官方一鍵分享超連結」快速加入流程（免下載 ZIP／SKILL.md、免上傳）**：
+  - **AI 技能專區總覽頁大翻新（`/ai-skills/`）**：上方操作說明改為新版 3 步驟（點連結直達加入 → 確認帳號按「加入／複製到我的技能」→ 開新對話勿開 Canvas 打 `@` 呼叫），獨立呈現全部 7 套 Gemini 官方分享超連結卡片（`#137` PaGamO 閱讀題組、`#150` 教師備課技能包、`#149` 教師回覆小幫手、`#151` 領域共備GO、`#99` 試卷出題配圖生成大師、`#148` 點亮詩意、`#86` TieTu 3D Q 版貼圖），每張卡片配原生直跳主鈕與「📋 複製分享連結」鈕（支援切換 Google 帳號與轉傳同事 LINE 群），同步翻新 `CollectionPage`／`FAQPage` 結構化資料與頁底折疊備案
+  - **單一資料來源與雙胞胎詳情頁同步對齊**：新增 `client/src/data/geminiSkillLinks.ts`（含 `safeGeminiSkillUrl` 白名單）與共用元件 `GeminiSkillShareCard`，於公佈欄拍立得版（`BulletinToolDetail.tsx`）與傳統版（`ToolDetail.tsx`）雙胞胎詳情頁同步提供一鍵分享加入卡與複製連結鈕
+  - **全站工具資料、FAQ、7 篇教學長文與 AI 索引同步更新**：翻新 `server/data/tools.json`（同步至 `tools.json`／`tools-lite.json`）、`client/src/data/toolFaqs.json`、`client/src/blog/posts.ts`（同步至 `postsIndex.ts` 與 `blog/bodies/*.ts`）、`/geo/`、`llms.txt`、`llms-full.txt`、`feed.xml` 與預渲染 OG 頁
+  - **自動化回歸測試鎖定**：新增 `client/src/data/__tests__/geminiSkillLinks.test.ts` 逐字鎖死 7 條官方分享超連結並阻擋舊式下載上傳文案回流
+
 ## [3.6.381] - 2027-01-02
 
 - **六大專題工具箱雙向內連與全站 SEO／GEO 收尾優化**：

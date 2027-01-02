@@ -1,5 +1,10 @@
 # 阿凱老師教育工具集 - 開發進度與歷史紀錄
 
+## 2027-01-02 v3.6.383
+
+- 全面將專區內 7 套教師 Gemini 技能（`#137` PaGamO 閱讀題組、`#151` 領域共備GO、`#149` 教師回覆小幫手、`#148` 點亮詩意、`#150` 教師備課技能包、`#99` 試卷出題配圖生成大師、`#86` TieTu 3D Q 版貼圖）從舊版「下載 SKILL.md／ZIP 再上傳」翻新為「Google Gemini 官方一鍵分享超連結（10 秒免下載免上傳）」
+- 翻新 `/ai-skills/` 總覽頁（新版 3 步驟、7 張一鍵分享＋複製連結卡、折疊備案與 FAQPage）、於雙胞胎詳情頁（`BulletinToolDetail`／`ToolDetail`）同步加入 `GeminiSkillShareCard`、並同步更新 `tools.json`、`toolFaqs.json`、對應 7 篇長文與全站 `llms.txt`／`/geo/`／`feed.xml`／OG 頁，搭配 Vitest 與 Playwright 多斷點實測鎖定
+
 ## 2027-01-02 v3.6.381
 
 - 完成六大專題工具箱 Hub-and-Spoke 雙向內連：全站預渲染 `/tool/<id>/`、`/blog/<slug>/` 與 `/blog/` 均自動回連所屬專題工具箱，並同步在公佈欄版（`BulletinInternalLinks`）與傳統版（`Footer`）雙胞胎頁尾補齊六大專題＋全年／期末工具箱入口

@@ -8,7 +8,7 @@
     <language>zh-TW</language>
     <copyright>阿凱老師 · CC BY-SA 4.0</copyright>
     <pubDate>Wed, 30 Dec 2026 11:28:07 GMT</pubDate>
-    <lastBuildDate>Sat, 02 Jan 2027 06:55:38 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 10:09:12 GMT</lastBuildDate>
     <generator>scripts/generate-feed.mjs · v1</generator>
     <ttl>180</ttl>
     <image>
@@ -254,10 +254,10 @@
       <link>https://cagoooo.github.io/Akai/tool/151/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/151</guid>
       <pubDate>Fri, 04 Dec 2026 05:29:29 GMT</pubDate>
-      <description>老師用「領域共備GO」Gemini 技能整理備課、觀課與議課的照片描述和會議摘要，核對內容後貼到免費排版工具，匯出含簽到表的 Word 或 PDF 社群紀錄</description>
+      <description>老師點官方一鍵分享超連結（免下載、免上傳）把「領域共備GO」加入自己的 Gemini，整理備課、觀課與議課的照片描述和會議摘要，核對內容後貼到免費排版工具，匯出含簽到表的 Word 或 PDF 社群紀錄</description>
       <category>Gemini 技能</category>
       <category>SKILLS</category>
-      <category>SKILL.md</category>
+      <category>一鍵分享連結</category>
       <category>領域共備GO</category>
       <category>會議紀錄</category>
     </item>
@@ -266,11 +266,11 @@
       <link>https://cagoooo.github.io/Akai/tool/150/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/150</guid>
       <pubDate>Fri, 04 Dec 2026 04:08:50 GMT</pubDate>
-      <description>教師備課技能包提供 SKILL.md 下載與範例指令，老師可用 Gemini 規劃十二項教案內容，包含三階段教學活動、時間分配、差異化教學及課堂評量</description>
+      <description>教師備課技能包提供官方一鍵分享超連結（免下載、免上傳）與範例指令，老師 10 秒加入自己的 Gemini 即可規劃十二項教案內容，包含三階段教學活動、時間分配、差異化教學及課堂評量</description>
       <category>教師備課</category>
       <category>教案設計</category>
       <category>Gemini 技能</category>
-      <category>SKILL.md</category>
+      <category>一鍵分享連結</category>
       <category>AI 教案</category>
     </item>
     <item>
@@ -278,10 +278,10 @@
       <link>https://cagoooo.github.io/Akai/tool/149/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/149</guid>
       <pubDate>Fri, 04 Dec 2026 03:34:00 GMT</pubDate>
-      <description>導師可以用「教師回覆小幫手」草擬家長 LINE 回覆，先選情境、語氣與長度，再請 Gemini 修改文字。支援 12 種親師溝通情境與截圖辨識，另附不用安裝技能的指令組裝器</description>
+      <description>導師點官方一鍵分享超連結（免下載、免上傳）即可把「教師回覆小幫手」加入自己的 Gemini，草擬家長 LINE 回覆並選情境、語氣與長度；支援 12 種親師溝通情境與截圖辨識，另附免裝技能的指令組裝器</description>
       <category>Gemini 技能</category>
       <category>SKILLS</category>
-      <category>SKILL.md</category>
+      <category>一鍵分享連結</category>
       <category>教師回覆小幫手</category>
       <category>親師溝通</category>
     </item>
@@ -290,10 +290,10 @@
       <link>https://cagoooo.github.io/Akai/tool/148/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/tool/148</guid>
       <pubDate>Fri, 04 Dec 2026 00:24:07 GMT</pubDate>
-      <description>下載「點亮詩意」的 Gemini 技能檔，上傳到自己的 Gemini，丟一張照片就能寫詩、做早安長輩圖；另附免費圖卡排版工具，7 種版型和原網站一樣。</description>
+      <description>點官方一鍵分享超連結把「點亮詩意」技能加入自己的 Gemini（免下載 ZIP、免上傳），丟一張照片就能寫詩、做早安長輩圖；另附免費圖卡排版工具，7 種版型和原網站一樣。</description>
       <category>Gemini 技能</category>
       <category>SKILLS</category>
-      <category>SKILL.md</category>
+      <category>一鍵分享連結</category>
       <category>點亮詩意</category>
       <category>早安長輩圖</category>
     </item>
@@ -302,7 +302,7 @@
       <link>https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/photopoet-gemini-skill-148-poem-card</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程改寫成 Gemini 技能檔，老師用自己的 Gemini 額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。</description>
+      <description>「點亮詩意」每人每天 3 首，後台統計顯示一半的老師會用完。#148 把整套寫詩流程做成 Google Gemini 官方一鍵分享技能（免下載、免上傳），點連結 10 秒加入就能用自己額度繼續寫；另附免費圖卡排版工具，7 種版型和原網站一模一樣。</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -311,7 +311,7 @@
       <link>https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/message-gemini-skill-149-parent-reply</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>家長問補交作業，導師怎麼回得親切又清楚？用教師回覆小幫手草擬親師訊息，從遮蔽個資、設定語氣到調整 LINE 回覆，附 Gemini 技能安裝步驟與免安裝用法</description>
+      <description>家長問補交作業，導師怎麼回得親切又清楚？用教師回覆小幫手官方一鍵分享超連結 10 秒加入自己的 Gemini（免下載、免上傳），從遮蔽個資、設定語氣到調整 LINE 回覆，另附免裝技能的指令組裝器</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -320,7 +320,7 @@
       <link>https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/lesson-plan-gemini-skill-150</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>用教師備課技能包規劃一堂 40 分鐘的課，從年級、科目和單元開始，請 Gemini 安排教學活動、差異化練習與評量，附技能檔安裝方法及教案檢查重點</description>
+      <description>透過官方一鍵分享超連結 10 秒把教師備課技能包加入自己的 Gemini（免下載、免上傳），從年級、科目和單元開始規劃 40 分鐘教案、差異化練習與評量，附範例指令及教案檢查重點</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>
@@ -329,7 +329,7 @@
       <link>https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report/</link>
       <guid isPermaLink="true">https://cagoooo.github.io/Akai/blog/domain-meeting-go-gemini-skill-151-meeting-report</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>教師社群的備課、觀課與議課紀錄怎麼寫？領域共備GO 用 Gemini 整理會議照片和討論摘要，再用排版工具製作含簽到表的 Word 或 PDF 報告</description>
+      <description>教師社群的備課、觀課與議課紀錄怎麼寫？點官方一鍵分享超連結 10 秒把領域共備GO 加入自己的 Gemini（免下載、免上傳），整理照片和討論摘要，再用免費排版工具製作含簽到表的 Word 或 PDF 報告</description>
       <category>blog</category>
       <category>教學情境</category>
     </item>

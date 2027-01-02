@@ -38,7 +38,7 @@ export const TOPIC_HUB_LINKS: readonly TopicHubLink[] = [
     path: 'ai-skills/',
     emoji: '🤖',
     label: 'AI 備課 Skills',
-    desc: 'Meta Muse 80 情境、教案／共備／PaGamO Gemini 技能包',
+    desc: 'Meta Muse 80 情境與 7 套一鍵分享加入的 Gemini 技能（免下載免上傳）',
   },
   {
     path: 'typing-games/',

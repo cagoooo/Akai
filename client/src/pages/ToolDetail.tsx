@@ -50,6 +50,7 @@ import { cn } from '@/lib/utils';
 import { ReviewList } from '@/components/ReviewList';
 import { ReviewsDisclosure } from '@/components/ReviewsDisclosure';
 import { ToolFaqSection } from '@/components/ToolFaqSection';
+import { GeminiSkillShareCard } from '@/components/GeminiSkillShareCard';
 
 // 分類專屬配色 - 大膽漸層
 const categoryGradients: Record<ToolCategory, { bg: string; text: string; border: string; glow: string }> = {
@@ -810,6 +811,9 @@ export function ToolDetail() {
                             </motion.div>
                         </motion.section>
                     )}
+
+                    {/* Gemini 官方一鍵分享技能卡（與公佈欄版雙胞胎對齊） */}
+                    <GeminiSkillShareCard toolId={tool.id} variant="classic" />
 
                     {/* 老師常見問題（FAQ，對應 FAQPage Schema） */}
                     <ToolFaqSection toolId={tool.id} variant="classic" />
